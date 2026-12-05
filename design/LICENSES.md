@@ -14,6 +14,8 @@
 | Free Restaurant Menu (دليل خدمات وصال) | Pixpine | مسموح | غير مطلوب | من License.pdf، تمنع إعادة توزيع القالب |
 | Leather Notebook (الدفتر الجلدي) | Mr.Mockup | مسموح | غير مطلوب | من License.pdf |
 | Free Thermos Mug (الترمس) | Mr.Mockup | مسموح | غير مطلوب | من License.pdf |
+| Free Wristband Mockup (الأساور السيليكون) | Pixpine، https://pixpine.com/free-wristband-mockup/ | مسموح | غير مطلوب (رابط الإحالة مستحب لا واجب) | من License.pdf في القالب ومن قسم Free Assets في https://pixpine.com/licenses/؛ تمنع إعادة التوزيع ونشر روابط تنزيل مباشرة؛ نُزّل في 2026-12-05 |
+| Snapback Cap PSD MockUp (الكاب الكحلي والأبيض) | GraphicBurger، https://graphicburger.com/snapback-cap-psd-mockup/ | مسموح | غير مطلوب | من License.txt في القالب؛ تمنع إعادة التوزيع |
 | Paper Shopping Bags (حقيبتا الورق) | Mr.Mockup | مسموح | غير مطلوب | من الرخصة المرفقة |
 | Free Slide Gift Box (صندوق الهدايا المنزلق) | Free Mockup Zone | مسموح | عند الترويج للقالب نفسه فقط | تمنع إعادة التوزيع | سُحبت صفحته من الدليل بعد المراجعة المستقلة ولم يعد مستعملًا
 | Curved Exhibition Stand 2 (الجدار المنبثق الفاتح) | Mockups Design | مسموح | غير مطلوب | من !MD_Licence.pdf |
@@ -22,9 +24,31 @@
 | Modern Sign Logo (اللافتة المضيئة) | Unblast | مسموح بحسب صفحة التحميل | غير مطلوب | كما سبق |
 | Poster Frame 2 وFree Folder وغيرها من القوالب السابقة | GraphicBurger وMr.Mockup | مسموح | غير مطلوب | مسجّلة في صفحة الاعتمادات من الدليل |
 
+## نصوص رخص القوالب المضافة (قُرئت في 2026-12-05)
+
+**Pixpine، قالب Free Wristband Mockup** (https://pixpine.com/free-wristband-mockup/، PSD، 4500×3200)، من ملف License.pdf المرفق بالقالب:
+
+> PERMITTED ACTIONS
+> To use any item(s) purchased on PIXPINE.COM for your personal or commercial projects.
+> To use any item(s) purchased on PIXPINE.COM for your unlimited numbers of project either personal or commercial.
+> To customize or modify any item(s) purchased on PIXPINE.COM according to your requirement(s) but PIXPINE.COM will not be responsible for any outcomes in result of use of our item(s)
+> PROHIBITED ACTIONS:
+> To redistribute, resell, license, sublicense or lease any item(s) purchased on PIXPINE.COM or any item which is property of PIXPINE.COM in any form.
+> To sell, distribute, license, sublicense or lease original product(s) even after modification.
+> To transfer your rights of use of any item(s) purchased on PIXPINE.COM to any third party.
+> To provide direct or indirect download link of any item(s) purchased on PIXPINE.COM or any item which is property of PIXPINE.COM on your or any third party website.
+
+وقسم Free Assets في https://pixpine.com/licenses/ كما سُجّل عند التنزيل: الاستعمال التجاري مسموح، والنسب (رابط إحالة) مستحب وغير واجب، والتعديل مسموح دون ادعاء ملكية القالب المعدّل، ولا يجوز بيعه أو إعادة توزيعه أو ترخيصه من الباطن ولا نشر روابط تنزيل مباشرة له. صفحة التنزيل تذكر: Personal & Commercial. لذلك لا يدخل المستودع أي PSD ولا معاينة للقالب، والمستودع يحوي النواتج المركّبة فقط (المادة 160).
+
+**GraphicBurger، قالب Snapback Cap PSD MockUp** (https://graphicburger.com/snapback-cap-psd-mockup/، PSD، 4300×3000)، من ملف License.txt المرفق بالقالب:
+
+> All resources available for download on GraphicBurger, including but not limited to, Logo MockUps, Product MockUps, Text Effects, Icons, User Interfaces, Illustrations, Background Images, are royalty free for use in both personal and commercial projects.
+> You are permitted to use the resources for any number of personal and commercial projects. You may modify the resources according to your requirements and include them into works, such as websites, applications or other materials intended for sale. No attribution or link back to this site is required, however any credit will be much appreciated.
+> You do not have the rights to redistribute, resell, lease, license, sublicense or offer files downloaded from GraphicBurger to any third party "as is" or as a separate attachment from any of your work. If you wish to promote my resources on your site, you must link back to the resource page where users can find the download and not directly to the download file.
+
 ## معلّق أو غير مستعمل
 
-- **MockUpFREE** (أساور NFC وكاب `pro_cap_mf`): تشترط رخصته نسبًا (رابط ثابت وعبارة «by MockupFree.co» في المطبوعات). لم يُبنَ الكاب، وصورة الأساور القائمة تنتظر قرار المستخدم: قبول النسب أو الحذف.
+- **MockUpFREE** (أساور NFC وكاب `pro_cap_mf`): سُحب من الدليل في 2026-12-05 لأن رخصته تشترط نسبًا (رابط ثابت وعبارة «by MockupFree.co» في المطبوعات)، وحلّ محله قالب أساور من Pixpine بلا نسب (انظر الجدول). لا يُستعمل قالب MockUpFREE ولا صورة مركّبة عليه.
 - **Dribbble Graphics (بطاقة بمشبك جيب)**: تشترط رخصته رابط نسب وملف PSD المحمّل فارغ، فلم يُستعمل.
 - **Creative Market (`pro_cap_webandcat`)**: عيّنة من منتج مدفوع بلا رخصة في ملفاتها، فلم تُستعمل.
 
