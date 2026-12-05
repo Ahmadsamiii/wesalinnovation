@@ -25,6 +25,16 @@
 | Building Facade Logo (الواجهة الزجاجية) | Unblast | مسموح بحسب صفحة التحميل | غير مطلوب | لم تُقرأ صفحة رخصة Unblast كاملة؛ يلزم تأكيدها | سُحبت صفحتها من الدليل بعد المراجعة المستقلة ولم تعد مستعملة
 | Modern Sign Logo (اللافتة المضيئة) | Unblast | مسموح بحسب صفحة التحميل | غير مطلوب | كما سبق |
 | Poster Frame 2 وFree Folder وغيرها من القوالب السابقة | GraphicBurger وMr.Mockup | مسموح | غير مطلوب | مسجّلة في صفحة الاعتمادات من الدليل |
+| Free Rectangle Slide Box Mockup (صندوق الهدايا المنزلق) | Pixpine، pixpine.com/free-rectangle-slide-box-mockup | مسموح | غير مطلوب | من License.pdf في القالب (للمشاريع الشخصية والتجارية وللتعديل). يُمنع إعادة التوزيع والبيع والترخيص |
+| Free Window Logo Sign Mockup (الواجهة الزجاجية) | Pixpine، pixpine.com/free-window-logo-sign-mockup | مسموح | غير مطلوب | من License.pdf نفسه. حلّ محل قالب Building Facade Logo من Unblast لأن رخصته غير مذكورة |
+| Free Lanyard Mockup (بطاقة الزائر وشريطها) | Pixpine، pixpine.com | مسموح | غير مطلوب | من License.pdf نفسه |
+| Free Notebook PSD Mockup وFree Notebook Mockup (دفتر الملاحظات بالشريط الجانبي) | Pixpine، pixpine.com/free-notebook-psd-mockup وpixpine.com/free-notebook-mockup | مسموح | غير مطلوب | من License.pdf نفسه، ويُمنع تقديم رابط تنزيل القالب |
+| Free Premium Branding A5 Notebook Mockup (الدفتران الواقفان) | Free Mockup Zone، freemockupzone.com | مسموح | رابط الصفحة عند الترويج للقالب فقط | من نص الصفحة. لا ملف رخصة في الأرشيف. يُعاد النظر فيه مع بقية قوالب Free Mockup Zone |
+| Branding Identity MockUp Vol.15 (ظرف الكرافت) | GraphicBurger، graphicburger.com | مسموح | غير مطلوب | من License.txt في القالب |
+| ID Card PSD MockUp (بطاقة الفعالية) | GraphicBurger، graphicburger.com/id-card-psd-mockup | مسموح | غير مطلوب | من License.txt في القالب |
+| Backpack on Woman Mockup وWater Bottle Mockup (حقيبة الظهر في الاستعمال، زجاجة الماء الصغيرة) | Mr.Mockup، mrmockup.com | مسموح | غير مطلوب | من License.pdf (royalty free للمشاريع الشخصية والتجارية بلا نسب، ويُمنع إعادة توزيع PSD) |
+| درع التكريم | مصيَّر في Blender من تصميمنا بلا قالب خارجي | غير مطبق | غير مطلوب | لا رخصة قالب. انحراف مفصح عنه عن المادة 38 (مشهد مصيَّر بالحاسوب) |
+| Free ID Card وأمثاله (بطاقة الموظف، الرول أب، اللافتة المضيئة) | Unblast، unblast.com | غير محسوم | غير محسوم | لا رخصة مذكورة لكل مورد وصفحة Unblast تحيل إلى المؤلف. يُراجَع أو يُستبدل قبل الاعتماد النهائي |
 
 ## نصوص رخص القوالب المضافة (قُرئت في 2026-12-05)
 
