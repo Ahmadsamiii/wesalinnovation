@@ -8,6 +8,7 @@
 | Hardcover Book (الملف التعريفي) | GraphicBurger | مسموح | غير مطلوب | تمنع إعادة التوزيع |
 | Water Bottle (زجاجة الماء) | GraphicBurger | مسموح | غير مطلوب | تمنع إعادة التوزيع |
 | Pin Button Badge (الدبوس) | GraphicBurger | مسموح | غير مطلوب | تمنع إعادة التوزيع |
+| Pocket T-shirt PSD MockUp (القميص بالجيب، لقطة بطاقة الموظف بمشبك) | GraphicBurger، graphicburger.com/pocket-t-shirt-psd-mockup | مسموح | غير مطلوب | من License.txt في القالب (royalty free للمشاريع الشخصية والتجارية، بلا نسب)، وتمنع إعادة التوزيع. استُعمل Front.psd وحده بلون قميص سادة، والمشبك والشريط والبطاقة مرسومة برمجيًا فوقه. سُجّل في 2026-12-05 |
 | 3D Wall Logo 2 (الشعار المجسّم على الجدار الحجري) | GraphicBurger | مسموح | غير مطلوب | من License.txt في القالب |
 | Card and Envelope (خلفية البطاقة الطولية) | GraphicBurger | مسموح | غير مطلوب | البطاقة مبنية برمجيًا فوق خلفية القالب |
 | Free Restaurant Menu (دليل خدمات وصال) | Pixpine | مسموح | غير مطلوب | من License.pdf، تمنع إعادة توزيع القالب |
@@ -27,7 +28,7 @@
 - **Dribbble Graphics (بطاقة بمشبك جيب)**: تشترط رخصته رابط نسب وملف PSD المحمّل فارغ، فلم يُستعمل.
 - **Creative Market (`pro_cap_webandcat`)**: عيّنة من منتج مدفوع بلا رخصة في ملفاتها، فلم تُستعمل.
 
-آخر تحديث: 4 ديسمبر 2026.
+آخر تحديث: 5 ديسمبر 2026.
 
 ## الخط: ثمانية (Thmanyah Sans)
 
