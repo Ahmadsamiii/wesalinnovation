@@ -34,7 +34,7 @@
 |---|---|---|---|---|
 | Leather Notebook Mockup (الدفتر الجلدي) | Mr.Mockup، mrmockup.com/leather-notebook-mockup | مسموح | غير مطلوب | من License.pdf |
 | Free Folder Mockup (الشهادة في الحافظة) | Mr.Mockup، mrmockup.com/free-folder-mockup | مسموح | غير مطلوب | من License.pdf |
-| Free Thermos Mug PSD Mockup (الترمس) | Mr.Mockup، mrmockup.com/free-thermos-mug-psd-mockup | مسموح | غير مطلوب | من License.pdf |
+| Free Thermos Mug PSD Mockup (حافظة المشروبات الحرارية) | Mr.Mockup، mrmockup.com/free-thermos-mug-psd-mockup | مسموح | غير مطلوب | من License.pdf |
 | Paper Shopping Bags Mockup (حقيبتا الورق بمقبض حبل) | Mr.Mockup، mrmockup.com/paper-shopping-bags-mockup | مسموح | غير مطلوب | من License.pdf |
 | Backpack Mockup (حقيبة الظهر على الكرسي في صفحة الكاب) | Mr.Mockup، mrmockup.com/backpack-mockup | مسموح | غير مطلوب | من License.pdf |
 | Backpack on Women Mockup وWater Bottle Mockup (حقيبة الظهر في الاستعمال، زجاجة الماء) | Mr.Mockup، mrmockup.com | مسموح | غير مطلوب | من License.pdf (royalty free للمشاريع الشخصية والتجارية بلا نسب، ويُمنع إعادة توزيع PSD) |
