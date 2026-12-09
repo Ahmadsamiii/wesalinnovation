@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وصال | قريبًا</title>
-<meta name="description" content="شكرًا لزيارتك منصة وصال. ستكون المنصة متاحة قريبًا.">
+<meta name="description" content="شكرًا لزيارتك منصة وصال. ستكون المنصة متاحة قريبًا..">
 <meta name="theme-color" content="#20134f">
 <link rel="canonical" href="https://wesalinnovation.sa/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -44,22 +44,36 @@
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;font-family:'Thmanyah Sans','Segoe UI',system-ui,sans-serif;line-height:1.7;color:var(--white);background:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:12px}
-.skip{position:absolute;top:-100%;inset-inline-start:16px;background:var(--white);color:var(--navy);padding:8px 16px;border-radius:0 0 8px 8px;z-index:9;text-decoration:none;font-weight:700}
+.skip{position:absolute;top:-100%;right:16px;background:var(--white);color:var(--navy);padding:8px 16px;border-radius:0 0 8px 8px;z-index:9;text-decoration:none;font-weight:700}
 .skip:focus{top:0}
 
 main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(160deg,#20134f 0%,#282692 55%,#3b2a8f 100%)}
 .wave{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
-.wave.a{width:60vw;height:60vw;max-width:760px;max-height:760px;inset-block-start:-18%;inset-inline-end:-12%;background:rgba(129,79,195,.55)}
-.wave.b{width:55vw;height:55vw;max-width:700px;max-height:700px;inset-block-end:-22%;inset-inline-start:-14%;background:rgba(82,189,249,.30)}
-.sym{position:absolute;inset-block-end:-8%;inset-inline-start:50%;width:min(78vw,760px);height:auto;transform:translateX(-50%);opacity:.16;pointer-events:none;user-select:none}
+.wave.a{width:60vw;height:60vw;max-width:760px;max-height:760px;top:-18%;right:-12%;background:rgba(129,79,195,.55)}
+.wave.b{width:55vw;height:55vw;max-width:700px;max-height:700px;bottom:-22%;left:-14%;background:rgba(82,189,249,.30)}
+.sym{position:absolute;bottom:-8%;left:50%;width:min(78vw,760px);height:auto;transform:translateX(-50%);opacity:.16;pointer-events:none;user-select:none}
 
 header,.stage{position:relative}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,32px) clamp(16px,4vw,56px)}
 .brand img{display:block;height:64px;width:auto}
+.langbox{position:relative}
 .lang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--white);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
 .lang:hover{background:rgba(255,255,255,.18)}
 .lang svg{width:20px;height:20px;flex:none}
+.lang .chev{width:16px;height:16px;transition:transform .2s}
+.lang[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.pop{position:absolute;top:calc(100% + 14px);left:0;right:auto;z-index:5;min-width:184px;padding:8px;border-radius:20px;border:1px solid rgba(255,255,255,.24);background:rgba(32,19,79,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(10,6,36,.5);display:flex;flex-direction:column;gap:4px;transform-origin:top;animation:ws-pop .18s ease}
+html[dir="ltr"] .pop{left:auto;right:0}
+.pop[hidden]{display:none}
+.pop::before{content:"";position:absolute;top:-8px;left:26px;width:14px;height:14px;background:rgba(32,19,79,.9);border-inline-start:1px solid rgba(255,255,255,.24);border-block-start:1px solid rgba(255,255,255,.24);transform:rotate(45deg);border-top-left-radius:4px}
+html[dir="ltr"] .pop::before{left:auto;right:26px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--white);font:inherit;font-weight:500;font-size:1rem;cursor:pointer;text-align:start}
+.opt:hover{background:rgba(255,255,255,.12)}
+.opt[aria-pressed="true"]{background:rgba(255,255,255,.16);font-weight:700}
+.opt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.opt[aria-pressed="true"] svg{visibility:visible}
+@keyframes ws-pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 
 .stage{flex:1;display:grid;place-items:center;padding:16px clamp(16px,4vw,56px) clamp(32px,6vw,72px)}
 .card{width:100%;max-width:720px;padding:clamp(28px,5vw,56px) clamp(22px,5vw,56px);border-radius:32px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(10,6,36,.45);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
@@ -79,19 +93,20 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 .ch,.caret{animation:ws-ch .001s linear backwards}
 @keyframes ws-ch{from{visibility:hidden}to{visibility:hidden}}
 .w{display:inline-block;white-space:nowrap}
-.caret{display:inline-block;width:3px;height:.9em;margin-inline-start:4px;vertical-align:-.1em;background:#8fa8f8;border-radius:2px;animation:ws-ch .001s linear backwards,ws-caret 1s steps(1) infinite}
+.caret{display:inline-block;width:3px;height:.9em;margin:0 4px;vertical-align:-.1em;background:#8fa8f8;border-radius:2px;animation:ws-ch .001s linear backwards,ws-caret 1s steps(1) infinite}
 @keyframes ws-caret{50%{opacity:0}}
 .pills.late{animation:ws-fade .6s ease backwards}
 @keyframes ws-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .ch,.caret,.pills.late{animation:none!important}
-  .pill{transition:none}
+  .pill,.lang .chev{transition:none}
+  .pop{animation:none}
   .caret{display:none}
 }
 @media (max-width:520px){
   .brand img{height:52px}
-  .lang span{display:none}
-  .lang{padding:0 12px}
+  .lang{padding:0 14px;gap:6px}
+  .pop{min-width:168px}
   .pill{width:100%;justify-content:center}
 }
 </style>
@@ -104,10 +119,17 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 
   <header>
     <a class="brand" href="/" aria-label="Wesal"><img src="/assets/logo-white.png" alt="Wesal" width="123" height="64"></a>
-    <button class="lang" id="lang" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
-      <span id="lang-t">English</span>
-    </button>
+    <div class="langbox" id="langbox">
+      <button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+        <span id="lang-t" translate="no">English</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="pop" id="pop" hidden>
+        <button class="opt" type="button" data-l="ar" aria-pressed="false"><span id="o-ar" translate="no">العربية</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+        <button class="opt" type="button" data-l="en" aria-pressed="false"><span translate="no">English</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      </div>
+    </div>
   </header>
 
   <div class="stage" id="soon" tabindex="-1">
@@ -116,11 +138,11 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 
       <div lang="ar" dir="rtl" class="msg">
         <h1 data-type>شكرًا لزيارتك منصة وصال</h1>
-        <p class="sub" data-type>ستكون المنصة متاحة قريبًا</p>
+        <p class="sub" data-type>ستكون المنصة متاحة قريبًا..</p>
       </div>
       <div lang="en" dir="ltr" class="msg">
         <h1 data-type>Thank you for visiting the Wesal platform</h1>
-        <p class="sub" data-type>The platform will be available soon</p>
+        <p class="sub" data-type>The platform will be available soon..</p>
       </div>
 
       <div class="pills late" id="pills">
@@ -183,8 +205,11 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
     document.title=lang==="ar"?"وصال | قريبًا":"Wesal | Coming soon";
     var b=document.getElementById("lang"),bt=document.getElementById("lang-t");
     var A=lang==="ar";
-    bt.textContent=A?"English":"Arabic";
-    b.setAttribute("aria-label",A?"English":"Arabic");
+    bt.textContent=A?"العربية":"English";
+    document.getElementById("o-ar").textContent=A?"العربية":"Arabic";
+    b.setAttribute("aria-label",A?"اللغة":"Language");
+    var os=document.querySelectorAll(".opt");
+    for(var k=0;k<os.length;k++)os[k].setAttribute("aria-pressed",os[k].getAttribute("data-l")===lang?"true":"false");
     document.getElementById("wa").setAttribute("aria-label",A?"تواصل عبر واتساب: +966 50 003 9204":"Chat on WhatsApp: +966 50 003 9204");
     document.getElementById("mail").setAttribute("aria-label",A?"راسلنا على info@wesalinnovation.sa":"Email info@wesalinnovation.sa");
     var other=lang==="ar"?"en":"ar";
@@ -193,9 +218,17 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
     if(animate)run(lang);
   }
   show(window.__wesalLang||"ar",true);
-  document.getElementById("lang").addEventListener("click",function(){
-    var next=d.lang==="ar"?"en":"ar";
-    try{localStorage.setItem("wesal-soon-lang",next);}catch(e){}
+  var btn=document.getElementById("lang"),pop=document.getElementById("pop"),box=document.getElementById("langbox");
+  function toggle(open){pop.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");}
+  btn.addEventListener("click",function(){toggle(pop.hidden);});
+  document.addEventListener("click",function(e){if(!pop.hidden&&!box.contains(e.target))toggle(false);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pop.hidden){toggle(false);btn.focus();}});
+  pop.addEventListener("click",function(e){
+    var o=e.target.closest(".opt");if(!o)return;
+    var next=o.getAttribute("data-l");
+    toggle(false);btn.focus();
+    if(next===d.lang)return;
+    try{localStorage.setItem("wesal-soon-lang",next);}catch(err){}
     show(next,true);
   });
 })();
