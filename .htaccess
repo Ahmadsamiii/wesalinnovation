@@ -110,7 +110,7 @@ ServerSignature Off
   #  فرعي يشارك هذا الجذر. الإجراء: README.md ← «إغلاق الموقع مؤقتاً».
   # ------------------------------------------------------------------------
   RewriteCond %{DOCUMENT_ROOT}/.soon -f
-  RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
+  RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
   RewriteRule ^ - [R=503,L]
 
   # ------------------------------------------------------------------------
