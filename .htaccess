@@ -6,6 +6,8 @@
 # ==========================================================================
 
 AddDefaultCharset UTF-8
+# صفحة «قريبًا» تُعرض مع الرمز 503 حين يوجد الملف .soon (انظر كتلة mod_rewrite)
+ErrorDocument 503 /soon.html
 DirectoryIndex index.html index.php
 Options -Indexes +FollowSymLinks
 ServerSignature Off
@@ -96,6 +98,20 @@ ServerSignature Off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
   RewriteRule ^uploads/.+\.(php|phtml|phar|php[0-9]|pl|py|cgi|sh|htaccess|htpasswd)$ - [F,L,NC]
+
+  # ------------------------------------------------------------------------
+  #  الإغلاق المؤقت «قريبًا». وجود الملف .soon في جذر الموقع يشغّل هذه الكتلة،
+  #  وحذفه يرجع كل شيء فوراً بلا نشر. بغيابه لا أثر لأي سطر هنا.
+  #  مع وجوده يرد كل طلب بالرمز 503 ويعرض soon.html (رمز مؤقت يفهمه Google،
+  #  فلا تسقط الصفحات من الفهرس). المستثنى: الصفحة نفسها وخطها وشعارها
+  #  وأيقونات الموقع وrobots.txt، ومسار فحص النشر api/auth.php وحده لأن
+  #  deploy.sh يختبر به صحة الموقع بعد كل نشر. الباقي، ومنه المحادثة والدخول
+  #  والاستبيانات والدعوات وصفحات الجناح، يُغلق على النطاق الرئيسي وكل نطاق
+  #  فرعي يشارك هذا الجذر. الإجراء: README.md ← «إغلاق الموقع مؤقتاً».
+  # ------------------------------------------------------------------------
+  RewriteCond %{DOCUMENT_ROOT}/.soon -f
+  RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
+  RewriteRule ^ - [R=503,L]
 
   # ------------------------------------------------------------------------
   #  الروابط الثابتة: تعمل قبل التبديل وبعده فلا تُعدَّل يوم التبديل، وبها
