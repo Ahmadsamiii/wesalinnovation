@@ -56,7 +56,7 @@ main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-dire
 
 header,.stage{position:relative}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,32px) clamp(16px,4vw,56px)}
-.brand img{display:block;height:64px;width:auto}
+.brand img{display:block;height:80px;width:auto}
 .langbox{position:relative}
 .lang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--white);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
 .lang:hover{background:rgba(255,255,255,.18)}
@@ -104,7 +104,7 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
   .caret{display:none}
 }
 @media (max-width:520px){
-  .brand img{height:52px}
+  .brand img{height:60px}
   .lang{padding:0 14px;gap:6px}
   .pop{min-width:168px}
   .pill{width:100%;justify-content:center}
@@ -118,7 +118,7 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
   <img class="sym" src="/assets/hello-mark-white.png" alt="" width="1130" height="814" decoding="async">
 
   <header>
-    <a class="brand" href="/" aria-label="Wesal"><img src="/assets/logo-white.png" alt="Wesal" width="123" height="64"></a>
+    <a class="brand" href="/" aria-label="Wesal Innovation"><img src="/assets/logo-horizontal-white.png" alt="Wesal Innovation for Information Technology" width="242" height="80"></a>
     <div class="langbox" id="langbox">
       <button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
