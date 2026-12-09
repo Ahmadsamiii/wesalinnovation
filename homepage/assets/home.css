@@ -409,6 +409,19 @@ select.fi{appearance:none;-webkit-appearance:none;background-image:url("data:ima
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px}
 .foot-brand img{width:130px;height:auto}
 .foot-brand p{max-width:38ch;margin-top:16px;color:#d2c8ee;font-size:.95rem}
+.foot-ids{display:flex;gap:10px;margin-top:18px;max-width:340px;padding:0;list-style:none}
+.foot-ids li{flex:1 1 0;min-width:0;display:flex}
+.id-card{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo go" "text text";align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;box-shadow:0 20px 40px -26px rgba(0,0,0,.6);transition:transform .3s var(--out),box-shadow .3s var(--out)}
+.id-card:hover{transform:translateY(-3px);box-shadow:0 26px 44px -24px rgba(0,0,0,.7)}
+.foot-ids .id-logo{grid-area:logo;justify-self:start;width:auto;max-width:100%;height:32px}
+.id-go{grid-area:go;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1ecfb;color:var(--tertiary);transition:background-color .3s,color .3s}
+.id-go .ico{width:14px;height:14px;stroke-width:1.75;transition:transform .3s var(--out)}
+.id-card:hover .id-go{background:#e4daf7}
+.id-card:hover .id-go .ico{transform:translate(2px,-2px)}
+.id-text{grid-area:text;display:flex;flex-direction:column;min-width:0}
+.id-label{color:#4a4570;font-size:.72rem;font-weight:500}
+.id-val{font-size:.95rem;font-weight:800;line-height:1.35;letter-spacing:.02em;overflow-wrap:anywhere;text-align:start}
+.id-card:focus-visible{--edge:var(--navy)}
 .foot-mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:6px 0;color:#fff;font-weight:700;text-decoration:none}
 .foot-col h3{margin-bottom:12px;color:#fff;font-size:1rem}
 .foot-col ul{display:grid;gap:2px}

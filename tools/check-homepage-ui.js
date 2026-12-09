@@ -70,7 +70,7 @@ async function open(browser, opts = {}, url = URL_) {
   {
     const { ctx, page } = await open(browser);
     const svc = await page.$$eval('#services h3', hs => hs.map(h => h.textContent.trim()));
-    check('الخدمات الثلاث بترتيبها: مساعد وصال أولاً', svc.length >= 3 && svc[0].includes('مساعد وصال') && svc[1].includes('تطوير المنصات الرقمية') && svc[2].includes('التدريب التقني'), svc.join(' | '));
+    check('الخدمات الثلاث بترتيبها: مساعد وصال أولاً', svc.length >= 3 && svc[0].includes('مساعد وصال') && svc[1].includes('تطوير المنتجات الرقمية') && svc[2].includes('التدريب التقني'), svc.join(' | '));
     check('قسم الأعمال والأرقام مخفي', await page.locator('#proof').isHidden());
     const toProof = await page.$$eval('a[href="#proof"]', as => as.length);
     check('ولا رابط يشير إليه', toProof === 0);
@@ -78,6 +78,9 @@ async function open(browser, opts = {}, url = URL_) {
     check('لا نسب ولا «+رقم» في الأقسام الظاهرة (لا أرقام غير موثقة)', stats.length === 0, stats.join(' | '));
     const hrefs = await page.$$eval('a[href]', as => as.map(a => a.getAttribute('href')));
     check('روابط المنتجات: /chat و/login و/workspace/', ['/chat', '/login', '/workspace/'].every(h => hrefs.includes(h)));
+    const ids = await page.$$eval('.foot-ids .id-card', as => as.map(a => { const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), target: a.target, rel: a.rel, text: a.textContent.replace(/\s+/g, ' ').trim(), top: Math.round(r.top), w: Math.round(r.width) }; }));
+    check('بطاقتا التذييل: السجل التجاري والعنوان المختصر، كل واحدة رابط يفتح في نافذة جديدة بـnoopener', ids.length === 2 && ids[0].text.includes('7055054287') && ids[1].text.includes('ABDB7450') && ids.every(i => /^https:\/\//.test(i.href) && i.target === '_blank' && /noopener/.test(i.rel)), JSON.stringify(ids));
+    check('وهما جنب بعض بعرضين متساويين', ids.length === 2 && ids[0].top === ids[1].top && Math.abs(ids[0].w - ids[1].w) <= 1, JSON.stringify(ids));
     const missing = await page.evaluate(() => Array.from(document.querySelectorAll('a[href^="#"]')).map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1))));
     check('كل رابط داخلي له هدف موجود', missing.length === 0, missing.join(' '));
     await ctx.close();
