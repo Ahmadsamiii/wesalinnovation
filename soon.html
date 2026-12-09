@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وصال | قريبًا</title>
+<meta name="description" content="شكرًا لزيارتك منصة وصال. ستكون المنصة متاحة قريبًا.">
+<meta name="theme-color" content="#20134f">
+<link rel="canonical" href="https://wesalinnovation.sa/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="preload" href="/fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* اللغة قبل أول رسم: رابط ?lang= ثم اختيار الزائر المحفوظ ثم دولته (من منطقته الزمنية).
+   الدول العربية تعرض العربية، وغيرها يعرض الإنجليزية. بلا خدمة خارجية ولا كوكيز. */
+(function(){
+  var ARAB={"Asia/Riyadh":1,"Asia/Dubai":1,"Asia/Muscat":1,"Asia/Qatar":1,"Asia/Bahrain":1,"Asia/Kuwait":1,"Asia/Aden":1,
+    "Asia/Baghdad":1,"Asia/Amman":1,"Asia/Damascus":1,"Asia/Beirut":1,"Asia/Gaza":1,"Asia/Hebron":1,
+    "Africa/Cairo":1,"Africa/Tripoli":1,"Africa/Tunis":1,"Africa/Algiers":1,"Africa/Casablanca":1,"Africa/El_Aaiun":1,
+    "Africa/Khartoum":1,"Africa/Djibouti":1,"Africa/Mogadishu":1,"Africa/Nouakchott":1,"Indian/Comoro":1};
+  function pick(){
+    var m=/[?&]lang=(ar|en)\b/.exec(location.search);
+    if(m)return m[1];
+    try{var s=localStorage.getItem("wesal-soon-lang");if(s==="ar"||s==="en")return s;}catch(e){}
+    var tz="";
+    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+    if(tz)return ARAB[tz]?"ar":"en";
+    var l=(navigator.language||"ar").toLowerCase();
+    return l.indexOf("ar")===0?"ar":(l.indexOf("en")===0||l.length?"en":"ar");
+  }
+  var lang=pick(),d=document.documentElement;
+  d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+  document.title=lang==="ar"?"وصال | قريبًا":"Wesal | Coming soon";
+  window.__wesalLang=lang;
+})();
+</script>
+<style>
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+:root{--navy:#20134f;--primary:#282692;--secondary:#814fc3;--sky:#52bdf9;--white:#fff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-family:'Thmanyah Sans','Segoe UI',system-ui,sans-serif;line-height:1.7;color:var(--white);background:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;top:-100%;inset-inline-start:16px;background:var(--white);color:var(--navy);padding:8px 16px;border-radius:0 0 8px 8px;z-index:9;text-decoration:none;font-weight:700}
+.skip:focus{top:0}
+
+main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#20134f 0%,#282692 55%,#3b2a8f 100%)}
+.wave{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.wave.a{width:60vw;height:60vw;max-width:760px;max-height:760px;inset-block-start:-18%;inset-inline-end:-12%;background:rgba(129,79,195,.55)}
+.wave.b{width:55vw;height:55vw;max-width:700px;max-height:700px;inset-block-end:-22%;inset-inline-start:-14%;background:rgba(82,189,249,.30)}
+.sym{position:absolute;inset-block-end:-8%;inset-inline-start:50%;width:min(78vw,760px);height:auto;transform:translateX(-50%);opacity:.16;pointer-events:none;user-select:none}
+
+header,.stage{position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,32px) clamp(16px,4vw,56px)}
+.brand img{display:block;height:64px;width:auto}
+.lang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--white);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
+.lang:hover{background:rgba(255,255,255,.18)}
+.lang svg{width:20px;height:20px;flex:none}
+
+.stage{flex:1;display:grid;place-items:center;padding:16px clamp(16px,4vw,56px) clamp(32px,6vw,72px)}
+.card{width:100%;max-width:720px;padding:clamp(28px,5vw,56px) clamp(22px,5vw,56px);border-radius:32px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(10,6,36,.45);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.card .mark{width:64px;height:auto;display:block}
+h1{font-size:clamp(26px,4.6vw,42px);font-weight:900;line-height:1.5}
+.sub{font-size:clamp(20px,3.2vw,30px);font-weight:700;line-height:1.6;background:linear-gradient(90deg,#cdb8ff,#8fa8f8,#52bdf9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:var(--white);text-decoration:none;font-weight:500;font-size:1rem;transition:background .2s,transform .2s}
+.pill:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.pill svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pill bdi{unicode-bidi:isolate}
+
+/* لغتان في الصفحة: تظهر إحداهما بحسب lang على html */
+html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
+
+/* الكتابة: كل حرف يظهر في وقته. بلا سكربت يظهر النص كاملًا. */
+.ch,.caret{animation:ws-ch .001s linear backwards}
+@keyframes ws-ch{from{visibility:hidden}to{visibility:hidden}}
+.w{display:inline-block;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:.9em;margin-inline-start:4px;vertical-align:-.1em;background:#8fa8f8;border-radius:2px;animation:ws-ch .001s linear backwards,ws-caret 1s steps(1) infinite}
+@keyframes ws-caret{50%{opacity:0}}
+.pills.late{animation:ws-fade .6s ease backwards}
+@keyframes ws-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .ch,.caret,.pills.late{animation:none!important}
+  .pill{transition:none}
+  .caret{display:none}
+}
+@media (max-width:520px){
+  .brand img{height:52px}
+  .lang span{display:none}
+  .lang{padding:0 12px}
+  .pill{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#soon"><span lang="ar">تخطَّ إلى المحتوى</span><span lang="en">Skip to content</span></a>
+<main>
+  <i class="wave a"></i><i class="wave b"></i>
+  <img class="sym" src="/assets/hello-mark-white.png" alt="" width="1130" height="814" decoding="async">
+
+  <header>
+    <a class="brand" href="/" aria-label="Wesal"><img src="/assets/logo-white.png" alt="Wesal" width="123" height="64"></a>
+    <button class="lang" id="lang" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+      <span id="lang-t">English</span>
+    </button>
+  </header>
+
+  <div class="stage" id="soon" tabindex="-1">
+    <section class="card" aria-live="polite">
+      <img class="mark" src="/assets/hello-mark-white.png" alt="" width="64" height="46">
+
+      <div lang="ar" dir="rtl" class="msg">
+        <h1 data-type>شكرًا لزيارتك منصة وصال</h1>
+        <p class="sub" data-type>ستكون المنصة متاحة قريبًا</p>
+      </div>
+      <div lang="en" dir="ltr" class="msg">
+        <h1 data-type>Thank you for visiting the Wesal platform</h1>
+        <p class="sub" data-type>The platform will be available soon</p>
+      </div>
+
+      <div class="pills late" id="pills">
+        <a class="pill" id="wa" href="https://wa.me/966500039204" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path transform="translate(7.2 7.2) scale(.5)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <bdi dir="ltr">+966 50 003 9204</bdi>
+        </a>
+        <a class="pill" id="mail" href="mailto:info@wesalinnovation.sa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <bdi dir="ltr">info@wesalinnovation.sa</bdi>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+  var d=document.documentElement,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var STEP1=0.05,STEP2=0.045,START=0.9,GAP=0.45;
+  var done={};
+
+  /* يقسم النص إلى كلمات وحروف لكل حرف تأخيره، ويعيد زمن انتهاء الكتابة.
+     الكلمة وحدة غير قابلة للكسر حتى لا ينكسر السطر في منتصفها. */
+  function type(el,t0,step){
+    var txt=el.getAttribute("data-src")||el.textContent;
+    el.setAttribute("data-src",txt);
+    el.setAttribute("aria-label",txt);
+    el.textContent="";
+    var t=t0;
+    txt.split(" ").forEach(function(word,i){
+      if(i){el.appendChild(document.createTextNode(" "));}
+      var w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+      Array.from(word).forEach(function(c){
+        var s=document.createElement("span");s.className="ch";s.textContent=c;
+        s.style.animationDelay=t.toFixed(3)+"s";t+=step;w.appendChild(s);
+      });
+      el.appendChild(w);
+    });
+    return t;
+  }
+  function plain(el){var s=el.getAttribute("data-src");if(s){el.textContent=s;el.removeAttribute("aria-label");}}
+
+  function run(lang){
+    var box=document.querySelector('.msg[lang="'+lang+'"]');
+    var pills=document.getElementById("pills");
+    var h=box.querySelector("h1"),p=box.querySelector(".sub");
+    var old=document.querySelectorAll(".caret");for(var i=0;i<old.length;i++)old[i].remove();
+    if(reduce){pills.style.animation="none";return;}
+    var t=type(h,START,STEP1);
+    t=type(p,t+GAP,STEP2);
+    var c=document.createElement("span");c.className="caret";c.setAttribute("aria-hidden","true");
+    c.style.animationDelay=(START)+"s,"+t.toFixed(3)+"s";
+    p.appendChild(c);
+    pills.style.animation="none";void pills.offsetWidth;
+    pills.style.animation="ws-fade .6s ease "+(t+0.3).toFixed(3)+"s backwards";
+  }
+  function show(lang,animate){
+    d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+    document.title=lang==="ar"?"وصال | قريبًا":"Wesal | Coming soon";
+    var b=document.getElementById("lang"),bt=document.getElementById("lang-t");
+    var A=lang==="ar";
+    bt.textContent=A?"English":"Arabic";
+    b.setAttribute("aria-label",A?"English":"Arabic");
+    document.getElementById("wa").setAttribute("aria-label",A?"تواصل عبر واتساب: +966 50 003 9204":"Chat on WhatsApp: +966 50 003 9204");
+    document.getElementById("mail").setAttribute("aria-label",A?"راسلنا على info@wesalinnovation.sa":"Email info@wesalinnovation.sa");
+    var other=lang==="ar"?"en":"ar";
+    var o=document.querySelectorAll('.msg[lang="'+other+'"] [data-type]');
+    for(var i=0;i<o.length;i++)plain(o[i]);
+    if(animate)run(lang);
+  }
+  show(window.__wesalLang||"ar",true);
+  document.getElementById("lang").addEventListener("click",function(){
+    var next=d.lang==="ar"?"en":"ar";
+    try{localStorage.setItem("wesal-soon-lang",next);}catch(e){}
+    show(next,true);
+  });
+})();
+</script>
+</body>
+</html>
