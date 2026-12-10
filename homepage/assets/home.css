@@ -71,9 +71,12 @@ svg.ico{width:1.35em;height:1.35em;flex:none}
 .hdr{position:sticky;top:0;z-index:60;height:var(--hh);--hf:var(--ink)}
 .hdr::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--surface);background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 var(--line),0 14px 34px -20px rgba(32,19,79,.35)}
 .js .hdr{position:fixed;inset-inline:0;top:0;transition:transform .55s var(--out)}
-.js .hdr::before{transition:opacity .4s var(--ease)}
+.js .hdr::before{transition:opacity .4s var(--ease),inset .5s var(--out),border-radius .5s var(--out),box-shadow .4s var(--ease)}
 .js .hdr:not(.is-solid){--hf:#fff}
 .js .hdr:not(.is-solid)::before{opacity:0}
+/* عند التمرير تتحول القائمة إلى حبة مستديرة عائمة بدل الشريط الكامل */
+.js .hdr.is-solid::before{inset-block:6px;inset-inline:max(6px,calc((100% - 1180px)/2 - 18px));border-radius:999px;box-shadow:0 0 0 1px var(--line),0 18px 40px -18px rgba(32,19,79,.45)}
+.js .hdr.is-solid.is-hidden::before{box-shadow:none}
 .hdr.is-open{--hf:#fff}
 .hdr.is-open::before{opacity:0}
 .hdr.is-hidden{transform:translateY(-100%)}
