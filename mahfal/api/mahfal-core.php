@@ -47,9 +47,9 @@ function mfIso(?string $utc): ?string
     return $utc ? str_replace(' ', 'T', $utc) . 'Z' : null;
 }
 
-function mfLinks(string $token): array
+function mfLinks(string $token, string $lang = 'ar'): array
 {
-    $base = rtrim(MAHFAL_BASE_URL, '/');
+    $base = rtrim(MAHFAL_BASE_URL, '/') . ($lang === 'en' ? '/en' : '');
     return ['view' => $base . '/r/?t=' . $token, 'quote' => $base . '/q/?t=' . $token];
 }
 

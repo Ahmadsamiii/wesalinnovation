@@ -112,7 +112,7 @@ function mfCustomerSummary(array $row, ?array $quote, string $lang): string
 
 function mfCustomerLinks(array $row, ?array $quote, string $lang): string
 {
-    $links = mfLinks($row['token']);
+    $links = mfLinks($row['token'], $lang);
     $html = mfMailButton($links['view'], mfText('mail.link_view', [], $lang));
     return $quote ? $html . mfMailButton($links['quote'], mfText('mail.link_quote', [], $lang)) : $html;
 }
@@ -250,7 +250,7 @@ function mfTeamDecisionRows(array $row, ?array $quote): array
 function mfTeamMail(string $kind, array $ctx): array
 {
     $row = $ctx['row'];
-    $links = mfLinks($row['token']);
+    $links = mfLinks($row['token'], ($row['lang'] ?? 'ar') === 'en' ? 'en' : 'ar');
     $rows = array_merge(
         mfTeamPeopleRows($row), mfTeamRequestRows($row, $ctx['files']), mfTeamQuoteRows($ctx['quote']),
         mfTeamDecisionRows($row, $ctx['quote']),

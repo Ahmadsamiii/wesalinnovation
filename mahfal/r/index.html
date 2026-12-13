@@ -278,7 +278,7 @@ const qtyRule = (id) => { const it = itm(id), lim = KIND_LIMITS[it.kind]; return
 const defQty = (id) => { const d = PRICING.defaults, k = itm(id).kind; const v = k === 'msg' ? d.msgs : k === 'sms' ? d.sms : k === 'pvc' ? d.pvc : k === 'guest' ? d.guests : d.persons; return Math.max(v, qtyRule(id)[0]); };
 const cents = (x) => Math.round(x * 100);
 const lineAmt = (id, qty, days) => { const it = itm(id), p = it.price; const c = it.kind === 'msg' || it.kind === 'sms' ? cents(p) * Math.floor(qty / 1000) : it.kind === 'pvc' || it.kind === 'guest' ? cents(p) * qty : it.kind === 'team_day' ? cents(p) * days : it.kind === 'person_day' ? cents(p) * qty * days : cents(p); return c / 100; };
-const PL = {"messages": ["رسالة واحدة", "رسالتان", "رسائل", "رسالة"], "cards": ["بطاقة واحدة", "بطاقتان", "بطاقات", "بطاقة"], "guests": ["فرد واحد", "فردان", "أفراد", "فردًا"], "persons": ["شخص واحد", "شخصان", "أشخاص", "شخصًا"], "organizers": ["منظم واحد", "منظمان", "منظمين", "منظمًا"], "days": ["يوم واحد", "يومان", "أيام", "يومًا"]};
+const PL = {"messages": ["رسالة واحدة", "رسالتان", "رسائل", "رسالة"], "cards": ["بطاقة واحدة", "بطاقتان", "بطاقات", "بطاقة"], "guests": ["فرد واحد", "فردان", "أفراد", "فردًا"], "persons": ["شخص واحد", "شخصان", "أشخاص", "شخصًا"], "organizers": ["منظم واحد", "منظمان", "منظمين", "منظمًا"], "days": ["يوم واحد", "يومين", "أيام", "يومًا"]};
 const plural = (base, n) => {
   const f = PL[base];
   if (AR) return n === 1 ? f[0] : n === 2 ? f[1] : (n >= 3 && n <= 10) ? fmt(n) + ' ' + f[2] : fmt(n) + ' ' + f[3];

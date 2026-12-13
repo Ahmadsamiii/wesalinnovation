@@ -149,12 +149,12 @@ input:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
 .nb{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;box-sizing:border-box;transition:margin .35s cubic-bezier(.22,.8,.24,1),padding .35s cubic-bezier(.22,.8,.24,1),border-radius .35s,background-color .35s,box-shadow .35s}
 .nbl{height:68px;transition:height .35s cubic-bezier(.22,.8,.24,1)}
 .nb nav{display:flex;align-items:center;gap:6px}
-.nb.sc{margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(21,10,58,.94);box-shadow:0 18px 40px -18px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.14)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nb.sc{background:rgba(21,10,58,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}}
-.nb.sc .nbl{height:44px}
+.nb.nbs{margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(21,10,58,.94);box-shadow:0 18px 40px -18px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.14)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nb.nbs{background:rgba(21,10,58,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}}
+.nb.nbs .nbl{height:44px}
 .hp{padding-top:112px}
 .nbg:hover{background:rgba(255,255,255,.24)!important}
-@media(max-width:820px){.nbk{display:none}.nb{gap:12px;padding:12px 0}.nbl{height:44px}.nb.sc{padding:6px 10px}.hp{padding-top:68px}.nbg{padding:0 12px!important}}
+@media(max-width:820px){.nbk{display:none}.nb{gap:12px;padding:12px 0}.nbl{height:44px}.nb.nbs{padding:6px 10px}.hp{padding-top:68px}.nbg{padding:0 12px!important}}
 .was{position:relative;display:inline-block}
 .was::after{content:"";position:absolute;inset-inline:-3px;top:54%;border-top:1.5px solid currentColor;transform:rotate(-5deg)}
 /*journey*/
@@ -544,7 +544,7 @@ class Component extends DCLogic {
     const rl = T.roles.find((r) => r[0] === s.role)[1];
     const tabs = T.tabs.map((n, i) => ({ name: n, on: s.tab === i, bg: s.tab === i ? '#20134f' : '#fff', fg: s.tab === i ? '#fff' : '#20134f', pick: () => this.setState({ tab: i }) }));
     return {
-      nbc: s.sc ? 'nb sc' : 'nb',
+      nbc: s.sc ? 'nb nbs' : 'nb',
       waName: s.wname, setWaName: (e) => this.setState({ wname: e.target.value }), waMsgs, waTypes, typing: s.typing, wDisp: nm, wInit: nm.charAt(0).toUpperCase(),
       clearWa: () => this.setState({ sent: [], typing: false, auto: false }),
       bName: s.bname, setBName: (e) => this.setState({ bname: e.target.value, done: false, bauto: false }), roles, kinds,

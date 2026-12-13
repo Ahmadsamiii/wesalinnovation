@@ -7,7 +7,7 @@ function mfHoneypot(array $in): void
 {
     if (trim((string)($in['website'] ?? '')) === '') { return; }
     $token = bin2hex(random_bytes(16));
-    out(['ok' => true, 'ref' => mfRef(random_int(10000, 99999)), 'token' => $token, 'status' => 'received', 'links' => mfLinks($token)]);
+    out(['ok' => true, 'ref' => mfRef(random_int(10000, 99999)), 'token' => $token, 'status' => 'received', 'links' => mfLinks($token, mfLang())]);
 }
 
 /** كتابة الإنشاء كلها أو لا شيء: الصف والملفات والعرض في معاملة واحدة */
@@ -41,7 +41,7 @@ function mfActionCreate(array $in): void
     if (!mfRate('mahfal_create', MAHFAL_CREATE_PER_HOUR, true)) { mfFail('rate_create', 429); }
     $made = mfPersistNew($rec, $uploads);
     mfNotify('created', mfContext($made['id'], false));
-    out(['ok' => true, 'ref' => $made['ref'], 'token' => $made['token'], 'status' => $made['status'], 'links' => mfLinks($made['token'])]);
+    out(['ok' => true, 'ref' => $made['ref'], 'token' => $made['token'], 'status' => $made['status'], 'links' => mfLinks($made['token'], mfLang())]);
 }
 
 function mfActionGet(array $in): void
@@ -106,7 +106,7 @@ function mfActionUpdate(array $in): void
     $removed = array_values(array_filter($files, fn($f) => in_array((int)$f['id'], $remove, true)));
     mfDeleteStored($row['token'], array_column($removed, 'stored_name'));
     mfNotify('updated', mfContext((int)$row['id'], $result['quote_changed']));
-    out(['ok' => true, 'ref' => $row['ref'], 'status' => mfRowById((int)$row['id'])['status'], 'links' => mfLinks($row['token'])]);
+    out(['ok' => true, 'ref' => $row['ref'], 'status' => mfRowById((int)$row['id'])['status'], 'links' => mfLinks($row['token'], mfLang())]);
 }
 
 function mfActionFile(array $in): void
