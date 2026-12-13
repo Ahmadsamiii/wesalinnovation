@@ -77,6 +77,22 @@ function mfMoneyLine(float $v, string $lang): string
     return $lang === 'en' ? 'SAR ' . number_format($v, 2) : number_format($v, 2) . ' ريال';
 }
 
+/** حجم الفعالية للباقة، أو null للطلب المخصص */
+function mfPackSize(array $row, string $lang): ?string
+{
+    return isset(mfPricing()['packages'][$row['pack']]) ? mfText('mail.size.' . $row['pack'], [], $lang) : null;
+}
+
+/** قائمة «مشمول مع كل باقة» من pricing.json، للباقات فقط وبلا أسعار */
+function mfIncludedList(array $row, string $lang): string
+{
+    $items = mfPricing()['included_in_all'] ?? [];
+    if (!isset(mfPricing()['packages'][$row['pack']]) || !$items) { return ''; }
+    $li = '';
+    foreach ($items as $it) { $li .= '<li>' . mfEsc($it[$lang] ?? $it['ar'] ?? '') . '</li>'; }
+    return '<p style="margin:12px 0 4px"><b>' . mfEsc(mfText('mail.included', [], $lang)) . '</b></p><ul style="margin:0 0 12px">' . $li . '</ul>';
+}
+
 /** صفوف ملخص الطلب للعميل */
 function mfCustomerSummary(array $row, ?array $quote, string $lang): string
 {
@@ -86,11 +102,12 @@ function mfCustomerSummary(array $row, ?array $quote, string $lang): string
         [mfText('mail.l.city', [], $lang), mfEsc(mfCityLabel($row['event_city'], $lang))],
         [mfText('mail.l.kind', [], $lang), mfEsc(mfPackLabel($row, $lang))],
     ];
+    if ($size = mfPackSize($row, $lang)) { $pairs[] = [mfText('mail.l.size', [], $lang), mfEsc($size)]; }
     if ($quote) {
         $pairs[] = [mfText('mail.l.total', [], $lang), mfEsc(mfMoneyLine((float)$quote['total'], $lang))];
         $pairs[] = [mfText('mail.l.valid', [], $lang), mfEsc($quote['valid_until'])];
     }
-    return mfMailTable($pairs);
+    return mfMailTable($pairs) . mfIncludedList($row, $lang);
 }
 
 function mfCustomerLinks(array $row, ?array $quote, string $lang): string
@@ -180,7 +197,7 @@ function mfTeamQuoteRows(?array $quote): array
     return [
         [MAHFAL_TEAM_LABEL['quote'], mfEsc($quote['number'] . ' | الإجمالي ' . mfMoneyLine((float)$quote['total'], 'ar') . ' | صالح حتى ' . $quote['valid_until'])],
         [MAHFAL_TEAM_LABEL['payments'], $pay . mfEsc($covers)],
-        [MAHFAL_TEAM_LABEL['external'], mfEsc(mfMoneyLine((float)$quote['external_cost_estimate'], 'ar'))],
+        [MAHFAL_TEAM_LABEL['external'], mfExternalCosts() === null ? 'غير مضبوطة على الخادم' : mfEsc(mfMoneyLine((float)$quote['external_cost_estimate'], 'ar'))],
     ];
 }
 

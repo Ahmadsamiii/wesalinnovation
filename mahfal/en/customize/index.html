@@ -42,17 +42,35 @@
 body{margin:0;background:#fafafa;color:#20134f;font-family:TS,sans-serif}
 .c{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box;position:relative}
 .d{font-family:TD,serif;font-weight:900;margin:0;line-height:1.25}
-.t{font-family:TT,serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit}
 .card{background:#fff;border-radius:24px;box-shadow:0 0 0 1px #e2ddf2,0 24px 44px -30px rgba(32,19,79,.45);padding:28px;box-sizing:border-box}
 .dk{background:linear-gradient(170deg,#20134f 0%,#190e42 55%,#150a3a 100%);color:#fff;position:relative;overflow:hidden}
 .wv{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
 a{text-decoration:none;color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
-.row{display:flex;align-items:flex-start;gap:16px;width:100%;padding:18px 20px;border-radius:18px;text-align:start;color:#20134f;font-family:inherit;cursor:pointer;box-sizing:border-box}
-.was{position:relative;display:inline-block}
-.was::after{content:"";position:absolute;inset-inline:-3px;top:54%;border-top:1.5px solid currentColor;transform:rotate(-5deg)}
-.sb{width:46px;height:46px;border-radius:50%;border:0;background:#f0ecfb;color:#20134f;font-size:24px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
+.rw{border-radius:18px;padding:16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;transition:box-shadow .3s,background-color .25s,border-color .25s}
+.rw:hover{box-shadow:0 14px 28px -18px rgba(80,57,168,.55)}
+.rh{display:flex;align-items:flex-start;gap:14px;width:100%;padding:0;border:0;background:transparent;text-align:start;color:#20134f;font-family:inherit;cursor:pointer}
+.rh:disabled{cursor:default}
+.sb{width:44px;height:44px;border-radius:50%;border:0;background:#f0ecfb;color:#20134f;font-size:24px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;flex:none;transition:background-color .2s,transform .2s}
+.sb:hover{background:#e3dbf8}.sb:active{transform:scale(.92)}
+.qi{height:48px;width:130px;border:1.5px solid #cfc7ea;border-radius:14px;padding:0 12px;font-size:20px;font-weight:700;font-family:inherit;color:#20134f;background:#fff;box-sizing:border-box;text-align:center}
+.qi[aria-invalid=true]{border-color:#c0392b;background:#fff5f3}
+.chp{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#f0ecfb;color:#20134f;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chp:hover{background:#e3dbf8}
+.pkc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;min-height:112px;padding:16px 18px;border-radius:20px;border:0;font-family:inherit;cursor:pointer;box-sizing:border-box;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:transform .25s,background-color .2s}
+.pkc:hover{transform:translateY(-3px)}
+.pr{display:inline-block;white-space:nowrap}
+.mbar{display:none}
+@media(max-width:900px){
+.c{padding-left:18px;padding-right:18px}
+h1.d{font-size:clamp(30px,8vw,42px)!important}
+.aside{position:static!important;flex:1 1 100%!important}
+.mbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#20134f;color:#fff;box-shadow:0 -12px 30px -12px rgba(21,10,58,.6)}
+.pgb{padding-bottom:96px!important}
+}
+@media(max-width:560px){.qw{padding-inline-start:0!important}.qi{width:104px}.rw{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -81,130 +99,273 @@ img{max-width:100%}
 <div id="app"></div>
 <script type="text/x-dc-template" id="dc-tpl">
 <div dir="ltr" style="width:100%">
-<section class="dk" style="padding-bottom:70px">
+<section class="dk" style="padding-bottom:56px">
 <span class="wv" aria-hidden="true" style="inset-inline-end:-10%;bottom:-260px;width:900px;height:420px;background:linear-gradient(100deg,#814fc3,#5039a8 45%,#52bdf9);opacity:.4"></span>
-<header class="c" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px">
-<a href="/en/" style="display:flex;align-items:center;gap:22px"><img src="/assets/img/mahfal-logo-en.svg" alt="Mahfal" width="173" height="68" style="height:68px;width:auto;display:block"></a>
-<nav style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/en/" style="padding:10px 18px;border-radius:999px;color:#e4dffa;font-weight:500;font-size:16px">Back to packages</a><a href="/customize/" aria-label="Arabic" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;box-sizing:border-box"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>AR</span></a></nav>
+<header class="c" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px">
+<a href="/en/" style="display:flex;align-items:center"><img src="/assets/img/mahfal-logo-en.svg" alt="Mahfal" width="173" height="68" style="height:56px;width:auto;display:block"></a>
+<nav style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/en/#packages" style="padding:10px 14px;border-radius:999px;color:#e4dffa;font-weight:500;font-size:16px">Back to packages</a><a href="{{ otherHref }}" aria-label="Arabic" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;box-sizing:border-box"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>AR</span></a></nav>
 </header>
-<div class="c" style="padding-top:34px">
+<div class="c" style="padding-top:26px">
 <span style="font-weight:700;font-size:17px;color:#52bdf9">Calculator</span>
 <h1 class="d" style="font-size:54px;color:#fff;margin-top:10px">Build your own package</h1>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px">
-<span style="font-weight:700;font-size:16px;color:#e4dffa">Start from a ready package</span>
-<sc-for list="{{ packs }}" as="p" hint-placeholder-count="4"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="min-height:46px;padding:0 22px;border-radius:999px;border:0;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:{{ p.bg }};color:{{ p.fg }};box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)">{{ p.name }}</button></sc-for>
+<p style="margin:14px 0 0;font-size:19px;line-height:1.8;color:#e4dffa;max-width:700px">Start from a ready package or from scratch, add what you need, and the total updates right in front of you.</p>
+<div role="group" aria-label="Start from" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:30px">
+<sc-for list="{{ packs }}" as="p" hint-placeholder-count="4"><button type="button" class="pkc" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="background:{{ p.bg }};color:{{ p.fg }}"><span class="d" style="font-size:24px;font-weight:700;color:{{ p.fg }}">{{ p.name }}</span><span style="font-size:15px;line-height:1.6;font-weight:500;color:{{ p.fg2 }}">{{ p.size }}</span><sc-if value="{{ p.hasPrice }}" hint-placeholder-val="{{ true }}"><span class="pr" dir="ltr" style="font-size:22px;font-weight:900;color:{{ p.fg }}"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ p.price }}</span></sc-if></button></sc-for>
 </div>
 </div>
 </section>
 
-<div class="c" style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;padding-top:44px;padding-bottom:100px">
+<div class="c pgb" style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;padding-top:40px;padding-bottom:100px">
 <main style="flex:1 1 640px;min-width:0;display:flex;flex-direction:column;gap:28px">
-<section class="card" aria-labelledby="szh">
-<h2 id="szh" class="d" style="font-size:30px;font-weight:700">Event size</h2>
-<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px">
-<sc-for list="{{ steppers }}" as="s" hint-placeholder-count="4"><div style="flex:1 1 240px;background:#f7f5fd;border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div style="font-size:16px;font-weight:500;color:#4a4570">{{ s.label }}</div><div style="font-size:30px;font-weight:900;line-height:1.3">{{ s.val }}</div></div><div style="display:flex;gap:8px"><button type="button" class="sb" aria-label="{{ s.decL }}" onClick="{{ s.dec }}">-</button><button type="button" class="sb" aria-label="{{ s.incL }}" onClick="{{ s.inc }}">+</button></div></div></sc-for>
-</div>
-</section>
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-<section class="card" aria-label="{{ g.title }}">
-<h2 class="d" style="font-size:30px;font-weight:700">{{ g.title }}</h2>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<section class="card" aria-labelledby="{{ g.hid }}">
+<h2 class="d" id="{{ g.hid }}" style="font-size:28px;font-weight:700">{{ g.title }}</h2>
+<sc-if value="{{ g.note }}" hint-placeholder-val="{{ true }}"><p style="margin:8px 0 0;font-size:16px;line-height:1.8;color:#4a4570">{{ g.note }}</p></sc-if>
+<sc-if value="{{ g.hasDays }}" hint-placeholder-val="{{ false }}"><div style="margin-top:18px;background:#f7f5fd;border-radius:18px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="flex:1 1 220px"><div style="font-size:17px;font-weight:700">Event days</div><div style="font-size:14px;line-height:1.7;color:#4a4570">Multiplied by the price of the organizing team and the reception team.</div></div><div dir="ltr" style="display:flex;align-items:center;gap:10px"><button type="button" class="sb" aria-label="Decrease Event days" onClick="{{ daysDec }}">-</button><output aria-live="polite" style="min-width:40px;text-align:center;font-size:26px;font-weight:900">{{ daysVal }}</output><button type="button" class="sb" aria-label="Increase Event days" onClick="{{ daysInc }}">+</button></div></div></sc-if>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
-<button type="button" class="row" aria-pressed="{{ it.on }}" onClick="{{ it.toggle }}" style="border:2px solid {{ it.bd }};background:{{ it.bg }}">
+<div class="rw" style="border:2px solid {{ it.bd }};background:{{ it.bg }}">
+<button type="button" class="rh" aria-pressed="{{ it.on }}" disabled="{{ it.dis }}" onClick="{{ it.toggle }}" aria-label="{{ it.aria }}">
 <span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:9px;border:2px solid {{ it.cbd }};background:{{ it.cbg }};display:inline-flex;align-items:center;justify-content:center;margin-top:2px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity:{{ it.ck }}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-<span style="flex:1;min-width:0;display:block"><span style="display:block;font-size:19px;font-weight:700;line-height:1.5">{{ it.name }}</span><span style="display:block;font-size:16px;line-height:1.75;color:#4a4570;margin-top:4px">{{ it.desc }}</span></span>
-<span style="flex:none;text-align:end;display:block"><span class="pr" dir="ltr" style="font-size:20px;font-weight:900"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ it.price }}</span></span>
+<span style="flex:1;min-width:0;display:block"><span style="display:block;font-size:18px;font-weight:700;line-height:1.6">{{ it.name }}</span><sc-if value="{{ it.note }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:15px;line-height:1.7;color:#4a4570;margin-top:2px">{{ it.note }}</span></sc-if></span>
+<span style="flex:none;text-align:end;display:block;max-width:46%">
+<sc-if value="{{ it.locked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;background:#e3dbf8;color:#20134f;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">{{ it.lockTxt }}</span></sc-if>
+<sc-if value="{{ it.hasPrice }}" hint-placeholder-val="{{ true }}"><span style="display:block;line-height:1.5"><span class="pr" dir="ltr" style="font-size:20px;font-weight:900"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ it.price }}</span> <span style="font-size:14px;color:#4a4570">{{ it.unit }}</span></span></sc-if>
+<sc-if value="{{ it.minNote }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:14px;line-height:1.6;color:#4a4570">{{ it.minNote }}</span></sc-if>
+</span>
 </button>
+<sc-if value="{{ it.showQ }}" hint-placeholder-val="{{ false }}"><div class="qw" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-inline-start:42px">
+<label for="{{ it.qid }}" style="font-size:16px;font-weight:700;flex:1 1 100%">{{ it.qLabel }}</label>
+<span dir="ltr" style="display:inline-flex;align-items:center;gap:10px"><button type="button" class="sb" aria-label="Decrease {{ it.qLabel }}" onClick="{{ it.qDec }}">-</button>
+<input id="{{ it.qid }}" class="qi" type="text" inputmode="numeric" autocomplete="off" value="{{ it.qVal }}" onInput="{{ it.qIn }}" aria-invalid="{{ it.qBad }}" aria-describedby="{{ it.eid }}">
+<button type="button" class="sb" aria-label="Increase {{ it.qLabel }}" onClick="{{ it.qInc }}">+</button></span>
+<sc-for list="{{ it.chips }}" as="ch" hint-placeholder-count="2"><button type="button" class="chp" onClick="{{ ch.add }}">{{ ch.label }}</button></sc-for>
+<span style="margin-inline-start:auto;font-size:17px;font-weight:900;white-space:nowrap" dir="ltr"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ it.lineTxt }}</span>
+<div id="{{ it.eid }}" role="alert" style="flex:1 1 100%;font-size:14px;line-height:1.7;color:#c0392b">{{ it.err }}</div>
+</div></sc-if>
+</div>
 </sc-for>
 </div>
 </section>
 </sc-for>
 </main>
 
-<aside aria-label="Your package summary" style="flex:0 0 400px;max-width:100%;position:sticky;top:24px">
-<div class="dk" style="border-radius:28px;padding:30px;box-sizing:border-box;box-shadow:0 30px 60px -28px rgba(32,19,79,.8)">
-<h2 class="d" style="font-size:28px;font-weight:700;color:#fff">Your package summary</h2>
+<aside class="aside" aria-label="Your request summary" style="flex:0 0 400px;max-width:100%;position:sticky;top:24px">
+<div class="dk" style="border-radius:28px;padding:28px;box-sizing:border-box;box-shadow:0 30px 60px -28px rgba(32,19,79,.8)">
+<h2 class="d" style="font-size:26px;font-weight:700;color:#fff">Your request summary</h2>
 <div style="font-size:15px;color:#c9c3ec;margin-top:6px">{{ countText }}</div>
-<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
 <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:17px;color:#e4dffa;line-height:1.8">No service selected yet.</p></sc-if>
-<sc-for list="{{ lines }}" as="l" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:14px;font-size:16px;line-height:1.6;color:#fff"><span>{{ l.name }}</span><span class="pr" dir="ltr" style="font-weight:700;flex:none"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ l.price }}</span></div></sc-for>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;font-size:16px;line-height:1.6;color:#fff"><span style="min-width:0"><span style="display:block">{{ l.name }}</span><sc-if value="{{ l.sub }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:14px;color:#c9c3ec;line-height:1.6">{{ l.sub }}</span></sc-if></span><span class="pr" dir="ltr" style="font-weight:700;flex:none"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ l.price }}</span></div></sc-for>
 </div>
-<div style="border-top:1px solid rgba(255,255,255,.22);margin-top:22px;padding-top:20px">
-<div style="font-size:16px;color:#c9c3ec;font-weight:500">Suggested total</div>
-<sc-if value="{{ isPkg }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px"><span class="was pr" dir="ltr" style="font-size:20px;color:#c9c3ec"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ oldTotal }}</span><span style="background:#52bdf9;color:#20134f;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">Save {{ pct }}%</span></div></sc-if>
-<div class="pr" dir="ltr" style="font-size:56px;font-weight:900;line-height:1.25"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ total }}</div>
-<div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">Including 15% VAT</div>
+<div style="border-top:1px solid rgba(255,255,255,.22);margin-top:20px;padding-top:18px">
+<div style="font-size:16px;color:#c9c3ec;font-weight:500">Total</div>
+<sc-if value="{{ isPkg }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px"><span style="background:#52bdf9;color:#20134f;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:4px">Save <span class="pr" dir="ltr"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ saving }}</span></span></div></sc-if>
+<div id="grand" class="pr" dir="ltr" style="font-size:54px;font-weight:900;line-height:1.25" aria-live="polite"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ total }}</div>
 </div>
-<a href="{{ quoteHref }}" class="btn" style="width:100%;margin-top:20px;background:#fff;color:#20134f;opacity:{{ ctaOpacity }}">Continue with this request</a>
+<a href="{{ quoteHref }}" id="cta" class="btn" aria-disabled="{{ bad }}" style="width:100%;margin-top:18px;background:#fff;color:#20134f;opacity:{{ ctaOpacity }}">{{ ctaText }}</a>
+<p style="margin:16px 0 0;font-size:15px;line-height:1.7;color:#c9c3ec">Cannot find what you need? <a href="{{ customHref }}" style="font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px">Request a custom quote</a></p>
 </div>
 </aside>
 </div>
+<div class="mbar" role="group" aria-label="Your request summary"><div><div style="font-size:13px;color:#c9c3ec">Total</div><div class="pr" dir="ltr" style="font-size:26px;font-weight:900;line-height:1.2"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ total }}</div></div><a href="{{ quoteHref }}" class="btn" aria-disabled="{{ bad }}" style="background:#fff;color:#20134f;min-height:48px;padding:0 22px;font-size:16px;opacity:{{ ctaOpacity }}">{{ ctaText }}</a></div>
 </div>
 </script>
 <script src="/assets/js/dc-runtime.js"></script>
 <script>
 
-const ITEMS = [{"id": "site", "g": 0, "kind": "fix", "price": 3250, "name": "Event site on a custom domain and the visual identity of the event", "desc": "A site on a custom domain with a security certificate, in the visual identity of the event: its colors, logo and font."}, {"id": "reg", "g": 0, "kind": "fix", "price": 3300, "name": "Visitor registration", "desc": "Custom forms, request approval, seat limits and a waiting list."}, {"id": "tix", "g": 0, "kind": "fix", "price": 1700, "name": "Tickets and QR code", "desc": "A ticket for each visitor with a QR code sent to their email and phone."}, {"id": "eml", "g": 0, "kind": "fix", "price": 2100, "name": "Event email", "desc": "A custom email address on the event domain, connected to the platform to send registration, ticket and reminder emails to visitors."}, {"id": "ses", "g": 0, "kind": "fix", "price": 3300, "name": "Sessions and workshops", "desc": "An interactive schedule, workshop sign up by capacity and a full-session alert."}, {"id": "ppl", "g": 0, "kind": "fix", "price": 1650, "name": "Speakers and exhibitors", "desc": "A profile page for each speaker and exhibitor."}, {"id": "expo", "g": 0, "kind": "fix", "price": 5800, "name": "Large exhibition", "desc": "Up to 300 exhibitors: a booth map, a page per booth, search and filters."}, {"id": "trk", "g": 0, "kind": "fix", "price": 4450, "name": "Attendance and visitor tracking", "desc": "Scans at entry, exit, halls and the exhibition, recording each visitor's path."}, {"id": "sta", "g": 0, "kind": "fix", "price": 3850, "name": "Reports", "desc": "Live reports for every activity at the event: entry and exit counts, who left a session early, and time spent."}, {"id": "con", "g": 0, "kind": "fix", "price": 2700, "name": "Competitions and winners", "desc": "Point-based competitions, draws and winner announcements."}, {"id": "cer", "g": 0, "kind": "fix", "price": 1650, "name": "Digital certificates", "desc": "An attendance certificate in the visitor's name, on the event template."}, {"id": "sur", "g": 0, "kind": "fix", "price": 1100, "name": "Satisfaction surveys", "desc": "A survey after each session and after the event, with a report."}, {"id": "lod", "g": 0, "kind": "fix", "price": 5200, "name": "Peak load tuning and load test", "desc": "Server and database tuning for the registration peak, plus a load test with a report."}, {"id": "sup", "g": 0, "kind": "day", "price": 2550, "name": "Event day support", "desc": "A technical team ready on site or remotely. Per day."}, {"id": "rcp", "g": 0, "kind": "day", "price": 3800, "name": "Reception team", "desc": "An on-site team that welcomes visitors, guides them and helps with registration. Per day."}, {"id": "tsp", "g": 0, "kind": "fix", "price": 2200, "name": "Technical support", "desc": "Remote technical support during working hours, from the launch of the event site until the event ends."}, {"id": "awd", "g": 1, "kind": "fix", "price": 9150, "name": "Award and judging management", "desc": "Applications and acceptance, a submissions platform, reviewer assignment, a scoring rubric and winner nomination."}, {"id": "fbk", "g": 1, "kind": "fix", "price": 3300, "name": "Feedback reports", "desc": "A report for each entry: executive summary, strengths, areas to improve and a score matrix."}, {"id": "str", "g": 1, "kind": "fix", "price": 5400, "name": "Live streaming and remote attendance", "desc": "Streaming for launch and onboarding meetings, with attendance logging and saved recordings."}, {"id": "med", "g": 1, "kind": "fix", "price": 2700, "name": "Media center", "desc": "News, photos and video in organized, searchable pages."}, {"id": "spo", "g": 1, "kind": "fix", "price": 2200, "name": "Sponsors and partners", "desc": "Pages for sponsors and partners, with a visibility and visits report for each."}, {"id": "vol", "g": 1, "kind": "fix", "price": 2700, "name": "Volunteer and organizing team management", "desc": "Shifts, tasks and roles, with code scanning to log team attendance."}, {"id": "imp", "g": 1, "kind": "fix", "price": 1650, "name": "Post-event impact report", "desc": "A closing file with the numbers and lessons learned."}, {"id": "wsu", "g": 2, "kind": "fix", "price": 3300, "name": "WhatsApp integration", "desc": "Connection to the event number, approved message templates and personalization by visitor name."}, {"id": "wms", "g": 2, "kind": "msg", "price": 0, "name": "WhatsApp messages", "desc": "Reminders before sessions, workshop start, lunch and absence. 298 per 1,000 messages, with every message priced at the marketing rate."}, {"id": "bdg", "g": 2, "kind": "fix", "price": 1650, "name": "Badge design", "desc": "A badge in the event identity, with a cardstock version and a plastic card version."}, {"id": "bpp", "g": 2, "kind": "paper", "price": 0, "name": "Instant cardstock printing", "desc": "Printers and an operating team at the entrance, printing the badge with the visitor's name right after their code is scanned. 2,950 per day, plus 2 per badge."}, {"id": "bpv", "g": 2, "kind": "pvc", "price": 0, "name": "Pre-printed plastic cards", "desc": "Premium PVC cards printed before the event, with a lanyard. 6.5 per card, minimum 500."}];
-const GROUPS = ["Platform and operations", "Awards and competitive programs", "Messaging and printed badges"];
-const PKG = {"basic": ["site", "reg", "tix", "eml", "ses", "tsp"], "adv": ["site", "reg", "tix", "eml", "ses", "ppl", "trk", "sta", "wsu", "lod", "tsp"], "full": ["site", "reg", "tix", "eml", "ses", "ppl", "expo", "trk", "sta", "con", "cer", "sur", "wsu", "wms", "lod", "tsp", "sup", "rcp"]};
-const PK = ["Basic", "Advanced", "Comprehensive", "Start from scratch"];
-const ST = ["Event days", "WhatsApp messages", "Cardstock badges", "Plastic cards"];
-const CUR = 'SAR';
+const DATA0 = {"items":{"site":{"group":0,"kind":"fix","en":"Event site on a custom domain and the visual identity of the event","price":3250},"reg":{"group":0,"kind":"fix","en":"Visitor registration, organizer dashboard and list export","price":3300},"tix":{"group":0,"kind":"fix","en":"Tickets and QR code","price":1700},"eml":{"group":0,"kind":"fix","en":"Dedicated event email","price":2100},"ses":{"group":0,"kind":"fix","en":"Program and accompanying workshops management system","price":3300},"sur":{"group":0,"kind":"fix","en":"Evaluation and impact surveys","price":1100},"tsp":{"group":0,"kind":"fix","en":"24/7 technical support","price":2200},"ppl":{"group":0,"kind":"fix","en":"Speakers and exhibitors","price":1650},"inv":{"group":0,"kind":"fix","en":"Private invitations","price":3300},"cat":{"group":0,"kind":"fix","en":"Attendee categories, team accounts with permissions and list import","price":2200},"trk":{"group":0,"kind":"fix","en":"Attendance and visitor tracking","price":4450},"sta":{"group":0,"kind":"fix","en":"Reports","price":3850},"bdg":{"group":0,"kind":"fix","en":"Badge design in the event identity","price":1650},"expo":{"group":0,"kind":"fix","en":"Booths and exhibition management system","price":5800},"exs":{"group":0,"kind":"fix","en":"A dedicated sub page for each exhibitor inside the platform","price":4450},"con":{"group":0,"kind":"fix","en":"Competitions and winners","price":2700},"cer":{"group":0,"kind":"fix","en":"Certificate of attendance","price":1650},"imp":{"group":0,"kind":"fix","en":"Post event report","price":1650},"wsu":{"group":0,"kind":"fix","en":"WhatsApp link","price":3300},"api":{"group":0,"kind":"fix","en":"Integration with other platforms through API and webhooks","price":4450},"awd":{"group":1,"kind":"fix","en":"Award and judging management","price":9150},"fbk":{"group":1,"kind":"fix","en":"Feedback reports","price":3300},"str":{"group":1,"kind":"fix","en":"Live streaming and remote attendance","price":5400},"med":{"group":1,"kind":"fix","en":"Media center","price":2700},"spo":{"group":1,"kind":"fix","en":"Sponsors and partners","price":2200},"vol":{"group":1,"kind":"fix","en":"Volunteer and organizing team management","price":2700},"wms":{"group":2,"kind":"msg","en":"WhatsApp messages","price":300,"unit_en":"per 1,000 messages","step":1000},"sms":{"group":2,"kind":"sms","en":"SMS messages","price":130,"unit_en":"per 1,000 messages","step":1000},"pvc":{"group":2,"kind":"pvc","en":"Pre-printed double-sided PVC badges with name, QR and lanyard","price":15,"unit_en":"per badge with lanyard","step":1},"org":{"group":3,"kind":"person_day","en":"Organizing team","price":700,"unit_en":"per organizer per day","min":4},"rcp":{"group":3,"kind":"person_day","en":"Professional reception team","price":1000,"unit_en":"per person per day"},"hos":{"group":3,"kind":"guest","en":"Special hospitality","price":160,"unit_en":"per guest","min":200},"hov":{"group":3,"kind":"guest","en":"VIP hospitality","price":200,"unit_en":"per guest"},"mel":{"group":3,"kind":"guest","en":"Lunch or dinner for visitors","price":250,"unit_en":"per guest","min":200},"mev":{"group":3,"kind":"guest","en":"Lunch or dinner for VIP guests","price":300,"unit_en":"per guest"}},"defaults":{"days":2,"msgs":10000,"sms":10000,"pvc":500,"guests":200,"persons":4},"packages":{"basic":{"items":["site","reg","tix","eml","ses","sur","tsp"],"qty":{},"price":14950,"list_total":16950,"saving":2000},"adv":{"items":["site","reg","tix","eml","ses","sur","tsp","ppl","expo","exs","inv","cat","trk","sta","bdg"],"qty":{"pvc":250},"price":31800,"list_total":48050,"saving":16250},"full":{"items":["site","reg","tix","eml","ses","sur","tsp","ppl","inv","cat","trk","sta","bdg","expo","exs","con","cer","imp","wsu","api"],"qty":{"wms":10000,"sms":10000,"pvc":500},"price":58500,"list_total":69850,"saving":11350}},"included_in_all":[{"id":"cms","en":"Content control panel and reports","desc_en":"The organizer edits the program, speakers and texts, follows registrations and exports reports to Excel."},{"id":"ent","en":"Content entry","desc_en":"The Wesal team enters the event content on the platform after you hand it over: the program and sessions, speakers with a short bio, texts and images."},{"id":"wprep","en":"Digital preparation of accompanying workshops","desc_en":"We prepare the accompanying workshops digitally before the event: a page for each workshop with its description, trainer and seats, and advance registration for participants."}]};
+const TX = {"pk": {"basic": "Basic", "adv": "Advanced", "full": "Comprehensive", "custom": "Start from scratch"}, "size": {"basic": "Small event, 200 to 1,000 visitors", "adv": "Medium event, 1,000 to 10,000 visitors", "full": "Large event, 10,000 to 50,000 visitors", "custom": "Choose the items and quantities yourself"}, "groups": ["Platform components", "Optional services", "Messages and badges", "Team and hospitality"], "gnote": ["Added to the package at the listed price. Items already in the package are locked.", "", "Package quantities are included. What you add here is priced as a separate line on top.", ""], "incl": "In the package", "inclAll": "In every package", "req": "Requires", "mini": "Minimum", "qtyX": "Extra quantity", "incQ": "Included in the package", "qlab": {"msg": "Number of messages", "sms": "Number of messages", "pvc": "Number of badges", "guest": "Number of guests", "org": "Number of organizers", "rcp": "Number of people"}, "nouns": {"org": "organizers", "rcp": "people", "guest": "guests", "pvc": "badges"}, "empty": "No service selected yet.", "cta": "Request a quote", "ctaCustom": "Request a custom quote", "ctaFix": "Fix the quantities first", "pkgIncl": "Includes all the package items and quantities", "qtyL": "Quantity", "peopleL": "Number", "daysL": "Days", "extra": "Extra", "err_msg": "Minimum {min}, in multiples of {step}, maximum {max}.", "err_rng": "From {min} to {max}.", "count": "items", "countOne": "item"};
+const OTHER = '/customize/', REQ = '/en/request/', LANG = 'en';
+const LIM = { msg: [1000, 200000], sms: [1000, 200000], pvc: [1, 5000], guest: [1, 5000], person_day: [1, 50] };
+const DAYS = [1, 14];
+const DEPS = { sta: ['trk'], wms: ['wsu'], exs: ['expo'] };
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? fmt(o[k]) : m));
+function build(j) {
+  const items = [], by = {};
+  Object.keys(j.items).forEach((id) => {
+    const v = j.items[id];
+    const it = { id, group: v.group, kind: v.kind, name: v[LANG], unit: v['unit_' + LANG] || '', price: v.price, min: v.min || 0, step: v.step || 1 };
+    items.push(it); by[id] = it;
+  });
+  const common = (j.included_in_all || []).map((c) => ({ id: c.id, name: c[LANG], desc: c['desc_' + LANG] }));
+  return { items, by, defaults: j.defaults, packages: j.packages, common };
+}
+let D = build(DATA0);
+const isQty = (it) => !!LIM[it.kind];
+const usesDays = (it) => it.kind === 'person_day' || it.kind === 'team_day';
+const rule = (it) => { const l = LIM[it.kind]; return { min: Math.max(l[0], it.min || 0), max: l[1], step: it.step || 1 }; };
+const defQty = (it) => { const d = D.defaults; const v = it.kind === 'msg' ? d.msgs : it.kind === 'sms' ? d.sms : it.kind === 'pvc' ? d.pvc : it.kind === 'guest' ? d.guests : d.persons; return Math.max(v, rule(it).min); };
+const validQty = (it, n) => { const r = rule(it); return Number.isInteger(n) && n >= r.min && n <= r.max && n % r.step === 0; };
+function lineAmt(it, q, days) {
+  switch (it.kind) {
+    case 'msg': case 'sms': return Math.ceil(q / 1000) * it.price;
+    case 'pvc': case 'guest': return q * it.price;
+    case 'team_day': return days * it.price;
+    case 'person_day': return q * days * it.price;
+    default: return it.price;
+  }
+}
+const digits = (s) => String(s).replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 1632)).replace(/[^0-9]/g, '');
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    const q = {}; try { if (typeof location !== 'undefined' && location.search) new URLSearchParams(location.search).forEach((v, k) => { q[k] = v; }); } catch (e) {}
-    const num = (v, d, a, b) => { const n = parseInt(v, 10); return isNaN(n) ? d : Math.max(a, Math.min(b, n)); };
-    let pack = PKG[q.p] ? q.p : (q.p === 'custom' ? 'custom' : 'adv'), sel = PKG[pack] ? PKG[pack].slice() : (q.s || '').split(',').filter((x) => ITEMS.some((it) => it.id === x));
-    if (pack === 'custom' && !sel.length) { pack = 'adv'; sel = PKG.adv.slice(); }
-    this.state = { sel, pack, days: pack === 'custom' ? num(q.d, 2, 1, 10) : 2, msgs: pack === 'custom' ? num(q.m, 10000, 0, 500000) : 10000, paper: pack === 'custom' ? num(q.b, 3000, 0, 20000) : 3000, pvc: pack === 'custom' ? num(q.c, 500, 500, 20000) : 500 };
+    const q = {};
+    try { if (typeof location !== 'undefined' && location.search) new URLSearchParams(location.search).forEach((v, k) => { q[k] = v; }); } catch (e) {}
+    let pack = q.pack || q.p;
+    if (!(D.packages[pack] || pack === 'custom')) pack = 'adv';
+    const P = D.packages[pack];
+    const sel = {}, qty = {};
+    let given = {};
+    try { given = q.qty ? JSON.parse(q.qty) || {} : {}; } catch (e) { given = {}; }
+    (q.items || '').split(',').forEach((id) => {
+      const it = D.by[id];
+      if (!it || (P && P.items.indexOf(id) >= 0)) return;
+      sel[id] = true;
+      if (isQty(it)) qty[id] = validQty(it, given[id]) ? given[id] : defQty(it);
+    });
+    const dn = parseInt(q.days, 10);
+    this.state = { pack, sel, qty, days: dn >= DAYS[0] && dn <= DAYS[1] ? dn : D.defaults.days, draft: {}, v: 0 };
+    this.fixDeps(this.state.sel, this.state.qty, P);
+    if (typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol)) {
+      try {
+        fetch('/assets/data/pricing.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+          if (j && j.items && j.packages) { D = build(j); this.setState({ v: this.state.v + 1 }); }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+  }
+  fixDeps(sel, qty, P) {
+    const have = (x) => (P && P.items.indexOf(x) >= 0) || sel[x];
+    Object.keys(sel).forEach((id) => (DEPS[id] || []).forEach((d) => { if (!have(d)) { sel[d] = true; const it = D.by[d]; if (it && isQty(it) && !validQty(it, qty[d])) qty[d] = defQty(it); } }));
+  }
+  pickPack(k) {
+    const P = D.packages[k], s = this.state, sel = {};
+    if (P) Object.keys(s.sel).forEach((id) => { if (P.items.indexOf(id) < 0) sel[id] = true; });
+    const qty = Object.assign({}, s.qty);
+    this.fixDeps(sel, qty, P);
+    this.setState({ pack: k, sel, qty, draft: {} });
+  }
+  toggle(id) {
+    const s = this.state, P = D.packages[s.pack], it = D.by[id];
+    const sel = Object.assign({}, s.sel), qty = Object.assign({}, s.qty), draft = Object.assign({}, s.draft);
+    if (sel[id]) {
+      delete sel[id]; delete draft[id];
+      Object.keys(DEPS).forEach((k) => { if (sel[k] && DEPS[k].indexOf(id) >= 0) { delete sel[k]; delete draft[k]; } });
+    } else {
+      sel[id] = true;
+      if (isQty(it) && !validQty(it, qty[id])) qty[id] = defQty(it);
+      this.fixDeps(sel, qty, P);
+    }
+    this.setState({ sel, qty, draft });
+  }
+  setQ(id, n) {
+    const it = D.by[id], r = rule(it), s = this.state;
+    const v = Math.max(r.min, Math.min(r.max, n));
+    const draft = Object.assign({}, s.draft); delete draft[id];
+    this.setState({ qty: Object.assign({}, s.qty, { [id]: v }), draft });
+  }
+  typeQ(id, raw) {
+    const it = D.by[id], s = this.state, txt = digits(raw), n = parseInt(txt, 10);
+    const draft = Object.assign({}, s.draft, { [id]: txt });
+    if (txt !== '' && validQty(it, n)) { this.setState({ qty: Object.assign({}, s.qty, { [id]: n }), draft }); } else { this.setState({ draft }); }
+  }
+  stepOf(it) { return it.kind === 'msg' || it.kind === 'sms' ? 1000 : it.kind === 'pvc' ? 50 : it.kind === 'guest' ? 10 : 1; }
+  chipsOf(it) { return it.kind === 'msg' || it.kind === 'sms' ? [5000, 10000] : it.kind === 'pvc' || it.kind === 'guest' ? [50, 100] : []; }
+  qs(sel, qty, days, pack) {
+    const P = D.packages[pack];
+    const ids = D.items.filter((it) => sel[it.id] && !(P && P.items.indexOf(it.id) >= 0));
+    let out = '?pack=' + pack;
+    if (ids.length) out += '&items=' + ids.map((it) => it.id).join(',');
+    const qq = {}; ids.forEach((it) => { if (isQty(it)) qq[it.id] = qty[it.id]; });
+    if (Object.keys(qq).length) out += '&qty=' + encodeURIComponent(JSON.stringify(qq));
+    if (ids.some(usesDays)) out += '&days=' + days;
+    return out;
   }
   renderVals() {
-    const s = this.state;
-    const price = (it) => it.kind === 'fix' ? it.price : it.kind === 'day' ? it.price * s.days
-      : it.kind === 'msg' ? (s.msgs / 1000) * 298 : it.kind === 'paper' ? 2950 * s.days + 2 * s.paper : Math.max(500, s.pvc) * 6.5;
-    const on = (id) => s.sel.indexOf(id) >= 0;
-    const setSel = (sel, pack) => this.setState({ sel, pack });
-    const toggle = (id) => () => {
-      let sel = s.sel.slice();
-      if (on(id)) {
-        sel = sel.filter((x) => x !== id);
-        if (id === 'trk') sel = sel.filter((x) => x !== 'sta');
-        if (id === 'wsu') sel = sel.filter((x) => x !== 'wms');
-      } else {
-        sel.push(id);
-        if (id === 'sta' && !on('trk')) sel.push('trk');
-        if (id === 'wms' && !on('wsu')) sel.push('wsu');
+    const s = this.state, P = D.packages[s.pack] || null, days = s.days;
+    const inPk = (id) => !!P && P.items.indexOf(id) >= 0;
+    const bad = {};
+    const mkRow = (it) => {
+      const q = isQty(it);
+      const locked = !q && inPk(it.id);
+      const act = locked ? false : !!s.sel[it.id];
+      const on = locked || act;
+      const pq = P && P.qty && P.qty[it.id];
+      const o = { id: it.id, name: it.name, on, locked, dis: locked, toggle: () => this.toggle(it.id) };
+      o.hasPrice = !locked;
+      o.price = fmt(it.price); o.unit = it.unit;
+      o.minNote = '';
+      if (it.min) { const nn = TX.nouns[it.id] || TX.nouns[it.kind] || ''; o.minNote = TX.mini + ' ' + fmt(it.min) + ' ' + nn; }
+      o.note = '';
+      if (it.id in DEPS && !locked) { const miss = DEPS[it.id].filter((d) => !inPk(d)); if (miss.length) o.note = TX.req + ' ' + miss.map((d) => D.by[d].name).join(', '); }
+      if (pq) o.note = TX.incQ + ': ' + fmt(pq);
+      o.bd = locked ? '#cfc7ea' : act ? '#5039a8' : '#e2ddf2'; o.bg = locked ? '#f7f5fd' : act ? '#f3effc' : '#fff';
+      o.cbd = locked ? '#8d86b3' : act ? '#5039a8' : '#8d86b3'; o.cbg = locked ? '#8d86b3' : act ? '#5039a8' : '#fff'; o.ck = on ? 1 : 0;
+      o.aria = it.name + (locked ? ', ' + TX.incl : '');
+      o.lockTxt = TX.incl;
+      o.showQ = q && act;
+      if (o.showQ) {
+        const r = rule(it), n = s.qty[it.id], dr = s.draft[it.id];
+        const typed = dr !== undefined ? dr : fmt(n);
+        const tn = parseInt(dr, 10);
+        const isBad = dr !== undefined && !(dr !== '' && validQty(it, tn));
+        if (isBad) bad[it.id] = true;
+        o.qid = 'q-' + it.id; o.eid = 'e-' + it.id; o.qVal = typed; o.qBad = isBad;
+        o.qLabel = pq ? TX.qtyX : (TX.qlab[it.id] || TX.qlab[it.kind]);
+        o.err = isBad ? (it.kind === 'msg' || it.kind === 'sms' ? fill(TX.err_msg, { min: r.min, step: r.step, max: r.max }) : fill(TX.err_rng, { min: r.min, max: r.max })) : '';
+        const st = this.stepOf(it);
+        o.qDec = () => this.setQ(it.id, n - st < r.min ? r.min : n - st);
+        o.qInc = () => this.setQ(it.id, n + st);
+        o.qIn = (e) => this.typeQ(it.id, e.target.value);
+        o.chips = this.chipsOf(it).map((c) => ({ label: '+' + fmt(c), add: () => this.setQ(it.id, n + c) }));
+        o.lineTxt = fmt(lineAmt(it, n, days));
       }
-      setSel(sel, 'custom');
+      return o;
     };
-    const groups = GROUPS.map((title, gi) => ({ title, items: ITEMS.filter((it) => it.g === gi).map((it) => {
-      const o = on(it.id);
-      return { name: it.name, desc: it.desc, price: fmt(price(it)), on: o, toggle: toggle(it.id),
-        bd: o ? '#5039a8' : '#e2ddf2', bg: o ? '#f3effc' : '#fff', cbd: o ? '#5039a8' : '#8d86b3', cbg: o ? '#5039a8' : '#fff', ck: o ? 1 : 0 };
-    }) }));
-    const packs = ['basic', 'adv', 'full', 'none'].map((k, i) => ({ name: PK[i], on: s.pack === k,
-      bg: s.pack === k ? '#fff' : 'rgba(255,255,255,.08)', fg: s.pack === k ? '#20134f' : '#fff',
-      pick: () => this.setState({ sel: k === 'none' ? [] : PKG[k].slice(), pack: k }) }));
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-    const steppers0 = [
-      { label: ST[0], val: String(s.days), dec: () => this.setState({ days: clamp(s.days - 1, 1, 10) }), inc: () => this.setState({ days: clamp(s.days + 1, 1, 10) }) },
-      { label: ST[1], val: fmt(s.msgs), dec: () => this.setState({ msgs: clamp(s.msgs - 5000, 0, 500000) }), inc: () => this.setState({ msgs: clamp(s.msgs + 5000, 0, 500000) }) },
-      { label: ST[2], val: fmt(s.paper), dec: () => this.setState({ paper: clamp(s.paper - 500, 0, 20000) }), inc: () => this.setState({ paper: clamp(s.paper + 500, 0, 20000) }) },
-      { label: ST[3], val: fmt(Math.max(500, s.pvc)), dec: () => this.setState({ pvc: clamp(s.pvc - 100, 500, 20000) }), inc: () => this.setState({ pvc: clamp(s.pvc + 100, 500, 20000) }) },
-    ];
-    const steppers = steppers0.map((x) => ({ ...x, decL: 'Decrease ' + x.label, incL: 'Increase ' + x.label }));
-    const chosen = ITEMS.filter((it) => on(it.id));
-    const total = chosen.reduce((a, it) => a + price(it), 0);
-    const PP = {"basic": 14000, "adv": 30150, "full": 54100};
-    const isPkg = s.pack !== 'custom' && s.pack !== 'none' && !!PP[s.pack] && s.days === 2 && s.msgs === 10000;
-    const shown = isPkg ? PP[s.pack] : total;
-    const pct = isPkg ? Math.round((1 - PP[s.pack] / total) * 100) : 0;
-    return { groups, packs, steppers, none: chosen.length === 0,
-      lines: chosen.map((it) => ({ name: it.name, price: fmt(price(it)) })),
-      total: fmt(shown), isPkg, oldTotal: fmt(total), pct: String(pct), countText: chosen.length + ' ' + 'services' + ' ' + 'selected', ctaOpacity: chosen.length ? 1 : 0.5,
-      quoteHref: '/en/request/' + (chosen.length === 0 ? '' : isPkg ? '?p=' + s.pack : '?p=custom&s=' + chosen.map((it) => it.id).join(',') + '&d=' + s.days + '&m=' + s.msgs + '&b=' + s.paper + '&c=' + Math.max(500, s.pvc)) };
+    const groups = [0, 1, 2, 3].map((g) => ({
+      hid: 'gh' + g, title: TX.groups[g], note: P || g !== 0 ? TX.gnote[g] : '', hasDays: g === 3,
+      items: D.items.filter((it) => it.group === g).map(mkRow),
+    }));
+    groups[0].note = P ? TX.gnote[0] : '';
+    const cm = D.common.map((c) => ({ id: 'c-' + c.id, name: c.name, on: true, locked: true, dis: true, toggle: () => {}, hasPrice: false, price: '', unit: '', minNote: '', note: c.desc, bd: '#cfc7ea', bg: '#f7f5fd', cbd: '#8d86b3', cbg: '#8d86b3', ck: 1, aria: c.name + ', ' + TX.inclAll, lockTxt: TX.inclAll, showQ: false }));
+    groups[0].items = cm.concat(groups[0].items);
+    const setDays = (n) => () => this.setState({ days: Math.max(DAYS[0], Math.min(DAYS[1], n)) });
+    // total
+    const ext = [];
+    D.items.forEach((it) => {
+      if (inPk(it.id) || !s.sel[it.id]) return;
+      const q = isQty(it) ? s.qty[it.id] : 1;
+      ext.push({ it, q, amt: lineAmt(it, q, days) });
+    });
+    const extTotal = ext.reduce((a, x) => a + x.amt, 0);
+    const total = (P ? P.price : 0) + extTotal;
+    const lines = [];
+    if (P) lines.push({ name: TX.pk[s.pack], sub: TX.size[s.pack] + '. ' + TX.pkgIncl, price: fmt(P.price) });
+    ext.forEach((x) => {
+      let sub = '';
+      if (isQty(x.it)) sub = x.it.kind === 'person_day' ? TX.peopleL + ': ' + fmt(x.q) + ', ' + TX.daysL + ': ' + fmt(days) : TX.qtyL + ': ' + fmt(x.q);
+      if (P) sub = (sub ? sub + '. ' : '') + TX.extra;
+      lines.push({ name: x.it.name, sub, price: fmt(x.amt) });
+    });
+    const nBad = Object.keys(bad).length > 0;
+    const qsv = this.qs(s.sel, s.qty, days, s.pack);
+    const nothing = !P && ext.length === 0;
+    const packs = ['basic', 'adv', 'full', 'custom'].map((k) => {
+      const on = s.pack === k, p = D.packages[k];
+      return { name: TX.pk[k], size: TX.size[k], on, hasPrice: !!p, price: p ? fmt(p.price) : '', bg: on ? '#fff' : 'rgba(255,255,255,.08)', fg: on ? '#20134f' : '#fff', fg2: on ? '#4a4570' : '#e4dffa', pick: () => this.pickPack(k) };
+    });
+    const count = (P ? 1 : 0) + ext.length;
+    try { if (typeof history !== 'undefined' && history.replaceState && typeof location !== 'undefined' && /^https?:/.test(location.protocol) && location.search !== qsv) history.replaceState(null, '', location.pathname + qsv); } catch (e) {}
+    return {
+      groups, packs, lines, none: lines.length === 0, total: fmt(total), isPkg: !!P && ext.length === 0, saving: P ? fmt(P.saving) : '0',
+      daysVal: String(days), daysDec: setDays(days - 1), daysInc: setDays(days + 1),
+      countText: count + ' ' + (count === 1 ? TX.countOne : TX.count),
+      bad: nBad, ctaOpacity: nBad ? 0.5 : 1, ctaText: nBad ? TX.ctaFix : (nothing ? TX.ctaCustom : TX.cta),
+      quoteHref: nBad ? '#' : REQ + (nothing ? '?pack=custom' : qsv),
+      customHref: REQ + '?pack=custom', otherHref: OTHER + qsv,
+    };
   }
 }
 </script>

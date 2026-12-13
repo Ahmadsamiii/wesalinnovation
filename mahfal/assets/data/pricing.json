@@ -39,8 +39,8 @@
   "sur": {
    "group": 0,
    "kind": "fix",
-   "ar": "استبيانات التقييم وقياس الرضا",
-   "en": "Satisfaction surveys",
+   "ar": "استبيانات التقييم وقياس الأثر",
+   "en": "Evaluation and impact surveys",
    "price": 1100
   },
   "tsp": {
@@ -370,30 +370,13 @@
    "en": "Content entry",
    "desc_ar": "يُدخل فريق وصال محتوى الفعالية على المنصة بعد أن تسلّمه لنا: البرنامج والجلسات، والمتحدثون بنبذة قصيرة، والنصوص والصور.",
    "desc_en": "The Wesal team enters the event content on the platform after you hand it over: the program and sessions, speakers with a short bio, texts and images."
-  }
- ],
- "external_costs": {
-  "fixed": {
-   "site": 320,
-   "tix": 50,
-   "expo": 200,
-   "eml": 300,
-   "awd": 200,
-   "str": 600
   },
-  "per_1000_wms": 215.9,
-  "per_1000_sms": 92.0,
-  "per_pvc_card": 10.5,
-  "external_ratio": {
-   "org": 0.7,
-   "rcp": 0.7,
-   "hos": 0.8,
-   "hov": 0.8,
-   "mel": 0.8,
-   "mev": 0.8
+  {
+   "id": "wprep",
+   "ar": "التحضير الرقمي للورش المصاحبة",
+   "en": "Digital preparation of accompanying workshops",
+   "desc_ar": "نجهّز الورش المصاحبة رقميًا قبل الفعالية: صفحة لكل ورشة بوصفها ومدربها ومقاعدها، وتسجيل مسبق للمشاركين.",
+   "desc_en": "We prepare the accompanying workshops digitally before the event: a page for each workshop with its description, trainer and seats, and advance registration for participants."
   }
- },
- "payments": {
-  "rule": "first = max(50, ceil5(external/total*100+10)) capped 100; second = remainder due 7 days before the event"
- }
+ ]
 }

@@ -20,8 +20,10 @@ if (PHP_SAPI !== 'cli') {
 }
 
 define('MAHFAL_API', 1);
+/* تكاليف الجهات الخارجية الحقيقية سرّية وتأتي من config.php على الخادم. الفحص يستعمل أرقامًا تجريبية للتحقق من المنطق فقط. */
+define('MAHFAL_EXTERNAL_COSTS', ['fixed' => ['site' => 100, 'tix' => 10, 'expo' => 50, 'eml' => 70, 'awd' => 40, 'str' => 150], 'per_1000_wms' => 240.0, 'per_1000_sms' => 50.0, 'per_pvc_card' => 5.0, 'external_ratio' => ['org' => 0.5, 'rcp' => 0.5, 'hos' => 0.6, 'hov' => 0.6, 'mel' => 0.6, 'mev' => 0.6]]);
 $dir = __DIR__ . '/../mahfal/api';
-foreach (['strings', 'core', 'pricing', 'quote', 'input', 'order'] as $lib) { require_once "$dir/mahfal-$lib.php"; }
+foreach (['strings', 'core', 'pricing', 'quote', 'input', 'order', 'mail'] as $lib) { require_once "$dir/mahfal-$lib.php"; }
 
 $failures = 0;
 function expect(string $name, bool $ok, string $detail = ''): void
@@ -55,7 +57,7 @@ function expectedLine(string $id, int $qty, int $days): int
 
 function expectedExternal(string $id, int $qty, int $line): int
 {
-    $c = mfPricing()['external_costs'];
+    $c = mfExternalCosts();
     $kind = mfPricing()['items'][$id]['kind'];
     if ($kind === 'msg') { return (int)round($c['per_1000_wms'] * 100 * $qty / 1000); }
     if ($kind === 'sms') { return (int)round($c['per_1000_sms'] * 100 * $qty / 1000); }
@@ -104,7 +106,9 @@ function checkPricingFile(): void
         expect("بند $id: الوحدة", $it['kind'] === 'fix' || (($it['unit_ar'] ?? '') !== '' && ($it['unit_en'] ?? '') !== ''));
         expect("بند $id: لا حرف عربي في الإنجليزية", !preg_match('/\p{Arabic}/u', $it['en'] . ($it['unit_en'] ?? '')));
     }
-    foreach (array_keys($p['external_costs']['fixed']) + array_keys($p['external_costs']['external_ratio']) as $id) {
+    expect('pricing.json العام لا يحمل تكاليف الجهات الخارجية', !array_key_exists('external_costs', json_decode((string)file_get_contents(__DIR__ . '/../mahfal/assets/data/pricing.json'), true)) && !array_key_exists('payments', json_decode((string)file_get_contents(__DIR__ . '/../mahfal/assets/data/pricing.json'), true)));
+    $ec = mfExternalCosts();
+    foreach (array_keys($ec['fixed']) + array_keys($ec['external_ratio']) as $id) {
         expect("تكلفة خارجية لبند معروف: $id", isset($p['items'][$id]));
     }
     foreach (['msgs' => 'wms', 'sms' => 'sms', 'pvc' => 'pvc', 'guests' => 'hos', 'persons' => 'rcp'] as $d => $id) {
@@ -123,8 +127,8 @@ function checkKnownLines(): void
     $q = mfComputeQuote('custom', ['wms'], ['qty' => ['wms' => 100000]]);
     checkQuote('مئة ألف رسالة', $q);
     expect('مئة ألف رسالة: الإجمالي', $q && cents($q['total']) === 3000000);
-    expect('مئة ألف رسالة: التكلفة', $q && cents($q['external_cost_estimate']) === 2159000);
-    expect('مئة ألف رسالة: النسبة', $q && $q['payments'][0]['percent'] === 85);
+    expect('مئة ألف رسالة: التكلفة', $q && cents($q['external_cost_estimate']) === 2400000);
+    expect('مئة ألف رسالة: النسبة', $q && $q['payments'][0]['percent'] === 90);
     $q = mfComputeQuote('custom', ['org', 'rcp'], ['days' => 3, 'qty' => ['rcp' => 6]]);
     expect('فريق وأيام: الإجمالي', $q && cents($q['total']) === (2800 * 3 + 1000 * 6 * 3) * 100);
     expect('بند الأيام فقط يتأثر بالأيام', cents(mfComputeQuote('custom', ['site'], ['days' => 9])['total']) === 325000);
@@ -241,6 +245,50 @@ function checkSignature(): void
     expect('عرض بلا بنود', mfComputeQuote('custom', [], []) === null);
 }
 
+function checkWording(): void
+{
+    foreach (['ar' => ['منظمين', 'أشخاص'], 'en' => ['organizers', 'people']] as $lang => [$orgWord, $recWord]) {
+        $q = mfComputeQuote('custom', ['org', 'rcp'], ['days' => 3, 'qty' => ['org' => 4, 'rcp' => 6]]);
+        $v = mfQuoteView($q, $lang);
+        $by = array_column($v['lines'], 'qty_text', 'id');
+        expect("org qty_text ($lang)", str_contains($by['org'], $orgWord) && !str_contains($by['org'], $recWord), $by['org']);
+        expect("rcp qty_text ($lang)", str_contains($by['rcp'], $recWord) && !str_contains($by['rcp'], $orgWord), $by['rcp']);
+    }
+    $q = mfComputeQuote('custom', ['org'], ['days' => 3, 'qty' => ['org' => 4]]);
+    expect('org qty_text كامل', mfQuoteView($q, 'ar')['lines'][0]['qty_text'] === '4 منظمين لمدة 3 أيام');
+    expect('org qty_text إنجليزي كامل', mfQuoteView($q, 'en')['lines'][0]['qty_text'] === '4 organizers for 3 days');
+}
+
+function checkMailWording(): void
+{
+    $sizes = [
+        'ar' => ['basic' => 'فعالية صغيرة، من 200 إلى 1,000 زائر', 'adv' => 'فعالية متوسطة، من 1,000 إلى 10,000 زائر', 'full' => 'فعالية كبيرة، من 10,000 إلى 50,000 زائر'],
+        'en' => ['basic' => 'Small event, 200 to 1,000 visitors', 'adv' => 'Medium event, 1,000 to 10,000 visitors', 'full' => 'Large event, 10,000 to 50,000 visitors'],
+    ];
+    $title = ['ar' => 'مشمول مع كل باقة', 'en' => 'Included with every package'];
+    $text = fn(string $html) => html_entity_decode(strip_tags($html), ENT_QUOTES, 'UTF-8');
+    foreach (['ar', 'en'] as $lang) {
+        foreach (['basic', 'adv', 'full', 'custom'] as $pack) {
+            $row = ['ref' => 'MF-TEST', 'name' => 'Test', 'lang' => $lang, 'pack' => $pack, 'event_ar' => 'فعالية', 'event_en' => 'Event',
+                    'event_city' => 'الرياض', 'token' => str_repeat('a', 32), 'email' => 'a@example.com', 'decision_reason' => null, 'decision_note' => ''];
+            $quote = mfIsPriced($pack, ['org']) ? mfIssueQuote(mfComputeQuote($pack, $pack === 'custom' ? ['org'] : [], []), 'MF-TEST', 1) : null;
+            [, $html] = mfCustomerMail('created', ['row' => $row, 'quote' => $quote, 'quote_changed' => false, 'files' => []]);
+            $t = $text($html);
+            $label = "بريد $lang $pack";
+            if ($pack === 'custom') {
+                expect("$label بلا حجم", !str_contains($t, $sizes[$lang]['basic']) && !str_contains($t, mfText('mail.l.size', [], $lang)));
+                expect("$label بلا قائمة المشمول", !str_contains($t, $title[$lang]));
+                continue;
+            }
+            expect("$label سطر الحجم", str_contains($t, $sizes[$lang][$pack]));
+            expect("$label عنوان المشمول", str_contains($t, $title[$lang]));
+            foreach (mfPricing()['included_in_all'] as $it) { expect("$label مشمول {$it['id']}", str_contains($t, $it[$lang])); }
+            expect("$label المجموع كما هو", str_contains($t, number_format((float)$quote['total'], 2)));
+            if ($lang === 'en') { expect("$label بلا حرف عربي", !preg_match('/\p{Arabic}/u', preg_replace('/محفل|وصال/u', '', $t))); }
+        }
+    }
+}
+
 echo "فحص محرّك عروض محفل:\n";
 checkPricingFile();
 checkKnownLines();
@@ -249,5 +297,7 @@ checkValidation();
 checkRandom();
 checkNoTax();
 checkSignature();
+checkWording();
+checkMailWording();
 echo $failures ? "\n✗ $failures فحصاً فشل\n" : "\n✓ كل فحوص التسعير نجحت\n";
 exit($failures ? 1 : 0);

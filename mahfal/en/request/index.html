@@ -71,22 +71,75 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #52bd
 .seg{display:flex;gap:10px;flex-wrap:wrap}
 .opt{min-height:50px;padding:0 22px;border-radius:999px;border:0;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;box-sizing:border-box}
 .mdl{position:fixed;inset:0;background:rgba(21,10,58,.62);display:flex;align-items:center;justify-content:center;padding:18px;z-index:300;overflow:auto;box-sizing:border-box}
-.dlg{background:#fff;border-radius:28px;max-width:600px;width:100%;padding:34px;box-sizing:border-box;box-shadow:0 40px 80px -30px rgba(21,10,58,.8);max-height:calc(100vh - 36px);overflow:auto}
+.dlg{background:#fff;border-radius:28px;max-width:600px;width:100%;padding:34px;box-sizing:border-box;box-shadow:0 40px 80px -30px rgba(21,10,58,.8);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto}
 .bd{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
-.ws{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;min-width:640px}
-.tbl th{background:#282692;color:#fff;padding:12px;text-align:start;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.tbl td{border:1px solid #d9d4ee;padding:11px 12px;vertical-align:top}
 .kv{display:grid;grid-template-columns:200px 1fr;border:1px solid #d9d4ee;border-radius:14px;overflow:hidden}
 .kv>div{padding:12px 16px;border-bottom:1px solid #e8e4f5;line-height:1.7;min-width:0;overflow-wrap:anywhere}
 .kv>div:nth-last-child(-n+2){border-bottom:0}
 .kv>div:nth-child(odd){background:#f6f4fc;font-weight:700;color:#4a4570}
-.tool{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-sizing:border-box;background:#fff;color:#20134f;box-shadow:inset 0 0 0 1.5px #cfc7ea}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-sizing:border-box;background:#fff;color:#20134f;box-shadow:inset 0 0 0 1.5px #cfc7ea;position:relative;text-decoration:none}
 .tool:hover{background:#f0ecfb}
+.tool:focus-within{outline:3px solid #52bdf9;outline-offset:2px}
 .ok{background:#1b7f4b;color:#fff;box-shadow:0 16px 30px -14px rgba(27,127,75,.8)}
+.pri{background:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);color:#fff;box-shadow:0 16px 30px -14px rgba(80,57,168,.8)}
+.nv{background:#20134f;color:#fff}
+.lnk{font-weight:700;font-size:16px;color:#5039a8;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.fld:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
+.fld[aria-invalid=true]{background:#fff8f7}
+.po{display:none}
+.rowi{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #e8e4f5}
+.rowi:last-child{border-bottom:0}
+.qin{width:150px;height:46px;border-radius:12px;padding:0 12px;font-size:17px;font-family:inherit;box-sizing:border-box;color:#20134f;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:#f0ecfb;color:#4a4570}
+.stp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pk{display:inline-block;background:#52bdf9;color:#20134f;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+.tg{width:100%;font-size:15px;line-height:1.6}
+.tg .tr{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 150px 130px;gap:0 12px;padding:11px 12px;border-bottom:1px solid #e2ddf2;align-items:start}
+.tg .th{background:#282692;color:#fff;font-weight:700;border-radius:12px 12px 0 0;border-bottom:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tg .tg-g{background:#f0ecfb;font-weight:900;color:#282692;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tg .tg-s{display:flex;justify-content:space-between;gap:16px;font-weight:700;background:#fafafa}
+.tg .tr>div{min-width:0;overflow-wrap:anywhere}
+.tg .nm{font-weight:700}
+.tg .num{text-align:end}
+.tg .mut{color:#6a6490;font-weight:500}
+.pb{break-inside:avoid;page-break-inside:avoid}
+.tl{font-size:16px;line-height:1.6}
+.tl .tr{display:grid;grid-template-columns:minmax(0,1fr) 210px 130px;gap:0 14px;padding:10px 14px;border-bottom:1px solid #e8e4f5;align-items:start}
+.tl .tr>div{min-width:0;overflow-wrap:anywhere}
+.tl .th{background:#f0ecfb;font-weight:700;color:#282692;border-radius:12px 12px 0 0;border-bottom:0}
+.tl .gr{background:#f6f4fc;font-weight:900;color:#282692;display:flex;justify-content:space-between;gap:12px}
+.stp .chip.done{background:#e7f6ee;color:#0f5a33}
+.stp .chip.cur{background:#282692;color:#fff}
+.stp .chip.bad{background:#fbe7e5;color:#8c1d18}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.7;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;accent-color:#5039a8;margin-top:3px}
+@media(max-width:620px){.tl .th{display:none}.tl .tr{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.tl .tr>.q{grid-column:1/-1;order:3;color:#6a6490;font-size:14px}}
+@media(max-width:980px){.sd{display:none!important}}
 @media(max-width:820px){.c{padding:0 20px}.h1{font-size:36px}.lead{font-size:19px}.card{padding:24px;border-radius:22px}.dlg{padding:24px;border-radius:22px}.sec{font-size:22px}}
-@media(max-width:620px){.g2{grid-template-columns:1fr}.btn{width:100%}.kv{grid-template-columns:1fr}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:2px}.kv>div:nth-last-child(2){border-bottom:1px solid #e8e4f5}.h1{font-size:30px}.tool{width:100%;justify-content:center}}
-@media print{.np{display:none!important}body{background:#fff!important}.card,.doc{box-shadow:none!important}.dk{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pb{break-inside:avoid}}
+@media(max-width:700px){.tg .th{display:none}.tg .tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "q q" "u u";gap:2px 12px;padding:12px 4px}.tg .tr>.c1{display:none}.tg .tr>.c2{grid-area:n}.tg .tr>.c3{grid-area:q;color:#4a4570}.tg .tr>.c4{grid-area:u;color:#6a6490;font-size:14px}.tg .tr>.c5{grid-area:p;font-weight:900}.tg .tg-g,.tg .tg-s{display:flex}}
+@media(max-width:620px){.g2{grid-template-columns:1fr}.btn{width:100%}.kv{grid-template-columns:1fr}.kv>div:nth-child(odd){border-bottom:0;padding-bottom:2px}.kv>div:nth-last-child(2){border-bottom:1px solid #e8e4f5}.h1{font-size:30px}.tool{width:100%;justify-content:center}.rowi{flex-direction:column}.qin{width:100%}}
+@page{size:A4;margin:12mm}
+@media(max-width:620px){.doc>header{padding:20px 16px!important}.doc>header h1{font-size:30px!important}.doc .qb{padding:20px 14px!important}.doc .kv{grid-template-columns:1fr!important}}
+@media print{
+ .np{display:none!important}.po{display:block!important}
+ html,body{background:#fff!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .c{max-width:none!important;padding:0!important}
+ .card,.doc{box-shadow:none!important;border:1px solid #d9d4ee!important;padding:14px!important;border-radius:12px!important}
+ .doc{border:0!important;padding:0!important}
+ .pb,.kv,.tg .tr,.tl .tr{break-inside:avoid;page-break-inside:avoid}
+ .sd{display:block!important;flex:1 1 100%!important}
+ .tg .th{display:grid!important}
+ .tg .tr{grid-template-columns:36px minmax(0,1fr) 120px 120px 100px!important;grid-template-areas:none!important;padding:8px 6px!important}
+ .tg .tr>div{grid-area:auto!important}
+ .tg .tr>.c1{display:block!important}
+ .h1,.dk .h1{font-size:30px!important}
+ main{flex:1 1 100%!important}
+ .tg .th,.tg .tg-g,h2,h3{break-after:avoid;page-break-after:avoid}
+ .doc>header{padding:18px 22px!important}.doc .qb{padding:20px 6px!important;gap:20px!important}
+ .doc .mt{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .doc .pg3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.doc .pg3 .kv{grid-template-columns:84px minmax(0,1fr)!important;font-size:12px}.doc .pg3 .kv>div{padding:7px 8px}
+}
 
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -115,79 +168,85 @@ img{max-width:100%}
 <div id="app"></div>
 <script type="text/x-dc-template" id="dc-tpl">
 <div dir="ltr" style="width:100%">
-<section class="dk" style="padding-bottom:56px">
+<section class="dk np" style="padding-bottom:52px">
 <span class="wv" aria-hidden="true" style="inset-inline-end:-10%;bottom:-260px;width:900px;height:420px;background:linear-gradient(100deg,#814fc3,#5039a8 45%,#52bdf9);opacity:.4"></span>
-<header class="c np" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:22px;padding-bottom:22px"><a href="/en/" style="display:flex;align-items:center"><img src="/assets/img/mahfal-logo-en.svg" alt="Mahfal" width="173" height="68" style="height:56px;width:auto;display:block"></a><nav style="display:flex;align-items:center;gap:8px"><a href="/en/#packages" style="padding:10px 14px;border-radius:999px;color:#e4dffa;font-weight:500;font-size:16px">Packages</a><a href="/request/" aria-label="Arabic" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;box-sizing:border-box"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>AR</span></a></nav></header>
+<header class="c np" style="display:flex;align-items:center;justify-content:space-between;gap:12px 14px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px"><a href="/en/" style="display:flex;align-items:center"><img src="/assets/img/mahfal-logo-en.svg" alt="Mahfal" width="173" height="68" style="height:56px;width:auto;display:block"></a><nav style="display:flex;align-items:center;gap:8px"><a href="/en/#packages" style="padding:10px 14px;border-radius:999px;color:#e4dffa;font-weight:500;font-size:16px">Packages</a><a href="/request/" id="lang-sw" aria-label="Arabic" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;box-sizing:border-box"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>AR</span></a></nav></header>
 <div class="c" style="padding-top:26px">
 <span style="font-weight:700;font-size:17px;color:#52bdf9">{{ ebText }}</span>
-<h1 class="d h1">Tell us about your event</h1>
+<h1 class="d h1">{{ h1Text }}</h1>
 <p class="t lead">Fill in your details and the event details. We prepare your quote and send you a link to follow and edit your request at any time.</p>
 </div>
 </section>
 <div class="c" style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;padding-top:40px;padding-bottom:90px">
 <main style="flex:1 1 620px;min-width:0">
-<sc-if value="{{ loadFail }}" hint-placeholder-val="{{ false }}"><div class="card" role="alert"><p style="margin:0;font-size:19px;line-height:1.8;color:#b3261e;font-weight:700">We could not find this request. Check the link, or send a new request.</p><a href="/en/#packages" class="btn" style="margin-top:18px;background:#20134f;color:#fff">Packages</a></div></sc-if>
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><div class="card" role="status"><p style="margin:0;font-size:19px;color:#4a4570">Loading the request</p></div></sc-if>
+<sc-if value="{{ loadFail }}" hint-placeholder-val="{{ false }}"><div class="card" role="alert"><p style="margin:0;font-size:19px;line-height:1.8;color:#b3261e;font-weight:700">We could not find this request. Check the link, or send a new request.</p><a href="/en/#packages" class="btn nv" style="margin-top:18px">Packages</a></div></sc-if>
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}"><div class="card" role="alert"><p style="margin:0;font-size:19px;line-height:1.8;color:#b3261e;font-weight:700">The request cannot be edited after a decision on the quote.</p><a href="{{ cancelHref }}" class="btn nv" style="margin-top:18px">Back to the request summary</a></div></sc-if>
 <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
-<form class="card" novalidate onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:30px">
+<form class="card" id="rq-form" novalidate onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:30px">
+<sc-if value="{{ showCheck }}" hint-placeholder-val="{{ false }}"><p role="alert" id="rq-check" tabindex="-1" style="margin:0;font-size:17px;line-height:1.7;color:#b3261e;font-weight:700;background:#fdecea;border-radius:14px;padding:12px 16px">Check the fields marked in red, then send the request again.</p></sc-if>
 <p style="margin:0;font-size:16px;color:#4a4570">Fields marked <span class="rq" aria-hidden="true">*</span> are required</p>
 
 <section style="display:flex;flex-direction:column;gap:20px" aria-labelledby="s1"><h2 class="sec" id="s1"><span class="sn" aria-hidden="true">1</span>Your details</h2>
-<div class="g2">
-<div class="fg"><label class="lb" for="f-name">Name<span class="rq" aria-hidden="true">*</span></label><input id="f-name" class="fld" type="text" autocomplete="name" aria-required="true" aria-invalid="{{ bad.name }}" value="{{ v.name }}" onInput="{{ set.name }}" style="border:1.5px solid {{ bd.name }}"><span class="err">{{ er.name }}</span></div>
-<div class="fg"><label class="lb" for="f-phone">Mobile number<span class="rq" aria-hidden="true">*</span></label><input id="f-phone" class="fld" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" aria-required="true" aria-invalid="{{ bad.phone }}" value="{{ v.phone }}" onInput="{{ set.phone }}" style="border:1.5px solid {{ bd.phone }};text-align:start"><span class="err">{{ er.phone }}</span></div>
-</div>
-<div class="fg"><label class="lb" for="f-email">Email address<span class="rq" aria-hidden="true">*</span></label><input id="f-email" class="fld" type="email" inputmode="email" autocomplete="email" dir="ltr" aria-required="true" aria-invalid="{{ bad.email }}" value="{{ v.email }}" onInput="{{ set.email }}" style="border:1.5px solid {{ bd.email }};text-align:start"><span class="err">{{ er.email }}</span></div>
+<div class="g2"><div class="fg"><label class="lb" for="f-name">Name<span class="rq" aria-hidden="true">*</span></label><input id="f-name" name="name" class="fld" type="text" autocomplete="name" aria-required="true" aria-invalid="{{ bad.name }}" aria-describedby="er-name" value="{{ v.name }}" onInput="{{ set.name }}" style="border:1.5px solid {{ bd.name }}"><span class="err" id="er-name">{{ er.name }}</span></div><div class="fg"><label class="lb" for="f-phone">Mobile number<span class="rq" aria-hidden="true">*</span></label><input id="f-phone" name="phone" class="fld" type="tel" autocomplete="tel" dir="ltr" inputmode="tel" aria-required="true" aria-invalid="{{ bad.phone }}" aria-describedby="er-phone" value="{{ v.phone }}" onInput="{{ set.phone }}" style="border:1.5px solid {{ bd.phone }};text-align:start"><span class="err" id="er-phone">{{ er.phone }}</span></div></div>
+<div class="fg"><label class="lb" for="f-email">Email address<span class="rq" aria-hidden="true">*</span></label><input id="f-email" name="email" class="fld" type="email" autocomplete="email" dir="ltr" inputmode="email" aria-required="true" aria-invalid="{{ bad.email }}" aria-describedby="er-email" value="{{ v.email }}" onInput="{{ set.email }}" style="border:1.5px solid {{ bd.email }};text-align:start"><span class="err" id="er-email">{{ er.email }}</span></div>
 <div class="fg"><span class="lb" id="who-l">Are you acting for yourself or an entity?</span><div class="seg" role="group" aria-labelledby="who-l"><button type="button" class="opt" aria-pressed="{{ isSelf }}" onClick="{{ pickSelf }}" style="background:{{ selfBg }};color:{{ selfFg }}">For myself</button><button type="button" class="opt" aria-pressed="{{ isEnt }}" onClick="{{ pickEnt }}" style="background:{{ entBg }};color:{{ entFg }}">For an entity</button></div></div>
 <sc-if value="{{ isEnt }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:20px">
-<div class="g2">
-<div class="fg"><label class="lb" for="f-ear">Entity name in Arabic<span class="rq" aria-hidden="true">*</span></label><input id="f-ear" class="fld" type="text" autocomplete="organization" aria-required="true" aria-invalid="{{ bad.ear }}" value="{{ v.ear }}" onInput="{{ set.ear }}" style="border:1.5px solid {{ bd.ear }}"><span class="err">{{ er.ear }}</span></div>
-<div class="fg"><label class="lb" for="f-een">Entity name in English <span class="hint">(Optional)</span></label><input id="f-een" class="fld" type="text" dir="ltr" aria-invalid="{{ bad.een }}" value="{{ v.een }}" onInput="{{ set.een }}" style="border:1.5px solid {{ bd.een }};text-align:start"><span class="err">{{ er.een }}</span></div>
-</div>
-<div class="g2">
-<div class="fg"><label class="lb" for="f-ecity">Entity headquarters<span class="rq" aria-hidden="true">*</span></label><select id="f-ecity" class="fld sel" aria-required="true" aria-invalid="{{ bad.ecity }}" value="{{ v.ecity }}" onInput="{{ set.ecity }}" style="border:1.5px solid {{ bd.ecity }}"><option value="">Choose a city</option><sc-for list="{{ cities }}" as="c"><option value="{{ c.value }}">{{ c.label }}</option></sc-for></select><span class="err">{{ er.ecity }}</span></div>
-<div class="fg"><label class="lb" for="f-ereg">Region</label><input id="f-ereg" class="fld ro" type="text" readonly aria-readonly="true" tabindex="-1" aria-describedby="h-ereg" value="{{ eregion }}"><span class="hint" id="h-ereg">Set automatically from the city.</span></div>
-</div></div></sc-if>
+<div class="g2"><div class="fg"><label class="lb" for="f-ear">Entity name in Arabic<span class="rq" aria-hidden="true">*</span></label><input id="f-ear" name="ear" class="fld" type="text" autocomplete="organization" aria-required="true" aria-invalid="{{ bad.ear }}" aria-describedby="er-ear" value="{{ v.ear }}" onInput="{{ set.ear }}" style="border:1.5px solid {{ bd.ear }}"><span class="err" id="er-ear">{{ er.ear }}</span></div><div class="fg"><label class="lb" for="f-een">Entity name in English <span class="hint">(Optional)</span></label><input id="f-een" name="een" class="fld" type="text" dir="ltr" aria-invalid="{{ bad.een }}" aria-describedby="er-een" value="{{ v.een }}" onInput="{{ set.een }}" style="border:1.5px solid {{ bd.een }};text-align:start"><span class="err" id="er-een">{{ er.een }}</span></div></div>
+<div class="g2"><div class="fg"><label class="lb" for="f-ecity">Entity headquarters<span class="rq" aria-hidden="true">*</span></label><select id="f-ecity" name="ecity" class="fld sel" aria-required="true" aria-invalid="{{ bad.ecity }}" aria-describedby="er-ecity" value="{{ v.ecity }}" options="{{ cities }}" onInput="{{ set.ecity }}" style="border:1.5px solid {{ bd.ecity }}"><option value="">Choose a city</option></select><span class="err" id="er-ecity">{{ er.ecity }}</span></div><div class="fg"><label class="lb" for="f-ereg">Region</label><input id="f-ereg" class="fld ro" type="text" readonly aria-readonly="true" tabindex="-1" aria-describedby="h-ereg" value="{{ eregion }}"><span class="hint" id="h-ereg">Set automatically from the city.</span></div></div></div></sc-if>
 </section>
 
 <section style="display:flex;flex-direction:column;gap:20px" aria-labelledby="s2"><h2 class="sec" id="s2"><span class="sn" aria-hidden="true">2</span>Event details</h2>
-<div class="g2">
-<div class="fg"><label class="lb" for="f-evar">Event name in Arabic<span class="rq" aria-hidden="true">*</span></label><input id="f-evar" class="fld" type="text" aria-required="true" aria-invalid="{{ bad.evar }}" value="{{ v.evar }}" onInput="{{ set.evar }}" style="border:1.5px solid {{ bd.evar }}"><span class="err">{{ er.evar }}</span></div>
-<div class="fg"><label class="lb" for="f-even">Event name in English <span class="hint">(Optional)</span></label><input id="f-even" class="fld" type="text" dir="ltr" aria-invalid="{{ bad.even }}" value="{{ v.even }}" onInput="{{ set.even }}" style="border:1.5px solid {{ bd.even }};text-align:start"><span class="err">{{ er.even }}</span></div>
-</div>
-<div class="g2">
-<div class="fg"><label class="lb" for="f-evcity">Event location<span class="rq" aria-hidden="true">*</span></label><select id="f-evcity" class="fld sel" aria-required="true" aria-invalid="{{ bad.evcity }}" value="{{ v.evcity }}" onInput="{{ set.evcity }}" style="border:1.5px solid {{ bd.evcity }}"><option value="">Choose a city</option><sc-for list="{{ cities }}" as="c"><option value="{{ c.value }}">{{ c.label }}</option></sc-for></select><span class="err">{{ er.evcity }}</span></div>
-<div class="fg"><label class="lb" for="f-evreg">Region</label><input id="f-evreg" class="fld ro" type="text" readonly aria-readonly="true" tabindex="-1" aria-describedby="h-evreg" value="{{ evregion }}"><span class="hint" id="h-evreg">Set automatically from the city.</span></div>
-</div>
+<div class="g2"><div class="fg"><label class="lb" for="f-evar">Event name in Arabic<span class="rq" aria-hidden="true">*</span></label><input id="f-evar" name="evar" class="fld" type="text" aria-required="true" aria-invalid="{{ bad.evar }}" aria-describedby="er-evar" value="{{ v.evar }}" onInput="{{ set.evar }}" style="border:1.5px solid {{ bd.evar }}"><span class="err" id="er-evar">{{ er.evar }}</span></div><div class="fg"><label class="lb" for="f-even">Event name in English <span class="hint">(Optional)</span></label><input id="f-even" name="even" class="fld" type="text" dir="ltr" aria-invalid="{{ bad.even }}" aria-describedby="er-even" value="{{ v.even }}" onInput="{{ set.even }}" style="border:1.5px solid {{ bd.even }};text-align:start"><span class="err" id="er-even">{{ er.even }}</span></div></div>
+<div class="g2"><div class="fg"><label class="lb" for="f-evcity">Event city<span class="rq" aria-hidden="true">*</span></label><select id="f-evcity" name="evcity" class="fld sel" aria-required="true" aria-invalid="{{ bad.evcity }}" aria-describedby="er-evcity" value="{{ v.evcity }}" options="{{ cities }}" onInput="{{ set.evcity }}" style="border:1.5px solid {{ bd.evcity }}"><option value="">Choose a city</option></select><span class="err" id="er-evcity">{{ er.evcity }}</span></div><div class="fg"><label class="lb" for="f-evreg">Region</label><input id="f-evreg" class="fld ro" type="text" readonly aria-readonly="true" tabindex="-1" aria-describedby="h-evreg" value="{{ evregion }}"><span class="hint" id="h-evreg">Set automatically from the city.</span></div></div>
 </section>
 
-<section style="display:flex;flex-direction:column;gap:20px" aria-labelledby="s3"><h2 class="sec" id="s3"><span class="sn" aria-hidden="true">3</span>Request description and attachments</h2>
-<div class="fg"><label class="lb" for="f-desc">Request description in detail<sc-if value="{{ descReq }}" hint-placeholder-val="{{ true }}"><span class="rq" aria-hidden="true">*</span></sc-if><sc-if value="{{ descOpt }}" hint-placeholder-val="{{ false }}"> <span class="hint">(Optional)</span></sc-if></label><textarea id="f-desc" class="fld ta" placeholder="Tell us what you need: the event type, the expected number of visitors, the services you want, and any detail that helps us." aria-invalid="{{ bad.desc }}" onInput="{{ set.desc }}" style="border:1.5px solid {{ bd.desc }}">{{ v.desc }}</textarea><span class="hint">{{ descHint }}</span><span class="err">{{ er.desc }}</span></div>
+<section style="display:flex;flex-direction:column;gap:16px" aria-labelledby="s3"><h2 class="sec" id="s3"><span class="sn" aria-hidden="true">3</span>Your selection</h2>
+<sc-if value="{{ hasPack }}" hint-placeholder-val="{{ true }}"><div style="border:1.5px solid #d9d4ee;border-radius:20px;padding:18px 20px;background:#f6f4fc">
+<div style="display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap"><div style="min-width:0"><div class="hint">Selected package</div><div style="font-weight:900;font-size:21px">{{ pkName }}</div><div style="font-size:16px;color:#4a4570;margin-top:2px">{{ pkSize }}</div></div>
+<div style="text-align:end"><span class="pr" dir="ltr" style="font-weight:900;font-size:24px"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ pkPrice }}</span><sc-if value="{{ hasSaving }}" hint-placeholder-val="{{ true }}"><div style="margin-top:4px"><span class="pk" style="font-size:14px;padding:3px 12px">Save <span class="pr" dir="ltr"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ saving }}</span></span></div></sc-if></div></div>
+<button type="button" class="lnk" aria-expanded="{{ showIncl }}" onClick="{{ toggleIncl }}" style="margin-top:12px">{{ inclToggle }}</button>
+<sc-if value="{{ showIncl }}" hint-placeholder-val="{{ false }}"><ul style="margin:10px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.7;color:#4a4570"><sc-for list="{{ inclRows }}" as="i"><li>{{ i.name }}<sc-if value="{{ i.hasQty }}"><span class="hint"> ({{ i.qtyText }})</span></sc-if></li></sc-for></ul><div class="hint" style="margin-top:12px;font-weight:700">Included with every package</div><ul style="margin:6px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:1.7;color:#4a4570"><sc-for list="{{ allRows }}" as="a"><li><strong style="color:#20134f">{{ a.name }}</strong><br><span style="font-size:15px">{{ a.desc }}</span></li></sc-for></ul></sc-if>
+</div></sc-if>
+<sc-if value="{{ hasExtras }}" hint-placeholder-val="{{ true }}"><div><h3 class="d" style="font-size:20px;font-weight:700;margin-bottom:4px">{{ extraHead }}</h3>
+<div><sc-for list="{{ extraRows }}" as="r"><div class="rowi"><div style="min-width:0;flex:1"><div style="font-weight:700;font-size:17px;line-height:1.6">{{ r.name }}</div><div class="hint">{{ r.unit }}</div>
+<sc-if value="{{ r.showQty }}"><div style="margin-top:10px;display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap"><label class="lb" for="{{ r.fid }}" style="font-size:15px">{{ r.qlabel }}</label><input id="{{ r.fid }}" class="qin" type="text" inputmode="numeric" dir="ltr" aria-invalid="{{ r.qbad }}" aria-describedby="{{ r.eid }}" value="{{ r.qtyVal }}" onInput="{{ r.setQty }}" style="border:1.5px solid {{ r.qbd }};text-align:start;width:140px"><span class="hint">{{ r.qhint }}</span><span class="err" id="{{ r.eid }}" style="flex:1 1 100%">{{ r.qerr }}</span></div></sc-if></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none"><span class="pr" dir="ltr" style="font-weight:700;font-size:18px"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ r.priceText }}</span><button type="button" class="lnk" onClick="{{ r.remove }}">Remove</button></div></div></sc-for></div></div></sc-if>
+<sc-if value="{{ showDays }}" hint-placeholder-val="{{ false }}"><div class="fg" style="max-width:280px"><label class="lb" for="f-days">Number of event days</label><input id="f-days" name="days" class="qin" type="text" inputmode="numeric" dir="ltr" aria-invalid="{{ bad.days }}" aria-describedby="er-days" value="{{ v.days }}" onInput="{{ set.days }}" style="border:1.5px solid {{ bd.days }};text-align:start"><span class="hint">From 1 to 14 days. The organizing team and the reception team are priced by days.</span><span class="err" id="er-days">{{ er.days }}</span></div></sc-if>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><div style="border:1.5px dashed #cfc7ea;border-radius:20px;padding:18px 20px"><div style="font-weight:900;font-size:19px">A custom request by description</div><p style="margin:6px 0 0;font-size:16px;line-height:1.8;color:#4a4570">Write what you need in the description box and the Mahfal team prepares the quote. To pick the items yourself, open the customize page.</p></div></sc-if>
+<sc-if value="{{ hasAnySel }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#20134f;color:#fff;border-radius:18px;padding:16px 20px"><span style="font-weight:700;font-size:17px">Estimated total</span><span class="pr" dir="ltr" style="font-weight:900;font-size:30px"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ total }}</span></div><p class="hint" style="margin:0">The server recalculates the price on submit, and you receive the official quote with its number.</p></sc-if>
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a href="{{ editHref }}" class="lnk" onClick="{{ keepOrder }}">Edit the selection on the customize page</a><sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><a href="/en/#packages" class="lnk">Or choose a ready package</a></sc-if></div>
+<span class="err" id="er-items">{{ er.items }}</span>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px" aria-labelledby="s4"><h2 class="sec" id="s4"><span class="sn" aria-hidden="true">4</span>Request description and attachments</h2>
+<div class="fg"><label class="lb" for="f-desc">Request description in detail<sc-if value="{{ descReq }}" hint-placeholder-val="{{ true }}"><span class="rq" aria-hidden="true">*</span></sc-if><sc-if value="{{ descOpt }}" hint-placeholder-val="{{ false }}"> <span class="hint">(Optional)</span></sc-if></label><textarea id="f-desc" name="description" class="fld ta" placeholder="Tell us what you need: the event type, the expected number of visitors, the services you want, and any detail that helps us." aria-invalid="{{ bad.desc }}" aria-describedby="er-desc" onInput="{{ set.desc }}" style="border:1.5px solid {{ bd.desc }}">{{ v.desc }}</textarea><span class="hint">{{ descHint }}</span><span class="err" id="er-desc">{{ er.desc }}</span></div>
 <div class="fg"><span class="lb">Attachments <span class="hint">(Optional)</span></span><span class="hint" id="h-files">Up to 5 files, each up to 5 MB. Accepted types: PDF, images and Office files.</span>
 <sc-for list="{{ oldFiles }}" as="o"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:#f6f4fc"><span style="min-width:0;overflow-wrap:anywhere;font-size:16px">{{ o.name }} <span class="hint">{{ o.size }}</span></span><button type="button" class="tool" onClick="{{ o.remove }}" style="min-height:38px;padding:0 14px;width:auto">Remove file</button></div></sc-for>
 <sc-for list="{{ newFiles }}" as="n"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:#f6f4fc"><span style="min-width:0;overflow-wrap:anywhere;font-size:16px">{{ n.name }} <span class="hint">{{ n.size }}</span></span><button type="button" class="tool" onClick="{{ n.remove }}" style="min-height:38px;padding:0 14px;width:auto">Remove file</button></div></sc-for>
-<sc-if value="{{ canAddFile }}" hint-placeholder-val="{{ true }}"><label class="tool" for="f-files" style="align-self:flex-start"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add files<input id="f-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx" aria-describedby="h-files" onInput="{{ addFiles }}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label></sc-if>
-<span class="err">{{ er.files }}</span></div>
+<sc-if value="{{ canAddFile }}" hint-placeholder-val="{{ true }}"><label class="tool" for="f-files" style="align-self:flex-start"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add files<input id="f-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx" aria-describedby="h-files er-files" onInput="{{ addFiles }}" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></label></sc-if>
+<span class="err" id="er-files" role="alert">{{ er.files }}</span></div>
 </section>
 
-<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;font-size:17px;line-height:1.7;color:#b3261e;font-weight:700">{{ failText }}</p></sc-if>
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div role="alert" id="rq-fail" tabindex="-1" style="font-size:17px;line-height:1.7;color:#b3261e;font-weight:700;background:#fdecea;border-radius:14px;padding:12px 16px">{{ failText }}<sc-if value="{{ failLocked }}"><div><a href="{{ cancelHref }}" class="lnk">Back to the request summary</a></div></sc-if></div></sc-if>
 <p style="margin:0;font-size:15px;color:#6a6490;line-height:1.7">By sending the request you agree that the Mahfal team contacts you about it.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn" aria-busy="{{ busy }}" style="background:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);color:#fff;box-shadow:0 16px 30px -14px rgba(80,57,168,.8);opacity:{{ btnOp }}">{{ sendText }}</button>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn pri" aria-busy="{{ busy }}" style="opacity:{{ btnOp }}">{{ sendText }}</button>
 <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ false }}"><a href="{{ cancelHref }}" class="btn" style="background:#fff;color:#20134f;box-shadow:inset 0 0 0 1.5px #cfc7ea">Cancel editing</a></sc-if></div>
 </form>
 </sc-if>
 </main>
-<aside aria-label="Your request summary" style="flex:0 0 400px;max-width:100%;min-width:0">
+<aside class="sd" aria-label="Your request summary" style="flex:0 0 400px;max-width:100%;min-width:0;position:sticky;top:16px">
 <div class="dk" style="border-radius:28px;padding:30px;box-sizing:border-box;box-shadow:0 30px 60px -28px rgba(32,19,79,.8)">
 <h2 class="d" style="font-size:26px;font-weight:700;color:#fff">Your request summary</h2>
-<div style="display:inline-block;margin-top:14px;background:#52bdf9;color:#20134f;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px">{{ pkName }}</div>
-<sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
-<sc-for list="{{ items }}" as="l"><div style="display:flex;justify-content:space-between;gap:14px;font-size:16px;line-height:1.6;color:#fff"><span>{{ l.name }}</span><span class="pr" dir="ltr" style="font-weight:700;flex:none"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ l.price }}</span></div></sc-for></div>
-<div style="border-top:1px solid rgba(255,255,255,.22);margin-top:22px;padding-top:20px"><div style="font-size:16px;color:#c9c3ec;font-weight:500">Total</div>
-<sc-if value="{{ isPkg }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px"><span class="was pr" dir="ltr" style="font-size:20px;color:#c9c3ec"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ oldTotal }}</span><span style="background:#52bdf9;color:#20134f;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px">Save {{ pct }}%</span></div></sc-if>
+<div class="pk" style="margin-top:14px">{{ sumName }}</div>
+<sc-if value="{{ hasPack }}" hint-placeholder-val="{{ true }}"><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#c9c3ec">{{ pkSize }}</p></sc-if>
+<sc-if value="{{ hasAnySel }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+<sc-if value="{{ hasPack }}"><div style="display:flex;justify-content:space-between;gap:14px;font-size:16px;line-height:1.6;color:#fff"><span>{{ pkName }}</span><span class="pr" dir="ltr" style="font-weight:700;flex:none"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ pkPrice }}</span></div></sc-if>
+<sc-for list="{{ extraRows }}" as="l"><div style="display:flex;justify-content:space-between;gap:14px;font-size:16px;line-height:1.6;color:#fff"><span>{{ l.name }}<sc-if value="{{ l.showQty }}"><span style="color:#c9c3ec"> ({{ l.qtyText }})</span></sc-if></span><span class="pr" dir="ltr" style="font-weight:700;flex:none"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ l.priceText }}</span></div></sc-for></div>
+<div style="border-top:1px solid rgba(255,255,255,.22);margin-top:22px;padding-top:20px"><div style="font-size:16px;color:#c9c3ec;font-weight:500">Estimated total</div>
 <div class="pr" dir="ltr" style="font-size:48px;font-weight:900;line-height:1.25"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ total }}</div>
-<div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px">Including 15% VAT</div></div>
-<a href="{{ editHref }}" style="display:inline-block;margin-top:14px;font-weight:700;font-size:16px;color:#fff;text-decoration:underline;text-underline-offset:4px">Edit your choices</a></sc-if>
-<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><p class="t" style="margin:18px 0 0;font-size:19px;line-height:1.8;color:#e4dffa">We prepare the quote from your description and send it to your email.</p></sc-if>
+<sc-if value="{{ hasSaving }}" hint-placeholder-val="{{ true }}"><div style="margin-top:4px"><span class="pk">Save <span class="pr" dir="ltr"><i class="sar" role="img" aria-label="Saudi riyal"></i>{{ saving }}</span></span></div></sc-if></div></sc-if>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}"><p class="t" style="margin:18px 0 0;font-size:19px;line-height:1.8;color:#e4dffa">The team prepares the quote from your description.</p></sc-if>
 </div>
 </aside>
 </div>
@@ -196,18 +255,13 @@ img{max-width:100%}
 <script src="/assets/js/dc-runtime.js"></script>
 <script>
 
-const MSG = {"name": "Enter your name", "phone": "Enter a valid mobile number", "email": "Enter a valid email address", "ear": "Enter the entity name in Arabic letters", "een": "Enter the name in English letters", "ecity": "Choose a city", "evar": "Enter the event name in Arabic letters", "even": "Enter the name in English letters", "evcity": "Choose a city", "desc": "Write the request description, at least ten characters", "files": "You can upload up to 5 files, each up to 5 MB.", "net": "We could not send your request right now. Try again shortly, or write to info@wesalinnovation.sa."};
 const LANG = 'en';
+const MSG = {"name": "Enter your name, from 2 to 100 characters.", "phone": "Enter a valid mobile number, from 9 to 15 digits.", "email": "Enter a valid email address.", "ear": "Enter the entity name in Arabic, using Arabic letters and digits only.", "een": "Enter the name in Latin letters only.", "ecity": "Choose the entity city from the list.", "evar": "Enter the event name in Arabic, using Arabic letters and digits only.", "even": "Enter the name in Latin letters only.", "evcity": "Choose the event city from the list.", "desc": "Describe your request in 10 to 4000 characters.", "days": "The number of days is from 1 to 14.", "q_msgs": "Number of messages", "q_pvc": "Number of cards", "q_guest": "Number of guests", "q_person": "Number of people", "q_org": "Number of organizers", "h_msg": "From {min} to {max}, in steps of {step}", "h_range": "From {min} to {max}", "e_q_msg": "The number of messages is from {min} to {max}, in steps of {step}.", "e_q_pvc": "The number of cards is from {min} to {max}.", "e_q_guest": "The number of guests is from {min} to {max}.", "e_q_person": "The number of people is from {min} to {max}.", "e_q_org": "The number of organizers is from {min} to {max}.", "f_count": "You can attach up to 5 files.", "f_size": "Each file can be up to 5 MB.", "f_type": "Allowed types: PDF, PNG, JPG, WEBP, DOC, DOCX, XLS, XLSX, PPT and PPTX.", "net": "We could not reach the server. Check your connection and try again, or write to info@wesalinnovation.sa.", "gen": "We could not send your request right now. Try again shortly.", "locked": "The request cannot be edited after a decision on the quote."};
 const TRACK = '/en/r/';
 const REQ = '/en/request/';
-const ITEMS = {"site": ["Event site on a custom domain and the visual identity of the event", "fix", 3250], "reg": ["Visitor registration", "fix", 3300], "tix": ["Tickets and QR code", "fix", 1700], "eml": ["Event email", "fix", 2100], "ses": ["Sessions and workshops", "fix", 3300], "ppl": ["Speakers and exhibitors", "fix", 1650], "expo": ["Large exhibition", "fix", 5800], "trk": ["Attendance and visitor tracking", "fix", 4450], "sta": ["Reports", "fix", 3850], "con": ["Competitions and winners", "fix", 2700], "cer": ["Digital certificates", "fix", 1650], "sur": ["Satisfaction surveys", "fix", 1100], "lod": ["Peak load tuning and load test", "fix", 5200], "sup": ["Event day support", "day", 2550], "rcp": ["Reception team", "day", 3800], "tsp": ["Technical support", "fix", 2200], "awd": ["Award and judging management", "fix", 9150], "fbk": ["Feedback reports", "fix", 3300], "str": ["Live streaming and remote attendance", "fix", 5400], "med": ["Media center", "fix", 2700], "spo": ["Sponsors and partners", "fix", 2200], "vol": ["Volunteer and organizing team management", "fix", 2700], "imp": ["Post-event impact report", "fix", 1650], "wsu": ["WhatsApp integration", "fix", 3300], "wms": ["WhatsApp messages", "msg", 0], "bdg": ["Badge design", "fix", 1650], "bpp": ["Instant cardstock printing", "paper", 0], "bpv": ["Pre-printed plastic cards", "pvc", 0]};
-const PKG = {"basic": ["site", "reg", "tix", "eml", "ses", "tsp"], "adv": ["site", "reg", "tix", "eml", "ses", "ppl", "trk", "sta", "wsu", "lod", "tsp"], "full": ["site", "reg", "tix", "eml", "ses", "ppl", "expo", "trk", "sta", "con", "cer", "sur", "wsu", "wms", "lod", "tsp", "sup", "rcp"]};
-const PP = {"basic": 14000, "adv": 30150, "full": 54100};
-const PKN = {"basic": "Basic package", "adv": "Advanced package", "full": "Comprehensive package", "custom": "Custom package"};
+const CUST = '/en/customize/';
 const BTN = ["Send the request", "Sending"];
-const CITIES0 = [["Abha", "Asir"], ["Riyadh", "Riyadh"], ["Jeddah", "Makkah"], ["Dammam", "Eastern Province"], ["Madinah", "Madinah"], ["Buraydah", "Qassim"], ["Tabuk", "Tabuk"], ["Khamis Mushait", "Asir"]];
-const CI = 0, CR = 1;
-const OLDNAME = (s) => s;
+let CITIES = [{"ar":"\u0623\u0628\u0647\u0627","en":"Abha","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0623\u0628\u0648 \u0639\u0631\u064a\u0634","en":"Abu Arish","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0623\u062d\u062f \u0627\u0644\u0645\u0633\u0627\u0631\u062d\u0629","en":"Ahad al Masarihah","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0623\u062d\u062f \u0631\u0641\u064a\u062f\u0629","en":"Ahad Rufaidah","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0623\u062d\u0633\u0627\u0621","en":"Al Ahsa","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u0623\u0633\u064a\u0627\u062d","en":"Al Asyah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0623\u0636\u0645","en":"Adham","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0623\u0641\u0644\u0627\u062c","en":"Al Aflaj","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0623\u0645\u0644\u062c","en":"Umluj","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u0627\u0644\u0628\u0627\u062d\u0629","en":"Al Bahah","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0628\u0627\u0631\u0642","en":"Bariq","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0628\u062d\u0631\u0629","en":"Bahrah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0628\u062f\u0627\u0626\u0639","en":"Al Badai","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0628\u062f\u0631","en":"Badr","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0628\u062f\u0631 \u0627\u0644\u062c\u0646\u0648\u0628","en":"Badr al Janub","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u0627\u0644\u0628\u062f\u0639","en":"Al Bad","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u0627\u0644\u0628\u0631\u0643","en":"Al Birk","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0628\u0631\u064a\u062f\u0629","en":"Buraydah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0628\u0642\u0639\u0627\u0621","en":"Baqaa","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0628\u0642\u064a\u0642","en":"Buqayq","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u0628\u0643\u064a\u0631\u064a\u0629","en":"Al Bukayriyah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0628\u0644\u062c\u0631\u0634\u064a","en":"Baljurashi","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0628\u0644\u0642\u0631\u0646","en":"Balqarn","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0628\u064a\u0634","en":"Baysh","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0628\u064a\u0634\u0629","en":"Bisha","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u062a\u0628\u0648\u0643","en":"Tabuk","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u062a\u062b\u0644\u064a\u062b","en":"Tathlith","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u062a\u0631\u0628\u0629","en":"Turabah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u062a\u0646\u0648\u0645\u0629","en":"Tanomah","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u062a\u064a\u0645\u0627\u0621","en":"Tayma","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u062b\u0627\u062f\u0642","en":"Thadiq","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u062b\u0627\u0631","en":"Thar","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u062c\u0627\u0632\u0627\u0646","en":"Jazan","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u062c\u0628\u064a\u0644","en":"Jubail","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u062c\u062f\u0629","en":"Jeddah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u062c\u0645\u0648\u0645","en":"Al Jumum","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u062d\u0627\u0626\u0644","en":"Hail","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u062d\u0628\u0648\u0646\u0627","en":"Hubuna","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u0627\u0644\u062d\u0631\u064a\u0642","en":"Al Hariq","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u062d\u0631\u064a\u0645\u0644\u0627\u0621","en":"Huraymila","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u062d\u0641\u0631 \u0627\u0644\u0628\u0627\u0637\u0646","en":"Hafar Al Batin","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u062d\u0642\u0644","en":"Haql","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u0627\u0644\u062d\u0646\u0627\u0643\u064a\u0629","en":"Al Hinakiyah","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u062d\u0648\u0637\u0629 \u0628\u0646\u064a \u062a\u0645\u064a\u0645","en":"Hawtat Bani Tamim","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u062e\u0628\u0627\u0634","en":"Khubash","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u0627\u0644\u062e\u0628\u0631","en":"Khobar","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u062e\u0631\u062c","en":"Al Kharj","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u062e\u0631\u0645\u0629","en":"Al Khurmah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u062e\u0641\u062c\u064a","en":"Khafji","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u062e\u0644\u064a\u0635","en":"Khulais","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u062e\u0645\u064a\u0633 \u0645\u0634\u064a\u0637","en":"Khamis Mushait","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u062e\u064a\u0628\u0631","en":"Khaybar","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0627\u0644\u062f\u0627\u0626\u0631","en":"Ad Dair","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u062f\u0631\u0628","en":"Ad Darb","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u062f\u0631\u0639\u064a\u0629","en":"Diriyah","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u062f\u0644\u0645","en":"Ad Dilam","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u062f\u0645\u0627\u0645","en":"Dammam","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u062f\u0648\u0627\u062f\u0645\u064a","en":"Ad Dawadmi","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u062f\u0648\u0645\u0629 \u0627\u0644\u062c\u0646\u062f\u0644","en":"Dumat al Jandal","region_ar":"\u0627\u0644\u062c\u0648\u0641","region_en":"Al Jouf"},{"ar":"\u0631\u0627\u0628\u063a","en":"Rabigh","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0631\u0623\u0633 \u062a\u0646\u0648\u0631\u0629","en":"Ras Tanura","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0631\u062c\u0627\u0644 \u0623\u0644\u0645\u0639","en":"Rijal Alma","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0631\u0633","en":"Ar Rass","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0631\u0641\u062d\u0627\u0621","en":"Rafha","region_ar":"\u0627\u0644\u062d\u062f\u0648\u062f \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629","region_en":"Northern Borders"},{"ar":"\u0631\u0645\u0627\u062d","en":"Rumah","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0631\u0646\u064a\u0629","en":"Ranyah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0631\u064a\u0627\u0636","en":"Riyadh","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0631\u064a\u0627\u0636 \u0627\u0644\u062e\u0628\u0631\u0627\u0621","en":"Riyadh Al Khabra","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0627\u0644\u0631\u064a\u0646","en":"Ar Rayn","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u0632\u0644\u0641\u064a","en":"Az Zulfi","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0633\u0627\u062c\u0631","en":"Sajir","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0633\u0631\u0627\u0629 \u0639\u0628\u064a\u062f\u0629","en":"Sarat Abidah","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0633\u0643\u0627\u0643\u0627","en":"Sakaka","region_ar":"\u0627\u0644\u062c\u0648\u0641","region_en":"Al Jouf"},{"ar":"\u0627\u0644\u0633\u0644\u064a\u0644","en":"As Sulayyil","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u0633\u0644\u064a\u0645\u064a","en":"As Sulaymi","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0633\u064a\u0647\u0627\u062a","en":"Saihat","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0634\u0631\u0648\u0631\u0629","en":"Sharurah","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u0634\u0642\u0631\u0627\u0621","en":"Shaqra","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u0634\u0645\u0627\u0633\u064a\u0629","en":"Ash Shimasiyah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0627\u0644\u0634\u0645\u0644\u064a","en":"Ash Shamli","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0627\u0644\u0634\u0646\u0627\u0646","en":"Ash Shinan","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0635\u0627\u0645\u0637\u0629","en":"Samtah","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0635\u0628\u064a\u0627","en":"Sabya","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0635\u0641\u0648\u0649","en":"Safwa","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0636\u0628\u0627\u0621","en":"Duba","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u0636\u0631\u0645\u0627\u0621","en":"Dharma","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0636\u0645\u062f","en":"Damad","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u0637\u0627\u0626\u0641","en":"Taif","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0637\u0628\u0631\u062c\u0644","en":"Tabarjal","region_ar":"\u0627\u0644\u062c\u0648\u0641","region_en":"Al Jouf"},{"ar":"\u0637\u0631\u064a\u0641","en":"Turaif","region_ar":"\u0627\u0644\u062d\u062f\u0648\u062f \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629","region_en":"Northern Borders"},{"ar":"\u0627\u0644\u0638\u0647\u0631\u0627\u0646","en":"Dhahran","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0638\u0647\u0631\u0627\u0646 \u0627\u0644\u062c\u0646\u0648\u0628","en":"Dhahran al Janub","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0639\u0627\u0631\u0636\u0629","en":"Al Ardah","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u0639\u0631\u0636\u064a\u0627\u062a","en":"Al Ardiyat","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0639\u0631\u0639\u0631","en":"Arar","region_ar":"\u0627\u0644\u062d\u062f\u0648\u062f \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629","region_en":"Northern Borders"},{"ar":"\u0639\u0641\u064a\u0641","en":"Afif","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0639\u0642\u0644\u0629 \u0627\u0644\u0635\u0642\u0648\u0631","en":"Uqlat as Suqur","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0627\u0644\u0639\u0642\u064a\u0642","en":"Al Aqiq","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u0639\u0644\u0627","en":"Al Ula","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0639\u0646\u0643","en":"Anak","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0639\u0646\u064a\u0632\u0629","en":"Unaizah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0627\u0644\u0639\u0648\u064a\u0642\u064a\u0644\u0629","en":"Al Uwayqilah","region_ar":"\u0627\u0644\u062d\u062f\u0648\u062f \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629","region_en":"Northern Borders"},{"ar":"\u0627\u0644\u0639\u064a\u0635","en":"Al Is","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0639\u064a\u0648\u0646 \u0627\u0644\u062c\u0648\u0627\u0621","en":"Uyun Al Jiwa","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0627\u0644\u063a\u0627\u0637","en":"Al Ghat","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u063a\u0627\u0645\u062f \u0627\u0644\u0632\u0646\u0627\u062f","en":"Ghamid az Zinad","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u063a\u0632\u0627\u0644\u0629","en":"Al Ghazalah","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0641\u0631\u0633\u0627\u0646","en":"Farasan","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0641\u064a\u0641\u0627\u0621","en":"Fifa","region_ar":"\u062c\u0627\u0632\u0627\u0646","region_en":"Jazan"},{"ar":"\u0627\u0644\u0642\u0631\u0649","en":"Al Qura","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u0642\u0631\u064a\u0627\u062a","en":"Al Qurayyat","region_ar":"\u0627\u0644\u062c\u0648\u0641","region_en":"Al Jouf"},{"ar":"\u0642\u0631\u064a\u0629 \u0627\u0644\u0639\u0644\u064a\u0627","en":"Qaryat al Ulya","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u0642\u0637\u064a\u0641","en":"Qatif","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0642\u0644\u0648\u0629","en":"Qilwah","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u0642\u0646\u0641\u0630\u0629","en":"Al Qunfudhah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0642\u0648\u064a\u0639\u064a\u0629","en":"Al Quwayiyah","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u0643\u0627\u0645\u0644","en":"Al Kamil","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0644\u064a\u062b","en":"Al Lith","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0645\u0628\u0631\u0632","en":"Al Mubarraz","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u0645\u062c\u0627\u0631\u062f\u0629","en":"Al Majardah","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0645\u062c\u0645\u0639\u0629","en":"Al Majmaah","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0645\u062d\u0627\u064a\u0644 \u0639\u0633\u064a\u0631","en":"Muhayil Asir","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0645\u062e\u0648\u0627\u0629","en":"Al Mikhwah","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","en":"Madinah","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0627\u0644\u0645\u0630\u0646\u0628","en":"Al Mithnab","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0645\u0631\u0627\u062a","en":"Marat","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0627\u0644\u0645\u0632\u0627\u062d\u0645\u064a\u0629","en":"Al Muzahimiyah","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","en":"Makkah","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0645\u0646\u062f\u0642","en":"Al Mandaq","region_ar":"\u0627\u0644\u0628\u0627\u062d\u0629","region_en":"Al Bahah"},{"ar":"\u0627\u0644\u0645\u0647\u062f","en":"Al Mahd","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0645\u0648\u0642\u0642","en":"Mawqaq","region_ar":"\u062d\u0627\u0626\u0644","region_en":"Hail"},{"ar":"\u0627\u0644\u0645\u0648\u064a\u0647","en":"Al Muwayh","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0645\u064a\u0633\u0627\u0646","en":"Maysan","region_ar":"\u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629","region_en":"Makkah"},{"ar":"\u0627\u0644\u0646\u0628\u0647\u0627\u0646\u064a\u0629","en":"An Nabhaniyah","region_ar":"\u0627\u0644\u0642\u0635\u064a\u0645","region_en":"Qassim"},{"ar":"\u0646\u062c\u0631\u0627\u0646","en":"Najran","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u0627\u0644\u0646\u0639\u064a\u0631\u064a\u0629","en":"An Nuayriyah","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0627\u0644\u0646\u0645\u0627\u0635","en":"An Namas","region_ar":"\u0639\u0633\u064a\u0631","region_en":"Asir"},{"ar":"\u0627\u0644\u0647\u0641\u0648\u0641","en":"Hofuf","region_ar":"\u0627\u0644\u0634\u0631\u0642\u064a\u0629","region_en":"Eastern"},{"ar":"\u0648\u0627\u062f\u064a \u0627\u0644\u062f\u0648\u0627\u0633\u0631","en":"Wadi ad Dawasir","region_ar":"\u0627\u0644\u0631\u064a\u0627\u0636","region_en":"Riyadh"},{"ar":"\u0648\u0627\u062f\u064a \u0627\u0644\u0641\u0631\u0639","en":"Wadi al Fara","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"},{"ar":"\u0627\u0644\u0648\u062c\u0647","en":"Al Wajh","region_ar":"\u062a\u0628\u0648\u0643","region_en":"Tabuk"},{"ar":"\u064a\u062f\u0645\u0629","en":"Yadamah","region_ar":"\u0646\u062c\u0631\u0627\u0646","region_en":"Najran"},{"ar":"\u064a\u0646\u0628\u0639","en":"Yanbu","region_ar":"\u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u0646\u0648\u0631\u0629","region_en":"Madinah"}];
 
 const ENDPOINT = '/api/request.php';
 const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -215,121 +269,297 @@ const qs = () => { const q = {}; try { if (typeof location !== 'undefined' && lo
 const call = async (action, data, files) => {
   const fd = new FormData();
   fd.append('action', action);
+  fd.append('lang', LANG);
   Object.keys(data || {}).forEach((k) => { const v = data[k]; if (Array.isArray(v)) v.forEach((x) => fd.append(k + '[]', x)); else if (v !== undefined && v !== null) fd.append(k, v); });
   (files || []).forEach((f) => fd.append('files[]', f, f.name));
-  const r = await fetch(ENDPOINT, { method: 'POST', body: fd });
+  let r;
+  try { r = await fetch(ENDPOINT, { method: 'POST', body: fd }); } catch (e) { const er = new Error(''); er.status = 0; er.code = 'net'; er.field = ''; throw er; }
   let j = null; try { j = await r.json(); } catch (e) {}
-  if (!j || !j.ok) { const err = new Error((j && j.error) || ''); err.status = r.status; throw err; }
+  if (!j || !j.ok) { const er = new Error((j && j.error) || ''); er.status = r.status; er.code = (j && j.code) || 'bad'; er.field = (j && j.field) || ''; throw er; }
   return j;
 };
+const safeGet = (k) => { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } };
+const safeSet = (k, v) => { try { window.sessionStorage.setItem(k, v); } catch (e) {} };
+const safeDel = (k) => { try { window.sessionStorage.removeItem(k); } catch (e) {} };
+const copyText = (text, done) => {
+  const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {} done(); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+};
 
+
+let PRICING = {"items":{"site":{"group":0,"kind":"fix","en":"Event site on a custom domain and the visual identity of the event","price":3250},"reg":{"group":0,"kind":"fix","en":"Visitor registration, organizer dashboard and list export","price":3300},"tix":{"group":0,"kind":"fix","en":"Tickets and QR code","price":1700},"eml":{"group":0,"kind":"fix","en":"Dedicated event email","price":2100},"ses":{"group":0,"kind":"fix","en":"Program and accompanying workshops management system","price":3300},"sur":{"group":0,"kind":"fix","en":"Evaluation and impact surveys","price":1100},"tsp":{"group":0,"kind":"fix","en":"24/7 technical support","price":2200},"ppl":{"group":0,"kind":"fix","en":"Speakers and exhibitors","price":1650},"inv":{"group":0,"kind":"fix","en":"Private invitations","price":3300},"cat":{"group":0,"kind":"fix","en":"Attendee categories, team accounts with permissions and list import","price":2200},"trk":{"group":0,"kind":"fix","en":"Attendance and visitor tracking","price":4450},"sta":{"group":0,"kind":"fix","en":"Reports","price":3850},"bdg":{"group":0,"kind":"fix","en":"Badge design in the event identity","price":1650},"expo":{"group":0,"kind":"fix","en":"Booths and exhibition management system","price":5800},"exs":{"group":0,"kind":"fix","en":"A dedicated sub page for each exhibitor inside the platform","price":4450},"con":{"group":0,"kind":"fix","en":"Competitions and winners","price":2700},"cer":{"group":0,"kind":"fix","en":"Certificate of attendance","price":1650},"imp":{"group":0,"kind":"fix","en":"Post event report","price":1650},"wsu":{"group":0,"kind":"fix","en":"WhatsApp link","price":3300},"api":{"group":0,"kind":"fix","en":"Integration with other platforms through API and webhooks","price":4450},"awd":{"group":1,"kind":"fix","en":"Award and judging management","price":9150},"fbk":{"group":1,"kind":"fix","en":"Feedback reports","price":3300},"str":{"group":1,"kind":"fix","en":"Live streaming and remote attendance","price":5400},"med":{"group":1,"kind":"fix","en":"Media center","price":2700},"spo":{"group":1,"kind":"fix","en":"Sponsors and partners","price":2200},"vol":{"group":1,"kind":"fix","en":"Volunteer and organizing team management","price":2700},"wms":{"group":2,"kind":"msg","en":"WhatsApp messages","price":300,"unit_en":"per 1,000 messages","step":1000},"sms":{"group":2,"kind":"sms","en":"SMS messages","price":130,"unit_en":"per 1,000 messages","step":1000},"pvc":{"group":2,"kind":"pvc","en":"Pre-printed double-sided PVC badges with name, QR and lanyard","price":15,"unit_en":"per badge with lanyard","step":1},"org":{"group":3,"kind":"person_day","en":"Organizing team","price":700,"unit_en":"per organizer per day","min":4},"rcp":{"group":3,"kind":"person_day","en":"Professional reception team","price":1000,"unit_en":"per person per day"},"hos":{"group":3,"kind":"guest","en":"Special hospitality","price":160,"unit_en":"per guest","min":200},"hov":{"group":3,"kind":"guest","en":"VIP hospitality","price":200,"unit_en":"per guest"},"mel":{"group":3,"kind":"guest","en":"Lunch or dinner for visitors","price":250,"unit_en":"per guest","min":200},"mev":{"group":3,"kind":"guest","en":"Lunch or dinner for VIP guests","price":300,"unit_en":"per guest"}},"packages":{"basic":{"items":["site","reg","tix","eml","ses","sur","tsp"],"qty":{},"price":14950,"list_total":16950,"saving":2000,"saving_pct":11.8},"adv":{"items":["site","reg","tix","eml","ses","sur","tsp","ppl","expo","exs","inv","cat","trk","sta","bdg"],"qty":{"pvc":250},"price":31800,"list_total":48050,"saving":16250,"saving_pct":33.8},"full":{"items":["site","reg","tix","eml","ses","sur","tsp","ppl","inv","cat","trk","sta","bdg","expo","exs","con","cer","imp","wsu","api"],"qty":{"wms":10000,"sms":10000,"pvc":500},"price":58500,"list_total":69850,"saving":11350,"saving_pct":16.2}},"defaults":{"days":2,"msgs":10000,"sms":10000,"pvc":500,"guests":200,"persons":4},"included_in_all":[{"id":"cms","en":"Content control panel and reports","desc_en":"The organizer edits the program, speakers and texts, follows registrations and exports reports to Excel."},{"id":"ent","en":"Content entry","desc_en":"The Wesal team enters the event content on the platform after you hand it over: the program and sessions, speakers with a short bio, texts and images."},{"id":"wprep","en":"Digital preparation of accompanying workshops","desc_en":"We prepare the accompanying workshops digitally before the event: a page for each workshop with its description, trainer and seats, and advance registration for participants."}]};
+const PACKNAME = {"basic": "Basic package", "adv": "Advanced package", "full": "Comprehensive package", "custom": "Custom request"};
+const PACKSIZE = {"basic": "Small event, 200 to 1,000 visitors", "adv": "Medium event, 1,000 to 10,000 visitors", "full": "Large event, 10,000 to 50,000 visitors"};
+const AR = LANG === 'ar';
+const KIND_LIMITS = { msg: [1000, 200000], sms: [1000, 200000], pvc: [1, 5000], guest: [1, 5000], person_day: [1, 50] };
+const DAYS_KINDS = ['team_day', 'person_day'];
+const itm = (id) => PRICING.items[id];
+const iname = (id) => (itm(id) ? itm(id)[LANG] : id) || id;
+const isQty = (id) => !!itm(id) && !!KIND_LIMITS[itm(id).kind];
+const usesDays = (id) => !!itm(id) && DAYS_KINDS.indexOf(itm(id).kind) >= 0;
+const qtyRule = (id) => { const it = itm(id), lim = KIND_LIMITS[it.kind]; return [Math.max(lim[0], it.min || 0), lim[1], it.step || 1]; };
+const defQty = (id) => { const d = PRICING.defaults, k = itm(id).kind; const v = k === 'msg' ? d.msgs : k === 'sms' ? d.sms : k === 'pvc' ? d.pvc : k === 'guest' ? d.guests : d.persons; return Math.max(v, qtyRule(id)[0]); };
+const cents = (x) => Math.round(x * 100);
+const lineAmt = (id, qty, days) => { const it = itm(id), p = it.price; const c = it.kind === 'msg' || it.kind === 'sms' ? cents(p) * Math.floor(qty / 1000) : it.kind === 'pvc' || it.kind === 'guest' ? cents(p) * qty : it.kind === 'team_day' ? cents(p) * days : it.kind === 'person_day' ? cents(p) * qty * days : cents(p); return c / 100; };
+const PL = {"messages": ["message", "messages"], "cards": ["card", "cards"], "guests": ["guest", "guests"], "persons": ["person", "people"], "organizers": ["organizer", "organizers"], "days": ["day", "days"]};
+const plural = (base, n) => {
+  const f = PL[base];
+  if (AR) return n === 1 ? f[0] : n === 2 ? f[1] : (n >= 3 && n <= 10) ? fmt(n) + ' ' + f[2] : fmt(n) + ' ' + f[3];
+  return fmt(n) + ' ' + (n === 1 ? f[0] : f[1]);
+};
+const qtyText = (id, n, days) => {
+  const k = itm(id).kind;
+  return k === 'msg' || k === 'sms' ? plural('messages', n) : k === 'pvc' ? plural('cards', n) : k === 'guest' ? plural('guests', n)
+    : k === 'team_day' ? plural('days', days) : k === 'person_day' ? plural(id === 'org' ? 'organizers' : 'persons', n) + ' for ' + plural('days', days) : '1';
+};
+// the organizing team is counted in organizers; if the server text still says persons, build the line locally from the request data
+const lineQty = (l, r) => (l.id === 'org' && r && r.qty && r.qty.org && r.days ? qtyText('org', parseInt(r.qty.org, 10), parseInt(r.days, 10)) : l.qty_text);
+// features included in every package, read from pricing.json (no price)
+const allInc = () => (PRICING.included_in_all || []).map((f) => ({ id: f.id, name: LANG === 'en' ? f.en : f.ar, desc: LANG === 'en' ? f.desc_en : f.desc_ar }));
 const num = (v, d, a, b) => { const n = parseInt(v, 10); return isNaN(n) ? d : Math.max(a, Math.min(b, n)); };
-const AR = /^[\u0600-\u06FF0-9\s.,()\/&'"\u00AB\u00BB\u060C:\u061B\-]+$/;
-const EN = /^[A-Za-z0-9\s.,()\/&'":;\-]+$/;
+const whole = (v) => { const s = String(v == null ? '' : v).trim().replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 1776)).replace(/,/g, ''); return /^\d{1,9}$/.test(s) ? parseInt(s, 10) : null; };
+/* \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0639\u0631\u0636: \u0628\u0646\u0648\u062f \u0627\u0644\u0628\u0627\u0642\u0629 \u062b\u0645 \u0643\u0645\u064a\u0627\u062a\u0647\u0627 \u062b\u0645 \u0627\u0644\u0625\u0636\u0627\u0641\u0627\u062a\u060c \u0645\u062b\u0644 \u0627\u0644\u062e\u0627\u062f\u0645. \u0627\u0644\u0645\u062c\u0645\u0648\u0639 \u0647\u0646\u0627 \u062a\u0642\u062f\u064a\u0631\u064a \u0648\u0627\u0644\u062e\u0627\u062f\u0645 \u0647\u0648 \u0627\u0644\u062d\u0643\u0645 */
+const buildOrder = (pack, ids, qty, days) => {
+  const pk = PRICING.packages[pack] || null;
+  const order = Object.keys(PRICING.items);
+  const extras = order.filter((id) => ids.indexOf(id) >= 0 && !(pk && pk.items.indexOf(id) >= 0));
+  const q = (id) => { const w = whole(qty && qty[id]); return w == null ? defQty(id) : w; };
+  const mk = (id, n, extra) => ({ id, name: iname(id), n, qtyText: qtyText(id, n, days), price: lineAmt(id, n, days), extra, isQty: isQty(id), usesDays: usesDays(id) });
+  const incl = [];
+  if (pk) { pk.items.forEach((id) => incl.push(mk(id, 1, false))); Object.keys(pk.qty || {}).forEach((id) => incl.push(mk(id, pk.qty[id], false))); }
+  const ex = extras.map((id) => mk(id, isQty(id) ? q(id) : 1, !!pk));
+  const list = incl.reduce((a, l) => a + l.price, 0), exTotal = ex.reduce((a, l) => a + l.price, 0);
+  return { pk, incl, ex, list, saving: pk ? Math.max(0, list - pk.price) : 0, total: (pk ? pk.price : 0) + exTotal };
+};
+const cityLabel = (c) => (AR ? c.ar : c.en);
+const cityByAr = (ar) => { const list = CITIES; for (let i = 0; i < list.length; i++) if (list[i].ar === ar || String(list[i].en).toLowerCase() === String(ar || '').toLowerCase()) return list[i]; return null; };
+const cityText = (ar) => { const c = cityByAr(ar); return c ? cityLabel(c) : (ar || ''); };
+const regionText = (ar) => { const c = cityByAr(ar); return c ? (AR ? c.region_ar : c.region_en) : ''; };
+const refreshData = (done) => {
+  if (typeof fetch !== 'function') return;
+  fetch('/assets/data/pricing.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { if (j && j.items && j.packages && j.defaults) { PRICING = { items: j.items, packages: j.packages, defaults: j.defaults, included_in_all: j.included_in_all || [] }; done(); } }).catch(() => {});
+  fetch('/assets/data/cities.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { if (Array.isArray(j) && j.length) { CITIES = j; done(); } }).catch(() => {});
+};
 const sizeText = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+
+const ARRE = /^[\u0600-\u06ff0-9\u0660-\u0669\u06f0-\u06f9\u0640\s.,\u060c\u061b:'"()&\/\-_\u00ab\u00bb!\u061f?+]+$/;
+const ENRE = /^[A-Za-z0-9\u00c0-\u024f\s.,:;'"()&\/\-_!?+]+$/;
+const FILE_OK = /\.(pdf|png|jpe?g|webp|docx?|xlsx?|pptx?)$/i;
+const MAX_FILE = 5242880;
+const FIELD_KEYS = { name: 'name', phone: 'phone', email: 'email', requester_type: 'who', entity_ar: 'ear', entity_en: 'een', entity_city: 'ecity', event_ar: 'evar', event_en: 'even', event_city: 'evcity', description: 'desc', days: 'days', items: 'items', pack: 'items', qty: 'items' };
+const FILE_CODES = { files_count: 1, file_size: 1, file_type: 1, file_upload: 1 };
+const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? fmt(o[k]) : m));
+const SAMPLE_VALS = {"name": "Sara Alqahtani", "phone": "0501234567", "email": "sara@example.com", "ear": "Youth Pioneers Foundation", "een": "Youth Pioneers Foundation", "ecity": "\u0623\u0628\u0647\u0627", "evar": "\u0645\u0644\u062a\u0642\u0649 \u0631\u0648\u0627\u062f \u0627\u0644\u0634\u0628\u0627\u0628", "even": "Youth Pioneers Forum", "evcity": "\u0627\u0644\u0631\u064a\u0627\u0636", "desc": "A forum on March 18-19, 2027 with workshops and a small exhibition, with about 1,200 expected visitors."};
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     const q = qs();
     this.token = q.t || '';
     this.files = [];
-    this.cities = CITIES0;
-    let pack = PKG[q.p] ? q.p : 'custom';
-    let ids = pack === 'custom' ? (q.s || '').split(',').filter((x) => ITEMS[x]) : PKG[pack];
-    const fixed = pack !== 'custom';
-    this.sel = { pack, ids, days: fixed ? 2 : num(q.d, 2, 1, 10), msgs: fixed ? 10000 : num(q.m, 10000, 0, 500000), paper: fixed ? 3000 : num(q.b, 3000, 0, 20000), pvc: fixed ? 500 : num(q.c, 500, 500, 20000) };
-    this.state = { who: 'self', err: false, busy: false, failed: false, failText: '', loadFail: false, oldFiles: [], removed: [], newFiles: [], filesErr: false, vals: { name: '', phone: '', email: '', ear: '', een: '', ecity: '', evar: '', even: '', evcity: '', desc: '' } };
-    if (typeof fetch === 'function') {
-      fetch('/assets/data/cities.json').then((r) => r.json()).then((j) => { if (Array.isArray(j) && j.length) { this.cities = j.map((c) => LANG === 'ar' ? [c.ar, c.region_ar] : [c.en, c.region_en]); this.setState({}); } }).catch(() => {});
-      if (this.token) this.load();
+    const stage = this.props && this.props.stage;
+    const o = this.readOrder(q);
+    const vals = { name: '', phone: '', email: '', ear: '', een: '', ecity: '', evar: '', even: '', evcity: '', desc: '', days: String(o.days) };
+    this.state = { who: 'self', err: false, srv: {}, busy: false, failed: false, failText: '', failLocked: false, loadFail: false, locked: false, loading: !!this.token, oldFiles: [], removed: [], newFiles: [], fileErr: '', showIncl: false,
+      pack: o.pack, ids: o.ids, qtyIn: o.qtyIn, vals };
+    if (stage) this.applyStage(stage);
+    if (typeof fetch === 'function') { refreshData(() => this.setState({})); if (this.token) this.load(); }
+    else if (this.token) this.state.loading = false;
+  }
+  readOrder(q) {
+    let o = {};
+    const hasUrl = ['pack', 'p', 'items', 's', 'qty', 'q', 'days', 'd'].some((k) => q[k] != null && q[k] !== '');
+    if (hasUrl) {
+      const pick = (a, b) => (q[a] != null && q[a] !== '' ? q[a] : (q[b] != null && q[b] !== '' ? q[b] : undefined));
+      o.pack = pick('pack', 'p'); o.items = pick('items', 's'); o.days = pick('days', 'd');
+      const qq = pick('qty', 'q');
+      if (qq !== undefined) { try { o.qty = JSON.parse(qq); } catch (e) { o.qty = {}; } }
+    } else {
+      const s = safeGet('mahfalOrder');
+      if (s) { try { o = JSON.parse(s) || {}; } catch (e) { o = {}; } }
     }
+    return this.normOrder(o);
+  }
+  normOrder(o) {
+    const pack = PRICING.packages[o.pack] ? o.pack : 'custom';
+    let list = o.items;
+    if (typeof list === 'string') list = list.split(',');
+    if (!Array.isArray(list)) list = [];
+    const pk = PRICING.packages[pack];
+    const ids = [];
+    list.forEach((x) => { x = String(x).trim(); if (itm(x) && ids.indexOf(x) < 0 && !(pk && pk.items.indexOf(x) >= 0)) ids.push(x); });
+    const given = o.qty && typeof o.qty === 'object' && !Array.isArray(o.qty) ? o.qty : {};
+    const qtyIn = {};
+    ids.forEach((id) => { if (isQty(id)) qtyIn[id] = given[id] != null && given[id] !== '' ? String(given[id]) : String(defQty(id)); });
+    return { pack, ids, qtyIn, days: num(o.days, PRICING.defaults.days, 1, 14) };
+  }
+  applyStage(stage) {
+    const v = Object.assign({}, SAMPLE_VALS);
+    if (stage === 'errors') {
+      this.state = Object.assign({}, this.state, { err: true, who: 'entity', pack: 'adv', ids: ['wms', 'hos'], qtyIn: { wms: '1500', hos: '150' }, vals: Object.assign({}, v, { name: '', email: 'sara@', ecity: '', desc: '' }) });
+      return;
+    }
+    const base = { who: 'entity', vals: v };
+    if (stage === 'free') this.state = Object.assign({}, this.state, base, { pack: 'custom', ids: [], qtyIn: {} });
+    else if (stage === 'custom') this.state = Object.assign({}, this.state, base, { pack: 'custom', ids: ['site', 'reg', 'tix', 'wms', 'org', 'rcp'], qtyIn: { wms: '20000', org: '4', rcp: '3' } });
+    else this.state = Object.assign({}, this.state, base, { pack: 'adv', ids: ['wms', 'org', 'pvc', 'rcp'], qtyIn: { wms: '20000', org: '4', pvc: '100', rcp: '3' } });
   }
   async load() {
     try {
       const j = await call('get', { token: this.token });
-      const r = j.request || j;
-      this.sel = { pack: r.pack || 'custom', ids: (r.items || []).filter((x) => ITEMS[x]), days: num(r.params && r.params.days, 2, 1, 10), msgs: num(r.params && r.params.msgs, 10000, 0, 500000), paper: num(r.params && r.params.paper, 3000, 0, 20000), pvc: num(r.params && r.params.pvc, 500, 500, 20000) };
-      this.setState({ who: r.requester_type === 'entity' ? 'entity' : 'self', oldFiles: r.files || [], vals: { name: r.name || '', phone: r.phone || '', email: r.email || '', ear: r.entity_ar || '', een: r.entity_en || '', ecity: r.entity_city || '', evar: r.event_ar || '', even: r.event_en || '', evcity: r.event_city || '', desc: r.description || '' } });
-    } catch (e) { this.setState({ loadFail: true }); }
+      if (j.can_edit === false) { this.setState({ loading: false, locked: true }); return; }
+      const o = this.normOrder({ pack: j.pack, items: j.items, qty: j.qty, days: j.days });
+      this.setState({ loading: false, who: j.requester_type === 'entity' ? 'entity' : 'self', oldFiles: j.files || [], pack: o.pack, ids: o.ids, qtyIn: o.qtyIn,
+        vals: { name: j.name || '', phone: j.phone || '', email: j.email || '', ear: j.entity_ar || '', een: j.entity_en || '', ecity: j.entity_city || '', evar: j.event_ar || '', even: j.event_en || '', evcity: j.event_city || '', desc: j.description || '', days: String(o.days) } });
+    } catch (e) { this.setState({ loading: false, loadFail: true }); }
   }
-  price(id) {
-    const it = ITEMS[id], c = this.sel;
-    return it[1] === 'fix' ? it[2] : it[1] === 'day' ? it[2] * c.days : it[1] === 'msg' ? (c.msgs / 1000) * 298 : it[1] === 'paper' ? 2950 * c.days + 2 * c.paper : Math.max(500, c.pvc) * 6.5;
+  qError(id, raw) {
+    const n = whole(raw), r = qtyRule(id), k = itm(id).kind;
+    if (n !== null && n >= r[0] && n <= r[1] && n % r[2] === 0) return '';
+    const key = k === 'msg' || k === 'sms' ? 'e_q_msg' : k === 'pvc' ? 'e_q_pvc' : k === 'guest' ? 'e_q_guest' : id === 'org' ? 'e_q_org' : 'e_q_person';
+    return fill(MSG[key], { min: r[0], max: r[1], step: r[2] });
   }
-  regionOf(city) { const c = this.cities.find((x) => x[CI] === city); return c ? c[CR] : ''; }
   rules() {
-    const v = this.state.vals, ent = this.state.who === 'entity', s = this.sel;
-    const need = s.pack === 'custom' && !s.ids.length;
-    return {
-      name: () => v.name.trim().length < 2 ? MSG.name : '',
-      phone: () => { const d = v.phone.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15 ? '' : MSG.phone; },
-      email: () => /^\S+@\S+\.\S+$/.test(v.email.trim()) ? '' : MSG.email,
-      ear: () => ent ? (v.ear.trim().length >= 2 && AR.test(v.ear.trim()) ? '' : MSG.ear) : '',
-      een: () => ent && v.een.trim() && !EN.test(v.een.trim()) ? MSG.een : '',
-      ecity: () => ent && !this.cities.some((c) => c[CI] === v.ecity) ? MSG.ecity : '',
-      evar: () => v.evar.trim().length >= 2 && AR.test(v.evar.trim()) ? '' : MSG.evar,
-      even: () => v.even.trim() && !EN.test(v.even.trim()) ? MSG.even : '',
-      evcity: () => this.cities.some((c) => c[CI] === v.evcity) ? '' : MSG.evcity,
-      desc: () => need && v.desc.trim().length < 10 ? MSG.desc : '',
+    const v = this.state.vals, ent = this.state.who === 'entity', st = this.state;
+    const rules = {
+      name: () => { const n = v.name.trim(); return n.length >= 2 && n.length <= 100 ? '' : MSG.name; },
+      phone: () => { const d = whole2(v.phone); return /^\+?[0-9]{9,15}$/.test(d) ? '' : MSG.phone; },
+      email: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()) ? '' : MSG.email,
+      ear: () => ent ? (v.ear.trim().length >= 2 && ARRE.test(v.ear.trim()) && /[\u0600-\u06ff]/.test(v.ear) ? '' : MSG.ear) : '',
+      een: () => ent && v.een.trim() && !(ENRE.test(v.een.trim()) && /[A-Za-z]/.test(v.een) && v.een.trim().length >= 2) ? MSG.een : '',
+      ecity: () => ent && !cityByAr(v.ecity) ? MSG.ecity : '',
+      evar: () => v.evar.trim().length >= 2 && ARRE.test(v.evar.trim()) && /[\u0600-\u06ff]/.test(v.evar) ? '' : MSG.evar,
+      even: () => v.even.trim() && !(ENRE.test(v.even.trim()) && /[A-Za-z]/.test(v.even) && v.even.trim().length >= 2) ? MSG.even : '',
+      evcity: () => cityByAr(v.evcity) ? '' : MSG.evcity,
+      desc: () => { const n = v.desc.trim().length; return n > 4000 || (st.pack === 'custom' && n < 10) ? MSG.desc : ''; },
     };
+    if (this.hasDays()) { rules.days = () => { const n = whole(v.days); return n !== null && n >= 1 && n <= 14 ? '' : MSG.days; }; }
+    st.ids.forEach((id) => { if (isQty(id)) rules['q.' + id] = () => this.qError(id, st.qtyIn[id]); });
+    return rules;
   }
+  hasDays() { const st = this.state; return st.ids.some((id) => usesDays(id)); }
+  daysNum() { const n = whole(this.state.vals.days); return n !== null && n >= 1 && n <= 14 ? n : num(PRICING.defaults.days, 2, 1, 14); }
+  focusKey(k) {
+    const id = k.indexOf('q.') === 0 ? 'q-' + k.slice(2) : ({ desc: 'f-desc', days: 'f-days', items: 'f-days', files: 'f-files', who: 'f-name' }[k] || 'f-' + k);
+    setTimeout(() => { const el = document.getElementById(id); if (el) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} if (el.focus) el.focus(); } }, 60);
+  }
+  focusId(id) { setTimeout(() => { const el = document.getElementById(id); if (el) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} if (el.focus) el.focus(); } }, 60); }
   async submit() {
-    const st = this.state, v = st.vals, s = this.sel, ent = st.who === 'entity';
-    const data = { requester_type: st.who, name: v.name.trim(), phone: v.phone.trim(), email: v.email.trim(), event_ar: v.evar.trim(), event_en: v.even.trim(), event_city: v.evcity, description: v.desc.trim(), pack: s.pack, items: s.pack === 'custom' ? s.ids : [], days: s.days, msgs: s.msgs, paper: s.paper, pvc: s.pvc, lang: LANG, website: '' };
+    const st = this.state, v = st.vals, ent = st.who === 'entity';
+    const extras = buildOrder(st.pack, st.ids, st.qtyIn, this.daysNum()).ex.map((l) => l.id);
+    const qty = {};
+    extras.forEach((id) => { if (isQty(id)) qty[id] = whole(st.qtyIn[id]); });
+    const data = { requester_type: st.who, name: v.name.trim(), phone: whole2(v.phone), email: v.email.trim(), event_ar: v.evar.trim(), event_en: v.even.trim(), event_city: v.evcity, description: v.desc.trim(), pack: st.pack, items: extras, qty: JSON.stringify(qty), days: this.daysNum(), website: '' };
     if (ent) { data.entity_ar = v.ear.trim(); data.entity_en = v.een.trim(); data.entity_city = v.ecity; }
-    this.setState({ busy: true, failed: false });
+    this.setState({ busy: true, failed: false, failLocked: false, srv: {}, fileErr: '' });
     try {
       let j;
       if (this.token) { data.token = this.token; data.remove_files = st.removed; j = await call('update', data, this.files); }
       else j = await call('create', data, this.files);
       const t = j.token || this.token;
-      if (typeof location !== 'undefined') location.href = TRACK + '?t=' + encodeURIComponent(t) + (this.token ? '&upd=1' : '&new=1');
-    } catch (e) { this.setState({ busy: false, failed: true, failText: e.message || MSG.net }); }
+      safeDel('mahfalOrder');
+      if (typeof location !== 'undefined') location.href = TRACK + '?ref=' + encodeURIComponent(j.ref || '') + '&t=' + encodeURIComponent(t) + (this.token ? '&upd=1' : '&new=1');
+    } catch (e) { this.fail(e); }
+  }
+  fail(e) {
+    const srv = {};
+    let text = '', locked = false, focus = '';
+    const key = e.field ? (e.field.indexOf('qty.') === 0 ? 'q.' + e.field.slice(4) : FIELD_KEYS[e.field]) : '';
+    if (FILE_CODES[e.code]) { this.setState({ busy: false, srv: { files: e.message || MSG.f_count }, failed: false }); this.focusKey('files'); return; }
+    if (key && e.status === 400) {
+      srv[key] = e.message;
+      if (key === 'items' && !this.state.ids.length) srv.items = e.message;
+      focus = key;
+    } else if (e.code === 'net') text = MSG.net;
+    else if (e.code === 'locked') { text = e.message || MSG.locked; locked = true; }
+    else text = e.message || MSG.gen;
+    this.setState({ busy: false, srv, failed: !!text, failText: text, failLocked: locked, err: true });
+    if (focus) this.focusKey(focus); else this.focusId('rq-fail');
   }
   renderVals() {
-    const st = this.state, v = st.vals, s = this.sel, ent = st.who === 'entity';
+    const st = this.state, v = st.vals, ent = st.who === 'entity';
     const rules = this.rules();
     const er = {}, bd = {}, bad = {};
-    Object.keys(rules).forEach((k) => { const m = st.err ? rules[k]() : ''; er[k] = m; bd[k] = m ? '#b3261e' : '#cfc7ea'; bad[k] = !!m; });
-    er.files = st.filesErr ? MSG.files : '';
+    const days = this.daysNum();
+    ['name', 'phone', 'email', 'ear', 'een', 'ecity', 'evar', 'even', 'evcity', 'desc', 'days'].forEach((k) => {
+      const local = rules[k] ? (st.err || k === 'days' ? rules[k]() : '') : '';
+      const m = local || st.srv[k] || '';
+      er[k] = m; bd[k] = m ? '#b3261e' : '#cfc7ea'; bad[k] = !!m;
+    });
+    er.files = st.fileErr || st.srv.files || '';
+    er.items = st.srv.items || '';
     const set = {};
-    Object.keys(rules).forEach((k) => { set[k] = (e) => this.setState({ vals: { ...this.state.vals, [k]: e.target.value } }); });
+    ['name', 'phone', 'email', 'ear', 'een', 'ecity', 'evar', 'even', 'evcity', 'desc', 'days'].forEach((k) => { set[k] = (e) => { const srv = Object.assign({}, this.state.srv); delete srv[k]; this.setState({ vals: Object.assign({}, this.state.vals, { [k]: e.target.value }), srv }); }; });
     const submit = (e) => {
       if (e && e.preventDefault) e.preventDefault();
       if (this.state.busy) return;
-      const ok = Object.keys(rules).every((k) => !rules[k]());
-      if (!ok) { this.setState({ err: true }); return; }
+      const bads = Object.keys(rules).filter((k) => rules[k]());
+      if (bads.length) { this.setState({ err: true, failed: false }); this.focusKey(bads[0]); return; }
       this.setState({ err: false });
       this.submit();
     };
-    const total = s.ids.reduce((a, id) => a + this.price(id), 0), isPkg = s.pack !== 'custom', shown = isPkg ? PP[s.pack] : total;
-    const needDesc = s.pack === 'custom' && !s.ids.length;
-    const q = s.pack === 'custom' ? '?p=custom&s=' + s.ids.join(',') + '&d=' + s.days + '&m=' + s.msgs + '&b=' + s.paper + '&c=' + s.pvc : '?p=' + s.pack;
-    const toCity = (c) => ({ value: c[CI], label: c[CI] });
-    const cities = this.cities.map(toCity);
+    const od = buildOrder(st.pack, st.ids, st.qtyIn, days);
+    const pk = od.pk, isPkg = !!pk;
+    const lst = CITIES.slice().sort((a, b) => cityLabel(a).localeCompare(cityLabel(b), LANG));
+    const cities = lst.map((c) => ({ value: c.ar, label: cityLabel(c) }));
     const nOld = st.oldFiles.filter((f) => st.removed.indexOf(f.id) < 0).length;
     const edit = !!this.token;
-    return { ebText: edit ? 'Edit the request' : 'Request a quote', loadFail: st.loadFail, showForm: !st.loadFail, v, set, er, bd, bad, submit, cities,
+    const qlabels = { msg: MSG.q_msgs, sms: MSG.q_msgs, pvc: MSG.q_pvc, guest: MSG.q_guest, person_day: MSG.q_person };
+    const extraRows = od.ex.map((l) => {
+      const r = { id: l.id, name: l.name, unit: itm(l.id)['unit_' + LANG] || '', showQty: l.isQty, priceText: fmt(l.price), qtyText: l.qtyText, fid: 'q-' + l.id, eid: 'eq-' + l.id,
+        qlabel: l.id === 'org' ? MSG.q_org : qlabels[itm(l.id).kind], qtyVal: st.qtyIn[l.id] == null ? '' : st.qtyIn[l.id] };
+      const m = l.isQty ? (this.qError(l.id, st.qtyIn[l.id]) || st.srv['q.' + l.id] || '') : '';
+      const rule = l.isQty ? qtyRule(l.id) : null;
+      r.qerr = m; r.qbd = m ? '#b3261e' : '#cfc7ea'; r.qbad = !!m;
+      r.qhint = rule ? fill(itm(l.id).kind === 'msg' || itm(l.id).kind === 'sms' ? MSG.h_msg : MSG.h_range, { min: rule[0], max: rule[1], step: rule[2] }) : '';
+      r.setQty = (e) => { const qtyIn = Object.assign({}, this.state.qtyIn, { [l.id]: e.target.value }); const srv = Object.assign({}, this.state.srv); delete srv['q.' + l.id]; this.setState({ qtyIn, srv }); };
+      r.remove = () => { const ids = this.state.ids.filter((x) => x !== l.id); const qtyIn = Object.assign({}, this.state.qtyIn); delete qtyIn[l.id]; this.setState({ ids, qtyIn }); };
+      return r;
+    });
+    const orderHref = () => {
+      const qty = {}; od.ex.forEach((l) => { if (l.isQty) qty[l.id] = whole(st.qtyIn[l.id]) == null ? defQty(l.id) : whole(st.qtyIn[l.id]); });
+      return { pack: st.pack, items: od.ex.map((l) => l.id), qty, days };
+    };
+    const oh = orderHref();
+    const editHref = CUST + '?pack=' + encodeURIComponent(oh.pack) + '&items=' + encodeURIComponent(oh.items.join(',')) + '&qty=' + encodeURIComponent(JSON.stringify(oh.qty)) + '&days=' + oh.days;
+    const hasAny = isPkg || od.ex.length > 0;
+    const showCheck = st.err && Object.keys(rules).some((k) => rules[k]());
+    return { ebText: edit ? 'Edit the request' : 'Request a quote', h1Text: edit ? 'Edit your request' : 'Tell us about your event',
+      isLoading: st.loading, loadFail: st.loadFail, isLocked: st.locked, showForm: !st.loading && !st.loadFail && !st.locked, showCheck,
+      v, set, er, bd, bad, submit, cities,
       isSelf: !ent, isEnt: ent, selfBg: ent ? '#f0ecfb' : '#20134f', selfFg: ent ? '#20134f' : '#fff', entBg: ent ? '#20134f' : '#f0ecfb', entFg: ent ? '#fff' : '#20134f',
       pickSelf: () => this.setState({ who: 'self' }), pickEnt: () => this.setState({ who: 'entity' }),
-      eregion: this.regionOf(v.ecity), evregion: this.regionOf(v.evcity),
-      descReq: needDesc, descOpt: !needDesc, descHint: needDesc ? 'The clearer the description, the more accurate the quote.' : 'Add anything you want on top of the package, if any.',
-      oldFiles: st.oldFiles.filter((f) => st.removed.indexOf(f.id) < 0).map((f) => ({ name: f.name, size: sizeText(f.size || 0), remove: () => this.setState({ removed: st.removed.concat(f.id) }) })),
-      newFiles: st.newFiles.map((f) => ({ name: f.name, size: sizeText(f.size), remove: () => { this.files = this.files.filter((x) => x !== f.file); this.setState({ newFiles: this.state.newFiles.filter((x) => x !== f), filesErr: false }); } })),
+      eregion: regionText(v.ecity), evregion: regionText(v.evcity),
+      hasPack: isPkg, pkName: PACKNAME[st.pack], pkSize: isPkg ? PACKSIZE[st.pack] : '', pkPrice: isPkg ? fmt(pk.price) : '', hasSaving: od.saving > 0, saving: fmt(od.saving),
+      showIncl: st.showIncl, toggleIncl: () => this.setState({ showIncl: !this.state.showIncl }), inclToggle: st.showIncl ? 'Hide included items' : 'Show included items',
+      allRows: allInc(),
+      inclRows: od.incl.map((l) => ({ name: l.name, hasQty: l.isQty, qtyText: l.qtyText })),
+      hasExtras: od.ex.length > 0, extraHead: isPkg ? 'Add-ons outside the package' : 'Selected items', extraRows,
+      showDays: this.hasDays(), noItems: !isPkg && od.ex.length === 0, hasAnySel: hasAny, total: fmt(od.total), editHref,
+      keepOrder: () => safeSet('mahfalOrder', JSON.stringify(orderHref())),
+      sumName: isPkg ? PACKNAME[st.pack] : 'Custom request',
+      descReq: st.pack === 'custom', descOpt: st.pack !== 'custom', descHint: st.pack === 'custom' ? 'The clearer the description, the more accurate the quote.' : 'Add anything you want on top of the package, if any.',
+      oldFiles: st.oldFiles.filter((f) => st.removed.indexOf(f.id) < 0).map((f) => ({ name: f.name, size: sizeText(f.size || 0), remove: () => this.setState({ removed: this.state.removed.concat(f.id), fileErr: '' }) })),
+      newFiles: st.newFiles.map((f) => ({ name: f.name, size: sizeText(f.size), remove: () => { this.files = this.files.filter((x) => x !== f.file); this.setState({ newFiles: this.state.newFiles.filter((x) => x !== f), fileErr: '' }); } })),
       canAddFile: nOld + st.newFiles.length < 5,
       addFiles: (e) => {
         const list = Array.prototype.slice.call(e.target.files || []);
-        let bad2 = false;
-        list.forEach((f) => { if (f.size > 5242880 || nOld + this.files.length >= 5) { bad2 = true; return; } this.files.push(f); });
-        e.target.value = '';
-        this.setState({ newFiles: this.files.map((f) => ({ name: f.name, size: f.size, file: f })), filesErr: bad2 });
+        if (!list.length) return;
+        let msg = '';
+        const cur = this.state.oldFiles.filter((f) => this.state.removed.indexOf(f.id) < 0).length;
+        list.forEach((f) => {
+          if (!FILE_OK.test(f.name)) { msg = MSG.f_type; return; }
+          if (f.size > MAX_FILE) { msg = MSG.f_size; return; }
+          if (cur + this.files.length >= 5) { msg = MSG.f_count; return; }
+          this.files.push(f);
+        });
+        try { e.target.value = ''; } catch (x) {}
+        this.setState({ newFiles: this.files.map((f) => ({ name: f.name, size: f.size, file: f })), fileErr: msg });
       },
-      failed: st.failed, failText: st.failText, busy: st.busy, btnOp: st.busy ? 0.6 : 1, sendText: edit ? (st.busy ? 'Saving' : 'Save changes') : (st.busy ? BTN[1] : BTN[0]),
-      isEdit: edit, cancelHref: TRACK + '?t=' + encodeURIComponent(this.token),
-      pkName: PKN[s.pack], hasItems: s.ids.length > 0, noItems: s.ids.length === 0, items: s.ids.map((id) => ({ name: ITEMS[id][0], price: fmt(this.price(id)) })),
-      isPkg, oldTotal: fmt(total), total: fmt(shown), pct: String(isPkg ? Math.round((1 - PP[s.pack] / total) * 100) : 0), editHref: '/en/customize/' + q };
+      failed: st.failed, failText: st.failText, failLocked: st.failLocked && edit, busy: st.busy, btnOp: st.busy ? 0.6 : 1, sendText: edit ? (st.busy ? 'Saving' : 'Save changes') : (st.busy ? BTN[1] : BTN[0]),
+      isEdit: edit, cancelHref: TRACK + '?t=' + encodeURIComponent(this.token) };
   }
 }
+const whole2 = (s) => String(s == null ? '' : s).replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 1632)).replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 1776)).replace(/[\s().\-]/g, '');
 </script>
 <script>DC.mount(Component);</script>
 </body>

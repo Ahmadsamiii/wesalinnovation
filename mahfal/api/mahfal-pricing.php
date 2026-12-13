@@ -17,13 +17,27 @@ function mfPricingPaths(): array
     return $root === '' ? $paths : array_merge($paths, [$root . '/assets/data/pricing.json', $root . '/mahfal/assets/data/pricing.json']);
 }
 
+/**
+ * تكاليف الجهات الخارجية: سرّية، لا تُحفظ في المستودع ولا في pricing.json العام. تأتي من ثابت
+ * MAHFAL_EXTERNAL_COSTS في api/config.php على الخادم (مصفوفة fixed وper_1000_wms وper_1000_sms
+ * وper_pvc_card وexternal_ratio، أو نص JSON بها). إن غاب الثابت تُعامَل التكلفة صفرًا فتكون الدفعة الأولى الحد الأدنى.
+ */
+function mfExternalCosts(): ?array
+{
+    if (!defined('MAHFAL_EXTERNAL_COSTS')) { return null; }
+    $costs = MAHFAL_EXTERNAL_COSTS;
+    if (is_string($costs)) { $costs = json_decode($costs, true); }
+    return is_array($costs) && isset($costs['fixed'], $costs['external_ratio'], $costs['per_1000_wms'], $costs['per_1000_sms'], $costs['per_pvc_card']) ? $costs : null;
+}
+
 function mfPricing(): array
 {
     static $pricing = null;
     if ($pricing !== null) { return $pricing; }
     foreach (mfPricingPaths() as $path) {
         $data = is_file($path) ? json_decode((string)file_get_contents($path), true) : null;
-        if (is_array($data) && !empty($data['items']) && !empty($data['packages']) && isset($data['defaults'], $data['external_costs'])) {
+        if (is_array($data) && !empty($data['items']) && !empty($data['packages']) && isset($data['defaults'])) {
+            unset($data['external_costs'], $data['payments']);
             return $pricing = $data;
         }
     }
@@ -102,7 +116,8 @@ function mfLineCents(string $id, int $qty, int $days): int
 /** ما ندفعه لجهات خارجية لهذا السطر بالهللات. للبريد الداخلي وتقسيم الدفعات فقط */
 function mfExternalCents(string $id, int $qty, int $lineCents): int
 {
-    $costs = mfPricing()['external_costs'];
+    $costs = mfExternalCosts();
+    if ($costs === null) { return 0; }
     $kind = mfPricing()['items'][$id]['kind'];
     $value = match ($kind) {
         'msg' => $costs['per_1000_wms'] * 100 * intdiv($qty, 1000),
@@ -146,7 +161,7 @@ function mfLineTexts(string $id, int $qty, int $days, string $lang): array
         'pvc' => mfPlural('qty.cards', $qty, $lang),
         'guest' => mfPlural('qty.guests', $qty, $lang),
         'team_day' => mfPlural('qty.days', $days, $lang),
-        'person_day' => mfText('qty.persons_days', ['persons' => mfPlural('qty.persons', $qty, $lang), 'days' => mfPlural('qty.days', $days, $lang)], $lang),
+        'person_day' => mfText('qty.persons_days', ['persons' => mfPlural($id === 'org' ? 'qty.organizers' : 'qty.persons', $qty, $lang), 'days' => mfPlural('qty.days', $days, $lang)], $lang),
         default => '1',
     };
     return [$qtyText, $item['kind'] === 'fix' ? mfText('unit.fixed', [], $lang) : $unit];
