@@ -7,7 +7,7 @@
  */
 define('MAHFAL_API', 1);
 require_once __DIR__ . '/../../api/db.php';
-foreach (['strings', 'core', 'quote', 'input', 'files', 'store', 'mail', 'actions'] as $lib) {
+foreach (['strings', 'core', 'pricing', 'quote', 'input', 'order', 'files', 'store', 'mail', 'actions'] as $lib) {
     require_once __DIR__ . '/mahfal-' . $lib . '.php';
 }
 

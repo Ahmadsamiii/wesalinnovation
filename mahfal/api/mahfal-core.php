@@ -32,9 +32,9 @@ function mfText(string $key, array $vars = [], ?string $lang = null): string
 }
 
 /** رد خطأ بصيغة db.php مع مفتاح آلي code واسم الحقل عند الحاجة، ليلوّن الواجهة الحقل */
-function mfFail(string $code, int $status = 400, ?string $field = null): void
+function mfFail(string $code, int $status = 400, ?string $field = null, array $vars = []): void
 {
-    $body = ['ok' => false, 'error' => mfText('err.' . $code), 'code' => $code];
+    $body = ['ok' => false, 'error' => mfText('err.' . $code, $vars), 'code' => $code];
     if ($field !== null) { $body['field'] = $field; }
     out($body, $status);
 }
@@ -151,6 +151,12 @@ const MAHFAL_SCHEMA = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
 ];
 
+/** عروض النموذج القديم (أسطرها بلا حقل extra) لا تُعرض: يعود طلبها إلى «تم الاستلام» ليُسعَّر من جديد عند أول تعديل */
+function mahfalDropLegacyQuotes(): void
+{
+    db()->exec("UPDATE mahfal_requests SET quote=NULL, status='received' WHERE status='quoted' AND quote NOT LIKE '%\"extra\"%'");
+}
+
 /** يُستدعى مع كل طلب وهو آمن للتكرار. نسخته الحرفية في schema.sql للسجل */
 function mahfalEnsureSchema(): void
 {
@@ -158,4 +164,5 @@ function mahfalEnsureSchema(): void
     if ($done) { return; }
     $done = true;
     foreach (MAHFAL_SCHEMA as $sql) { db()->exec($sql); }
+    mahfalDropLegacyQuotes();
 }

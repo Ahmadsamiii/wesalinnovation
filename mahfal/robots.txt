@@ -1,0 +1,14 @@
+# محفل: تعليمات زواحف محركات البحث لنطاق mahfal.wesalinnovation.sa
+#
+# صفحتا /r/ و/q/ (متابعة الطلب وعرض السعر) خاصتان بصاحب الرابط ولا تُكتشفان
+# بالزحف، فتُحجبان هنا بنسختيهما العربية والإنجليزية. وواجهة /api/ للصفحات وحدها.
+
+User-agent: *
+Allow: /
+Disallow: /r/
+Disallow: /q/
+Disallow: /en/r/
+Disallow: /en/q/
+Disallow: /api/
+
+Sitemap: https://mahfal.wesalinnovation.sa/sitemap.xml

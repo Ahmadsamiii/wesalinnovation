@@ -112,7 +112,7 @@ function mfPlanQuote(array $rec, string $ref, ?array $old): array
 {
     $priced = mfIsPriced($rec['pack'], $rec['items']);
     $oldQuote = $old ? (mfJsonDecode($old['quote']) ?: null) : null;
-    if ($old && mfSignatureOfRow($old) === mfPricingSignature($rec['pack'], $rec['items'], $rec['params'])) {
+    if ($oldQuote && mfSignatureOfRow($old) === mfPricingSignature($rec['pack'], $rec['items'], $rec['params'])) {
         return [$oldQuote, $old['status'], false];
     }
     $calc = $priced ? mfComputeQuote($rec['pack'], $rec['items'], $rec['params']) : null;
@@ -177,14 +177,15 @@ function mfPublicPlace(array $row, string $prefix): array
 
 function mfPublicView(array $row, array $files, string $lang): array
 {
-    $items = mfPricing()['packages'][$row['pack']]['items'] ?? mfJsonDecode($row['items']);
+    $params = mfJsonDecode($row['params']);
     return [
         'ref' => $row['ref'], 'status' => $row['status'], 'lang' => $row['lang'], 'mode' => $row['mode'], 'pack' => $row['pack'],
         'requester_type' => $row['requester_type'], 'name' => $row['name'], 'phone' => $row['phone'], 'email' => $row['email'],
         'entity_ar' => $row['entity_ar'], 'entity_en' => $row['entity_en'],
         'event_ar' => $row['event_ar'], 'event_en' => $row['event_en'],
     ] + mfPublicPlace($row, 'entity') + mfPublicPlace($row, 'event') + [
-        'description' => $row['description'], 'params' => mfJsonDecode($row['params']), 'items' => array_values($items),
+        'description' => $row['description'], 'items' => array_values(mfJsonDecode($row['items'])),
+        'qty' => (object)($params['qty'] ?? []), 'days' => (int)($params['days'] ?? mfPricing()['defaults']['days']),
         'files' => array_map(fn($f) => ['id' => (int)$f['id'], 'name' => $f['orig_name'], 'size' => (int)$f['size']], $files),
         'quote' => mfPublicQuote($row, $lang),
         'created_at' => mfIso($row['created_at']), 'updated_at' => mfIso($row['updated_at']),

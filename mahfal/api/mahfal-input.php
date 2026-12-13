@@ -5,7 +5,6 @@ if (!defined('MAHFAL_API')) { http_response_code(404); exit; }
 
 const MAHFAL_ARABIC_RE = '/^[\p{Arabic}0-9\x{0660}-\x{0669}\x{06F0}-\x{06F9}\x{0640}\s.,،؛:\'"()&\/\-_«»!؟?+]+$/u';
 const MAHFAL_LATIN_RE  = '/^[\p{Latin}0-9\s.,:;\'"()&\/\-_!?+]+$/u';
-const MAHFAL_PACKS     = ['basic', 'adv', 'full', 'custom'];
 const MAHFAL_DESC_MIN  = 10;
 const MAHFAL_DESC_MAX  = 4000;
 
@@ -120,31 +119,6 @@ function mfList($v): array
         $v = is_array($decoded) ? $decoded : array_filter(array_map('trim', explode(',', $v)), 'strlen');
     }
     return is_array($v) ? array_values($v) : [];
-}
-
-function mfValidParams($in, array $itemIds): array
-{
-    $given = [];
-    foreach (MAHFAL_PARAM_LIMITS as $key => [$min, $max]) {
-        if (!isset($in[$key]) || $in[$key] === '') { continue; }
-        $n = mfLatinDigits(trim((string)$in[$key]));
-        if (!preg_match('/^\d{1,7}$/', $n) || (int)$n < $min || (int)$n > $max) { mfFail($key, 400, $key); }
-        $given[$key] = (int)$n;
-    }
-    return mfEffectiveParams($itemIds, $given);
-}
-
-/** الباقة أو الطلب المخصص: يعيد pack وmode وitems وparams بعد التحقق والتطبيع */
-function mfValidOrder($in): array
-{
-    $pack = (string)($in['pack'] ?? '');
-    if (!in_array($pack, MAHFAL_PACKS, true)) { mfFail('pack', 400, 'pack'); }
-    $isPackage = $pack !== 'custom';
-    $items = $isPackage ? [] : mfNormalizeItems(mfList($in['items'] ?? []));
-    if ($items === null) { mfFail('items', 400, 'items'); }
-    $params = $isPackage ? mfPricing()['defaults'] : mfValidParams($in, $items);
-    if (mfIsPriced($pack, $items) && !mfComputeQuote($pack, $items, $params)) { mfFail('items', 400, 'items'); }
-    return ['pack' => $pack, 'mode' => $isPackage ? 'package' : 'custom', 'items' => $items, 'params' => $params];
 }
 
 /** الوصف مطلوب في الطلب المخصص (10 أحرف فأكثر) واختياري في الباقات، والحد الأعلى 4000 */

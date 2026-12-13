@@ -32,6 +32,12 @@ ServerSignature Off
   Require all denied
 </Files>
 
+# مكتبات واجهة محفل (mahfal/api/mahfal-*.php) تُحمَّل من request.php وحده.
+# mahfal/api/.htaccess يحجبها أيضاً، وهذا خط ثانٍ لا يعتمد على قراءته.
+<FilesMatch "^mahfal-.*\.php$">
+  Require all denied
+</FilesMatch>
+
 
 # --------------------------------------------------------------------------
 #  ترويسات الأمان
@@ -112,6 +118,60 @@ ServerSignature Off
   RewriteCond %{DOCUMENT_ROOT}/.soon -f
   RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
   RewriteRule ^ - [R=503,L]
+
+  # ------------------------------------------------------------------------
+  #  محفل (mahfal.wesalinnovation.sa): نطاق فرعي مصدره المجلد mahfal/.
+  #
+  #  الحالة أ: النطاق الفرعي يشير إلى public_html نفسه (جذر وصال). تقدّم القواعد
+  #    أدناه كل طلب يحمل Host يبدأ بـ mahfal. من mahfal/، فيصير /assets/x إلى
+  #    mahfal/assets/x و/api/request.php إلى mahfal/api/request.php و/en/ و/r/
+  #    و/q/ و/customize/ و/request/ إلى ما يقابلها. النطاق الرئيسي لا تمسّه
+  #    هذه القواعد إلا بمنع /mahfal/ المباشر (404)، ولم يكن موجوداً قبلها.
+  #  الحالة ب: Hostinger يربط النطاق الفرعي بمجلده public_html/mahfal. هنا
+  #    DOCUMENT_ROOT ينتهي بـ /mahfal فيفشل شرط وجود mahfal/mahfal/index.html
+  #    وتُهمَل القواعد كلها (ولا حلقة)، وتتولى mahfal/.htaccess التوجيه والترويسات.
+  #    مسار ../../api/db.php في request.php يصح في الحالتين.
+  #  الترتيب مقصود: تأتي قبل قواعد chat. و.switch لأن بعضها يحوّل أي مضيف لا
+  #  يبدأ بـ chat. (مثل index.html إلى chat.<المضيف>)، فلو سبقتها لأفسدت محفل.
+  #  [L] في .htaccess يعيد المعالجة بالمسار الجديد، فتتوقف القاعدة الثانية
+  #  أدناه تلك الجولة. THE_REQUEST يحمل الطلب الأصلي لا المعاد كتابته.
+  # ------------------------------------------------------------------------
+
+  # /mahfal/ لا يُقدَّم من أي نطاق: صفحاته تفترض أن الجذر جذرها (/assets و/api)
+  RewriteCond %{THE_REQUEST} "^[A-Z]+ /mahfal(/|[ ?])"
+  RewriteRule ^mahfal(/|$) - [R=404,L]
+
+  # جولة إعادة الكتابة الداخلية: الطلب صار mahfal/... فلا شيء بعده
+  RewriteCond %{HTTP_HOST} ^mahfal\. [NC]
+  RewriteRule ^mahfal/ - [L]
+
+  # أثناء الإغلاق المؤقت (.soon) تمرّ على محفل المسارات المستثناة نفسها بلا إعادة كتابة،
+  # وإلا صارت /soon.html إلى mahfal/soon.html غير الموجود فلا تظهر صفحة «قريبًا»
+  RewriteCond %{HTTP_HOST} ^mahfal\. [NC]
+  RewriteCond %{DOCUMENT_ROOT}/.soon -f
+  RewriteCond %{REQUEST_URI} ^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt)$
+  RewriteRule ^ - [L]
+
+  # لم يصل mahfal/ إلى الخادم بعد (الحالة أ فقط): 503 مؤقت بدل عرض موقع وصال على نطاق محفل
+  RewriteCond %{HTTP_HOST} ^mahfal\. [NC]
+  RewriteCond %{DOCUMENT_ROOT} !/mahfal/?$
+  RewriteCond %{DOCUMENT_ROOT}/mahfal/index.html !-f
+  RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png)$
+  RewriteRule ^ - [R=503,L]
+
+  # مجلد بلا شرطة أخيرة (/customize): نحوّل بنطاق محفل نفسه وبـ https. وإن تُرك لـ mod_dir
+  # بنى عنواناً من المسار الداخلي فيظهر /mahfal/customize/ للزائر.
+  RewriteCond %{HTTP_HOST} ^mahfal\. [NC]
+  RewriteCond %{DOCUMENT_ROOT}/mahfal/index.html -f
+  RewriteCond %{DOCUMENT_ROOT}/mahfal/$1 -d
+  RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+  # التقديم من mahfal/. لا شرط على وجود الملف: غيابه 404 من محفل لا ملف من وصال،
+  # فلا تظهر صفحات وصال ولا api/auth.php على نطاق محفل.
+  RewriteCond %{HTTP_HOST} ^mahfal\. [NC]
+  RewriteCond %{REQUEST_URI} !^/mahfal/
+  RewriteCond %{DOCUMENT_ROOT}/mahfal/index.html -f
+  RewriteRule ^(.*)$ mahfal/$1 [L]
 
   # ------------------------------------------------------------------------
   #  الروابط الثابتة: تعمل قبل التبديل وبعده فلا تُعدَّل يوم التبديل، وبها

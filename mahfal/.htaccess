@@ -1,0 +1,76 @@
+# ==========================================================================
+#  محفل — إعدادات Apache لمجلد mahfal/
+#
+#  يُقرأ في الحالتين:
+#    أ) النطاق الفرعي يشير إلى جذر وصال: يعيد .htaccess الجذر كتابة الطلب إلى هنا،
+#       فتُدمج هذه التعليمات مع تعليمات الجذر (الترويسات نفسها، فلا تعارض). أما قواعد
+#       إعادة الكتابة فلا تُورَّث: ما في هذا الملف يحل محل قواعد الجذر داخل هذا المجلد.
+#    ب) Hostinger يربط النطاق الفرعي بمجلده public_html/mahfal: هذا الملف هو الوحيد
+#       الذي يطبّقه الخادم على الأرجح، فيحمل وحده https والترويسات والحجب.
+#  ولا يحتوي توجيه مسارات: الجذر في الحالتين هو هذا المجلد نفسه.
+# ==========================================================================
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+Options -Indexes +FollowSymLinks
+ServerSignature Off
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|ini|bak|old|swp|dist)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^mahfal-.*\.php$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "microphone=(), geolocation=(), camera=(), payment=(), usb=()"
+  # 'unsafe-inline' لأن صفحات محفل تضمّن أنماطها وسكربتاتها. الخطوط والصور (data:) والطلبات (POST إلى /api/request.php) من النطاق نفسه.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+  <FilesMatch "\.php$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|otf)$">
+    Header always set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # /mahfal/ المباشر لا يُقدَّم (الحالة أ): RewriteEngine هنا يحجب قواعد الجذر عن هذا المجلد،
+  # فتتكرر قاعدة الجذر هنا. THE_REQUEST هو الطلب الأصلي، فلا تمسّ الكتابة الداخلية من الجذر.
+  RewriteCond %{THE_REQUEST} "^[A-Z]+ /mahfal(/|[ ?])"
+  RewriteRule ^ - [R=404,L]
+
+  # https وبلا www (كما في الجذر). X-Forwarded-Proto لتفادي الحلقة خلف CDN.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2  .woff2
+  AddType image/webp  .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>

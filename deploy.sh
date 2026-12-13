@@ -19,7 +19,7 @@ KEEP_BACKUPS=5
 
 # ما يُنشر — قائمة سماح صريحة. أي ملف جديد في المستودع لا يصل الإنتاج حتى
 # يُضاف هنا عمداً؛ عكسها (قائمة منع) يسرّب الجديد افتراضياً.
-SYNC_DIRS=(api assets fonts partners tools homepage)
+SYNC_DIRS=(api assets fonts partners tools homepage mahfal)
 SYNC_FILES=(.htaccess index.html corporate.html soon.html survey.html ticket.html login.html hello.html hello-wall.html judges.html schema.sql
             robots.txt robots-chat.txt sitemap.xml sitemap-home.xml sitemap-chat.xml
             favicon.ico favicon-192.png og-cover.png)
@@ -27,7 +27,10 @@ SYNC_FILES=(.htaccess index.html corporate.html soon.html survey.html ticket.htm
 # ما لا يُلمس أبداً: الإعدادات فيها أسرار الإنتاج وليست في المستودع أصلاً،
 # والمرفوعات بيانات مستخدمين لا نسخة منها في أي مكان آخر. وjudges-notes.js ملاحظات
 # الفريق الداخلية لصفحة أسئلة التحكيم: يضعه الفريق بيده وليس في المستودع (عام).
-PROTECTED=(--exclude=config.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/)
+# mahfal-uploads/ مرفقات طلبات محفل (MAHFAL_UPLOAD_DIR). الأصل أن تقع خارج الشجرة المنشورة
+# (STORAGE_DIR/mahfal-uploads)، وهذا الاستثناء يحميها لو وُضعت داخل مجلد مزامَن مثل mahfal/ أو api/.
+# الأنماط ذات الشرطة المائلة الأخيرة تطابق المجلد في أي عمق، فتشمل mahfal/uploads/ وmahfal/storage/.
+PROTECTED=(--exclude=config.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/ --exclude=mahfal-uploads/)
 
 say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
@@ -68,7 +71,7 @@ php_bad=0
 # (CageFS على CloudLinux مثلاً) لا توفّر /dev/fd، فتفشل قراءة <(...) بصمت —
 # تطبع الحلقة صفر ملفات والسكربت يواصل وكأن الفحص نجح. glob مباشر يعمل في
 # كل بيئة بلا استثناء ولا يتأثر بمسافات في الأسماء.
-for f in api/*.php tools/*.php; do
+for f in api/*.php tools/*.php mahfal/api/*.php; do
     [ -f "$f" ] || continue
     # بايت واحد خارج وسوم PHP — مسافة أو حرف شارد من تحرير يدوي — يُطبع قبل
     # كل رد فيكسر تحليله في المتصفح، بينما تبقى الحالة 200. عطّل هذا تسجيل
@@ -96,7 +99,7 @@ mkdir -p "$BACKUP_DIR"
 stamp="$(date +%Y%m%d-%H%M%S)"
 archive="$BACKUP_DIR/public_html-$stamp.tar.gz"
 # المرفوعات مستثناة: قد تكون ضخمة، وrsync لا يمسّها أصلاً.
-tar -czf "$archive" -C "$TARGET" --exclude=uploads --exclude=storage . 2>/dev/null || true
+tar -czf "$archive" -C "$TARGET" --exclude=uploads --exclude=storage --exclude=mahfal-uploads . 2>/dev/null || true
 [ -s "$archive" ] || die "فشل إنشاء النسخة الاحتياطية — أُلغي النشر."
 ok "$(du -h "$archive" | cut -f1) → $archive"
 

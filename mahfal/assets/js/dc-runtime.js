@@ -67,10 +67,12 @@
       }
       return;
     }
-    var el = document.createElementNS(node.namespaceURI, tag), attrs = node.attributes;
+    var el = document.createElementNS(node.namespaceURI, tag), attrs = node.attributes, opts = null;
     for (i = 0; i < attrs.length; i++) {
       var name = attrs[i].name, raw = attrs[i].value;
       if (name.indexOf('hint-') === 0) continue;
+      /* قائمة اختيار تُبنى من مصفوفة [{value,label}]، لأن المتصفح يهمل وسوم sc-for داخل select */
+      if (name === 'options' && tag === 'select') { opts = value(raw, ctx); continue; }
       if (EVENTS[name]) {
         var fn = value(raw, ctx);
         if (typeof fn === 'function') { (el.__h || (el.__h = {}))[EVENTS[name]] = fn; }
@@ -84,6 +86,14 @@
       el.setAttribute(name, v === true ? (name.indexOf('aria-') === 0 || name.indexOf('data-') === 0 ? 'true' : '') : String(v));
     }
     for (child = node.firstChild; child; child = child.nextSibling) build(child, ctx, el);
+    if (opts && opts.length) {
+      for (i = 0; i < opts.length; i++) {
+        var op = document.createElementNS(node.namespaceURI, 'option');
+        op.setAttribute('value', String(opts[i].value));
+        op.appendChild(document.createTextNode(String(opts[i].label)));
+        el.appendChild(op);
+      }
+    }
     if (tag === 'select' && el.hasAttribute('value')) el.value = el.getAttribute('value');
     out.appendChild(el);
   }
@@ -142,7 +152,7 @@
       root.addEventListener(type, function (e) {
         var want = type === 'change' ? 'input' : type;
         /* بعض المتصفحات القديمة لا تطلق input لقوائم الاختيار */
-        if (type === 'change' && e.target.localName !== 'select') return;
+        if (type === 'change' && e.target.localName !== 'select' && e.target.type !== 'file') return;
         for (var n = e.target; n && n !== root.parentNode; n = n.parentNode) {
           if (n.__h && n.__h[want]) { n.__h[want].call(n, e); return; }
         }

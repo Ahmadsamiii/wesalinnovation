@@ -10,6 +10,8 @@
  *    - صفحات HTML: النصوص والسمات، والسلاسل داخل <script>
  *    - assets/landing-editor.js: سلاسله النصية
  *    - homepage/: صفحة الشركة، كل HTML وJS فيها
+ *    - mahfal/: صفحات منصة محفل بنسختيها (index.html وما تحته من customize وrequest وr وq وen)،
+ *      وmahfal/assets/js/*.js، وmahfal/api/*.php
  *    - api/*.php: كل سلسلة نصية (رسائل الأخطاء والبريد والنصوص الافتراضية)
  *  ولا يفحص التعليقات البرمجية ولا CSS. الشرطة المحصورة بين قوسين أو علامتي
  *  تنصيص مثل «(—)» ذِكرٌ للحرف نفسه لا استعمالٌ له، فتُتجاوز.
@@ -29,6 +31,13 @@ const JS_FILES   = ['assets/landing-editor.js', 'assets/judges-data.js'];
 $rel = fn(string $p): string => substr($p, strlen($ROOT) + 1);
 $HOME_HTML = array_map($rel, glob("$ROOT/homepage/*.html") ?: []);
 $HOME_JS   = array_map($rel, glob("$ROOT/homepage/assets/*.js") ?: []);
+/* محفل (النطاق الفرعي mahfal.): كل صفحة index.html في أي مجلد من مجلداته دون تسميتها واحدة واحدة */
+$MAHFAL_HTML = array_map($rel, array_merge(
+    glob("$ROOT/mahfal/index.html") ?: [],
+    glob("$ROOT/mahfal/*/index.html") ?: [],
+    glob("$ROOT/mahfal/en/*/index.html") ?: []
+));
+$MAHFAL_JS = array_map($rel, glob("$ROOT/mahfal/assets/js/*.js") ?: []);
 /* أدوات تشخيص للمطوّر، يوصي README بحذفها من الإنتاج */
 const PHP_SKIP   = ['diag.php', 'stream-test.php'];
 const CLICHES    = ['رحلتك المعرفية', 'في صميم', 'تجربة فريدة', 'قوة الذكاء الاصطناعي', 'أحدث تقنيات',
@@ -135,7 +144,7 @@ function jsStrings(string $src, int $line = 1): array {
 function blankOut(string $s): string { return str_repeat("\n", substr_count($s, "\n")); }
 
 echo "صفحات HTML:\n";
-foreach (array_merge(HTML_FILES, $HOME_HTML) as $f) {
+foreach (array_merge(HTML_FILES, $HOME_HTML, $MAHFAL_HTML) as $f) {
     $src = file_get_contents("$ROOT/$f");
     $scripts = [];
     $markup = preg_replace_callback('/<script\b([^>]*)>(.*?)<\/script>/is', function ($m) use (&$scripts) {
@@ -159,7 +168,7 @@ foreach (array_merge(HTML_FILES, $HOME_HTML) as $f) {
 }
 
 echo "ملفات JS:\n";
-foreach (array_merge(JS_FILES, $HOME_JS) as $f) {
+foreach (array_merge(JS_FILES, $HOME_JS, $MAHFAL_JS) as $f) {
     foreach (jsStrings(file_get_contents("$ROOT/$f")) as [$ln, $s]) {
         if (hasDash($s)) report($f, $ln, 'JS', $s);
         warnCliches($f, $ln, $s);
@@ -167,8 +176,8 @@ foreach (array_merge(JS_FILES, $HOME_JS) as $f) {
 }
 
 echo "رسائل الخادم (api/*.php):\n";
-foreach (glob("$ROOT/api/*.php") as $path) {
-    $f = 'api/' . basename($path);
+foreach (array_merge(glob("$ROOT/api/*.php") ?: [], glob("$ROOT/mahfal/api/*.php") ?: []) as $path) {
+    $f = $rel($path);
     if (in_array(basename($path), PHP_SKIP, true)) continue;
     foreach (token_get_all(file_get_contents($path)) as $tk) {
         if (!is_array($tk) || !in_array($tk[0], [T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE], true)) continue;

@@ -16,7 +16,7 @@ const MAHFAL_TEAM_LABEL = [
     'requester' => 'صفة مقدم الطلب', 'entity' => 'الجهة', 'entity_loc' => 'مدينة الجهة وإقليمها',
     'event' => 'الفعالية', 'event_loc' => 'مدينة الفعالية وإقليمها', 'kind' => 'نوع الطلب', 'items' => 'البنود',
     'params' => 'المعاملات', 'description' => 'الوصف', 'files' => 'الملفات', 'quote' => 'عرض السعر',
-    'payments' => 'الدفعات', 'external' => 'تكلفة الجهات الخارجية التقديرية بلا ضريبة', 'decision' => 'القرار',
+    'payments' => 'الدفعات', 'external' => 'تكلفة الجهات الخارجية التقديرية', 'decision' => 'القرار',
     'view' => 'رابط الطلب', 'quote_link' => 'رابط عرض السعر', 'expired' => 'تنبيه',
 ];
 
@@ -146,19 +146,24 @@ function mfDeclinedBody(array $row, string $lang): string
 
 function mfTeamItems(array $row): string
 {
-    $names = [];
-    foreach (mfPricing()['packages'][$row['pack']]['items'] ?? mfJsonDecode($row['items']) as $id) {
-        $names[] = mfPricing()['items'][$id]['ar'] ?? $id;
+    $extras = mfJsonDecode($row['items']);
+    $names = array_map(fn($id) => mfPricing()['items'][$id]['ar'] ?? $id, mfPricing()['packages'][$row['pack']]['items'] ?? []);
+    foreach ($extras as $id) {
+        $names[] = (isset(mfPricing()['packages'][$row['pack']]) ? 'إضافة: ' : '') . (mfPricing()['items'][$id]['ar'] ?? $id);
     }
     return $names ? mfEsc(implode('، ', $names)) : '-';
 }
 
+/** الأيام والكميات الفعلية: كميات الباقة من pricing.json ثم كميات البنود المختارة */
 function mfTeamParams(array $row): string
 {
     $p = mfJsonDecode($row['params']);
-    $parts = [];
-    foreach (['days' => 'الأيام', 'msgs' => 'الرسائل', 'paper' => 'الشارات الورقية', 'pvc' => 'البطاقات البلاستيكية'] as $k => $label) {
-        if (isset($p[$k])) { $parts[] = $label . ': ' . $p[$k]; }
+    $parts = ['الأيام: ' . (int)($p['days'] ?? mfPricing()['defaults']['days'])];
+    foreach (mfPricing()['packages'][$row['pack']]['qty'] ?? [] as $id => $qty) {
+        $parts[] = mfPricing()['items'][$id]['ar'] . ' (ضمن الباقة): ' . number_format($qty);
+    }
+    foreach ($p['qty'] ?? [] as $id => $qty) {
+        $parts[] = (mfPricing()['items'][$id]['ar'] ?? $id) . ': ' . number_format((int)$qty);
     }
     return mfEsc(implode('، ', $parts));
 }
