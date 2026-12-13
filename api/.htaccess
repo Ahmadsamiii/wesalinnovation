@@ -4,3 +4,6 @@
 <Files "db.php">
   Require all denied
 </Files>
+<Files "config.mahfal.php">
+  Require all denied
+</Files>

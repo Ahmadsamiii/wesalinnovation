@@ -30,7 +30,7 @@ SYNC_FILES=(.htaccess index.html corporate.html soon.html survey.html ticket.htm
 # mahfal-uploads/ مرفقات طلبات محفل (MAHFAL_UPLOAD_DIR). الأصل أن تقع خارج الشجرة المنشورة
 # (STORAGE_DIR/mahfal-uploads)، وهذا الاستثناء يحميها لو وُضعت داخل مجلد مزامَن مثل mahfal/ أو api/.
 # الأنماط ذات الشرطة المائلة الأخيرة تطابق المجلد في أي عمق، فتشمل mahfal/uploads/ وmahfal/storage/.
-PROTECTED=(--exclude=config.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/ --exclude=mahfal-uploads/)
+PROTECTED=(--exclude=config.php --exclude=config.mahfal.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/ --exclude=mahfal-uploads/)
 
 say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }

@@ -37,7 +37,7 @@
 |---|---|
 | `MAHFAL_BASE_URL` | أساس الروابط، الافتراضي `https://mahfal.wesalinnovation.sa` |
 | `MAHFAL_BANK_NAME` و`MAHFAL_BANK_ACCOUNT_NAME` و`MAHFAL_BANK_IBAN` | بيانات التحويل. تظهر في `quote.bank` لما يُعرَّف منها فقط |
-| `MAHFAL_EXTERNAL_COSTS` | تكاليف الجهات الخارجية، سرّية: مصفوفة (أو نص JSON) فيها `fixed` و`per_1000_wms` و`per_1000_sms` و`per_pvc_card` و`external_ratio`. تُحدَّد منها الدفعة الأولى. لا تُوضع في المستودع ولا في `pricing.json`. إن غابت فالدفعة الأولى الحد الأدنى 50% |
+| `MAHFAL_EXTERNAL_COSTS` | تكاليف الجهات الخارجية، سرّية: مصفوفة (أو نص JSON) فيها `fixed` و`per_1000_wms` و`per_1000_sms` و`per_pvc_card` و`external_ratio`. تُحدَّد منها الدفعة الأولى. لا تُوضع في المستودع ولا في `pricing.json`. تُعرَّف الثوابت السرّية كلها في `api/config.php` أو في `api/config.mahfal.php` (يُحمَّل إن وُجد، ومحمي من الوصول ومن مزامنة النشر). إن غابت فالدفعة الأولى الحد الأدنى 50% |
 | `MAHFAL_UPLOAD_DIR` | مجلد المرفقات. وإن غاب فـ `STORAGE_DIR/mahfal-uploads`، وإن غاب فمجلد النظام المؤقت (غير مناسب للإنتاج، فعرّف `STORAGE_DIR`) |
 | `MAHFAL_MAIL_DEBUG_DIR` | للاختبار فقط: يكتب الرسائل ملفات eml بدل إرسالها |
 

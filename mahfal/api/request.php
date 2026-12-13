@@ -7,6 +7,10 @@
  */
 define('MAHFAL_API', 1);
 require_once __DIR__ . '/../../api/db.php';
+/* إعدادات محفل السرّية (MAHFAL_EXTERNAL_COSTS وبيانات التحويل): ملف على الخادم وحده، خارج المستودع ومحمي من النشر */
+$mahfalPrivate = __DIR__ . '/../../api/config.mahfal.php';
+if (is_file($mahfalPrivate)) { require_once $mahfalPrivate; }
+unset($mahfalPrivate);
 foreach (['strings', 'core', 'pricing', 'quote', 'input', 'order', 'files', 'store', 'mail', 'actions'] as $lib) {
     require_once __DIR__ . '/mahfal-' . $lib . '.php';
 }
