@@ -356,6 +356,22 @@
    "saving_pct": 16.2
   }
  },
+ "included_in_all": [
+  {
+   "id": "cms",
+   "ar": "لوحة تحكم بالمحتوى والتقارير",
+   "en": "Content control panel and reports",
+   "desc_ar": "يعدّل المنظم البرنامج والمتحدثين والنصوص، ويتابع التسجيلات، ويصدّر التقارير إلى Excel.",
+   "desc_en": "The organizer edits the program, speakers and texts, follows registrations and exports reports to Excel."
+  },
+  {
+   "id": "ent",
+   "ar": "تعبئة المحتوى",
+   "en": "Content entry",
+   "desc_ar": "يُدخل فريق وصال محتوى الفعالية على المنصة بعد أن تسلّمه لنا: البرنامج والجلسات، والمتحدثون بنبذة قصيرة، والنصوص والصور.",
+   "desc_en": "The Wesal team enters the event content on the platform after you hand it over: the program and sessions, speakers with a short bio, texts and images."
+  }
+ ],
  "external_costs": {
   "fixed": {
    "site": 320,
