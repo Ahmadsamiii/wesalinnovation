@@ -1,0 +1,283 @@
+{
+ "vat_rate": 0.15,
+ "currency": "SAR",
+ "items": {
+  "site": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "صفحة الفعالية بنطاق مخصص وبالهوية البصرية للفعالية",
+   "en": "Event site on a custom domain and the visual identity of the event",
+   "price": 3250
+  },
+  "reg": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "تسجيل الزوار",
+   "en": "Visitor registration",
+   "price": 3300
+  },
+  "tix": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "التذاكر ورمز QR",
+   "en": "Tickets and QR code",
+   "price": 1700
+  },
+  "eml": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "بريد إلكتروني للفعالية",
+   "en": "Event email",
+   "price": 2100
+  },
+  "ses": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "الجلسات والورش",
+   "en": "Sessions and workshops",
+   "price": 3300
+  },
+  "ppl": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "المتحدثون والعارضون",
+   "en": "Speakers and exhibitors",
+   "price": 1650
+  },
+  "expo": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "معرض العارضين الكبير",
+   "en": "Large exhibition",
+   "price": 5800
+  },
+  "trk": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "تتبع الحضور وحركة الزوار",
+   "en": "Attendance and visitor tracking",
+   "price": 4450
+  },
+  "sta": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "التقارير",
+   "en": "Reports",
+   "price": 3850
+  },
+  "con": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "المسابقات والفائزون",
+   "en": "Competitions and winners",
+   "price": 2700
+  },
+  "cer": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "الشهادات الرقمية",
+   "en": "Digital certificates",
+   "price": 1650
+  },
+  "sur": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "استبيانات الرضا",
+   "en": "Satisfaction surveys",
+   "price": 1100
+  },
+  "lod": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "تهيئة التحمل واختبار الحمل",
+   "en": "Peak load tuning and load test",
+   "price": 5200
+  },
+  "sup": {
+   "group": 0,
+   "kind": "day",
+   "ar": "دعم يوم الفعالية",
+   "en": "Event day support",
+   "price_per_day": 2550
+  },
+  "rcp": {
+   "group": 0,
+   "kind": "day",
+   "ar": "فريق الاستقبال",
+   "en": "Reception team",
+   "price_per_day": 3800
+  },
+  "tsp": {
+   "group": 0,
+   "kind": "fix",
+   "ar": "الدعم الفني",
+   "en": "Technical support",
+   "price": 2200
+  },
+  "awd": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "إدارة الجوائز والتحكيم",
+   "en": "Award and judging management",
+   "price": 9150
+  },
+  "fbk": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "التقارير التعقيبية",
+   "en": "Feedback reports",
+   "price": 3300
+  },
+  "str": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "البث المباشر والحضور عن بُعد",
+   "en": "Live streaming and remote attendance",
+   "price": 5400
+  },
+  "med": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "المركز الإعلامي",
+   "en": "Media center",
+   "price": 2700
+  },
+  "spo": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "الرعاة والشركاء",
+   "en": "Sponsors and partners",
+   "price": 2200
+  },
+  "vol": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "إدارة المتطوعين وفريق التنظيم",
+   "en": "Volunteer and organizing team management",
+   "price": 2700
+  },
+  "imp": {
+   "group": 1,
+   "kind": "fix",
+   "ar": "تقرير الأثر بعد الفعالية",
+   "en": "Post-event impact report",
+   "price": 1650
+  },
+  "wsu": {
+   "group": 2,
+   "kind": "fix",
+   "ar": "ربط الواتساب",
+   "en": "WhatsApp integration",
+   "price": 3300
+  },
+  "wms": {
+   "group": 2,
+   "kind": "msg",
+   "ar": "رسائل الواتساب",
+   "en": "WhatsApp messages"
+  },
+  "bdg": {
+   "group": 2,
+   "kind": "fix",
+   "ar": "تصميم الشارة",
+   "en": "Badge design",
+   "price": 1650
+  },
+  "bpp": {
+   "group": 2,
+   "kind": "paper",
+   "ar": "طباعة فورية على ورق مقوى",
+   "en": "Instant cardstock printing"
+  },
+  "bpv": {
+   "group": 2,
+   "kind": "pvc",
+   "ar": "بطاقات بلاستيكية مطبوعة مسبقًا",
+   "en": "Pre-printed plastic cards"
+  }
+ },
+ "rates": {
+  "msgs_per_1000": 298,
+  "paper_per_day": 2950,
+  "paper_each": 2,
+  "pvc_each": 6.5,
+  "pvc_min": 500
+ },
+ "defaults": {
+  "days": 2,
+  "msgs": 10000,
+  "paper": 3000,
+  "pvc": 500
+ },
+ "packages": {
+  "basic": {
+   "items": [
+    "site",
+    "reg",
+    "tix",
+    "eml",
+    "ses",
+    "tsp"
+   ],
+   "price": 14000
+  },
+  "adv": {
+   "items": [
+    "site",
+    "reg",
+    "tix",
+    "eml",
+    "ses",
+    "ppl",
+    "trk",
+    "sta",
+    "wsu",
+    "lod",
+    "tsp"
+   ],
+   "price": 30150
+  },
+  "full": {
+   "items": [
+    "site",
+    "reg",
+    "tix",
+    "eml",
+    "ses",
+    "ppl",
+    "expo",
+    "trk",
+    "sta",
+    "con",
+    "cer",
+    "sur",
+    "wsu",
+    "wms",
+    "lod",
+    "tsp",
+    "sup",
+    "rcp"
+   ],
+   "price": 54100
+  }
+ },
+ "external_costs": {
+  "fixed": {
+   "site": 320,
+   "tix": 50,
+   "expo": 200,
+   "lod": 500,
+   "eml": 300,
+   "awd": 200,
+   "str": 600
+  },
+  "per_day": {
+   "sup": 200,
+   "rcp": 2400,
+   "bpp": 500
+  },
+  "per_1000_msgs": 215.9,
+  "per_paper_badge": 1.2,
+  "per_pvc_card": 4.0
+ }
+}

@@ -1,0 +1,860 @@
+[
+ {
+  "ar": "أبها",
+  "en": "Abha",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "أبو عريش",
+  "en": "Abu Arish",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "أحد المسارحة",
+  "en": "Ahad al Masarihah",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "أحد رفيدة",
+  "en": "Ahad Rufaidah",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "الأحساء",
+  "en": "Al Ahsa",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "الأسياح",
+  "en": "Al Asyah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "أضم",
+  "en": "Adham",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "الأفلاج",
+  "en": "Al Aflaj",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "أملج",
+  "en": "Umluj",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "الباحة",
+  "en": "Al Bahah",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "بارق",
+  "en": "Bariq",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "بحرة",
+  "en": "Bahrah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "البدائع",
+  "en": "Al Badai",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "بدر",
+  "en": "Badr",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "بدر الجنوب",
+  "en": "Badr al Janub",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "البدع",
+  "en": "Al Bad",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "البرك",
+  "en": "Al Birk",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "بريدة",
+  "en": "Buraydah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "بقعاء",
+  "en": "Baqaa",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "بقيق",
+  "en": "Buqayq",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "البكيرية",
+  "en": "Al Bukayriyah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "بلجرشي",
+  "en": "Baljurashi",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "بلقرن",
+  "en": "Balqarn",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "بيش",
+  "en": "Baysh",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "بيشة",
+  "en": "Bisha",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "تبوك",
+  "en": "Tabuk",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "تثليث",
+  "en": "Tathlith",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "تربة",
+  "en": "Turabah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "تنومة",
+  "en": "Tanomah",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "تيماء",
+  "en": "Tayma",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "ثادق",
+  "en": "Thadiq",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "ثار",
+  "en": "Thar",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "جازان",
+  "en": "Jazan",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "الجبيل",
+  "en": "Jubail",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "جدة",
+  "en": "Jeddah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "الجموم",
+  "en": "Al Jumum",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "حائل",
+  "en": "Hail",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "حبونا",
+  "en": "Hubuna",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "الحريق",
+  "en": "Al Hariq",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "حريملاء",
+  "en": "Huraymila",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "حفر الباطن",
+  "en": "Hafar Al Batin",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "حقل",
+  "en": "Haql",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "الحناكية",
+  "en": "Al Hinakiyah",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "حوطة بني تميم",
+  "en": "Hawtat Bani Tamim",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "خباش",
+  "en": "Khubash",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "الخبر",
+  "en": "Khobar",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "الخرج",
+  "en": "Al Kharj",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الخرمة",
+  "en": "Al Khurmah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "الخفجي",
+  "en": "Khafji",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "خليص",
+  "en": "Khulais",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "خميس مشيط",
+  "en": "Khamis Mushait",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "خيبر",
+  "en": "Khaybar",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "الدائر",
+  "en": "Ad Dair",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "الدرب",
+  "en": "Ad Darb",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "الدرعية",
+  "en": "Diriyah",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الدلم",
+  "en": "Ad Dilam",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الدمام",
+  "en": "Dammam",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "الدوادمي",
+  "en": "Ad Dawadmi",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "دومة الجندل",
+  "en": "Dumat al Jandal",
+  "region_ar": "الجوف",
+  "region_en": "Al Jouf"
+ },
+ {
+  "ar": "رابغ",
+  "en": "Rabigh",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "رأس تنورة",
+  "en": "Ras Tanura",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "رجال ألمع",
+  "en": "Rijal Alma",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "الرس",
+  "en": "Ar Rass",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "رفحاء",
+  "en": "Rafha",
+  "region_ar": "الحدود الشمالية",
+  "region_en": "Northern Borders"
+ },
+ {
+  "ar": "رماح",
+  "en": "Rumah",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "رنية",
+  "en": "Ranyah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "الرياض",
+  "en": "Riyadh",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "رياض الخبراء",
+  "en": "Riyadh Al Khabra",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "الرين",
+  "en": "Ar Rayn",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الزلفي",
+  "en": "Az Zulfi",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "ساجر",
+  "en": "Sajir",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "سراة عبيدة",
+  "en": "Sarat Abidah",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "سكاكا",
+  "en": "Sakaka",
+  "region_ar": "الجوف",
+  "region_en": "Al Jouf"
+ },
+ {
+  "ar": "السليل",
+  "en": "As Sulayyil",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "السليمي",
+  "en": "As Sulaymi",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "سيهات",
+  "en": "Saihat",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "شرورة",
+  "en": "Sharurah",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "شقراء",
+  "en": "Shaqra",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الشماسية",
+  "en": "Ash Shimasiyah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "الشملي",
+  "en": "Ash Shamli",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "الشنان",
+  "en": "Ash Shinan",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "صامطة",
+  "en": "Samtah",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "صبيا",
+  "en": "Sabya",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "صفوى",
+  "en": "Safwa",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "ضباء",
+  "en": "Duba",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "ضرماء",
+  "en": "Dharma",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "ضمد",
+  "en": "Damad",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "الطائف",
+  "en": "Taif",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "طبرجل",
+  "en": "Tabarjal",
+  "region_ar": "الجوف",
+  "region_en": "Al Jouf"
+ },
+ {
+  "ar": "طريف",
+  "en": "Turaif",
+  "region_ar": "الحدود الشمالية",
+  "region_en": "Northern Borders"
+ },
+ {
+  "ar": "الظهران",
+  "en": "Dhahran",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "ظهران الجنوب",
+  "en": "Dhahran al Janub",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "العارضة",
+  "en": "Al Ardah",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "العرضيات",
+  "en": "Al Ardiyat",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "عرعر",
+  "en": "Arar",
+  "region_ar": "الحدود الشمالية",
+  "region_en": "Northern Borders"
+ },
+ {
+  "ar": "عفيف",
+  "en": "Afif",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "عقلة الصقور",
+  "en": "Uqlat as Suqur",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "العقيق",
+  "en": "Al Aqiq",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "العلا",
+  "en": "Al Ula",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "عنك",
+  "en": "Anak",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "عنيزة",
+  "en": "Unaizah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "العويقيلة",
+  "en": "Al Uwayqilah",
+  "region_ar": "الحدود الشمالية",
+  "region_en": "Northern Borders"
+ },
+ {
+  "ar": "العيص",
+  "en": "Al Is",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "عيون الجواء",
+  "en": "Uyun Al Jiwa",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "الغاط",
+  "en": "Al Ghat",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "غامد الزناد",
+  "en": "Ghamid az Zinad",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "الغزالة",
+  "en": "Al Ghazalah",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "فرسان",
+  "en": "Farasan",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "فيفاء",
+  "en": "Fifa",
+  "region_ar": "جازان",
+  "region_en": "Jazan"
+ },
+ {
+  "ar": "القرى",
+  "en": "Al Qura",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "القريات",
+  "en": "Al Qurayyat",
+  "region_ar": "الجوف",
+  "region_en": "Al Jouf"
+ },
+ {
+  "ar": "قرية العليا",
+  "en": "Qaryat al Ulya",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "القطيف",
+  "en": "Qatif",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "قلوة",
+  "en": "Qilwah",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "القنفذة",
+  "en": "Al Qunfudhah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "القويعية",
+  "en": "Al Quwayiyah",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "الكامل",
+  "en": "Al Kamil",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "الليث",
+  "en": "Al Lith",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "المبرز",
+  "en": "Al Mubarraz",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "المجاردة",
+  "en": "Al Majardah",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "المجمعة",
+  "en": "Al Majmaah",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "محايل عسير",
+  "en": "Muhayil Asir",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "المخواة",
+  "en": "Al Mikhwah",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "المدينة المنورة",
+  "en": "Madinah",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "المذنب",
+  "en": "Al Mithnab",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "مرات",
+  "en": "Marat",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "المزاحمية",
+  "en": "Al Muzahimiyah",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "مكة المكرمة",
+  "en": "Makkah",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "المندق",
+  "en": "Al Mandaq",
+  "region_ar": "الباحة",
+  "region_en": "Al Bahah"
+ },
+ {
+  "ar": "المهد",
+  "en": "Al Mahd",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "موقق",
+  "en": "Mawqaq",
+  "region_ar": "حائل",
+  "region_en": "Hail"
+ },
+ {
+  "ar": "المويه",
+  "en": "Al Muwayh",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "ميسان",
+  "en": "Maysan",
+  "region_ar": "مكة المكرمة",
+  "region_en": "Makkah"
+ },
+ {
+  "ar": "النبهانية",
+  "en": "An Nabhaniyah",
+  "region_ar": "القصيم",
+  "region_en": "Qassim"
+ },
+ {
+  "ar": "نجران",
+  "en": "Najran",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "النعيرية",
+  "en": "An Nuayriyah",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "النماص",
+  "en": "An Namas",
+  "region_ar": "عسير",
+  "region_en": "Asir"
+ },
+ {
+  "ar": "الهفوف",
+  "en": "Hofuf",
+  "region_ar": "الشرقية",
+  "region_en": "Eastern"
+ },
+ {
+  "ar": "وادي الدواسر",
+  "en": "Wadi ad Dawasir",
+  "region_ar": "الرياض",
+  "region_en": "Riyadh"
+ },
+ {
+  "ar": "وادي الفرع",
+  "en": "Wadi al Fara",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ },
+ {
+  "ar": "الوجه",
+  "en": "Al Wajh",
+  "region_ar": "تبوك",
+  "region_en": "Tabuk"
+ },
+ {
+  "ar": "يدمة",
+  "en": "Yadamah",
+  "region_ar": "نجران",
+  "region_en": "Najran"
+ },
+ {
+  "ar": "ينبع",
+  "en": "Yanbu",
+  "region_ar": "المدينة المنورة",
+  "region_en": "Madinah"
+ }
+]
