@@ -119,8 +119,8 @@ function checkPricingFile(): void
 
 function checkKnownLines(): void
 {
-    $cases = [['wms', 10000, 2, 3000], ['sms', 10000, 2, 1300], ['pvc', 500, 2, 7500], ['org', 4, 2, 5600],
-              ['rcp', 4, 2, 8000], ['hos', 200, 2, 32000], ['hov', 10, 2, 2000], ['mel', 200, 2, 50000], ['mev', 10, 1, 3000], ['site', 1, 2, 3250]];
+    $cases = [['wms', 10000, 2, 3000], ['sms', 10000, 2, 1300], ['pvc', 500, 2, 7500], ['org', 4, 2, 3200],
+              ['rcp', 4, 2, 3600], ['hos', 200, 2, 32000], ['hov', 10, 2, 2000], ['mel', 200, 2, 50000], ['mev', 10, 1, 3000], ['site', 1, 2, 3250]];
     foreach ($cases as [$id, $qty, $days, $riyal]) {
         expect("سطر $id", mfLineCents($id, $qty, $days) === $riyal * 100, '(' . mfLineCents($id, $qty, $days) . ')');
     }
@@ -130,7 +130,7 @@ function checkKnownLines(): void
     expect('مئة ألف رسالة: التكلفة', $q && cents($q['external_cost_estimate']) === 2400000);
     expect('مئة ألف رسالة: النسبة', $q && $q['payments'][0]['percent'] === 90);
     $q = mfComputeQuote('custom', ['org', 'rcp'], ['days' => 3, 'qty' => ['rcp' => 6]]);
-    expect('فريق وأيام: الإجمالي', $q && cents($q['total']) === (2800 * 3 + 1000 * 6 * 3) * 100);
+    expect('فريق وأيام: الإجمالي', $q && cents($q['total']) === (1600 * 3 + 450 * 6 * 3) * 100);
     expect('بند الأيام فقط يتأثر بالأيام', cents(mfComputeQuote('custom', ['site'], ['days' => 9])['total']) === 325000);
 }
 

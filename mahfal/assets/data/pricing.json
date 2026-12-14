@@ -218,7 +218,7 @@
    "kind": "person_day",
    "ar": "فريق تنظيمي",
    "en": "Organizing team",
-   "price": 700,
+   "price": 400,
    "unit_ar": "للمنظم في اليوم",
    "unit_en": "per organizer per day",
    "min": 4
@@ -226,9 +226,9 @@
   "rcp": {
    "group": 3,
    "kind": "person_day",
-   "ar": "فريق استقبال احترافي",
-   "en": "Professional reception team",
-   "price": 1000,
+   "ar": "فريق استقبال كبار الزوار",
+   "en": "VIP reception team",
+   "price": 450,
    "unit_ar": "للشخص في اليوم",
    "unit_en": "per person per day"
   },
