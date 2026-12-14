@@ -206,11 +206,21 @@
   "pvc": {
    "group": 2,
    "kind": "pvc",
-   "ar": "بطاقات PVC وجهين مطبوعة مسبقًا بالاسم ورمز QR مع علاقة",
-   "en": "Pre-printed double-sided PVC badges with name, QR and lanyard",
+   "ar": "بطاقات تعريفية وجهين مطبوعة مسبقًا بالاسم ورمز QR",
+   "en": "Pre-printed double-sided ID badges with name and QR",
    "price": 15,
-   "unit_ar": "للبطاقة مع العلاقة",
-   "unit_en": "per badge with lanyard",
+   "unit_ar": "للبطاقة",
+   "unit_en": "per badge",
+   "step": 1
+  },
+  "lan": {
+   "group": 2,
+   "kind": "lan",
+   "ar": "علاقة البطاقة مطبوعة بهوية الحدث",
+   "en": "Badge lanyards printed in the event identity",
+   "price": 12,
+   "unit_ar": "للعلاقة",
+   "unit_en": "per lanyard",
    "step": 1
   },
   "org": {
@@ -277,7 +287,8 @@
    "en": "Lunch or dinner for VIP guests",
    "price": 300,
    "unit_ar": "للفرد",
-   "unit_en": "per guest"
+   "unit_en": "per guest",
+   "min": 50
   }
  },
  "defaults": {
@@ -286,7 +297,8 @@
   "sms": 10000,
   "pvc": 500,
   "guests": 200,
-  "persons": 4
+  "persons": 4,
+  "lan": 500
  },
  "packages": {
   "basic": {

@@ -50,7 +50,7 @@ function expectedLine(string $id, int $qty, int $days): int
     $it = mfPricing()['items'][$id];
     $p = (int)round($it['price'] * 100);
     return match ($it['kind']) {
-        'fix' => $p, 'msg', 'sms' => $p * ($qty / 1000), 'pvc', 'guest' => $p * $qty,
+        'fix' => $p, 'msg', 'sms' => $p * ($qty / 1000), 'pvc', 'lan', 'guest' => $p * $qty,
         'team_day' => $p * $days, 'person_day' => $p * $qty * $days,
     };
 }
@@ -102,7 +102,7 @@ function checkPricingFile(): void
     }
     foreach ($p['items'] as $id => $it) {
         expect("بند $id: الاسمان", ($it['ar'] ?? '') !== '' && ($it['en'] ?? '') !== '');
-        expect("بند $id: النوع معروف", in_array($it['kind'], ['fix', 'msg', 'sms', 'pvc', 'team_day', 'person_day', 'guest'], true));
+        expect("بند $id: النوع معروف", in_array($it['kind'], ['fix', 'msg', 'sms', 'pvc', 'lan', 'team_day', 'person_day', 'guest'], true));
         expect("بند $id: الوحدة", $it['kind'] === 'fix' || (($it['unit_ar'] ?? '') !== '' && ($it['unit_en'] ?? '') !== ''));
         expect("بند $id: لا حرف عربي في الإنجليزية", !preg_match('/\p{Arabic}/u', $it['en'] . ($it['unit_en'] ?? '')));
     }
@@ -111,7 +111,7 @@ function checkPricingFile(): void
     foreach (array_keys($ec['fixed']) + array_keys($ec['external_ratio']) as $id) {
         expect("تكلفة خارجية لبند معروف: $id", isset($p['items'][$id]));
     }
-    foreach (['msgs' => 'wms', 'sms' => 'sms', 'pvc' => 'pvc', 'guests' => 'hos', 'persons' => 'rcp'] as $d => $id) {
+    foreach (['msgs' => 'wms', 'sms' => 'sms', 'pvc' => 'pvc', 'lan' => 'lan', 'guests' => 'hos', 'persons' => 'rcp'] as $d => $id) {
         $n = mfDefaultQty($id);
         expect("الافتراضي $d ضمن الحدود", $n === max((int)$p['defaults'][$d], mfQtyRule($id)[0]) && $n <= mfQtyRule($id)[1]);
     }
@@ -119,7 +119,7 @@ function checkPricingFile(): void
 
 function checkKnownLines(): void
 {
-    $cases = [['wms', 10000, 2, 3000], ['sms', 10000, 2, 1300], ['pvc', 500, 2, 7500], ['org', 4, 2, 3200],
+    $cases = [['wms', 10000, 2, 3000], ['sms', 10000, 2, 1300], ['pvc', 500, 2, 7500], ['lan', 500, 2, 6000], ['mev', 50, 1, 15000], ['org', 4, 2, 3200],
               ['rcp', 4, 2, 3600], ['hos', 200, 2, 32000], ['hov', 10, 2, 2000], ['mel', 200, 2, 50000], ['mev', 10, 1, 3000], ['site', 1, 2, 3250]];
     foreach ($cases as [$id, $qty, $days, $riyal]) {
         expect("سطر $id", mfLineCents($id, $qty, $days) === $riyal * 100, '(' . mfLineCents($id, $qty, $days) . ')');
@@ -152,7 +152,7 @@ function checkPackageExtras(): void
 function checkValidation(): void
 {
     $ok = [['items' => ['hos'], 'qty' => ['hos' => 200]], ['items' => ['hov'], 'qty' => ['hov' => 1]], ['items' => ['wms'], 'qty' => ['wms' => 200000]],
-           ['items' => ['wms'], 'qty' => ['wms' => '5000']], ['items' => ['rcp'], 'qty' => ['rcp' => 50], 'days' => 14], ['items' => ['pvc'], 'qty' => ['pvc' => 5000]],
+           ['items' => ['wms'], 'qty' => ['wms' => '5000']], ['items' => ['rcp'], 'qty' => ['rcp' => 50], 'days' => 14], ['items' => ['pvc'], 'qty' => ['pvc' => 5000]], ['items' => ['lan'], 'qty' => ['lan' => 5000]], ['items' => ['mev'], 'qty' => ['mev' => 50]],
            ['items' => ['org'], 'days' => '٣'], ['items' => '["site","tix"]']];
     foreach ($ok as $i => $in) { expect("مقبول رقم $i", rejection($in) === null, (string)rejection($in)); }
     $bad = [
@@ -161,6 +161,8 @@ function checkValidation(): void
         'qty_guests@qty.hov' => [['items' => ['hov'], 'qty' => ['hov' => 0]], ['items' => ['hov'], 'qty' => ['hov' => 5001]]],
         'qty_msgs@qty.wms' => [['items' => ['wms'], 'qty' => ['wms' => 500]], ['items' => ['wms'], 'qty' => ['wms' => 1500]], ['items' => ['wms'], 'qty' => ['wms' => 201000]], ['items' => ['wms'], 'qty' => ['wms' => 'x']]],
         'qty_pvc@qty.pvc' => [['items' => ['pvc'], 'qty' => ['pvc' => 0]], ['items' => ['pvc'], 'qty' => ['pvc' => 5001]], ['items' => ['pvc'], 'qty' => ['pvc' => 1.5]]],
+        'qty_lan@qty.lan' => [['items' => ['lan'], 'qty' => ['lan' => 0]], ['items' => ['lan'], 'qty' => ['lan' => 5001]]],
+        'qty_guests@qty.mev' => [['items' => ['mev'], 'qty' => ['mev' => 49]]],
         'qty_persons@qty.rcp' => [['items' => ['rcp'], 'qty' => ['rcp' => 0]], ['items' => ['rcp'], 'qty' => ['rcp' => 51]]],
         'qty_persons@qty.org' => [['items' => ['org'], 'qty' => ['org' => 3]], ['items' => ['org'], 'qty' => ['org' => 0]], ['items' => ['org'], 'qty' => ['org' => 51]]],
         'days@days' => [['items' => ['org'], 'days' => 0], ['items' => ['org'], 'days' => 15], ['items' => ['org'], 'days' => 'a']],

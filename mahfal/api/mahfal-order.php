@@ -4,7 +4,7 @@
 if (!defined('MAHFAL_API')) { http_response_code(404); exit; }
 
 const MAHFAL_PACKS = ['basic', 'adv', 'full', 'custom'];
-const MAHFAL_QTY_CODE_OF_KIND = ['msg' => 'qty_msgs', 'sms' => 'qty_msgs', 'pvc' => 'qty_pvc', 'guest' => 'qty_guests', 'person_day' => 'qty_persons'];
+const MAHFAL_QTY_CODE_OF_KIND = ['msg' => 'qty_msgs', 'sms' => 'qty_msgs', 'pvc' => 'qty_pvc', 'lan' => 'qty_lan', 'guest' => 'qty_guests', 'person_day' => 'qty_persons'];
 
 class MfOrderError extends RuntimeException
 {

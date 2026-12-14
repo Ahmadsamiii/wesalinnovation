@@ -5,7 +5,7 @@
 if (!defined('MAHFAL_API')) { http_response_code(404); exit; }
 
 /* حدود الكمية لكل نوع بند: [الأدنى، الأعلى]. الخطوة والأدنى الخاص بالبند يأتيان من pricing.json */
-const MAHFAL_QTY_LIMITS = ['msg' => [1000, 200000], 'sms' => [1000, 200000], 'pvc' => [1, 5000], 'guest' => [1, 5000], 'person_day' => [1, 50]];
+const MAHFAL_QTY_LIMITS = ['msg' => [1000, 200000], 'sms' => [1000, 200000], 'pvc' => [1, 5000], 'lan' => [1, 5000], 'guest' => [1, 5000], 'person_day' => [1, 50]];
 const MAHFAL_DAYS_LIMITS = [1, 14];
 const MAHFAL_DAYS_KINDS = ['team_day', 'person_day'];
 
@@ -79,7 +79,7 @@ function mfDefaultQty(string $id): int
     if (!mfIsQtyItem($id)) { return 1; }
     $d = mfPricing()['defaults'];
     $value = match (mfPricing()['items'][$id]['kind']) {
-        'msg' => $d['msgs'], 'sms' => $d['sms'], 'pvc' => $d['pvc'], 'guest' => $d['guests'], default => $d['persons'],
+        'msg' => $d['msgs'], 'sms' => $d['sms'], 'pvc' => $d['pvc'], 'lan' => $d['lan'], 'guest' => $d['guests'], default => $d['persons'],
     };
     return max((int)$value, mfQtyRule($id)[0]);
 }
@@ -106,7 +106,7 @@ function mfLineCents(string $id, int $qty, int $days): int
     $unit = mfCents($item['price']);
     return match ($item['kind']) {
         'msg', 'sms' => $unit * intdiv($qty, 1000),
-        'pvc', 'guest' => $unit * $qty,
+        'pvc', 'lan', 'guest' => $unit * $qty,
         'team_day' => $unit * $days,
         'person_day' => $unit * $qty * $days,
         default => $unit,
@@ -159,6 +159,7 @@ function mfLineTexts(string $id, int $qty, int $days, string $lang): array
     $qtyText = match ($item['kind']) {
         'msg', 'sms' => mfPlural('qty.messages', $qty, $lang),
         'pvc' => mfPlural('qty.cards', $qty, $lang),
+        'lan' => mfPlural('qty.lanyards', $qty, $lang),
         'guest' => mfPlural('qty.guests', $qty, $lang),
         'team_day' => mfPlural('qty.days', $days, $lang),
         'person_day' => mfText('qty.persons_days', ['persons' => mfPlural($id === 'org' ? 'qty.organizers' : 'qty.persons', $qty, $lang), 'days' => mfPlural('qty.days', $days, $lang)], $lang),
