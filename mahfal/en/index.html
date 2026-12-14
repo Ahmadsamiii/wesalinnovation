@@ -166,6 +166,10 @@ input:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
 .pkh{padding:34px 34px 22px;background:linear-gradient(180deg,#faf8ff,#fff);border-bottom:1px solid #ece7f7;flex:none}
 .pkb{padding:22px 34px 8px;overflow:auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
 .pkb ul{margin:0!important}
+.pkl{flex:1 1 100%;margin:0;text-align:center;font-size:13.5px;line-height:1.9;color:#6a6490}
+.pkl a{color:#4a4570;font-weight:400;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.pkl a:hover{color:#20134f}
+.pkl a:focus-visible{outline:3px solid #52bdf9;outline-offset:2px;border-radius:4px}
 .pkf{padding:16px 34px 26px;border-top:1px solid #ece7f7;display:flex;flex-wrap:wrap;gap:10px;flex:none;background:#fff}
 @media(max-width:620px){.pkh{padding:24px 22px 16px}.pkb{padding:18px 22px 6px}.pkf{padding:14px 22px 20px}.pkd{padding:0!important;border-radius:22px!important}.pkh h2{font-size:26px!important}.pkh>.pr{font-size:38px!important}.pkf a{min-height:46px!important;font-size:15px!important}.pkf a+a{flex:1 1 130px!important;padding:0 10px!important}}
 .pkmore{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;margin:-4px 0 0;background:none;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border-radius:12px;transition:opacity .2s}
@@ -502,9 +506,8 @@ img{max-width:100%}
 <div class="pkb">
 <h3 class="d" style="font-size:20px;font-weight:700;margin:0">What the package includes</h3>
 <ul style="list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7;color:#4a4570"><sc-for list="{{ pkItems }}" as="i"><li data-tip="{{ i.tip }}" style="display:flex;gap:10px;align-items:flex-start"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5039a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:5px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{ i.name }}</span></li></sc-for></ul>
-<p style="margin:20px 0 0;font-size:15px;line-height:1.7;color:#6a6490">Choose what suits you: a quote for the package as it is, the package customized with what you need, or a fully custom quote.</p>
 </div>
-<div class="pkf"><a href="{{ pk.req }}" class="btn bp" style="flex:1 1 100%;min-height:54px;font-size:17px">Request a quote for this package</a><a href="{{ pk.cust }}" class="btn" style="flex:1 1 190px;min-height:50px;font-size:16px;background:#fff;color:#20134f;box-shadow:inset 0 0 0 1.5px #cfc7ea">Customize this package</a><a href="{{ pk.custom }}" class="btn" style="flex:1 1 190px;min-height:50px;font-size:16px;background:#f0ecfb;color:#20134f">Request a custom quote</a></div>
+<div class="pkf"><a href="{{ pk.req }}" class="btn bp" style="flex:1 1 100%;min-height:54px;font-size:17px">Request a quote for this package</a><p class="pkl">Or <a href="{{ pk.cust }}">click here</a> to add more services to this package</p><p class="pkl">Want a custom quote? <a href="{{ pk.custom }}">click here</a></p></div>
 </div></div></sc-if>
 </div>
 </script>
