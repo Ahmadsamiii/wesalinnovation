@@ -32,8 +32,8 @@
   "ses": {
    "group": 0,
    "kind": "fix",
-   "ar": "البرنامج ونظام إدارة الورش المصاحبة",
-   "en": "Program and accompanying workshops management system",
+   "ar": "البرنامج ونظام شامل لإدارة الورش المصاحبة",
+   "en": "Program and comprehensive system for managing accompanying workshops",
    "price": 3300
   },
   "sur": {
@@ -67,8 +67,8 @@
   "cat": {
    "group": 0,
    "kind": "fix",
-   "ar": "فئات الحضور وحسابات الفريق وصلاحياتهم واستيراد القوائم",
-   "en": "Attendee categories, team accounts with permissions and list import",
+   "ar": "نظام شامل لإدارة فئات الحضور وحسابات الفريق وصلاحياتهم واستيراد القوائم",
+   "en": "Comprehensive system for managing attendee categories, team accounts with permissions and list import",
    "price": 2200
   },
   "trk": {
@@ -109,8 +109,8 @@
   "con": {
    "group": 0,
    "kind": "fix",
-   "ar": "المسابقات والفائزون",
-   "en": "Competitions and winners",
+   "ar": "نظام شامل لإدارة المسابقات والهاكاثونات",
+   "en": "Comprehensive system for managing competitions and hackathons",
    "price": 2700
   },
   "cer": {
@@ -123,15 +123,15 @@
   "imp": {
    "group": 0,
    "kind": "fix",
-   "ar": "تقرير ما بعد الفعالية",
-   "en": "Post event report",
+   "ar": "نظام التقارير الدورية والختامية الشاملة لكل أحداث الفعالية",
+   "en": "Periodic and closing reports system covering every event activity",
    "price": 1650
   },
   "wsu": {
    "group": 0,
    "kind": "fix",
-   "ar": "ربط الواتساب",
-   "en": "WhatsApp link",
+   "ar": "رسائل WhatsApp مخصصة للحضور والمدعوين",
+   "en": "Custom WhatsApp messages for attendees and invitees",
    "price": 3300
   },
   "api": {
@@ -226,7 +226,7 @@
   "org": {
    "group": 3,
    "kind": "person_day",
-   "ar": "فريق تنظيمي",
+   "ar": "فريق تنظيم",
    "en": "Organizing team",
    "price": 400,
    "unit_ar": "للمنظم في اليوم",
@@ -391,13 +391,6 @@
    "en": "Content entry",
    "desc_ar": "يُدخل فريق وصال محتوى الفعالية على المنصة بعد أن تسلّمه لنا: البرنامج والجلسات، والمتحدثون بنبذة قصيرة، والنصوص والصور.",
    "desc_en": "The Wesal team enters the event content on the platform after you hand it over: the program and sessions, speakers with a short bio, texts and images."
-  },
-  {
-   "id": "wprep",
-   "ar": "التحضير الرقمي للورش المصاحبة",
-   "en": "Digital preparation of accompanying workshops",
-   "desc_ar": "نجهّز الورش المصاحبة رقميًا قبل الفعالية: صفحة لكل ورشة بوصفها ومدربها ومقاعدها، وتسجيل مسبق للمشاركين.",
-   "desc_en": "We prepare the accompanying workshops digitally before the event: a page for each workshop with its description, trainer and seats, and advance registration for participants."
   }
  ]
 }
