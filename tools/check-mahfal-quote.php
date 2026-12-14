@@ -151,14 +151,14 @@ function checkPackageExtras(): void
 
 function checkValidation(): void
 {
-    $ok = [['items' => ['hos'], 'qty' => ['hos' => 200]], ['items' => ['hov'], 'qty' => ['hov' => 1]], ['items' => ['wms'], 'qty' => ['wms' => 200000]],
+    $ok = [['items' => ['hos'], 'qty' => ['hos' => 200]], ['items' => ['hov'], 'qty' => ['hov' => 100]], ['items' => ['wms'], 'qty' => ['wms' => 200000]],
            ['items' => ['wms'], 'qty' => ['wms' => '5000']], ['items' => ['rcp'], 'qty' => ['rcp' => 50], 'days' => 14], ['items' => ['pvc'], 'qty' => ['pvc' => 5000]], ['items' => ['lan'], 'qty' => ['lan' => 5000]], ['items' => ['mev'], 'qty' => ['mev' => 50]],
            ['items' => ['org'], 'days' => '٣'], ['items' => '["site","tix"]']];
     foreach ($ok as $i => $in) { expect("مقبول رقم $i", rejection($in) === null, (string)rejection($in)); }
     $bad = [
         'qty_guests@qty.hos' => [['items' => ['hos'], 'qty' => ['hos' => 199]], ['items' => ['hos'], 'qty' => ['hos' => 0]]],
         'qty_guests@qty.mel' => [['items' => ['mel'], 'qty' => ['mel' => 100]]],
-        'qty_guests@qty.hov' => [['items' => ['hov'], 'qty' => ['hov' => 0]], ['items' => ['hov'], 'qty' => ['hov' => 5001]]],
+        'qty_guests@qty.hov' => [['items' => ['hov'], 'qty' => ['hov' => 0]], ['items' => ['hov'], 'qty' => ['hov' => 99]], ['items' => ['hov'], 'qty' => ['hov' => 5001]]],
         'qty_msgs@qty.wms' => [['items' => ['wms'], 'qty' => ['wms' => 500]], ['items' => ['wms'], 'qty' => ['wms' => 1500]], ['items' => ['wms'], 'qty' => ['wms' => 201000]], ['items' => ['wms'], 'qty' => ['wms' => 'x']]],
         'qty_pvc@qty.pvc' => [['items' => ['pvc'], 'qty' => ['pvc' => 0]], ['items' => ['pvc'], 'qty' => ['pvc' => 5001]], ['items' => ['pvc'], 'qty' => ['pvc' => 1.5]]],
         'qty_lan@qty.lan' => [['items' => ['lan'], 'qty' => ['lan' => 0]], ['items' => ['lan'], 'qty' => ['lan' => 5001]]],

@@ -268,7 +268,8 @@
    "en": "VIP hospitality",
    "price": 200,
    "unit_ar": "للفرد",
-   "unit_en": "per guest"
+   "unit_en": "per guest",
+   "min": 100
   },
   "mel": {
    "group": 3,
