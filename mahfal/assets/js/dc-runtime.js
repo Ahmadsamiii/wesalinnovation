@@ -103,13 +103,16 @@
   }
 
   function syncEl(live, fresh) {
-    var i, a, n;
+    var i, a, n, keep = ' ' + (live.getAttribute('data-keep') || '') + ' ';
+    /* سمات يغيّرها المستخدم (مثل open في details وaria-expanded) تُسمّى في data-keep فلا تُعاد عند كل رسم */
     for (i = live.attributes.length - 1; i >= 0; i--) {
       n = live.attributes[i].name;
+      if (keep.indexOf(' ' + n + ' ') >= 0) continue;
       if (!fresh.hasAttribute(n)) live.removeAttribute(n);
     }
     for (i = 0; i < fresh.attributes.length; i++) {
       a = fresh.attributes[i];
+      if (keep.indexOf(' ' + a.name + ' ') >= 0 && live.hasAttribute(a.name)) continue;
       if (live.getAttribute(a.name) !== a.value) live.setAttribute(a.name, a.value);
     }
     live.__h = fresh.__h;
