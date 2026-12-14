@@ -232,6 +232,15 @@
    "unit_ar": "للشخص في اليوم",
    "unit_en": "per person per day"
   },
+  "soc": {
+   "group": 3,
+   "kind": "team_day",
+   "ar": "إدارة حسابات التواصل الاجتماعي",
+   "en": "Social media management",
+   "price": 300,
+   "unit_ar": "لليوم",
+   "unit_en": "per day"
+  },
   "hos": {
    "group": 3,
    "kind": "guest",
