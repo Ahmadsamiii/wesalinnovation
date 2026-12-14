@@ -89,7 +89,7 @@ function checkPricingFile(): void
 {
     $p = mfPricing();
     expect('لا حقول ضريبة في JSON', !isset($p['vat_rate']) && !isset($p['note_ar']));
-    foreach (['basic' => 14950, 'adv' => 31800, 'full' => 58500] as $key => $price) {
+    foreach (['basic' => 14950, 'adv' => 27900, 'full' => 58500] as $key => $price) {
         $pk = $p['packages'][$key];
         $q = mfComputeQuote($key, [], []);
         checkQuote("باقة $key", $q);
@@ -144,7 +144,7 @@ function checkPackageExtras(): void
     expect('الوفر من قائمة الباقة وحدها', $q && $q['package']['price'] === 14950 && $q['package']['list_total'] === 16950 && $q['package']['saving'] === 2000);
     expect('البند الثابت المضمّن لا يتكرر', $q && count(array_filter($q['lines'], fn($l) => $l['id'] === 'site')) === 1);
     $q = mfComputeQuote('adv', ['pvc'], ['qty' => ['pvc' => 100]]);
-    expect('كمية إضافية فوق كمية الباقة', $q && cents($q['total']) === (31800 + 1500) * 100 && count(array_filter($q['lines'], fn($l) => $l['id'] === 'pvc')) === 2);
+    expect('كمية إضافية فوق كمية الباقة', $q && cents($q['total']) === (27900 + 1500) * 100 && count(array_filter($q['lines'], fn($l) => $l['id'] === 'pvc')) === 2);
     $q = mfComputeQuote('full', [], []);
     expect('الباقة الشاملة تحمل كمياتها من JSON', $q && cents($q['total']) === 5850000);
 }
