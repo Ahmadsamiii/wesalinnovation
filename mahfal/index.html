@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>محفل: منصة رقمية لأتمتة رحلة الزائر من التسجيل وحتى الختام</title>
+<title>محفل | شريكك الرقمي لتنظيم وإدارة الفعاليات باحترافية</title>
 <meta name="description" content="محفل منصة رقمية من وصال تسهم في أتمتة رحلة زائر الفعالية: تسجيل، وتذاكر برمز QR، وتتبع حضور، ورسائل واتساب، وشارات مطبوعة، وتقارير. باقات جاهزة وعرض سعر مخصص.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#20134f">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="محفل">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="محفل: منصة رقمية لأتمتة رحلة الزائر من التسجيل وحتى الختام">
+<meta property="og:title" content="محفل | شريكك الرقمي لتنظيم وإدارة الفعاليات باحترافية">
 <meta property="og:description" content="محفل منصة رقمية من وصال تسهم في أتمتة رحلة زائر الفعالية: تسجيل، وتذاكر برمز QR، وتتبع حضور، ورسائل واتساب، وشارات مطبوعة، وتقارير. باقات جاهزة وعرض سعر مخصص.">
 <meta property="og:url" content="https://mahfal.wesalinnovation.sa/">
 <meta property="og:image" content="https://mahfal.wesalinnovation.sa/assets/img/og.jpg">
@@ -148,8 +148,9 @@ input:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
 /*nav-pill*/
 .nbw{position:sticky;top:0;z-index:100;height:0}
 .nbw>.c{padding-top:14px}
-.nb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:8px 16px;border-radius:999px;box-sizing:border-box;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px #e4ddf0,0 18px 40px -18px rgba(32,19,79,.45)}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nb,.nb.nbs{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
+.nb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:8px 16px;border-radius:999px;box-sizing:border-box;background:transparent;box-shadow:none;transition:background-color .3s,box-shadow .3s}
+.nb.nbs{background:rgba(255,255,255,.94);box-shadow:0 0 0 1px #e4ddf0,0 18px 40px -18px rgba(32,19,79,.45)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nb.nbs{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
 .nbl{height:46px;width:auto;display:block}
 .nbn{display:flex;align-items:center;justify-content:center;gap:4px}
 .nbn a{padding:10px 18px;border-radius:999px;color:#20134f;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
@@ -160,6 +161,10 @@ input:focus-visible{outline:3px solid #52bdf9;outline-offset:2px}
 .nbc{min-height:46px;padding:0 22px;font-size:16px;background:linear-gradient(135deg,#5039a8,#282692);color:#fff;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(40,38,146,.8)}
 .nbc:hover .nba{transform:translate(2px,-2px)}
 .nba{transition:transform .25s;flex:none}
+.nlw{display:block}.nlc{display:none}.nb.nbs .nlw{display:none}.nb.nbs .nlc{display:block}
+.nb:not(.nbs) .nbn a{color:#fff}.nb:not(.nbs) .nbn a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nb:not(.nbs) .nbg{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff}.nb:not(.nbs) .nbg:hover{background:rgba(255,255,255,.2)}
+.nb:not(.nbs) .nbc{background:#fff;color:#20134f;box-shadow:none}
 .hp{padding-top:118px}
 @media(max-width:820px){.nbn{display:none}header.nb{grid-template-columns:auto 1fr;gap:8px;padding:6px 10px}.nbw>.c{padding-top:10px}header.nb .nbl{height:38px;max-width:34vw}.hp{padding-top:78px}.nbx{gap:6px}header.nb .nbg{height:40px!important;padding:0 12px!important}header.nb .nbc{min-height:40px!important;padding:0 14px!important;font-size:14px!important}}
 @media(max-width:430px){.nba{display:none}header.nb .nbg span{display:none}header.nb .nbg{padding:0 11px!important}}
@@ -332,7 +337,7 @@ img{max-width:100%}
 
 <!-- الهيرو -->
 <div class="nbw"><div class="c"><header class="{{ nbc }}">
-<a href="#top" aria-label="محفل" style="display:block;justify-self:start"><img src="/assets/img/mahfal-logo-color-ar.svg" alt="محفل" width="173" height="68" class="nbl"></a>
+<a href="#top" aria-label="محفل" style="display:block;justify-self:start"><img src="/assets/img/mahfal-logo-ar.svg" alt="محفل" width="173" height="68" class="nbl nlw"><img src="/assets/img/mahfal-logo-color-ar.svg" alt="" width="173" height="68" class="nbl nlc" aria-hidden="true"></a>
 <nav aria-label="التنقل الرئيسي" class="nbn"><a href="#why">لماذا محفل</a><a href="#packages">الباقات</a><a href="#services">الخدمات</a></nav>
 <div class="nbx"><a href="/en/" aria-label="English" class="nbg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>EN</span></a><a href="#packages" class="btn nbc">اطلب عرض السعر<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nba"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
 </header></div></div>
@@ -515,7 +520,7 @@ img{max-width:100%}
 <div class="gl" style="flex:1 1 300px;padding:26px 28px;display:flex;flex-direction:column;gap:10px"><h3 class="d" style="font-size:24px;font-weight:700;color:#fff">فريـق تنظيـم</h3><p style="margin:0;font-size:17px;line-height:1.8;color:#e4dffa;flex:1">منظمون يديرون سير الفعالية باحترافية في جميع أرجاء الحدث.</p><div style="font-size:15px;color:#c9c3ec;line-height:1.7"><span style="font-size:28px;font-weight:900;color:#fff"><span class="pr" dir="ltr"><i class="sar" role="img" aria-label="ريال سعودي"></i>400</span></span> للمنظم في اليوم</div><div style="font-size:15px;color:#c9c3ec;line-height:1.7">الحد الأدنى 4 منظمين</div></div>
 <div class="gl" style="flex:1 1 300px;padding:26px 28px;display:flex;flex-direction:column;gap:10px"><h3 class="d" style="font-size:24px;font-weight:700;color:#fff">فريق استقبـال كبار الـزوار</h3><p style="margin:0;font-size:17px;line-height:1.8;color:#e4dffa;flex:1">ممثلون سعوديون مخصصون لاستقبال كبار الزوار والضيوف باحترافية.</p><div style="font-size:15px;color:#c9c3ec;line-height:1.7"><span style="font-size:28px;font-weight:900;color:#fff"><span class="pr" dir="ltr"><i class="sar" role="img" aria-label="ريال سعودي"></i>450</span></span> للشخص في اليوم</div></div>
 </div></details>
-<details class="adc" data-keep="open"><summary><span class="adh"><h3 class="d">الضيـافة والوجـبات</h3><span class="ads">ضيافة خاصة، ضيافة كبار الزوار، وجبة غداء أو عشاء للزوار، وجبة غداء أو عشاء لكبار الزوار</span></span><span class="adn">4 خدمات</span><span class="adx"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="adg">
+<details class="adc" data-keep="open"><summary><span class="adh"><h3 class="d">الضيـافة</h3><span class="ads">ضيافة خاصة، ضيافة كبار الزوار، وجبة غداء أو عشاء للزوار، وجبة غداء أو عشاء لكبار الزوار</span></span><span class="adn">4 خدمات</span><span class="adx"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="adg">
 <div class="gl" style="flex:1 1 300px;padding:26px 28px;display:flex;flex-direction:column;gap:10px"><h3 class="d" style="font-size:24px;font-weight:700;color:#fff">ضيافـة خاصـة</h3><p style="margin:0;font-size:17px;line-height:1.8;color:#e4dffa;flex:1">ضيافة فاخرة للزوار وكبار الشخصيات.</p><div style="font-size:15px;color:#c9c3ec;line-height:1.7"><span style="font-size:28px;font-weight:900;color:#fff"><span class="pr" dir="ltr"><i class="sar" role="img" aria-label="ريال سعودي"></i>160</span></span> للفرد</div><div style="font-size:15px;color:#c9c3ec;line-height:1.7">الحد الأدنى 200 فرد</div></div>
 <div class="gl" style="flex:1 1 300px;padding:26px 28px;display:flex;flex-direction:column;gap:10px"><h3 class="d" style="font-size:24px;font-weight:700;color:#fff">ضيافـة كبار الـزوار</h3><p style="margin:0;font-size:17px;line-height:1.8;color:#e4dffa;flex:1">ضيافة فاخرة لكبار الزوار.</p><div style="font-size:15px;color:#c9c3ec;line-height:1.7"><span style="font-size:28px;font-weight:900;color:#fff"><span class="pr" dir="ltr"><i class="sar" role="img" aria-label="ريال سعودي"></i>200</span></span> للفرد</div><div style="font-size:15px;color:#c9c3ec;line-height:1.7">الحد الأدنى 100 فرد</div></div>
 <div class="gl" style="flex:1 1 300px;padding:26px 28px;display:flex;flex-direction:column;gap:10px"><h3 class="d" style="font-size:24px;font-weight:700;color:#fff">وجبـة غداء أو عشاء للـزوار</h3><p style="margin:0;font-size:17px;line-height:1.8;color:#e4dffa;flex:1">وجبة غداء أو عشاء للزوار.</p><div style="font-size:15px;color:#c9c3ec;line-height:1.7"><span style="font-size:28px;font-weight:900;color:#fff"><span class="pr" dir="ltr"><i class="sar" role="img" aria-label="ريال سعودي"></i>250</span></span> للفرد</div><div style="font-size:15px;color:#c9c3ec;line-height:1.7">الحد الأدنى 200 فرد</div></div>
