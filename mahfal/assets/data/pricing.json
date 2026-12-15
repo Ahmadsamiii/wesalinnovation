@@ -334,15 +334,17 @@
     "cat",
     "trk",
     "sta",
-    "bdg"
+    "bdg",
+    "wsu"
    ],
    "qty": {
-    "pvc": 250
+    "pvc": 250,
+    "wms": 5000
    },
    "price": 27900,
-   "list_total": 48050,
-   "saving": 20150,
-   "saving_pct": 41.9
+   "list_total": 52850,
+   "saving": 24950,
+   "saving_pct": 47.2
   },
   "full": {
    "items": [
