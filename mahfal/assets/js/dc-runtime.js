@@ -112,7 +112,7 @@
     }
     for (i = 0; i < fresh.attributes.length; i++) {
       a = fresh.attributes[i];
-      if (keep.indexOf(' ' + a.name + ' ') >= 0 && live.hasAttribute(a.name)) continue;
+      if (keep.indexOf(' ' + a.name + ' ') >= 0) continue; /* حالة المستخدم لا يغيّرها الرسم أبدًا، فلا تعود البطاقة المغلقة فتُفتح */
       if (live.getAttribute(a.name) !== a.value) live.setAttribute(a.name, a.value);
     }
     live.__h = fresh.__h;
