@@ -138,7 +138,7 @@ function checkPackageExtras(): void
 {
     $q = mfComputeQuote('basic', ['api', 'site', 'wms'], ['qty' => ['wms' => 5000]]);
     checkQuote('باقة وإضافات', $q);
-    expect('إجمالي الباقة والإضافات', $q && cents($q['total']) === (14950 + 4450 + 1500) * 100);
+    expect('إجمالي الباقة والإضافات', $q && cents($q['total']) === (14950 + 9400 + 1500) * 100);
     $extra = $q ? array_values(array_filter($q['lines'], fn($l) => $l['extra'])) : [];
     expect('الإضافات سطران منفصلان', count($extra) === 2 && array_column($extra, 'id') === ['api', 'wms']);
     expect('الوفر من قائمة الباقة وحدها', $q && $q['package']['price'] === 14950 && $q['package']['list_total'] === 16950 && $q['package']['saving'] === 2000);

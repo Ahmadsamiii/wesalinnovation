@@ -55,77 +55,77 @@
    "kind": "fix",
    "ar": "المتحدثون والعارضون",
    "en": "Speakers and exhibitors",
-   "price": 1650
+   "price": 650
   },
   "inv": {
    "group": 0,
    "kind": "fix",
    "ar": "نظام الدعوات الخاصة",
    "en": "Private invitations",
-   "price": 3300
+   "price": 1250
   },
   "cat": {
    "group": 0,
    "kind": "fix",
    "ar": "نظام شامل لإدارة فئات الحضور وحسابات الفريق وصلاحياتهم واستيراد القوائم",
    "en": "Comprehensive system for managing attendee categories, team accounts with permissions and list import",
-   "price": 2200
+   "price": 850
   },
   "trk": {
    "group": 0,
    "kind": "fix",
    "ar": "تتبع الحضور وحركة الزوار",
    "en": "Attendance and visitor tracking",
-   "price": 4450
+   "price": 1700
   },
   "sta": {
    "group": 0,
    "kind": "fix",
    "ar": "التقارير",
    "en": "Reports",
-   "price": 3850
+   "price": 1450
   },
   "bdg": {
    "group": 0,
    "kind": "fix",
    "ar": "تصميم الشارة بهوية الحدث",
    "en": "Badge design in the event identity",
-   "price": 1650
+   "price": 650
   },
   "expo": {
    "group": 0,
    "kind": "fix",
    "ar": "نظام إدارة الأجنحة والمعرض",
    "en": "Booths and exhibition management system",
-   "price": 5800
+   "price": 2150
   },
   "exs": {
    "group": 0,
    "kind": "fix",
    "ar": "صفحة فرعية خاصة لكل عارض داخل المنصة",
    "en": "A dedicated sub page for each exhibitor inside the platform",
-   "price": 4450
+   "price": 1700
   },
   "con": {
    "group": 0,
    "kind": "fix",
    "ar": "نظام شامل لإدارة المسابقات والهاكاثونات",
    "en": "Comprehensive system for managing competitions and hackathons",
-   "price": 2700
+   "price": 5750
   },
   "cer": {
    "group": 0,
    "kind": "fix",
    "ar": "شهادة حضور",
    "en": "Certificate of attendance",
-   "price": 1650
+   "price": 3450
   },
   "imp": {
    "group": 0,
    "kind": "fix",
    "ar": "نظام التقارير الدورية والختامية الشاملة لكل أحداث الفعالية",
    "en": "Periodic and closing reports system covering every event activity",
-   "price": 1650
+   "price": 3450
   },
   "wsu": {
    "group": 0,
@@ -139,7 +139,7 @@
    "kind": "fix",
    "ar": "التكامل البرمجي مع المنصات الأخرى عبر API وWebhooks",
    "en": "Integration with other platforms through API and webhooks",
-   "price": 4450
+   "price": 9400
   },
   "awd": {
    "group": 1,
@@ -342,9 +342,9 @@
     "wms": 5000
    },
    "price": 27900,
-   "list_total": 52850,
-   "saving": 24950,
-   "saving_pct": 47.2
+   "list_total": 35900,
+   "saving": 8000,
+   "saving_pct": 22.3
   },
   "full": {
    "items": [
@@ -375,9 +375,9 @@
     "pvc": 500
    },
    "price": 58500,
-   "list_total": 69850,
-   "saving": 11350,
-   "saving_pct": 16.2
+   "list_total": 64500,
+   "saving": 6000,
+   "saving_pct": 9.3
   }
  },
  "included_in_all": [
