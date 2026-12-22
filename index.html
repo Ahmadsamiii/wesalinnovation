@@ -1097,6 +1097,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="ic-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
 <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="ic-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
 <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
 <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
 <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
@@ -1242,7 +1243,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <div class="hero-search-inner">
 <input type="text" id="heroInput" placeholder="اسأل عن حقوقك أو خدماتك..." data-lp-ph="hero.ph" aria-label="اسأل وصال" onkeydown="if(event.key==='Enter')heroAsk()">
 <button class="hero-search-btn mic" onclick="toggleVoice()" aria-label="البحث الصوتي"><svg class="ico"><use href="#ic-mic"/></svg></button>
-<button class="hero-search-btn snd" onclick="heroAsk()" aria-label="إرسال السؤال"><svg class="ico"><use href="#ic-send"/></svg></button>
+<button class="hero-search-btn snd" onclick="heroAsk()" aria-label="إرسال السؤال"><svg class="ico"><use href="#ic-arrow-up"/></svg></button>
 </div>
 <!-- أمثلة تُكتب واحداً واحداً في الحقل بعد ظهور الصفحة (phxStart): مخزن نصوص فقط، لا يُعرض -->
 <div hidden data-lp-list="hero.examples">
@@ -1408,7 +1409,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <div class="chat-input-row">
 <textarea id="chatInput" rows="1" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك" onkeydown="chatInputKey(event)" oninput="autoResize(this)"></textarea>
 <button class="chat-input-btn chat-mic-btn" id="voiceBtn" onclick="toggleVoice()" aria-label="تسجيل صوتي"><svg class="ico"><use href="#ic-mic"/></svg></button>
-<button class="chat-input-btn chat-send-btn" id="chatSendBtn" onclick="send()" aria-label="إرسال"><svg class="ico"><use href="#ic-send"/></svg></button>
+<button class="chat-input-btn chat-send-btn" id="chatSendBtn" onclick="send()" aria-label="إرسال"><svg class="ico"><use href="#ic-arrow-up"/></svg></button>
 </div>
 <p class="chat-disclaimer" style="margin:6px 2px 0;font-size:var(--f-xs);color:var(--muted)">إجابات وصال إرشادية وقد تحتوي أخطاء. تحقّق من الجهة الرسمية المختصة، وأبلغنا عن أي خطأ من زر البلاغ أسفل الإجابة.</p>
 </div>
@@ -3398,7 +3399,7 @@ function setStreamingUI(on){
   const b=document.getElementById('chatSendBtn');
   if(!b)return;
   const u=b.querySelector('use');
-  if(u)u.setAttribute('href',on?'#ic-x':'#ic-send');
+  if(u)u.setAttribute('href',on?'#ic-x':'#ic-arrow-up');
   b.setAttribute('aria-label',on?'إيقاف':'إرسال');
 }
 function setStreamStatus(text){
