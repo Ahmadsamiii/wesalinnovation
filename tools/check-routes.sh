@@ -251,6 +251,24 @@ done
 h="$(hdr "$APEX" "/assets/judges-data.js" cache-control)"
 [[ "$h" != *no-cache* ]] && ok "بقية الأصول تبقى بتخزينها المعتاد" || bad "بقية الأصول" "بلا no-cache" "$h"
 
+# ------------------------------------------------------------- الإغلاق المؤقت
+: > "$DOCS/.soon"; echo "SOON-PAGE" > "$DOCS/soon.html"
+say "أثناء الإغلاق (بوجود .soon): chat. مفتوح للمساعد وحده"
+expect_body    "الجذر على النطاق الرئيسي مغلق"                        "$APEX" "/"                         "SOON-PAGE" 503
+expect_body    "والدخول عليه مغلق"                                    "$APEX" "/login"                    "SOON-PAGE" 503
+expect_body    "واسم يحوي chat. في وسطه لا يفتح الموقع"               "x.chat.$APEX" "/"                  "SOON-PAGE" 503
+expect_body    "الجذر على chat. هو المحادثة"                          "$CHAT" "/"                         "CHAT-APP"
+expect_body    "والدخول على chat. يعمل"                               "$CHAT" "/login"                    "LOGIN-PAGE"
+expect_body    "والواجهة البرمجية على chat. تعمل"                     "$CHAT" "/api/invite-redeem.php"    "INVITE-STUB"
+expect_body    "والدعوة على chat. تعمل"                               "$CHAT" "/invite/$(printf 'a%.0s' $(seq 1 40))" "INVITE-STUB"
+expect_body    "والاستبيان على chat. يعمل"                            "$CHAT" "/survey.html?s=tok"        "SURVEY"
+for p in /judges /judges.html /assets/judges-data.js /assets/judges-qa-ar.pdf /hello /hello/wall /hello-wall.html /homepage/ /corporate.html /partners/; do
+    expect_body "$p يبقى مغلقاً على chat."                            "$CHAT" "$p"                        "SOON-PAGE" 503
+done
+h="$(hdr "$CHAT" "/" x-robots-tag)"
+[ "$h" = "noindex, nofollow" ] && ok "chat. أثناء الإغلاق بلا فهرسة" || bad "chat. أثناء الإغلاق بلا فهرسة" "noindex, nofollow" "${h:-لا ترويسة}"
+rm -f "$DOCS/.soon"
+
 # ------------------------------------------------------------- بعد التبديل
 : > "$DOCS/.switch"
 say "بعد التبديل (بوجود .switch)"

@@ -113,9 +113,12 @@ ServerSignature Off
   #  وأيقونات الموقع وrobots.txt، ومسار فحص النشر api/auth.php وحده لأن
   #  deploy.sh يختبر به صحة الموقع بعد كل نشر. الباقي، ومنه المحادثة والدخول
   #  والاستبيانات والدعوات وصفحات الجناح، يُغلق على النطاق الرئيسي وكل نطاق
-  #  فرعي يشارك هذا الجذر. الإجراء: README.md ← «إغلاق الموقع مؤقتاً».
+  #  فرعي يشارك هذا الجذر عدا chat. الإجراء: README.md ← «إغلاق الموقع مؤقتاً».
+  #  المستثنى أيضاً: chat. يبقى مفتوحاً للمساعد وما يحتاجه (الدخول والواجهة البرمجية
+  #  والدعوات والاستبيانات)، وتبقى عليه مغلقةً صفحات التحكيم والجناح والشركة والشركاء.
   # ------------------------------------------------------------------------
   RewriteCond %{DOCUMENT_ROOT}/.soon -f
+  RewriteCond %{HTTP_HOST}|%{REQUEST_URI} !^chat\.[^|]*\|/(?!judges|hello|homepage|corporate|partners|assets/judges-) [NC]
   RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
   RewriteRule ^ - [R=503,L]
 
