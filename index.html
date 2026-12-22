@@ -80,7 +80,16 @@
 --f-scale:100;
 }
 [data-contrast="high"]{--bg:#fff;--surface:#f5f5f5;--border:#999;--muted:#333;--text:#111;--ink:#000;}
-[data-contrast="dark"]{--bg:#0f0d1a;--surface:#1a1730;--surface-alt:#221f38;--border:#2d2950;--muted:#7a6e9a;--text:#c8bfe0;--ink:#f0ecf8;}
+/* الوضع الداكن: خلفية سوداء ونص أبيض. ألوان الهوية الغامقة (primary وsecondary) تُستعمل نصاً
+   وأيقونات، فتأخذ هنا درجتها الفاتحة. يفحصه tools/check-dark.js */
+[data-contrast="dark"]{color-scheme:dark;--bg:#0b0a12;--surface:#15131f;--surface-alt:#221f30;--border:#3d3856;--muted:#beb7d2;--text:#f2f0f8;--ink:#ffffff;--primary:#cdbfff;--secondary:#bca3f5;--tertiary:#cdbfff;--blue:#7cc4ff;--g-hero:linear-gradient(160deg,#0b0a12 0%,#14112b 40%,#241c58 75%,#38297a 100%);--g-glass:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
+[data-contrast="dark"] .skip,[data-contrast="dark"] .btn-white{--primary:#282692;}
+[data-contrast="dark"] ::placeholder{color:var(--muted);opacity:1;}
+[data-contrast="dark"]{--g-accent:linear-gradient(135deg,#2b74c4 0%,#1f5fae 100%);}
+[data-contrast="dark"] .footer{background:var(--bg);color:var(--text);border-top:1px solid var(--border);}
+[data-contrast="dark"] .footer-link,[data-contrast="dark"] .footer-social-btn{color:var(--text);}
+[data-contrast="dark"] .hero-search input::placeholder,[data-contrast="dark"] .hero-ph,[data-contrast="dark"] .hero-trust-item span,[data-contrast="dark"] .hero-sub,[data-contrast="dark"] .cta-sec p{color:rgba(255,255,255,.88);}
+[data-contrast="dark"] .hero-search input.phx::placeholder{color:transparent;}
 [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;}
 [data-reduce-motion="true"]{scroll-behavior:auto!important;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -99,7 +108,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .btn svg:not([class]){width:20px;height:20px;flex-shrink:0;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .glass{background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:var(--sh-sm);}
-[data-contrast="dark"] .glass{background:rgba(26,23,48,.72);border-color:rgba(255,255,255,.06);}
+[data-contrast="dark"] .glass{background:rgba(21,19,31,.86);border-color:rgba(255,255,255,.06);}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
 @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
@@ -113,7 +122,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* NAV */
 .nav{position:fixed;top:0;right:0;left:0;z-index:1000;padding:var(--s3) 0;transition:background var(--dur-md) var(--ease),box-shadow var(--dur-md) var(--ease);}
 .nav.scrolled{background:rgba(255,255,255,.8);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);box-shadow:var(--sh-sm);}
-[data-contrast="dark"] .nav.scrolled{background:rgba(15,13,26,.85);}
+[data-contrast="dark"] .nav.scrolled{background:rgba(11,10,18,.92);}
 .nav-inner{display:flex;align-items:center;gap:var(--s6);max-width:1200px;margin:0 auto;padding:0 var(--s6);}
 .nav-logo img{height:40px;filter:brightness(0) invert(1);transition:filter var(--dur-md) var(--ease);}
 .nav.scrolled .nav-logo img{filter:none;}
@@ -141,7 +150,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1001;opacity:0;pointer-events:none;transition:opacity var(--dur-md) var(--ease);}
 .mob-overlay.open{opacity:1;pointer-events:auto;}
 .mob-menu{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100%;z-index:1002;background:rgba(255,255,255,.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateX(100%);transition:transform var(--dur-md) var(--ease);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sh-lg);}
-[data-contrast="dark"] .mob-menu{background:rgba(15,13,26,.95);}
+[data-contrast="dark"] .mob-menu{background:rgba(11,10,18,.97);}
 .mob-menu.open{transform:translateX(0);}
 .mob-close{align-self:flex-start;background:none;border:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:1.5rem;border-radius:var(--r-sm);}
 .mob-menu .mob-link{display:block;padding:var(--s3) var(--s4);font-size:var(--f-body);font-weight:500;color:var(--ink);border:none;background:none;width:100%;text-align:right;font-family:inherit;cursor:pointer;border-radius:var(--r-sm);transition:background var(--dur) var(--ease);}
@@ -415,9 +424,9 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* RESOURCES */
 .res-wrap{padding-top:100px;padding-bottom:var(--s24);}
 .res-search{max-width:500px;margin-bottom:var(--s6);position:relative;}
-.res-search input{width:100%;padding:calc(var(--s3) - .375em) var(--s5) calc(var(--s3) - .375em) var(--s12);line-height:2;border:1px solid var(--border);border-radius:var(--r-full);font-family:inherit;font-size:var(--f-sm);background:var(--surface);color:var(--ink);outline:none;transition:border-color var(--dur) var(--ease);}
+.res-search input{width:100%;padding-block:calc(var(--s3) - .375em);padding-inline:var(--s12) var(--s5);line-height:2;border:1px solid var(--border);border-radius:var(--r-full);font-family:inherit;font-size:var(--f-sm);background:var(--surface);color:var(--ink);outline:none;transition:border-color var(--dur) var(--ease);}
 .res-search input:focus{border-color:var(--secondary);}
-.res-search .ico{position:absolute;right:var(--s4);top:50%;transform:translateY(-50%);color:var(--muted);}
+.res-search .ico{position:absolute;inset-inline-start:var(--s4);top:50%;transform:translateY(-50%);color:var(--muted);}
 .res-filters{display:flex;gap:var(--s2);margin-bottom:var(--s8);flex-wrap:wrap;}
 .res-chip{padding:var(--s2) var(--s4);border-radius:var(--r-full);font-family:inherit;font-size:var(--f-xs);font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all var(--dur) var(--ease);}
 .res-chip:hover{border-color:var(--secondary);}
@@ -668,7 +677,7 @@ body.in-dash .footer{display:none;}
 /* النص الثانوي داخل اللوحة أغمق من --muted العام حتى يحقق تباين WCAG AA (4.5:1)
    للنصوص الصغيرة — التعديل محصور في اللوحة فلا يغيّر شكل بقية الموقع */
 .dash-side,.dash-main,body.in-dash #nav{--muted:#6b6088;}
-[data-contrast="dark"] .dash-side,[data-contrast="dark"] .dash-main,[data-contrast="dark"] body.in-dash #nav{--muted:#a497c7;}
+[data-contrast="dark"] .dash-side,[data-contrast="dark"] .dash-main,[data-contrast="dark"] body.in-dash #nav{--muted:#beb7d2;}
 [data-contrast="high"] .dash-side,[data-contrast="high"] .dash-main,[data-contrast="high"] body.in-dash #nav{--muted:#333;}
 /* hidden يجب أن يُخفي فعلاً — قواعد display في الأزرار كانت تتغلّب عليه
    فتُظهر تبويبات وأزرار الإدارة لمن لا يملك صلاحيتها */
@@ -1068,6 +1077,19 @@ a.msg-srccard:focus-visible{outline:2px solid var(--secondary);outline-offset:2p
 .audit-row time{color:var(--muted);font-size:var(--f-xs);white-space:nowrap}
 code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 .pill-sky{background:rgba(82,189,249,.16);color:#1e7ed0}
+[data-contrast="dark"] .card-icon.green,[data-contrast="dark"] [style*="#34d399,#10b981"]{background:linear-gradient(135deg,#0f8a63,#0b6b4d)!important;}
+[data-contrast="dark"] [style*="#f59e0b,#d97706"]{background:linear-gradient(135deg,#b45309,#92400e)!important;}
+[data-contrast="dark"] .mob-head img{filter:brightness(0) invert(1);}
+[data-contrast="dark"] .star-btn:not(.active):not(:hover){color:#8a82a6;}
+/* درجات فاتحة للأخضر والأحمر والكهرماني والأزرق في الوضع الداكن */
+[data-contrast="dark"] .tag-green,[data-contrast="dark"] .tag-teal,[data-contrast="dark"] .tk-vis-tag.pub,[data-contrast="dark"] .tk-vis-btn.on[data-v="public"]{color:#6ee7b7;}
+[data-contrast="dark"] .tag-rose{color:#fda4af;}
+[data-contrast="dark"] .tk-overdue,[data-contrast="dark"] .user-menu-item.danger,[data-contrast="dark"] .user-menu-item.danger:hover{color:#fca5a5;}
+[data-contrast="dark"] .tk-stat.warn b{color:#fcd34d;}
+[data-contrast="dark"] .pill-sky{color:#7cc4ff;}
+[data-contrast="dark"] [style*="color:#c0392b"]{color:#fca5a5!important;}
+[data-contrast="dark"] [style*="color:#047857"]{color:#6ee7b7!important;}
+[data-contrast="dark"] [style*="color:#b45309"]{color:#fcd34d!important;}
 </style>
 
 </head>
@@ -3648,8 +3670,26 @@ function normAr(s){return s.toLowerCase()
   .replace(/[\u064B-\u0652\u0640]/g,'')
   .replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و')
   .replace(/[؟?!.،,]+/g,' ').replace(/\s+/g,' ').trim();}
+/* الرد الجاهز لرسالة كلها تحية أو مجاملة، وأي كلام آخر معها يجعلها سؤالاً يجيب عنه
+   النموذج. الكلمات بصيغتها بعد normAr، وتطابق SMALL_TALK_WORDS في api/chat-shared.php. */
+const SMALL_TALK_WORDS='و?عليكم السلام(?: و?رحمه الله)?(?: و?بركاته)?|السلام عليكم(?: و?رحمه الله)?(?: و?بركاته)?|سلام عليكم|السلام|سلام|'
+  +'هلا والله|يا هلا|هلا|مرحبا|اهلا وسهلا|اهلا|اهلين|حياك الله|حياكم الله|حياك|حياكم|'
+  +'صباح الخير|صباح النور|مساء الخير|مساء النور|'
+  +'كيف الحال|كيف حالك|كيف حالكم|كيفك|شلونك|شخبارك|وش اخبارك|ايش اخبارك|اخبارك|عامل ايه|'
+  +'شكرا جزيلا|شكرا لكم|شكرا|مشكورين|مشكور|يعطيك العافيه|تسلم|جزاك الله خيرا?|جزاك الله|كثر خيرك|ما قصرت|'
+  +'مع السلامه|الي اللقاء|في امان الله|باي|وداعا|تصبح علي خير|'
+  +'طيب|تمام|اوكي|ok|زين|ممتاز|اوك|كويس|'
+  +'من انت|انت مين|عرف بنفسك|وش انت|مين انت|'
+  +'ساعدني|تساعدني|كيف تساعدني|كيف ممكن تساعدني|ابغي مساعده|ابي مساعده|وش تقدر تسوي|وش تقدر|ايش تسوي|وش تسوي|'
+  +'يا|وصال|اخي|اخوي|بك|فيك|والله|الله|لك|لي|جدا|كثير|دايم|اليوم|انت|و|بخير|ممكن|لو سمحت|من فضلك';
+function isSmallTalkOnly(t){
+  t=t.replace(/[^0-9a-z\u0621-\u064A\u0660-\u0669]+/g,' ').trim();
+  if(!t||t.split(' ').length>14)return false;
+  return new RegExp('^(?:(?:'+SMALL_TALK_WORDS+')(?: |$))+$').test(t);
+}
 function smallTalk(raw){
   const t=normAr(raw), w=t?t.split(' ').length:0, short=w<=5;
+  if(!isSmallTalkOnly(t))return null;
   if(/سلام عليكم|^سلام$|^السلام$/.test(t))
     return 'وعليكم السلام ورحمة الله وبركاته، حيّاك الله في وصال.\nكيف أقدر أخدمك اليوم؟ اسألني عن حقوقك، الخدمات المتاحة لك، أو التقنيات المساعدة.';
   if(short&&/^(هلا|هلا والله|مرحبا|اهلا|اهلين|حياك|حياكم|يا هلا)( بك| فيك| والله)?$/.test(t))
@@ -3662,13 +3702,13 @@ function smallTalk(raw){
     return 'الحمد لله بخير، الله يسعدك، وأتمنى تكون بأفضل حال.\nأنا جاهز أساعدك، وش اللي في بالك اليوم؟';
   if(short&&/شكرا|مشكور|يعطيك العافيه|تسلم|جزاك الله|كثر خيرك|ما قصرت/.test(t))
     return 'العفو، هذا واجبي، والله يعافيك.\nولو طرأ لك أي سؤال ثاني أنا موجود.';
-  if(short&&/مع السلامه|الى اللقاء|في امان الله|باي|وداعا|تصبح على خير/.test(t))
+  if(short&&/مع السلامه|الي اللقاء|في امان الله|باي|وداعا|تصبح علي خير/.test(t))
     return 'في أمان الله، ودمت بخير.\nمتى ما احتجت أي معلومة، وصال موجود لك.';
   if(short&&/^(طيب|تمام|اوكي|ok|زين|ممتاز|اوك|كويس)$/.test(t))
     return 'تمام. نكمل في نفس الموضوع، ولا عندك سؤال جديد؟';
   if(/من انت|انت مين|عرف بنفسك|وش انت|مين انت/.test(t))
     return 'أنا وصال، مساعد ذكي عربي مخصص لخدمة الأشخاص ذوي الإعاقة في المملكة.\nأجاوبك عن حقوقك، والخدمات والدعم المتاح لك، والتقنيات المساعدة، بمعلومات من مصادر سعودية رسمية.\nوش تحب تعرف؟';
-  if(short&&/ساعدني|ابغى مساعده|ابي مساعده|وش تقدر|كيف تساعدني|ايش تسوي|وش تسوي/.test(t))
+  if(short&&/ساعدني|ابغي مساعده|ابي مساعده|وش تقدر|كيف تساعدني|ايش تسوي|وش تسوي/.test(t))
     return 'أبشر. أقدر أساعدك في:\n• حقوقك وأنظمة ذوي الإعاقة في السعودية\n• الخدمات: بطاقة الإعاقة، الدعم المالي، التعليم، الصحة والتأهيل\n• التقنيات المساعدة المناسبة لاحتياجك\n• التوظيف وفرص العمل والتسهيلات\n\nاكتب سؤالك بأي صيغة تريحك.';
   return null;
 }
