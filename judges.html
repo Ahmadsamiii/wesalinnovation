@@ -253,12 +253,11 @@ body.presenting main{position:fixed;inset:0;overflow:auto;max-width:none;margin:
 .fcol p:last-child{margin-bottom:0}
 .foot .fcol p a{color:inherit!important;font-weight:inherit}
 .foot .fcol p a.fph{text-decoration:none}
-.fpart{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0 20px;border-top:1px solid rgba(255,255,255,.12);margin-top:32px;flex-wrap:wrap}
+.fpart{display:flex;align-items:center;justify-content:center;gap:24px;padding:24px 0 20px;border-top:1px solid rgba(255,255,255,.12);margin-top:32px;flex-wrap:wrap}
 .fpart-l{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .fpart-l img{height:42px;width:auto;opacity:.92}
-.fpart-r img{height:40px;width:auto}
 .fsep{width:1px;height:32px;background:rgba(255,255,255,.22)}
-.fbottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fbottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:center;text-align:center}
 .fbottom span{font-size:.75rem}
 @media(max-width:1024px){.fgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.fcont{padding:0 16px}.fpart{justify-content:center;gap:20px}.fpart-l{justify-content:center;gap:16px}.fpart-l img{height:34px}}
@@ -456,8 +455,8 @@ pres_t:'وضع العرض',detail_full:'الجواب التفصيلي',exit:'خ�
 print_t:'طباعة أو حفظ PDF',print_note:'تُطبع الأسئلة على ورق وصال الرسمي. اختر «حفظ بصيغة PDF» من نافذة الطباعة لحفظ نسخة.',p_scope:'ما الذي يُطبع',p_all:'كل الأسئلة',p_faq:'أهم عشرة أسئلة',p_group:'المجموعة الحالية',p_lang:'اللغة',p_ar:'العربية',p_en:'English',p_both:'العربية والإنجليزية معاً',p_detail:'إدراج التفصيل',p_verify:'إدراج ملاحظات «يُؤكَّد من الفريق»',p_go:'طباعة',cancel:'إلغاء',
 print_title:'أسئلة التحكيم',print_sub:'منصة وصال. أسئلة اللجنة المتوقعة وأجوبتها',date:'التاريخ',internal:'للاستخدام الداخلي للفريق',
 f_proj:'معلومات المشروع',f_num:'رقم المشاركة',f_track:'المسار',f_cat:'الفئة',f_links:'الروابط',f_site:'الموقع الرسمي',f_repo:'المستودع على GitHub',f_contact:'التواصل',
-f_legal:'© 2026 وصال الابتكار لتقنية المعلومات. صفحة داخلية للفريق، غير مفهرسة.',
-f_about:'وصال مساعد ذكي سعودي يجيب الأشخاص ذوي الإعاقة وأسرهم عن حقوقهم والخدمات المتاحة لهم، استناداً إلى مصادر رسمية.',f_wcag:'صُمّمت المنصة وفق إرشادات الوصول الرقمي WCAG 2.2',f_logo:'وصال',
+f_legal:'© 2026 وصال الابتكار لتقنية المعلومات. صفحة داخلية للفريق، غير مفهرسة',
+f_about:'وصال مساعد ذكي سعودي يجيب الأشخاص ذوي الإعاقة وأسرهم عن حقوقهم والخدمات المتاحة لهم، استناداً إلى مصادر رسمية.',f_logo:'وصال',
 soc_wa:'راسل فريق وصال عبر واتساب',soc_ig:'حساب وصال في إنستقرام',soc_li:'حساب وصال في لينكد إن',soc_x:'حساب وصال في إكس',pt_k:'مركز الملك سلمان لأبحاث الإعاقة',pt_h:'هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة',pt_a:'عام الذكاء الاصطناعي 2026',
 ask:'سؤال مكرر',ask_aria:'سؤال مكرر: اضغط لزيادة عدد مرات تكراره',ask_cur:'عدد المرات الحالي',ask_done:'زاد العدّاد',undo:'تراجع',askminus:'نقص واحد',askreset:'تصفير العدّاد',
 asked_t:'الأسئلة المكررة',asked_sub:'اضغط «سؤال مكرر» كل مرة تسأل اللجنة هذا السؤال. كل ضغطة تزيد العدّاد، والأكثر تكراراً يطلع أول القوائم.',asked_empty:'ما تكرر أي سؤال للحين. اضغطوا «سؤال مكرر» عند السؤال كل مرة تسأله اللجنة.',asked_all:'كل الأسئلة المكررة',
@@ -485,8 +484,8 @@ pres_t:'Presentation mode',detail_full:'Detailed answer',exit:'Exit',bigger:'Lar
 print_t:'Print or save as PDF',print_note:'Questions print on Wesal’s official letterhead. Choose “Save as PDF” in the print dialog to keep a copy.',p_scope:'What to print',p_all:'All questions',p_faq:'Top ten questions',p_group:'Current cluster',p_lang:'Language',p_ar:'العربية',p_en:'English',p_both:'Arabic and English together',p_detail:'Include the detail',p_verify:'Include “to confirm with the team” notes',p_go:'Print',cancel:'Cancel',
 print_title:'Judges’ Q&A',print_sub:'Wesal platform. Expected committee questions and answers',date:'Date',internal:'For the team’s internal use',
 f_proj:'Project information',f_num:'Entry number',f_track:'Track',f_cat:'Category',f_links:'Links',f_site:'Official website',f_repo:'GitHub repository',f_contact:'Contact',
-f_legal:'© 2026 Wesal Innovation for Information Technology. Internal team page, not indexed.',
-f_about:'Wesal is a Saudi AI assistant that answers people with disabilities and their families about their rights and the services available to them, based on official sources.',f_wcag:'The platform is designed in line with the WCAG 2.2 digital accessibility guidelines',f_logo:'Wesal',
+f_legal:'© 2026 Wesal Innovation for Information Technology. Internal team page, not indexed',
+f_about:'Wesal is a Saudi AI assistant that answers people with disabilities and their families about their rights and the services available to them, based on official sources.',f_logo:'Wesal',
 soc_wa:'Message the Wesal team on WhatsApp',soc_ig:'Wesal on Instagram',soc_li:'Wesal on LinkedIn',soc_x:'Wesal on X',pt_k:'King Salman Center for Disability Research',pt_h:'AI Hackathon for People with Disabilities',pt_a:'Year of Artificial Intelligence 2026',
 ask:'Repeated question',ask_aria:'Repeated question: press to add one to the number of times it was asked',ask_cur:'current count',ask_done:'Counter up',undo:'Undo',askminus:'Subtract one',askreset:'Reset counter',
 asked_t:'Repeated questions',asked_sub:'Press “Repeated question” each time the committee asks it. Every press adds one, and the most repeated rises to the top of the lists.',asked_empty:'No question has repeated yet. Press “Repeated question” each time the committee asks one.',asked_all:'All repeated questions',
@@ -864,8 +863,8 @@ function renderFoot(){
   '<div class="fcol"><h4>'+esc(T('f_proj'))+'</h4><p>'+esc(T('f_num'))+': <span class="ltr">'+esc(p.number)+'</span></p><p>'+esc(T('f_track'))+': '+esc(p.track[L])+'</p><p>'+esc(T('f_cat'))+': '+esc(p.category[L])+'</p></div>'+
   '<div><h4>'+esc(T('f_links'))+'</h4><a class="flink" href="'+esc(c.site)+'" target="_blank" rel="noopener">'+esc(T('f_site'))+': <span class="ltr">wesalinnovation.sa</span></a><a class="flink" href="'+esc(c.repo)+'" target="_blank" rel="noopener">'+esc(T('f_repo'))+'</a></div>'+
   '<div class="fcol"><h4>'+esc(T('f_contact'))+'</h4><p><a href="mailto:'+esc(c.email)+'" dir="ltr">'+esc(c.email)+'</a></p><p><a class="fph" href="tel:'+esc(c.phone.replace(/\s/g,''))+'" dir="ltr">'+esc(c.phone)+'</a></p><p>'+esc(c.hours[L])+'</p></div>'+
-  '</div><div class="fpart"><div class="fpart-l">'+pl+'</div><div class="fpart-r"><img src="/assets/logo-footer.webp" width="106" height="40" alt="'+esc(T('f_logo'))+'"></div></div>'+
-  '<div class="fbottom"><span>'+esc(T('f_legal'))+'</span><span>'+esc(T('f_wcag'))+'</span></div></div>';
+  '</div><div class="fpart"><div class="fpart-l">'+pl+'</div></div>'+
+  '<div class="fbottom"><span>'+esc(T('f_legal'))+'</span></div></div>';
 }
 function renderChips(){
   var L=LI();
