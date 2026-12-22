@@ -257,7 +257,7 @@ function landingSchema(): array {
                 lpM('phone', 'رقم الجوال', 'tel', '+966 50 112 0161', 24, 'عمود التواصل'),
                 lpT('hours', 'ساعات العمل', 'الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً', 'Sunday to Thursday, 8 AM to 6 PM', 60, 'عمود التواصل'),
                 lpT('address', 'المقر', 'المقر: أبها، المملكة العربية السعودية', 'Head office: Abha, Saudi Arabia', 90, 'عمود التواصل'),
-                lpT('copy', 'حقوق النشر', '© 2026 وصال الابتكار لتقنية المعلومات. جميع الحقوق محفوظة', '© 2026 Wesal Innovation. All rights reserved', 90, 'السطر الأخير'),
+                lpT('copy', 'حقوق النشر', 'جميع الحقوق محفوظة لشركة وصال الابتكار لتقنية المعلومات © 2026', 'All rights reserved, Wesal Innovation © 2026', 90, 'السطر الأخير'),
             ],
             'lists' => [],
         ],

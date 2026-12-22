@@ -516,6 +516,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 .footer-contact a:hover{color:#fff;text-decoration:underline;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:var(--s5) 0;display:flex;align-items:center;justify-content:center;text-align:center;}
 .footer-bottom span{font-size:var(--f-xs);}
+@media(max-width:600px){.footer-bottom span{margin-inline:-26px;text-wrap:balance;}}   /* سطر واحد على الجوال بلا تصغير الخط */
 @media(max-width:1100px){.footer-grid{grid-template-columns:repeat(3,1fr);}.footer-brand{grid-column:1/-1;}.footer-brand p{max-width:520px;}.footer-contact{grid-column:1/-1;}.footer-contact p{display:inline-flex;margin-inline-end:var(--s8);}}
 @media(max-width:600px){.footer-grid{grid-template-columns:repeat(2,1fr);gap:var(--s8) var(--s5);}.footer-contact p{display:flex;margin-inline-end:0;}}
 
@@ -2029,7 +2030,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <div class="anim" style="transition-delay:.2s">
 <div class="contact-info">
 <div class="card contact-card glass"><div class="contact-card-icon" style="background:var(--g-brand)"><svg class="ico"><use href="#ic-mail"/></svg></div><div><h4>البريد الإلكتروني</h4><p><a href="mailto:info@wesalinnovation.sa" data-lp-href="footer.email" data-lp-prefix="mailto:" data-lp="footer.email" dir="ltr" style="color:inherit">info@wesalinnovation.sa</a></p></div></div>
-<div class="card contact-card glass"><div class="contact-card-icon" style="background:var(--g-accent)"><svg class="ico"><use href="#ic-phone"/></svg></div><div><h4>الجوال</h4><p style="direction:ltr;text-align:right" data-lp="footer.phone">+966 50 112 0161</p></div></div>
+<div class="card contact-card glass"><div class="contact-card-icon" style="background:var(--g-accent)"><svg class="ico"><use href="#ic-phone"/></svg></div><div><h4>الجوال</h4><p><a href="tel:+966501120161" data-lp-href="footer.phone" data-lp-prefix="tel:" data-lp="footer.phone" dir="ltr" style="color:inherit">+966 50 112 0161</a></p></div></div>
 <div class="card contact-card glass"><div class="contact-card-icon" style="background:linear-gradient(135deg,#34d399,#10b981)"><svg class="ico"><use href="#ic-clock"/></svg></div><div><h4>أوقات الدعم</h4><p data-lp="footer.hours">الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً</p></div></div>
 </div>
 <div class="card rating-sec glass" style="margin-top:var(--s6)">
@@ -2308,7 +2309,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 </div>
 <div class="footer-contact">
 <h4 data-lp="footer.contactTitle">تواصل</h4>
-<p><svg class="ico" aria-hidden="true"><use href="#ic-phone"/></svg><span dir="ltr" data-lp="footer.phone">+966 50 112 0161</span></p>
+<p><svg class="ico" aria-hidden="true"><use href="#ic-phone"/></svg><a href="tel:+966501120161" data-lp-href="footer.phone" data-lp-prefix="tel:" data-lp="footer.phone" dir="ltr">+966 50 112 0161</a></p>
 <p><svg class="ico" aria-hidden="true"><use href="#ic-mail"/></svg><a href="mailto:info@wesalinnovation.sa" data-lp-href="footer.email" data-lp-prefix="mailto:" data-lp="footer.email" dir="ltr">info@wesalinnovation.sa</a></p>
 <p><svg class="ico" aria-hidden="true"><use href="#ic-clock"/></svg><span data-lp="footer.hours">الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً</span></p>
 <p><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg><span data-lp="footer.address">المقر: أبها، المملكة العربية السعودية</span></p>
@@ -2324,7 +2325,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 </div>
 </div>
 <div class="footer-bottom">
-<span data-lp="footer.copy">© 2026 وصال الابتكار لتقنية المعلومات. جميع الحقوق محفوظة</span>
+<span data-lp="footer.copy">جميع الحقوق محفوظة لشركة وصال الابتكار لتقنية المعلومات © 2026</span>
 </div>
 </div>
 </footer>
@@ -5358,7 +5359,7 @@ function applyLanding(doc,lang){
   document.querySelectorAll('[data-lp-href]').forEach(el=>{
     const t=lpText(lpGet(doc,el.dataset.lpHref),lang),pre=el.dataset.lpPrefix||'';
     // الخادم يتحقق أصلاً؛ هذا خط دفاع ثانٍ ضد أي رابط غير https
-    if(t&&(pre||/^https:\/\//i.test(t)))el.setAttribute('href',pre+t);
+    if(t&&(pre||/^https:\/\//i.test(t)))el.setAttribute('href',pre+(pre==='tel:'?t.replace(/[^\d+]/g,''):t));   // رابط الاتصال أرقام فقط بلا مسافات
   });
   document.querySelectorAll('[data-lp-list]').forEach(box=>{
     const [s,k]=box.dataset.lpList.split('.'),l=doc[s]&&doc[s].l&&doc[s].l[k];

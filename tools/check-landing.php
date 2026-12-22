@@ -63,7 +63,8 @@ foreach (landingSchema() as $sec) {
         foreach ($txt as $n) if (norm($n->textContent) !== norm($def)) bad("$key: نص الصفحة «" . norm($n->textContent) . "» ≠ الافتراضي «" . $def . "»");
         foreach ($ph as $n) if (norm($n->getAttribute('placeholder')) !== norm($def)) bad("$key: placeholder مختلف عن الافتراضي");
         foreach ($href as $n) {
-            $want = $n->getAttribute('data-lp-prefix') . $def;
+            $pre = $n->getAttribute('data-lp-prefix');
+            $want = $pre . ($pre === 'tel:' ? preg_replace('/[^\d+]/', '', $def) : $def);
             if ($n->getAttribute('href') !== $want) bad("$key: href «" . $n->getAttribute('href') . "» ≠ «{$want}»");
         }
     }
