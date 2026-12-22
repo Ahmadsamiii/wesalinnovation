@@ -233,11 +233,12 @@ const check = (name, ok, extra = '') => { ok ? passed++ : failed++; console.log(
   check('الشريط السفلي: سطر الحقوق وحده', ft.bottom.length === 1 && /^© 2026/.test(ft.bottom[0]) && !/\.$/.test(ft.bottom[0]), JSON.stringify(ft.bottom));
 
   /* مطابقة فوتر الرئيسية: الأنماط المحسوبة وإحداثيات أفقية لكل عنصر مقابل (المحتوى يختلف فلا تُقارن أطوال النصوص) */
-  const HOME = { root: '.footer', cont: '.footer .container', grid: '.footer-grid', brandImg: '.footer-brand img', brandP: '.footer-brand p', social: '.footer-social', soc0: '.footer-social-btn:nth-child(1)', soc3: '.footer-social-btn:nth-child(4)', socIcon0: '.footer-social-btn:nth-child(1) svg', h4: '.footer-grid > div:nth-child(2) h4', h4c: '.footer-grid > div:nth-child(4) h4', cP0: '.footer-grid > div:nth-child(4) p:nth-of-type(1)', cP1: '.footer-grid > div:nth-child(4) p:nth-of-type(2)', cP2: '.footer-grid > div:nth-child(4) p:nth-of-type(3)', cA: '.footer-grid > div:nth-child(4) p a', part: '.footer-partners', partL: '.footer-partners-left', partImg0: '.footer-partners-left img', sep0: '.fp-sep', bottom: '.footer-bottom', bs0: '.footer-bottom span:nth-child(1)' };
-  const JUDG = { root: '.foot', cont: '.fcont', grid: '.fgrid', brandImg: '.fbrand img', brandP: '.fbrand p', social: '.fsoc', soc0: '.fsb:nth-child(1)', soc3: '.fsb:nth-child(4)', socIcon0: '.fsb:nth-child(1) svg', h4: '.fgrid > div:nth-child(2) h4', h4c: '.fgrid > div:nth-child(4) h4', cP0: '.fgrid > div:nth-child(4) p:nth-of-type(1)', cP1: '.fgrid > div:nth-child(4) p:nth-of-type(2)', cP2: '.fgrid > div:nth-child(4) p:nth-of-type(3)', cA: '.fgrid > div:nth-child(4) p a', part: '.fpart', partL: '.fpart-l', partImg0: '.fpart-l img', sep0: '.fsep', bottom: '.fbottom', bs0: '.fbottom span:nth-child(1)' };
+  /* أعمدة الرئيسية (الروابط والحساب والتواصل بأيقوناته) تخصها وحدها، فالمقارنة للهوية والشريط السفلي */
+  const HOME = { root: '.footer', cont: '.footer .container', brandImg: '.footer-brand img', brandP: '.footer-brand p', social: '.footer-social', soc0: '.footer-social-btn:nth-child(1)', soc3: '.footer-social-btn:nth-child(4)', socIcon0: '.footer-social-btn:nth-child(1) svg', h4: '.footer-grid > div:nth-child(2) h4', part: '.footer-partners', partL: '.footer-partners-left', partImg0: '.footer-partners-left img', sep0: '.fp-sep', bottom: '.footer-bottom', bs0: '.footer-bottom span:nth-child(1)' };
+  const JUDG = { root: '.foot', cont: '.fcont', brandImg: '.fbrand img', brandP: '.fbrand p', social: '.fsoc', soc0: '.fsb:nth-child(1)', soc3: '.fsb:nth-child(4)', socIcon0: '.fsb:nth-child(1) svg', h4: '.fgrid > div:nth-child(2) h4', part: '.fpart', partL: '.fpart-l', partImg0: '.fpart-l img', sep0: '.fsep', bottom: '.fbottom', bs0: '.fbottom span:nth-child(1)' };
   const PROPS = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'color', 'backgroundColor', 'opacity', 'marginBottom', 'paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight', 'borderTopWidth', 'borderTopColor', 'borderTopStyle', 'borderLeftWidth', 'borderLeftColor', 'borderRadius', 'textDecorationLine', 'columnGap', 'gridTemplateColumns', 'maxWidth'];
   const SIZED = ['brandImg', 'soc0', 'soc3', 'socIcon0', 'partImg0', 'sep0'];
-  const TOP = ['brandImg', 'brandP', 'social', 'soc0', 'soc3', 'socIcon0', 'h4', 'h4c', 'cP0', 'cP1', 'cP2', 'cA', 'cont', 'grid'];
+  const TOP = ['brandImg', 'brandP', 'social', 'soc0', 'soc3', 'socIcon0', 'h4', 'cont'];
   const metrics = (pg, map) => pg.evaluate(({ map, PROPS }) => {
     const root = document.querySelector(map.root), rr = root.getBoundingClientRect(), rtl = getComputedStyle(root).direction === 'rtl', out = {};
     Object.keys(map).forEach(k => {
@@ -262,7 +263,7 @@ const check = (name, ok, extra = '') => { ok ? passed++ : failed++; console.log(
     Object.keys(HOME).forEach(k => {
       if (!a[k] || !b[k]) { bad.push(k + ' مفقود'); return; }
       PROPS.forEach(q => { if (a[k][q] !== b[k][q]) bad.push(k + '.' + q + ': ' + a[k][q] + ' ≠ ' + b[k][q]); });
-      if (k !== 'root' && Math.abs(a[k].x - b[k].x) > 0.6) bad.push(k + '.x: ' + a[k].x.toFixed(1) + ' ≠ ' + b[k].x.toFixed(1));
+      if (k !== 'root' && k !== 'h4' && Math.abs(a[k].x - b[k].x) > 0.6) bad.push(k + '.x: ' + a[k].x.toFixed(1) + ' ≠ ' + b[k].x.toFixed(1));
       if (w > 600 && TOP.includes(k) && Math.abs(a[k].y - b[k].y) > 0.6) bad.push(k + '.y: ' + a[k].y.toFixed(1) + ' ≠ ' + b[k].y.toFixed(1));
       if (SIZED.includes(k) && (Math.abs(a[k].w - b[k].w) > 0.6 || Math.abs(a[k].h - b[k].h) > 0.6)) bad.push(k + ' الحجم: ' + a[k].w.toFixed(1) + '×' + a[k].h.toFixed(1) + ' ≠ ' + b[k].w.toFixed(1) + '×' + b[k].h.toFixed(1));
     });

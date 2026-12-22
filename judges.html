@@ -10,7 +10,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="preload" href="/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* يُطبَّق المظهر المحفوظ قبل أول رسم حتى لا تومض الألوان */
 try{var t=localStorage.getItem('jd-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('jd-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}
@@ -260,6 +262,7 @@ body.presenting main{position:fixed;inset:0;overflow:auto;max-width:none;margin:
 .fbottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;align-items:center;justify-content:center;text-align:center}
 .fbottom span{font-size:.75rem}
 @media(max-width:1024px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.fbrand p{max-width:520px}}
 @media(max-width:768px){.fcont{padding:0 16px}.fpart{justify-content:center;gap:20px}.fpart-l{justify-content:center;gap:16px}.fpart-l img{height:34px}}
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
 [dir=rtl] .ltr,.ltr{direction:ltr;unicode-bidi:isolate}

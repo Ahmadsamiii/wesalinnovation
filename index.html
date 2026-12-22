@@ -55,7 +55,9 @@
 </script>
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
 <!-- «تقليل الحركة» ووضع العرض وحجم الخط قبل أول رسم حتى لا تومض حركة أو ألوان أو يقفز
      النص قبل تحميل السكربت: اختيار الزائر الصريح في وصال أولاً، وإلا إعداد نظامه، بنفس
      منطق motionReduced() وapplyC() وsetFS() أسفل الصفحة -->
@@ -63,7 +65,6 @@
 (function(){try{var p=/[?&]lp-preview/.test(location.search),g=function(k,d){var v=p?null:localStorage.getItem('wesal_'+k);return v?JSON.parse(v):d;},d=document.documentElement,s=g('a11y',{}),c=g('contrast',null),f=g('fs',100);d.setAttribute('data-reduce-motion',s.motion===true||(!s.motionSet&&matchMedia('(prefers-reduced-motion: reduce)').matches));if(!p)d.setAttribute('data-contrast',c===null?deviceContrast():c);if(f>=80&&f<=150)d.style.setProperty('--f-scale',f);}catch(e){}})();</script>
 <style>
 /* ===== خط ثمانية Thmanyah Sans — الخط الرسمي للهوية ===== */
-@font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Light.woff2') format('woff2'),url('fonts/thmanyahsans-Light.otf') format('opentype');font-weight:300;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Regular.woff2') format('woff2'),url('fonts/thmanyahsans-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Medium.woff2') format('woff2'),url('fonts/thmanyahsans-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Bold.woff2') format('woff2'),url('fonts/thmanyahsans-Bold.otf') format('opentype');font-weight:600 700;font-style:normal;font-display:swap;}
@@ -499,7 +500,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 
 /* FOOTER */
 .footer{background:var(--navy);color:rgba(255,255,255,.7);padding:var(--s16) var(--s6) 0;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s8);margin-bottom:var(--s12);}
+.footer-grid{display:grid;grid-template-columns:1.7fr .85fr .95fr 1fr 1.75fr;gap:var(--s8);margin-bottom:var(--s12);}
 .footer-brand p{font-size:var(--f-sm);line-height:1.8;margin:var(--s4) 0;max-width:280px;}
 .footer-social{display:flex;gap:var(--s2);}
 /* X أول اليسار في اللغتين: الشيفرة بترتيب القراءة العربية، فيُعكس الصف في الإنجليزي */
@@ -507,12 +508,16 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 .footer-social-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:none;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--dur) var(--ease);}
 .footer-social-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
 .footer h4{color:#fff;font-size:var(--f-sm);font-weight:700;margin-bottom:var(--s4);}
-.footer-link{display:block;font-size:var(--f-sm);color:rgba(255,255,255,.6);text-decoration:none;padding:var(--s1) 0;cursor:pointer;background:none;border:none;font-family:inherit;transition:color var(--dur) var(--ease);}
+.footer-link{display:flex;align-items:center;width:fit-content;text-align:start;line-height:1.7;font-size:var(--f-sm);color:rgba(255,255,255,.6);text-decoration:none;padding:var(--s1) 0;cursor:pointer;background:none;border:none;font-family:inherit;transition:color var(--dur) var(--ease);}
 .footer-link:hover{color:#fff;}
+.footer-contact p{display:flex;align-items:flex-start;gap:var(--s3);font-size:var(--f-sm);line-height:1.7;padding:var(--s1) 0;}
+.footer-contact .ico{width:18px;height:18px;flex-shrink:0;margin-top:.2em;color:var(--sky);}
+.footer-contact a{color:inherit;text-decoration:none;}
+.footer-contact a:hover{color:#fff;text-decoration:underline;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:var(--s5) 0;display:flex;align-items:center;justify-content:center;text-align:center;}
 .footer-bottom span{font-size:var(--f-xs);}
-@media(max-width:1024px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:600px){.footer-grid{grid-template-columns:1fr;}}
+@media(max-width:1100px){.footer-grid{grid-template-columns:repeat(3,1fr);}.footer-brand{grid-column:1/-1;}.footer-brand p{max-width:520px;}.footer-contact{grid-column:1/-1;}.footer-contact p{display:inline-flex;margin-inline-end:var(--s8);}}
+@media(max-width:600px){.footer-grid{grid-template-columns:repeat(2,1fr);gap:var(--s8) var(--s5);}.footer-contact p{display:flex;margin-inline-end:0;}}
 
 @media(max-width:480px){
 .hero h1{font-size:clamp(1.75rem,6vw,2.5rem);}
@@ -1118,6 +1123,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="ic-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
 <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
 <symbol id="ic-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
 <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
 <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
@@ -2288,20 +2294,24 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 </div>
 <div>
 <h4 data-lp="footer.supportTitle">الدعم</h4>
-<button class="footer-link" onclick="go('settings')" data-lp="footer.lA11y">إمكانية الوصول</button>
+<button class="footer-link" onclick="go('faq')" data-lp="footer.lFaq">الأسئلة الشائعة</button>
 <a class="footer-link" href="ticket.html" data-lp="footer.lTickets">تذاكر الدعم الفني</a>
 <button class="footer-link" onclick="go('contact')" data-lp="footer.lContact">تواصل معنا</button>
-<button class="footer-link" onclick="go('dashboard')" data-lp="footer.lDash">لوحة التحكم</button>
+<button class="footer-link" onclick="go('settings')" data-lp="footer.lA11y">إمكانية الوصول</button>
+</div>
+<div>
+<h4 data-lp="footer.accountTitle">الحساب والسياسات</h4>
 <button class="footer-link" onclick="go('login')" data-lp="footer.lLogin">تسجيل الدخول</button>
-<button class="footer-link" onclick="go('faq')" data-lp="footer.lFaq">الأسئلة الشائعة</button>
+<button class="footer-link" onclick="go('dashboard')" data-lp="footer.lDash">لوحة التحكم</button>
 <button class="footer-link" onclick="go('privacy')" data-lp="footer.lPrivacy">سياسة الخصوصية</button>
 <button class="footer-link" onclick="go('terms')" data-lp="footer.lTerms">شروط الاستخدام</button>
 </div>
-<div>
+<div class="footer-contact">
 <h4 data-lp="footer.contactTitle">تواصل</h4>
-<p style="font-size:var(--f-sm);margin-bottom:var(--s2)"><a href="mailto:info@wesalinnovation.sa" data-lp-href="footer.email" data-lp-prefix="mailto:" data-lp="footer.email" dir="ltr" style="color:inherit">info@wesalinnovation.sa</a></p>
-<p style="font-size:var(--f-sm);margin-bottom:var(--s2)"><span dir="ltr" data-lp="footer.phone">+966 50 112 0161</span></p>
-<p style="font-size:var(--f-sm)" data-lp="footer.hours">الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً</p>
+<p><svg class="ico" aria-hidden="true"><use href="#ic-phone"/></svg><span dir="ltr" data-lp="footer.phone">+966 50 112 0161</span></p>
+<p><svg class="ico" aria-hidden="true"><use href="#ic-mail"/></svg><a href="mailto:info@wesalinnovation.sa" data-lp-href="footer.email" data-lp-prefix="mailto:" data-lp="footer.email" dir="ltr">info@wesalinnovation.sa</a></p>
+<p><svg class="ico" aria-hidden="true"><use href="#ic-clock"/></svg><span data-lp="footer.hours">الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً</span></p>
+<p><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg><span data-lp="footer.address">المقر: أبها، المملكة العربية السعودية</span></p>
 </div>
 </div>
 <div class="footer-partners">

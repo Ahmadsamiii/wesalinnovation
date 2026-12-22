@@ -15,6 +15,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # يتوقف النشر هنا إن كان في صفحة خط يتأخر ظهوره.
+      - name: جلب الشيفرة للفحص
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: فحص تحميل الخطوط
+        run: php tools/check-fonts.php
+
       - name: تجهيز مفتاح SSH ومصادقة الخادم
         run: |
           set -euo pipefail
