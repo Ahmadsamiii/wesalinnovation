@@ -36,6 +36,10 @@ $case = $_GET['case'] ?? '';
 if ($case === 'error') { http_response_code(429); echo '{"error":"quota"}'; exit; }
 header('Content-Type: text/event-stream');
 if ($case === 'silent') { sleep(15); exit; }
+if ($case === 'crlf') {   // نهايات أسطر CRLF، وإحداها مقسومة بين دفعتين
+    foreach (['data: {"t":"أهلاً "}' . "\r\n\r", "\n" . 'data: {"t":"بك"}' . "\r\n\r\n"] as $part) { echo $part; flush(); usleep(100000); }
+    exit;
+}
 foreach (['أهلاً ', 'بك'] as $t) {
     echo 'data: ' . json_encode(['t' => $t], JSON_UNESCAPED_UNICODE) . "\n\n";
     flush();
@@ -82,6 +86,10 @@ $r = run($port, 'ok');
 check('نص المزوّد يصل دالة الكتابة فيلتزم البث', $r['committed'] && $r['text'] === 'أهلاً بك',
       'committed=' . var_export($r['committed'], true) . ' text=' . $r['text']);
 check('لا يُطبع رد المزوّد خاماً في رد الخادم', $r['leaked'] === '', mb_substr(preg_replace('/\s+/u', ' ', $r['leaked']), 0, 80));
+
+$r = run($port, 'crlf');
+check('رد بنهايات أسطر CRLF يلتزم البث ولا يُهمل', $r['committed'] && $r['text'] === 'أهلاً بك',
+      'committed=' . var_export($r['committed'], true) . ' text=' . $r['text']);
 
 $r = run($port, 'silent');
 check('المزوّد الصامت يُترك عند مهلة أول محتوى', !$r['committed'] && $r['secs'] < AI_FIRST_CONTENT_BUDGET + 2,

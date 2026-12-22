@@ -30,7 +30,9 @@ function chatStreamCurl(string $url, string $body, array $headers, callable $ext
             $errBuf .= $data;   // خطأ من أول استدعاء: اجمع نص التشخيص فقط، لا محتوى للعرض
             return strlen($data);
         }
-        $buf .= $data;
+        // معيار SSE يسمح بـ CRLF بين الأسطر، فنوحّدها قبل التقسيم. بغير ذلك لا يُعثر على
+        // نهاية الحدث، فيُهمل رد صحيح (200) كاملاً. الضم قبل التوحيد يغطي \r\n المقسوم بين دفعتين.
+        $buf = str_replace("\r\n", "\n", $buf . $data);
         while (($p = strpos($buf, "\n\n")) !== false) {
             $frame = substr($buf, 0, $p);
             $buf = substr($buf, $p + 2);
