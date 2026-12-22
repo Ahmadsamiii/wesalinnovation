@@ -4636,6 +4636,7 @@ async function notifClick(n){
   if(!n.read)await api('notifications.php',{action:'mark_read',id:n.id});
   closeNotifPanel();pollNotifDot();
   if(n.link&&n.link.indexOf('/dashboard')===0){openDashTab(can('tickets.view')?'tickets':'profile');}
+  else if(n.link&&/^\/staff-requests\.html(\?id=\d+)?$/.test(n.link)){location.href=n.link;}
 }
 async function markAllNotifsRead(){
   await api('notifications.php',{action:'mark_all_read'});

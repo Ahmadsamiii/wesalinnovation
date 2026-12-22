@@ -455,3 +455,74 @@ CREATE TABLE IF NOT EXISTS hello_visits (
   id         INT AUTO_INCREMENT PRIMARY KEY,
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- صفحة الشركة: طلبات الخدمة وحجوزات الاستشارة ورسائل التواصل. نسخة للسجل من COMPANY_SCHEMA في api/company-lib.php.
+-- يُنشئها companyEnsureSchema() تلقائياً مع أول طلب، ولا يلزم تشغيل هذا الملف يدوياً.
+
+CREATE TABLE IF NOT EXISTS company_submissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    kind ENUM('request','consult','contact') NOT NULL,
+    ref VARCHAR(24) NOT NULL,
+    token CHAR(32) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    lang ENUM('ar','en') NOT NULL DEFAULT 'ar',
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    gender CHAR(1) NULL,
+    data JSON NULL,
+    body TEXT NOT NULL,
+    consent TINYINT(1) NOT NULL DEFAULT 0,
+    slot_date DATE NULL,
+    slot_start SMALLINT UNSIGNED NULL,
+    slot_dur SMALLINT UNSIGNED NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    UNIQUE KEY uq_company_ref (ref),
+    UNIQUE KEY uq_company_token (token),
+    KEY ix_company_kind_status (kind, status, created_at),
+    KEY ix_company_slot (slot_date, slot_start)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_stages (
+    submission_id INT NOT NULL,
+    stage VARCHAR(16) NOT NULL,
+    at DATETIME NOT NULL,
+    PRIMARY KEY (submission_id, stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_files (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    submission_id INT NOT NULL,
+    orig_name VARCHAR(160) NOT NULL,
+    stored_name VARCHAR(80) NOT NULL,
+    mime VARCHAR(100) NOT NULL,
+    size INT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL,
+    KEY ix_company_files_submission (submission_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_seq (
+    kind CHAR(1) NOT NULL,
+    year SMALLINT UNSIGNED NOT NULL,
+    n INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (kind, year)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_day_locks (
+    day DATE NOT NULL PRIMARY KEY
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_idem (
+    key_hash CHAR(64) NOT NULL PRIMARY KEY,
+    kind VARCHAR(8) NOT NULL,
+    ref VARCHAR(24) NOT NULL,
+    token CHAR(32) NOT NULL,
+    created_at DATETIME NOT NULL,
+    KEY ix_company_idem_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_digest (
+    day DATE NOT NULL PRIMARY KEY,
+    sent_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

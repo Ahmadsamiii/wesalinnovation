@@ -14,6 +14,7 @@ REPO_DIR="${WESAL_REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 TARGET="${WESAL_TARGET:-$HOME/domains/wesalinnovation.sa/public_html}"
 BRANCH="${WESAL_BRANCH:-main}"
 HEALTH_URL="${WESAL_HEALTH_URL:-https://wesalinnovation.sa/api/auth.php}"
+SITE_URL="${WESAL_SITE_URL:-https://wesalinnovation.sa}"
 BACKUP_DIR="${WESAL_BACKUPS:-$HOME/wesal-backups}"
 KEEP_BACKUPS=5
 
@@ -22,7 +23,13 @@ KEEP_BACKUPS=5
 SYNC_DIRS=(api assets fonts partners tools homepage mahfal)
 SYNC_FILES=(.htaccess index.html corporate.html soon.html survey.html ticket.html login.html hello.html hello-wall.html judges.html schema.sql
             robots.txt robots-chat.txt sitemap.xml sitemap-home.xml sitemap-chat.xml
-            favicon.ico favicon-192.png og-cover.png)
+            favicon.ico favicon-192.png og-cover.png staff-requests.html .switch)
+
+# مفاتيح حالة يتحكم بها المستودع: الموجود فيه يُنشر عبر SYNC_FILES، والغائب عنه يُحذف
+# من الخادم. rsync بلا --delete على مستوى الجذر لا يحذف شيئاً وحده، فلولا هذه القائمة بقي
+# المفتاح في الإنتاج بعد حذفه من المستودع ولم يعمل الرجوع. .switch يفتح المضيف الرئيسي
+# (انظر README.md ← «إغلاق الموقع مؤقتاً»). لا يُنشأ بيد على الخادم: النشر التالي يحذفه.
+STATE_FILES=(.switch)
 
 # ما لا يُلمس أبداً: الإعدادات فيها أسرار الإنتاج وليست في المستودع أصلاً،
 # والمرفوعات بيانات مستخدمين لا نسخة منها في أي مكان آخر. وjudges-notes.js ملاحظات
@@ -30,11 +37,12 @@ SYNC_FILES=(.htaccess index.html corporate.html soon.html survey.html ticket.htm
 # mahfal-uploads/ مرفقات طلبات محفل (MAHFAL_UPLOAD_DIR). الأصل أن تقع خارج الشجرة المنشورة
 # (STORAGE_DIR/mahfal-uploads)، وهذا الاستثناء يحميها لو وُضعت داخل مجلد مزامَن مثل mahfal/ أو api/.
 # الأنماط ذات الشرطة المائلة الأخيرة تطابق المجلد في أي عمق، فتشمل mahfal/uploads/ وmahfal/storage/.
-PROTECTED=(--exclude=config.php --exclude=config.mahfal.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/ --exclude=mahfal-uploads/)
+PROTECTED=(--exclude=config.php --exclude=config.mahfal.php --exclude=judges-notes.js --exclude=uploads/ --exclude=storage/ --exclude=mahfal-uploads/ --exclude=company-uploads/)
 
 say()  { printf '\n\033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 die()  { printf '\n\033[31m✗ %s\033[0m\n\n' "$*" >&2; exit 1; }
+warn() { printf '  \033[33m⚠ %s\033[0m\n' "$*"; }
 
 # ---------------------------------------------------------------- الفحوص
 say "١/٥ فحص المصدر"
@@ -99,7 +107,7 @@ mkdir -p "$BACKUP_DIR"
 stamp="$(date +%Y%m%d-%H%M%S)"
 archive="$BACKUP_DIR/public_html-$stamp.tar.gz"
 # المرفوعات مستثناة: قد تكون ضخمة، وrsync لا يمسّها أصلاً.
-tar -czf "$archive" -C "$TARGET" --exclude=uploads --exclude=storage --exclude=mahfal-uploads . 2>/dev/null || true
+tar -czf "$archive" -C "$TARGET" --exclude=uploads --exclude=storage --exclude=mahfal-uploads --exclude=company-uploads . 2>/dev/null || true
 [ -s "$archive" ] || die "فشل إنشاء النسخة الاحتياطية — أُلغي النشر."
 ok "$(du -h "$archive" | cut -f1) → $archive"
 
@@ -124,6 +132,17 @@ for f in "${SYNC_FILES[@]}"; do
     ok "$f"
 done
 
+for f in "${STATE_FILES[@]}"; do
+    if [ -f "$REPO_DIR/$f" ]; then
+        ok "$f (مفتاح حالة: مفعّل)"
+    elif [ -e "$TARGET/$f" ]; then
+        rm -f "$TARGET/$f"
+        ok "$f (مفتاح حالة: غائب عن المستودع، حُذف من الخادم)"
+    else
+        ok "$f (مفتاح حالة: غير مفعّل)"
+    fi
+done
+
 # ------------------------------------------------------- التحقق بعد النشر
 say "٥/٥ التحقق"
 
@@ -144,8 +163,27 @@ if ! printf '%s' "$body" | php -r 'exit(json_decode(stream_get_contents(STDIN)) 
 fi
 ok "الواجهة البرمجية ترد بـ JSON صالح"
 
+# المفتاح .switch في المستودع يعني أن فتح المضيف الرئيسي مقصود: نتحقق أنه انفتح فعلاً.
+# تحذير لا فشل: النشر نفسه سليم، والعطل (إن وُجد) في إعداد الخادم أو القواعد.
+if [ -f "$REPO_DIR/.switch" ]; then
+    for p in / /request/ /en/; do
+        c="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$p" || true)"
+        case "$c" in
+            200) ok "الفتح: $p يرد 200" ;;
+            503) warn "الفتح: $p يرد 503 رغم وجود .switch. تحقق أن $TARGET/.switch وصل وأن .soon لم يتغير، وراجع قواعد .htaccess." ;;
+            *)   warn "الفتح: $p يرد ${c:-000} والمتوقع 200. راجع الموقع يدوياً." ;;
+        esac
+    done
+fi
+
 say "تم النشر بنجاح — ${local_sha:0:7}"
-printf 'للتراجع:\n  tar -xzf %s -C %s\n\n' "$archive" "$TARGET"
+printf 'للتراجع:\n  tar -xzf %s -C %s\n' "$archive" "$TARGET"
+# المفتاح لا يُحذف بالاستعادة إن لم يكن في الأرشيف (tar لا يحذف ما ليس فيه)
+if ! tar -tzf "$archive" 2>/dev/null | grep -x './.switch' >/dev/null; then
+    printf '  rm -f %s/.switch     # لم يكن في النسخة الاحتياطية، فيبقى بعد الاستعادة ما لم يُحذف\n' "$TARGET"
+fi
+printf '\n'
+
 
 # ------------------------------------------- مساحة العمل (بعد نجاح الموقع)
 # تطبيق Laravel مستقل في workspace/ بسكربت نشره الخاص، لا يُنشر إلا إذا جُهّز

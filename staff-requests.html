@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلبات الشركة | وصال</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#282692">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Bold.woff2') format('woff2');font-weight:600 700;font-style:normal;font-display:swap}
+:root{--primary:#282692;--secondary:#814fc3;--navy:#20134f;--sky:#52bdf9;--bg:#f8f6fd;--surface:#fff;--border:#d9d0ea;--muted:#5f5480;--text:#3d3558;--ink:#1a1632;--err:#9b1c1c;--err-bg:#fdeceb;--ok:#0d6b45;--ok-bg:#e6f6ee;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0a12;--surface:#15131f;--border:#3d3856;--muted:#beb7d2;--text:#e6e2f0;--ink:#fff;--err:#ffb4a9;--err-bg:#3a1a17;--ok:#6ee7b7;--ok-bg:#12301f}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Thmanyah Sans','Segoe UI',system-ui,sans-serif;line-height:1.7;color:var(--text);background:var(--bg)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.bar{background:linear-gradient(160deg,#12103a 0%,#282892 55%,#814fc3 100%);color:#fff;padding:14px 16px}
+.bar-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar img{height:34px;width:auto}
+.bar h1{font-size:1.15rem;flex:1;min-width:140px}
+.bar button{min-height:40px;padding:0 14px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
+.login{max-width:420px;margin:40px auto}
+label{display:block;font-weight:600;color:var(--ink);margin:12px 0 6px;font-size:.92rem}
+input,select{width:100%;min-height:46px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:12px}
+input[dir=ltr]{text-align:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.sm{min-height:38px;padding:0 16px;font-size:.9rem}
+.btn[disabled]{opacity:.65;cursor:progress}
+.msg{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-size:.93rem}
+.msg.err{background:var(--err-bg);color:var(--err)}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{min-height:42px;padding:0 16px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.tools{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;margin-bottom:16px;align-items:end}
+@media(max-width:640px){.tools{grid-template-columns:1fr}}
+.tools label{margin-top:0}
+.item{margin-bottom:14px}
+.item h2{font-size:1.05rem;color:var(--ink);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.badge{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0;font-size:.95rem}
+dt{color:var(--muted)}
+dd{overflow-wrap:anywhere;text-align:start}
+bdi.ltr{direction:ltr;unicode-bidi:isolate}
+.text{white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:8px 0;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.row .grow{flex:1;min-width:150px}
+.files{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.files a{color:var(--primary);font-weight:600;font-size:.92rem}
+@media(prefers-color-scheme:dark){.files a{color:#c9b6f5}}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.more{text-align:center;margin-top:10px}
+.hl{outline:3px solid var(--sky)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <img id="logo" src="/assets/logo-horizontal-white.png" width="774" height="256" alt="">
+    <h1 id="ttl"></h1>
+    <button type="button" id="lang"></button>
+    <button type="button" id="out" hidden></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="box login" id="loginBox" hidden>
+    <h2 id="lgH" style="color:var(--ink);font-size:1.2rem"></h2>
+    <form id="loginForm" novalidate>
+      <label for="em" id="lEm"></label>
+      <input id="em" type="email" dir="ltr" autocomplete="username" required>
+      <label for="pw" id="lPw"></label>
+      <input id="pw" type="password" dir="ltr" autocomplete="current-password" required>
+      <div class="row"><button class="btn" id="lgBtn" type="submit"></button></div>
+    </form>
+    <p class="msg err" id="lgErr" role="alert" hidden></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tools">
+      <div><label for="fSt" id="lSt"></label><select id="fSt"></select></div>
+      <div><label for="fQ" id="lQ"></label><input id="fQ" type="search" dir="auto"></div>
+      <p class="badge" id="meta" role="status"></p>
+    </div>
+    <p class="msg err" id="err" role="alert" hidden></p>
+    <p class="msg ok" id="ok" role="status" hidden></p>
+    <div id="list"></div>
+    <div class="more"><button class="btn sm" id="moreBtn" type="button" hidden></button></div>
+  </section>
+  <section class="box" id="fatalBox" hidden>
+    <p class="msg err" id="fatalMsg" role="alert"></p>
+    <div class="row"><button class="btn" id="retryBtn" type="button"></button></div>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = '/api/company.php';
+  var T = {
+    ar: {
+      title: 'طلبات الشركة', switchTo: 'English', out: 'خروج', login: 'تسجيل دخول الفريق', email: 'البريد الإلكتروني', pass: 'كلمة المرور', enter: 'دخول',
+      all: 'الكل', request: 'طلبات الخدمة', consult: 'الاستشارات', contact: 'الرسائل', status: 'الحالة', search: 'بحث بالرقم المرجعي أو الاسم أو البريد',
+      shown: 'المعروض {n} من {t}', more: 'عرض المزيد', none: 'لا توجد نتائج.', save: 'حفظ الحالة', saved: 'تم تحديث الحالة وأُرسل بريد لمقدم الطلب.',
+      move: 'تعديل الموعد', moved: 'تم تعديل الموعد وأُرسل بريد لمقدم الطلب.', newDate: 'تاريخ جديد', newTime: 'وقت جديد (بتوقيت الرياض)',
+      name: 'الاسم', phone: 'الجوال', mail: 'البريد', gender: 'الجنس', lang: 'لغة مقدم الطلب', created: 'وقت الإرسال', files: 'المرفقات', when: 'الموعد',
+      capacity: 'الصفة', company: 'الشركة', place: 'الدولة والمدينة', service: 'الخدمة', topic: 'الموضوع', type: 'نوع الرسالة', consent: 'الموافقة على المعالجة',
+      yes: 'نعم', no: 'لا', minutes: 'دقيقة', comma: '،', retry: 'إعادة المحاولة', srvErr: 'حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.', loginBad: 'البريد أو كلمة المرور غير صحيحة.', loginMany: 'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.', riyadh: 'بتوقيت الرياض', arL: 'العربية', enL: 'English', badLogin: 'تعذر الدخول. تحقق من البيانات.', net: 'تعذر الاتصال بالخادم.', needStaff: 'هذا الحساب ليس من الفريق.',
+      st: { received: 'تم الاستلام', review: 'قيد المراجعة', contacted: 'تم التواصل', progress: 'قيد التنفيذ', done: 'مكتمل', booked: 'محجوز', confirmed: 'مؤكد', held: 'تم الاجتماع', summary: 'أُرسل الملخص', routed: 'حُوّلت للجهة', replied: 'تم الرد', closed: 'مغلقة', cancelled: 'ملغى (يحرر الموعد)' },
+      kindOne: { request: 'طلب خدمة', consult: 'حجز استشارة', contact: 'رسالة' },
+      svc: { dev: 'تطوير المنتجات الرقمية', con: 'الاستشارات في التحول الرقمي', trn: 'التدريب التقني' }, tp: { dev: 'تطوير منتج رقمي', dx: 'التحول الرقمي', trn: 'التدريب التقني', oth: 'موضوع آخر' },
+      co: { sa: 'المملكة العربية السعودية', ae: 'الإمارات العربية المتحدة', kw: 'الكويت', bh: 'البحرين', qa: 'قطر', om: 'سلطنة عُمان', eg: 'مصر', jo: 'الأردن', xx: 'دولة أخرى' },
+      ty: { inq: 'استفسار', svc: 'طلب خدمة', cmp: 'شكوى', sug: 'اقتراح', spn: 'طلب رعاية', ptn: 'شراكة أو تعاون' }, cap: { self: 'فرد', company: 'شركة' }, gen: { m: 'ذكر', f: 'أنثى' }
+    },
+    en: {
+      title: 'Company requests', switchTo: 'AR', out: 'Sign out', login: 'Team sign in', email: 'Email', pass: 'Password', enter: 'Sign in',
+      all: 'All', request: 'Service requests', consult: 'Consultations', contact: 'Messages', status: 'Status', search: 'Search by reference, name or email',
+      shown: 'Showing {n} of {t}', more: 'Show more', none: 'No results.', save: 'Save status', saved: 'Status updated and the requester was emailed.',
+      move: 'Change time', moved: 'Time changed and the requester was emailed.', newDate: 'New date', newTime: 'New time (Riyadh time)',
+      name: 'Name', phone: 'Phone', mail: 'Email', gender: 'Gender', lang: 'Requester language', created: 'Submitted', files: 'Attachments', when: 'Time',
+      capacity: 'Capacity', company: 'Company', place: 'Country and city', service: 'Service', topic: 'Topic', type: 'Message type', consent: 'Data consent',
+      yes: 'Yes', no: 'No', minutes: 'min', comma: ',', retry: 'Try again', srvErr: 'A server error occurred. Try again in a moment.', loginBad: 'The email or password is incorrect.', loginMany: 'Too many attempts. Wait a moment, then try again.', riyadh: 'Riyadh time', arL: 'Arabic', enL: 'English', badLogin: 'Sign in failed. Check your details.', net: 'Could not reach the server.', needStaff: 'This account is not a team account.',
+      st: { received: 'Received', review: 'In review', contacted: 'Contacted', progress: 'In progress', done: 'Done', booked: 'Booked', confirmed: 'Confirmed', held: 'Held', summary: 'Summary sent', routed: 'Routed', replied: 'Replied', closed: 'Closed', cancelled: 'Cancelled (frees the slot)' },
+      kindOne: { request: 'Service request', consult: 'Consultation', contact: 'Message' },
+      svc: { dev: 'Digital product development', con: 'Digital transformation consulting', trn: 'Technical training' }, tp: { dev: 'Digital product development', dx: 'Digital transformation', trn: 'Technical training', oth: 'Another topic' },
+      co: { sa: 'Saudi Arabia', ae: 'United Arab Emirates', kw: 'Kuwait', bh: 'Bahrain', qa: 'Qatar', om: 'Oman', eg: 'Egypt', jo: 'Jordan', xx: 'Another country' },
+      ty: { inq: 'Inquiry', svc: 'Service request', cmp: 'Complaint', sug: 'Suggestion', spn: 'Sponsorship request', ptn: 'Partnership or collaboration' }, cap: { self: 'Individual', company: 'Company' }, gen: { m: 'Male', f: 'Female' }
+    }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var store = function (k, v) { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+  var lang = store('staffLang') === 'en' ? 'en' : 'ar';
+  var csrf = '', stages = {}, counts = {}, kind = '', items = [], total = 0, offset = 0, PAGE = 20, timer = 0, loading = false;
+  var qs = new URLSearchParams(location.search), fromId = qs.get('id') || '', fromRef = qs.get('ref') || '';
+
+  function t(k) { return T[lang][k]; }
+  function show(el, on) { el.hidden = !on; }
+  function note(id, msg) { var e = $(id); e.textContent = msg || ''; show(e, !!msg); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function paint() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.title = t('title') + ' | ' + (lang === 'en' ? 'Wesal' : 'وصال');
+    $('logo').alt = lang === 'en' ? 'Wesal Innovation' : 'وصال الابتكار';
+    $('ttl').textContent = t('title'); $('lang').textContent = t('switchTo'); $('out').textContent = t('out');
+    $('lgH').textContent = t('login'); $('lEm').textContent = t('email'); $('lPw').textContent = t('pass'); $('lgBtn').textContent = t('enter'); $('retryBtn').textContent = t('retry');
+    $('lSt').textContent = t('status'); $('lQ').textContent = t('search'); $('moreBtn').textContent = t('more');
+    drawTabs(); drawStatusFilter(); drawList();
+  }
+
+  function api(path, opts) {
+    opts = opts || {}; opts.credentials = 'same-origin';
+    return fetch(API + path, opts).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, body: j }; }, function () { return { status: r.status, body: { ok: false, code: 'net' } }; });
+    });
+  }
+
+  /* ---------- الدخول ---------- */
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault(); note('lgErr', ''); var b = $('lgBtn'); b.disabled = true;
+    fetch('/api/auth.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', email: $('em').value.trim(), password: $('pw').value }) })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }, function () { return { status: r.status, body: {} }; }); })
+      .then(function (r) {
+        b.disabled = false;
+        if (!r.body.ok) {   // رسالة محلية بلغة الشاشة بحسب رمز الحالة، فـauth.php لا يستلم اللغة
+          note('lgErr', r.status === 401 ? t('loginBad') : r.status === 429 ? t('loginMany') : r.status >= 500 ? t('srvErr') : t('badLogin')); return;
+        }
+        $('pw').value = ''; boot();
+      })
+      .catch(function () { b.disabled = false; note('lgErr', t('net')); });
+  });
+  $('out').addEventListener('click', function () {
+    fetch('/api/auth.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) })
+      .then(function () { csrf = ''; items = []; showLogin(); });
+  });
+  $('lang').addEventListener('click', function () { lang = lang === 'ar' ? 'en' : 'ar'; store('staffLang', lang); paint(); });
+  function showFatal(msg) { note('fatalMsg', msg); show($('fatalBox'), true); }
+  $('retryBtn').addEventListener('click', function () { show($('fatalBox'), false); load(true); });
+  function showLogin(msg) { show($('fatalBox'), false); show($('loginBox'), true); show($('app'), false); show($('out'), false); note('lgErr', msg || ''); }
+
+  /* ---------- القائمة ---------- */
+  function drawTabs() {
+    var box = $('tabs'); box.textContent = '';
+    ['', 'request', 'consult', 'contact'].forEach(function (k) {
+      var n = k ? counts[k] : (counts.request || 0) + (counts.consult || 0) + (counts.contact || 0);
+      var b = el('button', 'tab', (k ? t(k) : t('all')) + ' (' + (n || 0) + ')');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(kind === k));
+      b.addEventListener('click', function () { kind = k; $('fSt').value = ''; fromId = ''; load(true); drawTabs(); drawStatusFilter(); });
+      box.appendChild(b);
+    });
+  }
+  function statusKeys(k) { return (stages[k] || []).concat(k === 'consult' ? ['cancelled'] : []); }
+  function drawStatusFilter() {
+    var s = $('fSt'), keep = s.value; s.textContent = '';
+    var o = el('option', '', t('all')); o.value = ''; s.appendChild(o);
+    var keys = [];
+    Object.keys(stages).forEach(function (k) { if (!kind || kind === k) statusKeys(k).forEach(function (x) { if (keys.indexOf(x) < 0) keys.push(x); }); });
+    keys.forEach(function (x) { var op = el('option', '', t('st')[x] || x); op.value = x; s.appendChild(op); });
+    s.value = keep;
+  }
+  function load(reset) {
+    if (loading) return; loading = true; if (reset) offset = 0; note('err', '');
+    var q = '?action=staff_list&lang=' + lang + '&limit=' + PAGE + '&offset=' + offset + '&kind=' + encodeURIComponent(kind) +
+      '&status=' + encodeURIComponent($('fSt').value) + '&q=' + encodeURIComponent($('fQ').value.trim()) + (fromId ? '&id=' + encodeURIComponent(fromId) : '');
+    api(q).then(function (r) {
+      loading = false;
+      if (r.status === 401) { showLogin(); return; }
+      if (r.status === 403) { showLogin(t('needStaff')); return; }
+      if (!r.body.ok) { showFatal(r.status >= 500 || r.body.code === 'net' || !r.body.error ? (r.status >= 500 ? t('srvErr') : t('net')) : r.body.error); return; }
+      show($('fatalBox'), false);
+      csrf = r.body.csrf; stages = r.body.stages; counts = r.body.counts; total = r.body.total;
+      items = reset ? r.body.items : items.concat(r.body.items);
+      show($('loginBox'), false); show($('app'), true); show($('out'), true);
+      drawTabs(); drawStatusFilter(); drawList();
+    }).catch(function () { loading = false; showFatal(t('net')); });
+  }
+  $('fSt').addEventListener('change', function () { fromId = ''; load(true); });
+  $('fQ').addEventListener('input', function () { fromId = ''; clearTimeout(timer); timer = setTimeout(function () { load(true); }, 350); });
+  $('moreBtn').addEventListener('click', function () { offset = items.length; load(false); });
+
+  function fmtDate(iso) { try { return new Date(iso).toLocaleString(lang === 'en' ? 'en-GB' : 'ar-u-nu-latn-ca-gregory', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Riyadh' }); } catch (e) { return iso; } }
+  function hm(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+  function bdi(text) { var b = el('bdi', 'ltr', text); b.dir = 'ltr'; return b; }
+  /* value: نص عادي، أو عقدة جاهزة. ltr يعزل القيم اللاتينية (جوال، بريد، وقت) داخل سياق عربي دون تحريكها عن موضعها */
+  function pair(dl, label, value, ltr) {
+    if (value === null || value === undefined || value === '') return;
+    dl.appendChild(el('dt', '', label));
+    var dd = el('dd'); if (typeof value === 'object') dd.appendChild(value); else if (ltr) dd.appendChild(bdi(value)); else dd.textContent = value;
+    dl.appendChild(dd);
+  }
+  function slotLine(sl) {
+    var w = el('span'); w.appendChild(bdi(sl.date + ' ' + hm(sl.start)));
+    w.appendChild(document.createTextNode(' (' + sl.dur + ' ' + t('minutes') + t('comma') + ' ' + t('riyadh') + ')'));
+    return w;
+  }
+  function field(box, labelText, input, id) { var g = el('div', 'grow'), l = el('label', '', labelText); input.id = id; l.htmlFor = id; g.appendChild(l); g.appendChild(input); box.appendChild(g); }
+
+  function card(it) {
+    var d = it.data || {}, c = el('article', 'box item'); c.id = it.ref;
+    var h = el('h2'); h.appendChild(el('span', 'ref', it.ref)); h.appendChild(el('span', 'badge', t('kindOne')[it.kind])); h.appendChild(el('span', 'badge', t('st')[it.status] || it.status)); c.appendChild(h);
+    var dl = el('dl');
+    pair(dl, t('name'), it.name); pair(dl, t('phone'), it.phone, true); pair(dl, t('mail'), it.email, true);
+    pair(dl, t('gender'), it.gender ? t('gen')[it.gender] : '');
+    if (it.kind === 'request') {
+      pair(dl, t('capacity'), t('cap')[d.capacity]); pair(dl, t('company'), [d.company_en, d.company_ar].filter(Boolean).join(' / '));
+      pair(dl, t('place'), [d.country ? (t('co')[d.country] || d.country) : '', d.city || ''].filter(Boolean).join(t('comma') + ' ')); pair(dl, t('service'), t('svc')[d.service]);
+    } else if (it.kind === 'consult') {
+      pair(dl, t('topic'), t('tp')[d.topic]);
+      if (it.slot) pair(dl, t('when'), slotLine(it.slot));
+    } else { pair(dl, t('type'), t('ty')[d.type]); }
+    pair(dl, t('lang'), it.lang === 'en' ? t('enL') : t('arL')); if (it.kind !== 'request' || it.consent) pair(dl, t('consent'), it.consent ? t('yes') : t('no')); pair(dl, t('created'), fmtDate(it.created_at));
+    c.appendChild(dl); var tx = el('div', 'text', it.text); tx.dir = 'auto'; c.appendChild(tx);
+    if (it.files.length) {
+      c.appendChild(el('p', '', t('files')));
+      var fl = el('div', 'files');
+      it.files.forEach(function (f) {
+        var a = el('a', '', f.name + ' (' + Math.max(1, Math.round(f.size / 1024)) + ' KB)');
+        a.href = API + '?action=staff_download&ref=' + encodeURIComponent(it.ref) + '&n=' + f.n; a.setAttribute('download', ''); a.rel = 'noopener'; fl.appendChild(a);
+      });
+      c.appendChild(fl);
+    }
+    var locked = it.status === 'cancelled';
+    if (!locked) {
+      var row = el('div', 'row'), g = el('div', 'grow'), sid = 'st-' + it.id;
+      var lab = el('label', '', t('status')); lab.htmlFor = sid; g.appendChild(lab);
+      var sel = el('select'); sel.id = sid;
+      statusKeys(it.kind).forEach(function (k) { var o = el('option', '', t('st')[k] || k); o.value = k; if (k === it.status) o.selected = true; sel.appendChild(o); });
+      g.appendChild(sel); row.appendChild(g);
+      var btn = el('button', 'btn sm', t('save')); btn.type = 'button';
+      btn.addEventListener('click', function () { update(it, { status: sel.value }, btn, 'saved'); });
+      row.appendChild(btn); c.appendChild(row);
+      if (it.kind === 'consult' && it.slot) {
+        var mv = el('div', 'row'), di = el('input'), ti = el('input');
+        di.type = 'date'; di.value = it.slot.date; di.dir = 'ltr'; ti.type = 'time'; ti.step = 1800; ti.value = hm(it.slot.start); ti.dir = 'ltr';
+        field(mv, t('newDate'), di, 'dt-' + it.id); field(mv, t('newTime'), ti, 'tm-' + it.id);
+        var mb = el('button', 'btn sm', t('move')); mb.type = 'button';
+        mb.addEventListener('click', function () {
+          var p = (ti.value || '').split(':'); update(it, { date: di.value, time: String(parseInt(p[0], 10) * 60 + parseInt(p[1], 10)) }, mb, 'moved');
+        });
+        mv.appendChild(mb); c.appendChild(mv);
+      }
+    }
+    if (fromId && String(it.id) === fromId) c.classList.add('hl');
+    return c;
+  }
+  function drawList() {
+    var box = $('list'); box.textContent = '';
+    if (!items.length) { box.appendChild(el('p', 'empty', t('none'))); } else { items.forEach(function (it) { box.appendChild(card(it)); }); }
+    $('meta').textContent = t('shown').replace('{n}', items.length).replace('{t}', total);
+    show($('moreBtn'), items.length < total);
+  }
+  function update(it, change, btn, doneKey) {
+    btn.disabled = true; note('ok', ''); note('err', '');
+    change.ref = it.ref;
+    api('?action=staff_update&lang=' + lang, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf }, body: JSON.stringify(change) })
+      .then(function (r) {
+        btn.disabled = false;
+        if (r.status === 401) { showLogin(); return; }
+        if (!r.body.ok) { note('err', r.body.error || t('net')); return; }
+        for (var i = 0; i < items.length; i++) if (items[i].ref === it.ref) items[i] = r.body.item;
+        note('ok', t(doneKey)); drawList();
+      }).catch(function () { btn.disabled = false; note('err', t('net')); });
+  }
+
+  function boot() { if (fromRef && !fromId) $('fQ').value = fromRef; load(true); }
+  paint(); boot();
+})();
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ const HTML_FILES = ['index.html', 'corporate.html', 'soon.html', 'survey.html', 
 const JS_FILES   = ['assets/landing-editor.js', 'assets/judges-data.js'];
 /* صفحة الشركة (homepage/): كل ما فيها من HTML وJS يُفحص دون تسمية ملفاتها واحداً واحداً */
 $rel = fn(string $p): string => substr($p, strlen($ROOT) + 1);
-$HOME_HTML = array_map($rel, glob("$ROOT/homepage/*.html") ?: []);
+$HOME_HTML = array_map($rel, array_merge(glob("$ROOT/homepage/*.html") ?: [], glob("$ROOT/homepage/*/index.html") ?: [], glob("$ROOT/homepage/en/index.html") ?: [], glob("$ROOT/homepage/en/*/index.html") ?: []));
 $HOME_JS   = array_map($rel, glob("$ROOT/homepage/assets/*.js") ?: []);
 /* محفل (النطاق الفرعي mahfal.): كل صفحة index.html في أي مجلد من مجلداته دون تسميتها واحدة واحدة */
 $MAHFAL_HTML = array_map($rel, array_merge(

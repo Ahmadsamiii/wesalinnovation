@@ -62,7 +62,7 @@ ServerSignature Off
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 
   # صفحة أسئلة التحكيم الداخلية وبياناتها وملفا PDF وشاشة الجناح: لا فهرسة ولا أرشفة. الرابط وحده يدخل إليها.
-  <FilesMatch "^(judges\.html|judges-data\.js|judges-notes\.js|judges-pdf\.json|judges-qa-(ar|en)\.pdf|hello-wall\.html)$">
+  <FilesMatch "^(judges\.html|judges-data\.js|judges-notes\.js|judges-pdf\.json|judges-qa-(ar|en)\.pdf|hello-wall\.html|staff-requests\.html)$">
     Header always set X-Robots-Tag "noindex, nofollow, noarchive"
   </FilesMatch>
 
@@ -74,6 +74,10 @@ ServerSignature Off
 
   # chat. قبل التبديل: بلا فهرسة (انظر قواعد التبديل في كتلة mod_rewrite)
   Header always set X-Robots-Tag "noindex, nofollow" env=WESAL_NOINDEX
+
+  # صفحات النماذج في صفحة الشركة (/request/ و/consult/ و/track/ ونظائرها تحت /en/): لا فهرسة.
+  # /contact/ تُفهرس، فلا ترويسة عليها. المتغير تضبطه قاعدة في كتلة التبديل أدناه.
+  Header always set X-Robots-Tag "noindex" env=WESAL_NOINDEX_FORM
 
   # لا تخزّن ردود الواجهة البرمجية مؤقتاً
   <FilesMatch "\.php$">
@@ -116,10 +120,27 @@ ServerSignature Off
   #  فرعي يشارك هذا الجذر عدا chat. الإجراء: README.md ← «إغلاق الموقع مؤقتاً».
   #  المستثنى أيضاً: chat. يبقى مفتوحاً للمساعد وما يحتاجه (الدخول والواجهة البرمجية
   #  والدعوات والاستبيانات)، وتبقى عليه مغلقةً صفحات التحكيم والجناح والشركة والشركاء.
+  #
+  #  المستثنى الثالث: المضيف الرئيسي وحده (wesalinnovation.sa، وwww يحوَّل إليه قبل هذه
+  #  الكتلة) يُفتح بشرط وجود الملف .switch أيضاً: صفحة الشركة ونماذجها (الجذر و/en/
+  #  و/request/ و/consult/ و/contact/ و/track/ ونظائرها تحت /en/)، وأصولها: كل /homepage/assets/،
+  #  وخطوط woff2، وثلاثة ملفات من /assets/ تطلبها الصفحات (logo-color.png وmc-logo.svg
+  #  وshort-address.png). أي ملف آخر في /assets/ (landing-editor.* وjudges-* وغيرها) يبقى
+  #  503. إن طلبت صفحة جديدة أصلاً من خارج homepage/ فأضفه هنا باسمه، وواجهتها api/company.php،
+  #  وصفحة طلبات الفريق، و/chat وروابط المحادثة القديمة (index.html وsurvey.html و
+  #  invite/{رمز}: لا تُقدَّم عليه أبداً، تحوَّل بقواعد التبديل إلى chat.)، وخريطة الموقع
+  #  وصور المشاركة.
+  #  المسارات الداخلية /homepage/... مستثناة لأن إعادة الكتابة الداخلية تعيد الطلب
+  #  إلى هذه الكتلة بالمسار الجديد، والوصول المباشر إليها يحوَّل إلى الرابط العام
+  #  في كتلة التبديل أدناه. بقية المضيفات (mahfal. وjudges. وhello. وpartners. وغيرها)
+  #  تبقى 503. حذف .switch يعيد المضيف الرئيسي إلى «قريبًا» فوراً.
+  #  عمداً لا يشمل الاستثناء: /login وmahfal/ وapi/tickets.php وticket.html وغيرها.
   # ------------------------------------------------------------------------
   RewriteCond %{DOCUMENT_ROOT}/.soon -f
   RewriteCond %{HTTP_HOST}|%{REQUEST_URI} !^chat\.[^|]*\|/(?!judges|hello|homepage|corporate|partners|assets/judges-) [NC]
   RewriteCond %{REQUEST_URI} !^/(soon\.html|fonts/thmanyahsans-[A-Za-z]+\.woff2|assets/(logo-horizontal-white|hello-mark-white)\.png|favicon\.ico|favicon-192\.png|robots\.txt|api/auth\.php)$
+  RewriteCond %{DOCUMENT_ROOT}/.switch !-f [OR]
+  RewriteCond %{HTTP_HOST}|%{REQUEST_URI} !^(?:www\.)?wesalinnovation\.sa(?::[0-9]+)?\|/(?:en/?|(?:en/)?(?:request|consult|contact|track)/?|chat/?|index\.html|survey\.html|invite/[a-f0-9]{40}|assets/(?:logo-color\.png|mc-logo\.svg|short-address\.png)|fonts/thmanyahsans-[A-Za-z]+\.woff2|api/company\.php|staff-requests\.html|sitemap(?:-home)?\.xml|og-cover[^/]*|homepage/(?:assets/.*|(?:en/)?(?:(?:request|consult|contact|track)/)?(?:index\.html)?))?$ [NC]
   RewriteRule ^ - [R=503,L]
 
   # ------------------------------------------------------------------------
@@ -242,12 +263,54 @@ ServerSignature Off
   RewriteCond %{HTTP_HOST} !^chat\. [NC]
   RewriteRule ^$ homepage/ [L]
 
-  # /homepage/ صار الجذر. THE_REQUEST يحمل الطلب الأصلي لا المعاد كتابته، فلا
-  # تدور القاعدة على الكتابة الداخلية أعلاه. 302 كسائر الكتلة حتى يبقى الرجوع سهلاً.
+  # صفحات الشركة بروابطها العامة: /en/ و/request/ و/consult/ و/contact/ و/track/ ونظائرها
+  # تحت /en/. بلا شرطة مائلة أخيرة يحوَّل الرابط إليها (302 كسائر الكتلة) حتى لا تنكسر
+  # الروابط النسبية داخل الصفحة. الهدف مطلق بالمخطط والمضيف: التحويل النسبي يبني عنوانه من
+  # إعدادات الخادم (قد يخرج http أو بمنفذ داخلي خلف وسيط). محفل وchat. مستثنيان: لمحفل مسارات بالأسماء نفسها
+  # (/request/ ...) تخدمها قواعده أعلاه، ولا صفحات شركة على chat..
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteCond %{HTTP_HOST} !^(chat|mahfal)\. [NC]
+  RewriteRule ^((?:en/)?(?:request|consult|contact|track)|en)$ https://%{HTTP_HOST}/$1/ [R=302,L]
+
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteCond %{HTTP_HOST} !^(chat|mahfal)\. [NC]
+  RewriteRule ^en/$ homepage/en/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteCond %{HTTP_HOST} !^(chat|mahfal)\. [NC]
+  RewriteRule ^((?:en/)?contact)/$ homepage/$1/index.html [L]
+
+  # صفحات النماذج بلا فهرسة (ما عدا /contact/): المتغير تقرؤه ترويسة X-Robots-Tag في كتلة
+  # mod_headers أعلاه. يُضبط في القاعدة نفسها، ثم تضبطه القاعدة التي تليها في جولة الكتابة
+  # الداخلية (حيث يصير المسار homepage/...) لأن Apache يعيد تسمية المتغير بالبادئة REDIRECT_
+  # بعد إعادة الكتابة. التكرار مقصود فلا يتوقف عمله على كيفية معالجة الخادم لتلك الجولة.
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteCond %{HTTP_HOST} !^(chat|mahfal)\. [NC]
+  RewriteRule ^((?:en/)?(?:request|consult))/$ homepage/$1/index.html [L,E=WESAL_NOINDEX_FORM:1]
+
+  # صفحة التتبع: الرمز في الرابط، فلا تخزين ولا Referer (ترويستان في آخر الملف).
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteCond %{HTTP_HOST} !^(chat|mahfal)\. [NC]
+  RewriteRule ^((?:en/)?track)/$ homepage/$1/index.html [L,E=WESAL_NOINDEX_FORM:1,E=WESAL_TRACK:1]
+
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteRule ^homepage/(?:en/)?(?:request|consult|track)/index\.html$ - [E=WESAL_NOINDEX_FORM:1]
+
+  RewriteCond %{DOCUMENT_ROOT}/.switch -f
+  RewriteRule ^homepage/(?:en/)?track/index\.html$ - [E=WESAL_TRACK:1]
+
+  # أصول صفحة الشركة: إعادة تحقق بالـ ETag في كل طلب بدل ساعة كاملة (ترويسة في آخر الملف)،
+  # حتى لا تلتقي صفحة جديدة بأصول قديمة بعد النشر. أسماء الملفات ثابتة بلا بصمة.
+  RewriteRule ^homepage/assets/ - [E=WESAL_HP_ASSET:1]
+
+  # /homepage/ وصفحاتها صارت في الجذر. THE_REQUEST يحمل الطلب الأصلي لا المعاد كتابته، فلا
+  # تدور القاعدة على الكتابة الداخلية أعلاه. الوصول المباشر إلى مسار /homepage/ لأي صفحة
+  # (وإلى index.html فيها) يحوَّل إلى رابطها العام بلا /homepage. أصول /homepage/assets/
+  # لا يمسّها النمط. 302 كسائر الكتلة حتى يبقى الرجوع سهلاً.
   RewriteCond %{DOCUMENT_ROOT}/.switch -f
   RewriteCond %{HTTP_HOST} !^chat\. [NC]
-  RewriteCond %{THE_REQUEST} "^[A-Z]+ /homepage/?[ ?]"
-  RewriteRule ^homepage/?$ / [R=302,L]
+  RewriteCond %{THE_REQUEST} "^[A-Z]+ /homepage(/|[ ?])"
+  RewriteRule ^homepage(?:/((?:en/)?)((?:(?:request|consult|contact|track)/?)?)(?:index\.html)?)?$ https://%{HTTP_HOST}/$1$2 [R=302,L]
 
   # ما يخص كل نطاق من خريطة الموقع وتعليمات الزواحف
   RewriteCond %{DOCUMENT_ROOT}/.switch -f
@@ -317,4 +380,16 @@ ServerSignature Off
   <FilesMatch "\.(woff2|otf)$">
     Header always set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+</IfModule>
+
+# صفحات التتبع (/track/ و/en/track/): الرمز السري في الرابط، فلا تخزين مؤقتاً ولا إرسال Referer.
+# وأصول صفحة الشركة تُعاد مطابقتها كل مرة. المتغيرات تضبطها قواعد كتلة التبديل. مكانها هنا
+# في آخر الملف عمداً: Header يطبَّق بترتيب ظهوره، فيتغلب على الأسطر العامة التي قبله.
+<IfModule mod_headers.c>
+  Header always set Referrer-Policy "no-referrer" env=WESAL_TRACK
+  # داخل FilesMatch لأن الأقسام المشروطة تُطبَّق بعد الأسطر العامة، فتغلب على no-cache العامة لـ html
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-store" env=WESAL_TRACK
+  </FilesMatch>
+  Header always set Cache-Control "no-cache" env=WESAL_HP_ASSET
 </IfModule>

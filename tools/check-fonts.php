@@ -18,7 +18,7 @@
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit("هذا السكربت يُشغَّل من الطرفية فقط.\n"); }
 
 $root  = dirname(__DIR__);
-$pages = array_merge(glob("$root/*.html"), glob("$root/homepage/*.html"), glob("$root/mahfal/*.html"));
+$pages = array_merge(glob("$root/*.html"), glob("$root/homepage/*.html"), glob("$root/homepage/*/index.html"), glob("$root/homepage/en/index.html"), glob("$root/homepage/en/*/index.html"), glob("$root/mahfal/*.html"));
 $fails = 0; $faces = 0;
 
 foreach ($pages as $page) {

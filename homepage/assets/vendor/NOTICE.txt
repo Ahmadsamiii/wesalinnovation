@@ -1,0 +1,12 @@
+مكونات خارجية وأصول مضمّنة في صفحات النماذج
+
+1) libphonenumber-js 1.13.16 (بيانات "mobile")، رخصة MIT، حقوق النشر 2016 @catamphetamine.
+   الملفان: libphonenumber-mobile.js و libphonenumber-LICENSE.txt
+
+2) أعلام الدول من flag-icons 7.2.3، رخصة MIT، حقوق النشر 2013 Panayiotis Lipiridis.
+   مضمّنة صورًا data URI في ../flags.js
+
+3) ../qr.js مولّد رمز QR كُتب داخل هذا المستودع (نسخة من mahfal/assets/js/qr.js، أُضيف في الإيداع 495351c)،
+   ولا يحمل رأسه نسبة لمكتبة خارجية.
+
+4) خط Thmanyah Sans من /fonts، ورخصته كما في سجل الخطوط للمستودع.
