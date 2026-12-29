@@ -52,15 +52,20 @@ DB_DATABASE=
 DB_USERNAME=
 DB_PASSWORD=
 MAIL_MAILER=smtp
-MAIL_HOST=
+MAIL_HOST=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USERNAME=
 MAIL_PASSWORD=
 MAIL_FROM_ADDRESS=no-reply@wesalinnovation.sa
+DEPLOY_PHP_BIN=/opt/alt/php84/usr/bin/php
 DEPLOY_PHP_HANDLER=application/x-httpd-alt-php84
 ```
 
-السطر الأخير يجعل النطاق يعمل بـ PHP 8.4. احذفه إن كان الموقع العام نفسه بـ 8.4
+بريد الشركة على Google، فاسم المستخدم هو عنوان صندوق في الشركة، وكلمة المرور
+«كلمة مرور تطبيق» من حسابه، تُكتب بلا مسافات. واجعل `MAIL_FROM_ADDRESS` العنوان
+نفسه أو اسمًا بديلًا له.
+
+السطران الأخيران يثبتان PHP 8.4 لسطر الأوامر وللنطاق. احذف الأخير إن كان الموقع العام نفسه بـ 8.4
 فأحدث.
 
 أي قيمة فيها مسافة أو `#` توضع بين علامتي تنصيص، مثل `MAIL_PASSWORD="ab#cd ef"`.
