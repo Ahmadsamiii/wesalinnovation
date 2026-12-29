@@ -98,6 +98,22 @@ class Project extends Model
         return $this->belongsTo(Client::class);
     }
 
+    /**
+     * @return HasMany<ProjectFile, $this>
+     */
+    public function files(): HasMany
+    {
+        return $this->hasMany(ProjectFile::class);
+    }
+
+    /**
+     * @return HasMany<ProjectComment, $this>
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ProjectComment::class);
+    }
+
     public function displayName(): string
     {
         return $this->text('name');

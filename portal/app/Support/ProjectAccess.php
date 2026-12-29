@@ -16,8 +16,17 @@ class ProjectAccess
 
     public static function views(User $user, Project $project): bool
     {
-        return self::manages($user, $project)
-            || $project->members()->where('user_id', $user->id)->whereNull('stopped_at')->exists();
+        return self::role($user, $project) !== null;
+    }
+
+    /** «manager» أو «owner» أو «viewer»، أو لا شيء لمن لا يصل. */
+    public static function role(User $user, Project $project): ?string
+    {
+        if (self::manages($user, $project)) {
+            return 'manager';
+        }
+
+        return $project->members()->where('user_id', $user->id)->whereNull('stopped_at')->first()?->role->value;
     }
 
     /**

@@ -12,12 +12,12 @@ use App\Support\Audit;
 use App\Support\CompanyEmail;
 use App\Support\LoginThrottle;
 use App\Support\NewPassword;
+use App\Support\SafeMail;
 use App\Support\SignIn;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 
 class PasswordResetController extends Controller
@@ -117,6 +117,6 @@ class PasswordResetController extends Controller
         $locale = app()->getLocale();
         Audit::record(AuditAction::PasswordResetRequested, $user);
 
-        defer(fn () => Mail::to($user->email)->locale($locale)->send(new PasswordResetMail($url)));
+        defer(fn () => SafeMail::send($user->email, new PasswordResetMail($url), $locale, $user->id));
     }
 }

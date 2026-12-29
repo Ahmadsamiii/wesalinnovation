@@ -39,6 +39,7 @@ return [
         'resend' => 'Send again',
         'resent' => 'A new code was sent.',
         'wait' => 'No new code was sent, the last one is still on its way. Try again in a minute.',
+        'mail_failed' => 'The code could not be sent just now. Try again shortly.',
         'limit' => 'Too many codes were requested. Wait 15 minutes, then ask for a new one.',
         'digits_6' => 'Enter all six digits.',
         'digits_8' => 'Enter all eight digits.',

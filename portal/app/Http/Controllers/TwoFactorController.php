@@ -30,8 +30,8 @@ class TwoFactorController extends Controller
 
         $method = $this->method($user);
 
-        if ($method === TwoFactorMethod::Mail && ! EmailCode::hasActive($user) && ! EmailCode::send($user)) {
-            session()->now('notice', __('portal.two_factor.limit'));
+        if ($method === TwoFactorMethod::Mail && ! EmailCode::hasActive($user) && ($reason = EmailCode::send($user)) !== null) {
+            session()->now('notice', __('portal.two_factor.'.$reason));
         }
 
         return view('auth.two-factor', ['user' => $user, 'method' => $method]);
@@ -65,10 +65,10 @@ class TwoFactorController extends Controller
             return $this->restart();
         }
 
-        $sent = EmailCode::send($user);
+        $reason = EmailCode::send($user);
 
         return redirect()->route('two-factor')
-            ->with('notice', __($sent ? 'portal.two_factor.resent' : 'portal.two_factor.wait'));
+            ->with('notice', __('portal.two_factor.'.($reason ?? 'resent')));
     }
 
     public function verify(Request $request): RedirectResponse

@@ -88,8 +88,8 @@ class SetupController extends Controller
             return $redirect;
         }
 
-        if (! EmailCode::hasActive($request->user()) && ! EmailCode::send($request->user())) {
-            session()->now('notice', __('portal.two_factor.limit'));
+        if (! EmailCode::hasActive($request->user()) && ($reason = EmailCode::send($request->user())) !== null) {
+            session()->now('notice', __('portal.two_factor.'.$reason));
         }
 
         return view('setup.mail', ['user' => $request->user()]);
@@ -101,10 +101,10 @@ class SetupController extends Controller
             return $redirect;
         }
 
-        $sent = EmailCode::send($request->user());
+        $reason = EmailCode::send($request->user());
 
         return redirect()->route('setup.mail')
-            ->with('notice', __($sent ? 'portal.two_factor.resent' : 'portal.two_factor.wait'));
+            ->with('notice', __('portal.two_factor.'.($reason ?? 'resent')));
     }
 
     public function verifyMail(Request $request): RedirectResponse

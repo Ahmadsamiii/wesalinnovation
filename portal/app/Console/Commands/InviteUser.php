@@ -50,7 +50,7 @@ class InviteUser extends Command
         $user = $this->save($data);
 
         if ($user === null) {
-            $this->error('This account is already active.');
+            $this->error('This account cannot be invited: it is already active, or it belongs to a client.');
 
             return self::FAILURE;
         }
@@ -102,7 +102,8 @@ class InviteUser extends Command
     {
         $user = User::firstOrNew(['email' => $data['email']]);
 
-        if ($user->exists && $user->status !== UserStatus::Invited) {
+        // حساب العميل لا يتحول إلى موظف بدعوة: يُعالج بيد، فلا تختلط صلاحياته.
+        if ($user->exists && ($user->isClient() || $user->status !== UserStatus::Invited)) {
             return null;
         }
 

@@ -2,67 +2,64 @@
 
 namespace App\Http\Controllers\Projects;
 
-use App\Enums\AuditAction;
-use App\Enums\LinkPurpose;
-use App\Enums\UserStatus;
-use App\Http\Controllers\Controller;
 use App\Models\Project;
-use App\Models\ProjectEvent;
 use App\Models\ProjectMember;
-use App\Models\User;
-use App\Support\AccountLinks;
-use App\Support\Audit;
-use App\Support\ProjectAccess;
-use App\Support\SignIn;
+use App\Support\Projects\Members;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
-/** أعضاء المشروع من العميل، ويوقف مديره من ليس منهم. */
-class ProjectPeopleController extends Controller
+/** حسابات العميل: يرى المدير الجميع ويوقف من ليس منهم، ويدعو المالك زملاءه للاطلاع. */
+class ProjectPeopleController extends ProjectBaseController
 {
     public function index(Request $request, Project $project): View
     {
-        abort_unless(ProjectAccess::manages($request->user(), $project), 404);
+        $role = $this->role($request, $project, 'manager', 'owner');
+        $manages = $role === 'manager';
 
         return view('projects.people', [
-            'user' => $request->user(),
-            'project' => $project,
-            'members' => $project->members()->with('user')->get(),
-            'approvals' => $project->approvals()->orderBy('id')->get(),
+            'user' => $request->user(), 'project' => $project, 'role' => $role, 'manages' => $manages,
+            'members' => $project->members()->with('user')->orderBy('id')
+                ->when(! $manages, fn ($query) => $query->where('invited_by', $request->user()->id))->get(),
+            // بيانات المعتمِد لمدير المشروع وحده.
+            'approvals' => $manages ? $project->approvals()->orderBy('id')->get() : collect(),
         ]);
+    }
+
+    public function invite(Request $request, Project $project): RedirectResponse
+    {
+        $this->role($request, $project, 'owner');
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:100', 'not_regex:/[\x00-\x1F<>]|:\/\//'],
+            'email' => ['required', 'string', 'max:255', 'regex:/\A[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+\z/'],
+        ], ['name.*' => __('projects.people.name_invalid'), 'email.*' => __('portal.login.email_invalid')]);
+
+        if (! Members::invite($project, $data['email'], $data['name'], $request->user())) {
+            return redirect()->route('projects.people', $project)->with('error', __('projects.people.limit'));
+        }
+
+        return redirect()->route('projects.people', $project)->with('notice', __('projects.people.invited_done'));
+    }
+
+    public function admit(Request $request, Project $project, int $approval): RedirectResponse
+    {
+        $this->role($request, $project, 'manager');
+        $record = $project->approvals()->where('outcome', 'second')->findOrFail($approval);
+
+        if (! Members::admit($project, $record, $request->user())) {
+            return redirect()->route('projects.people', $project)->with('error', __('projects.people.cannot_admit'));
+        }
+
+        return redirect()->route('projects.people', $project)->with('notice', __('projects.people.admitted'));
     }
 
     public function stop(Request $request, Project $project, ProjectMember $member): RedirectResponse
     {
-        abort_unless(ProjectAccess::manages($request->user(), $project) && $member->project_id === $project->id, 404);
-
-        if ($member->stopped_at === null) {
-            DB::transaction(fn () => $this->end($member, $request->user()));
-        }
+        $role = $this->role($request, $project, 'manager', 'owner');
+        // المالك لا يوقف إلا من دعاه هو.
+        abort_unless($member->project_id === $project->id && ($role === 'manager' || $member->invited_by === $request->user()->id), 404);
+        Members::stop($member, $request->user());
 
         return redirect()->route('projects.people', $project)->with('notice', __('projects.people.stopped_done'));
-    }
-
-    /** يخرج من المشروع. وحساب العميل الذي لا مشروع آخر له يُوقف وتنتهي جلساته فورًا. */
-    private function end(ProjectMember $member, User $by): void
-    {
-        $member->update(['stopped_at' => now()]);
-        $person = $member->user;
-        ProjectEvent::create([
-            'project_id' => $member->project_id,
-            'user_id' => $by->id, 'type' => 'member_stopped', 'meta' => ['member' => $person->id],
-        ]);
-        Audit::record(AuditAction::OwnerStopped, $person, meta: ['project' => $member->project_id, 'by' => $by->id]);
-
-        if (! $person->isClient() || ProjectMember::where('user_id', $person->id)->whereNull('stopped_at')->exists()) {
-            return;
-        }
-
-        $person->forceFill(['status' => UserStatus::Suspended])->save();
-        AccountLinks::revoke($person, LinkPurpose::Invite);
-        AccountLinks::revoke($person, LinkPurpose::Reset);
-        SignIn::endAllSessions($person);
     }
 }

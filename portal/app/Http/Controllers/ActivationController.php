@@ -13,12 +13,12 @@ use App\Support\AccountLinks;
 use App\Support\Audit;
 use App\Support\CompanyEmail;
 use App\Support\NewPassword;
+use App\Support\SafeMail;
 use App\Support\SignIn;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 
 class ActivationController extends Controller
@@ -84,7 +84,7 @@ class ActivationController extends Controller
             $url = route('activate', AccountLinks::issue($user, LinkPurpose::Invite, $expires));
             $locale = app()->getLocale();
             Audit::record(AuditAction::Invited, $user);
-            defer(fn () => Mail::to($user->email)->locale($locale)->send(new InvitationMail($user, $url)));
+            defer(fn () => SafeMail::send($user->email, new InvitationMail($user, $url), $locale, $user->id));
         }
 
         return redirect()->route('login')->with('notice', __('portal.link.sent'));

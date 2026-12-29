@@ -14,12 +14,20 @@ class ManagerNoticeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: __('projects.notice.'.$this->event, ['project' => $this->approval->project->displayName()]));
+        return new Envelope(subject: $this->title());
+    }
+
+    /** اعتماد لم يُربط صاحبه بحساب هو اعتماد للمشروع، والسبب في آخر الرسالة. */
+    private function title(): string
+    {
+        $key = in_array($this->event, ['second', 'mail_failed'], true) ? $this->event : 'approved';
+
+        return __('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]);
     }
 
     public function content(): Content
     {
-        $title = __('projects.notice.'.$this->event, ['project' => $this->approval->project->displayName()]);
+        $title = $this->title();
 
         return new Content(view: 'mail.message', text: 'mail.message-text', with: [
             'title' => $title,
@@ -28,7 +36,7 @@ class ManagerNoticeMail extends Mailable
                 __('projects.notice.email', ['email' => $this->approval->approver_email]),
                 __('projects.notice.phone', ['phone' => $this->approval->approver_phone]),
                 __('projects.mail.ref', ['ref' => $this->approval->ref]),
-                __('projects.notice.check'),
+                __($this->event === 'approved' || $this->event === 'mail_failed' ? 'projects.notice.check' : 'projects.notice.why.'.$this->event),
             ],
             'code' => null,
             'actionUrl' => route('projects.people', $this->approval->project_id),

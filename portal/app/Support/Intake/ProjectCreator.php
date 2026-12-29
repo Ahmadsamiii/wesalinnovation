@@ -51,6 +51,7 @@ class ProjectCreator
         foreach ($template['gates'] as $gate) {
             $project->gates()->create([
                 'code' => $gate['code'], 'name' => $gate['name'], 'name_en' => $gate['name_en'] ?? null,
+                'phase_position' => $gate['phase'] ?? null,
                 'working_day' => $gate['day'], 'criteria' => $gate['criteria'], 'criteria_en' => $gate['criteria_en'] ?? null,
             ]);
         }
@@ -58,6 +59,7 @@ class ProjectCreator
         foreach ($template['payments'] as $payment) {
             $project->payments()->create([
                 'amount_halalas' => OfferTemplate::halalas($payment['amount_sar']),
+                'gate_code' => $payment['gate'] ?? null,
                 'condition' => $payment['condition'], 'condition_en' => $payment['condition_en'] ?? null,
             ]);
         }

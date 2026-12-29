@@ -20,6 +20,11 @@ class CompanyEmail
         return ['required', 'string', 'max:255', 'regex:/\\A[A-Za-z0-9._%+\\-]+@'.$domain.'\\z/i'];
     }
 
+    public static function isCompany(string $email): bool
+    {
+        return str_ends_with(mb_strtolower($email), '@'.config('portal.company_domain'));
+    }
+
     /**
      * الدخول والاستعادة: أي بريد بأحرف لاتينية وحدها، فالعملاء بريدهم خارج الشركة.
      *

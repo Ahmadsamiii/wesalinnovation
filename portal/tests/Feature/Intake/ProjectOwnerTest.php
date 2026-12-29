@@ -92,10 +92,12 @@ class ProjectOwnerTest extends IntakeTestCase
 
         $this->signedIn($first)->get(route('projects.show', $mine))->assertOk();
         $this->get(route('projects.show', $theirs))->assertNotFound();
-        $this->get(route('projects.people', $mine))->assertNotFound();
+        $this->get(route('projects.people', $theirs))->assertNotFound();
+        $this->get(route('projects.people', $mine))->assertOk()->assertDontSee('other@example.org')->assertDontSee('0511111111');
         $member = ProjectMember::where('user_id', $other->id)->sole();
         $this->post(route('projects.people.stop', [$mine, $member]))->assertNotFound();
-        $this->assertNull($member->fresh()->stopped_at);
+        $this->post(route('projects.people.stop', [$mine, ProjectMember::where('user_id', $first->id)->sole()]))->assertNotFound();
+        $this->assertSame(0, ProjectMember::whereNotNull('stopped_at')->count());
     }
 
     public function test_the_manager_stops_an_owner_who_loses_access_at_once(): void
@@ -120,9 +122,12 @@ class ProjectOwnerTest extends IntakeTestCase
         $owner = $this->approve(['approver' => ['name' => 'Sample Owner']]);
         $owner->forceFill(['status' => UserStatus::Active])->save();
 
-        $html = $this->signedIn($owner)->withUnencryptedCookie(SetLocale::COOKIE, 'en')
-            ->get(route('projects.show', Project::sole()))->assertOk()->assertSee('Sample platform')->getContent();
+        $this->signedIn($owner)->withUnencryptedCookie(SetLocale::COOKIE, 'en');
 
-        $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', $html);
+        foreach (['show', 'roadmap', 'deliverables', 'approvals', 'needs', 'files', 'people'] as $screen) {
+            $html = $this->get(route('projects.'.$screen, Project::sole()))->assertOk()->assertSee('Sample platform')->getContent();
+            preg_match_all('/[^<>]*\p{Arabic}[^<>]*/u', $html, $arabic);
+            $this->assertSame([], $arabic[0], $screen);
+        }
     }
 }

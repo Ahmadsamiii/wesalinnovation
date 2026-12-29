@@ -5,8 +5,12 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\Projects\CommentController;
+use App\Http\Controllers\Projects\FileController;
+use App\Http\Controllers\Projects\GateController;
 use App\Http\Controllers\Projects\ProjectController;
 use App\Http\Controllers\Projects\ProjectPeopleController;
+use App\Http\Controllers\Projects\WorkController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\TwoFactorController;
@@ -60,9 +64,32 @@ Route::middleware('auth')->group(function () {
     Route::get('/', HomeController::class)->middleware('setup.done')->name('home');
 
     Route::middleware('setup.done')->group(function () {
-        Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+        Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::get('/roadmap', 'roadmap')->name('roadmap');
+            Route::get('/deliverables', 'deliverables')->name('deliverables');
+            Route::get('/approvals', 'approvals')->name('approvals');
+            Route::get('/needs', 'needs')->name('needs');
+            Route::get('/files', 'files')->name('files');
+        });
         Route::get('/projects/{project}/people', [ProjectPeopleController::class, 'index'])->name('projects.people');
-        Route::post('/projects/{project}/people/{member}/stop', [ProjectPeopleController::class, 'stop'])
-            ->middleware('throttle:forms')->name('projects.people.stop');
+        Route::get('/projects/{project}/files/{file}', [FileController::class, 'download'])->name('projects.download');
+
+        Route::middleware('throttle:forms')->prefix('/projects/{project}')->name('projects.')->group(function () {
+            Route::post('/people', [ProjectPeopleController::class, 'invite'])->name('people.invite');
+            Route::post('/approvals/{approval}/admit', [ProjectPeopleController::class, 'admit'])->name('people.admit');
+            Route::post('/people/{member}/stop', [ProjectPeopleController::class, 'stop'])->name('people.stop');
+            Route::post('/gates/{gate}/open', [GateController::class, 'open'])->name('gates.open');
+            Route::post('/gates/{gate}/decide', [GateController::class, 'decide'])->name('gates.decide');
+            Route::post('/advance', [WorkController::class, 'advance'])->name('advance');
+            Route::post('/kickoff', [WorkController::class, 'kickoff'])->name('kickoff');
+            Route::post('/tasks/{task}', [WorkController::class, 'task'])->name('tasks.update');
+            Route::post('/needs/{need}/done', [WorkController::class, 'need'])->name('needs.done');
+            Route::post('/payments/{payment}/paid', [WorkController::class, 'paid'])->name('payments.paid');
+            Route::post('/needs/{need}/files', [FileController::class, 'need'])->name('needs.upload');
+            Route::post('/deliverables/{deliverable}/files', [FileController::class, 'deliverable'])->name('deliverables.upload');
+            Route::post('/files', [FileController::class, 'document'])->name('documents.upload');
+            Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
+        });
     });
 });

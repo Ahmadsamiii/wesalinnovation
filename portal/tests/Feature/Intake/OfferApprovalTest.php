@@ -44,12 +44,14 @@ class OfferApprovalTest extends IntakeTestCase
         Mail::fake();
         $this->deliver($this->payload(['document_url' => 'https://bina.wesalinnovation.sa/doc/1']))->assertCreated();
 
+        // لا كلمة مرور للحساب أصلًا، فلا يحمل البريد واحدة: يعيّنها صاحبه من رابط التفعيل.
+        $this->assertNull(User::where('email', 'owner@example.org')->sole()->password);
         Mail::assertSent(OwnerApprovedMail::class, function (OwnerApprovedMail $mail): bool {
             $html = $mail->locale('ar')->render();
 
             return $mail->hasTo('owner@example.org') && str_contains($html, 'owner@example.org')
                 && str_contains($html, '/activate/') && str_contains($html, 'https://bina.wesalinnovation.sa/doc/1')
-                && str_contains($html, 'AP-TEST0001') && ! str_contains($html, User::latest('id')->first()->password ?? 'no-password-set');
+                && str_contains($html, 'AP-TEST0001');
         });
     }
 

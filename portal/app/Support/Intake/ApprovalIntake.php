@@ -10,6 +10,7 @@ use App\Models\OfferApproval;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\CompanyEmail;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -23,11 +24,11 @@ class ApprovalIntake
      */
     public static function handle(array $approval): array
     {
+        // طلبان متزامنان: أحدهما يُنشئ، والآخر يصطدم بقفل أو بمفتاح مكرر فيعيد المحاولة ويقرأ ما أُنشئ.
         try {
-            return DB::transaction(fn (): array => self::apply($approval));
+            return DB::transaction(fn (): array => self::apply($approval), 3);
         } catch (UniqueConstraintViolationException) {
-            // طلبان متزامنان: أحدهما أنشأ، والآخر يقرأ ما أُنشئ.
-            return DB::transaction(fn (): array => self::apply($approval));
+            return DB::transaction(fn (): array => self::apply($approval), 3);
         }
     }
 
@@ -54,8 +55,8 @@ class ApprovalIntake
         }
 
         $project = ProjectCreator::create($approval['offer'], $template);
-        $owner = self::owner($project, $approval['approver']);
-        $record = self::record($project, $approval, $owner);
+        [$owner, $outcome] = self::owner($project, $approval['approver']);
+        $record = self::record($project, $approval, $owner, $outcome);
         $project->events()->create(['type' => 'approved', 'meta' => ['ref' => $record->ref]]);
 
         return [$record, true];
@@ -63,24 +64,42 @@ class ApprovalIntake
 
     /**
      * صاحب بريد له حساب يُربط بالمشروع دون حساب ثانٍ، ولا يتغير شيء في حسابه.
+     * وصفحة العرض لا تتحقق ممن يكتب البريد، فلا يُنشأ منها حساب على نطاق الشركة،
+     * ولا يُربط حساب موقوف. في الحالتين يُنشأ المشروع ويقرر مديره.
      *
      * @param  array<string, string>  $approver
+     * @return array{?User, string}
      */
-    private static function owner(Project $project, array $approver): User
+    private static function owner(Project $project, array $approver): array
     {
         $email = mb_strtolower($approver['email']);
         $user = User::where('email', $email)->first();
 
-        if ($user === null) {
-            $user = User::create([
-                'kind' => AccountKind::Client, 'status' => UserStatus::Invited,
-                'email' => $email, 'personal_email' => $email,
-                'name' => $approver['name'], 'phone' => $approver['phone'],
-            ]);
-            Audit::record(AuditAction::ClientCreated, $user);
+        if ($user?->status === UserStatus::Suspended) {
+            return [null, 'suspended_account'];
         }
 
+        if ($user === null && CompanyEmail::isCompany($email)) {
+            return [null, 'company_email'];
+        }
+
+        $user ??= self::client($email, $approver);
         $project->members()->create(['user_id' => $user->id, 'role' => MemberRole::Owner]);
+
+        return [$user, 'approved'];
+    }
+
+    /**
+     * @param  array<string, string>  $approver
+     */
+    public static function client(string $email, array $approver): User
+    {
+        $user = User::create([
+            'kind' => AccountKind::Client, 'status' => UserStatus::Invited,
+            'email' => $email, 'personal_email' => $email,
+            'name' => $approver['name'], 'phone' => $approver['phone'] ?? null,
+        ]);
+        Audit::record(AuditAction::ClientCreated, $user);
 
         return $user;
     }
@@ -92,7 +111,7 @@ class ApprovalIntake
      */
     private static function second(Project $project, array $approval): OfferApproval
     {
-        $record = self::record($project, $approval, null);
+        $record = self::record($project, $approval, null, 'second');
         $project->events()->create(['type' => 'second_approval', 'meta' => ['ref' => $record->ref]]);
 
         return $record;
@@ -101,12 +120,13 @@ class ApprovalIntake
     /**
      * @param  array<string, mixed>  $approval
      */
-    private static function record(Project $project, array $approval, ?User $owner): OfferApproval
+    private static function record(Project $project, array $approval, ?User $owner, string $outcome): OfferApproval
     {
         return OfferApproval::create([
             'ref' => $approval['ref'],
             'project_id' => $project->id,
             'user_id' => $owner?->id,
+            'outcome' => $outcome,
             'approver_name' => $approval['approver']['name'],
             'approver_phone' => $approval['approver']['phone'],
             'approver_email' => mb_strtolower($approval['approver']['email']),

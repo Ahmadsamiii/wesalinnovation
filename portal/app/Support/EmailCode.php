@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Mail\LoginCodeMail;
 use App\Models\User;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
@@ -17,20 +16,31 @@ class EmailCode
 
     private const PER_WINDOW = 5;
 
-    /** يرسل رمزًا جديدًا، إلا إذا أُرسل رمز قبل قليل أو كثر الطلب على هذا الحساب. */
-    public static function send(User $user): bool
+    /**
+     * يرسل رمزًا جديدًا، إلا إذا أُرسل رمز قبل قليل أو كثر الطلب على هذا الحساب.
+     *
+     * @return 'wait'|'limit'|'mail_failed'|null سبب عدم الإرسال، أو لا شيء إن أُرسل.
+     */
+    public static function send(User $user): ?string
     {
         $limiter = 'email-code:'.$user->id;
 
-        if (! self::canResend($user) || RateLimiter::tooManyAttempts($limiter, self::PER_WINDOW)) {
-            return false;
+        if (! self::canResend($user)) {
+            return 'wait';
+        }
+
+        if (RateLimiter::tooManyAttempts($limiter, self::PER_WINDOW)) {
+            return 'limit';
         }
 
         RateLimiter::hit($limiter, config('portal.lock_minutes') * 60);
         $code = (string) random_int(100000, 999999);
 
         // يُرسل أولًا: إن تعذّر البريد فلا يبقى رمز يقول للمستخدم إنه أُرسل.
-        Mail::to($user->email)->locale(app()->getLocale())->send(new LoginCodeMail($code));
+        if (! SafeMail::send($user->email, new LoginCodeMail($code), app()->getLocale(), $user->id)) {
+            return 'mail_failed';
+        }
+
         session()->put(self::KEY, [
             'user_id' => $user->id,
             'hash' => Hmac::of($code),
@@ -38,7 +48,7 @@ class EmailCode
             'expires_at' => now()->addMinutes(config('portal.code_minutes'))->getTimestamp(),
         ]);
 
-        return true;
+        return null;
     }
 
     public static function hasActive(User $user): bool

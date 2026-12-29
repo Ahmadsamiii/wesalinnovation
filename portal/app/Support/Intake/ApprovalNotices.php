@@ -7,81 +7,114 @@ use App\Enums\UserStatus;
 use App\Mail\ManagerNoticeMail;
 use App\Mail\OwnerApprovedMail;
 use App\Models\OfferApproval;
+use App\Models\ProjectMember;
 use App\Models\User;
 use App\Support\AccountLinks;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
+use App\Support\SafeMail;
 
-/** بريد مالك المشروع وتنبيه مديره. يُرسل كلٌّ منهما مرة، ويُعاد ما فشل. */
+/** تنبيه مدير المشروع وبريد مالكه. يُرسل كلٌّ منهما مرة، ويُعاد ما فشل. */
 class ApprovalNotices
 {
-    /** أول إرسال فور الاستلام. */
+    /** مدة حجز الاعتماد لمن يرسله، فلا يرسل مساران الرسالة نفسها. */
+    private const LEASE_MINUTES = 5;
+
     public static function send(OfferApproval $approval): void
     {
-        self::manager($approval, $approval->user_id === null ? 'second' : 'approved');
-        self::owner($approval);
+        if (! self::claim($approval)) {
+            return;
+        }
+
+        try {
+            $approval->refresh();
+            self::manager($approval);
+            self::owner($approval);
+            self::failure($approval);
+        } finally {
+            $approval->forceFill(['mail_claimed_at' => null])->save();
+        }
     }
 
-    public static function owner(OfferApproval $approval): void
+    private static function claim(OfferApproval $approval): bool
+    {
+        return OfferApproval::whereKey($approval->id)
+            ->where(fn ($query) => $query->whereNull('mail_claimed_at')
+                ->orWhere('mail_claimed_at', '<', now()->subMinutes(self::LEASE_MINUTES)))
+            ->update(['mail_claimed_at' => now()]) === 1;
+    }
+
+    private static function manager(OfferApproval $approval): void
+    {
+        if ($approval->manager_notified_at === null && self::tellManager($approval, $approval->outcome)) {
+            $approval->forceFill(['manager_notified_at' => now()])->save();
+        }
+    }
+
+    private static function owner(OfferApproval $approval): void
+    {
+        $user = self::recipient($approval);
+
+        if ($user === null || $approval->mail_attempts >= config('intake.mail_attempts')) {
+            return;
+        }
+
+        $approval->forceFill(['mail_attempts' => $approval->mail_attempts + 1])->save();
+        $mail = new OwnerApprovedMail($approval, self::activationUrl($user));
+
+        if (SafeMail::send($user->email, $mail, $user->locale ?: 'ar', $user->id)) {
+            $approval->forceFill(['mail_sent_at' => now()])->save();
+        }
+    }
+
+    /** بعد استنفاد المحاولات يُبلَّغ المدير، ويُعاد تبليغه حتى يصل. */
+    private static function failure(OfferApproval $approval): void
+    {
+        $exhausted = $approval->mail_attempts >= config('intake.mail_attempts');
+
+        if (! $exhausted || $approval->failure_notified_at !== null || self::recipient($approval) === null) {
+            return;
+        }
+
+        if (self::tellManager($approval, 'mail_failed')) {
+            $approval->forceFill(['failure_notified_at' => now()])->save();
+        }
+    }
+
+    /** من يستحق البريد الآن: لم يصله، ولم يُوقف حسابه ولا عضويته منذ الاعتماد. */
+    private static function recipient(OfferApproval $approval): ?User
     {
         $user = $approval->user;
 
-        if ($user === null || $approval->mail_sent_at !== null) {
-            return;
+        if ($user === null || $approval->mail_sent_at !== null || $user->status === UserStatus::Suspended) {
+            return null;
         }
 
-        // يُحجز المحاولة أولًا بتحديث مشروط، فلا يرسل مساران الرسالة نفسها.
-        $claimed = OfferApproval::whereKey($approval->id)->whereNull('mail_sent_at')
-            ->where('mail_attempts', $approval->mail_attempts)->increment('mail_attempts');
+        $member = ProjectMember::where('project_id', $approval->project_id)
+            ->where('user_id', $user->id)->whereNull('stopped_at')->exists();
 
-        if ($claimed !== 1) {
-            return;
-        }
-
-        if (self::deliver($approval->ref, $user->email, new OwnerApprovedMail($approval, self::activationUrl($user)), $user)) {
-            $approval->forceFill(['mail_sent_at' => now()])->save();
-
-            return;
-        }
-
-        if ($approval->mail_attempts + 1 >= config('intake.mail_attempts')) {
-            self::manager($approval, 'mail_failed');
-        }
+        return $member ? $user : null;
     }
 
-    public static function manager(OfferApproval $approval, string $event): void
+    private static function tellManager(OfferApproval $approval, string $event): bool
     {
         $manager = User::find($approval->project->manager_id);
 
-        if ($manager !== null) {
-            self::deliver($approval->ref, $manager->email, new ManagerNoticeMail($approval, $event), $manager);
-        }
+        return $manager !== null && SafeMail::send(
+            $manager->email, new ManagerNoticeMail($approval, $event), $manager->locale ?: 'ar', $manager->id,
+        );
     }
 
-    /** رابط تعيين كلمة المرور لمن لم يفعّل حسابه، وإلا فلا رابط: يدخل بحسابه. */
+    /**
+     * رابط تعيين كلمة المرور لحساب عميل لم يفعَّل. حساب الموظف لا يصدر له رابط من
+     * طلب لا يُعرف صاحبه: يدخل بدعوته هو.
+     */
     private static function activationUrl(User $user): ?string
     {
-        if ($user->status !== UserStatus::Invited) {
+        if (! $user->isClient() || $user->status !== UserStatus::Invited) {
             return null;
         }
 
         $token = AccountLinks::issue($user, LinkPurpose::Invite, now()->addHours(config('portal.invite_hours')));
 
         return route('activate', $token);
-    }
-
-    private static function deliver(string $ref, string $email, object $mail, User $user): bool
-    {
-        try {
-            Mail::to($email)->locale($user->locale ?: 'ar')->send($mail);
-
-            return true;
-        } catch (Throwable $error) {
-            // نوع الخطأ ورقم الاعتماد وحدهما: رسالة الخطأ قد تحمل البريد.
-            Log::warning('Approval mail failed', ['ref' => $ref, 'error' => $error::class]);
-
-            return false;
-        }
     }
 }
