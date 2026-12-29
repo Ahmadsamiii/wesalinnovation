@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Project;
+use App\Models\ProjectTask;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -32,7 +33,7 @@ class ProjectNoticeMail extends Mailable
             'title' => $this->title(),
             'lines' => [__('projects.notify.source', ['project' => $this->project->displayName()])],
             'code' => null,
-            'actionUrl' => route(self::PAGES[$this->key], $this->project),
+            'actionUrl' => route($this->item instanceof ProjectTask ? 'projects.roadmap' : self::PAGES[$this->key], $this->project),
             'actionLabel' => __('projects.notify.open'),
             'footer' => __('portal.company'),
         ]);

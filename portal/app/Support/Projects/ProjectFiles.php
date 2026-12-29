@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /** ملفات المشروع: خارج مجلد الموقع، ولا تُنزَّل إلا من مسار يتحقق من العضوية. */
 class ProjectFiles
@@ -30,16 +31,20 @@ class ProjectFiles
      */
     public static function store(Project $project, UploadedFile $upload, array $attributes, User $by): ProjectFile
     {
+        // الاسم للعرض وحده. الملف يُحفظ باسم عشوائي بلا امتداد.
+        $path = Storage::disk('local')->putFileAs('projects/'.$project->id, $upload, Str::random(40));
+        throw_if($path === false, RuntimeException::class, 'File write failed.');
+
+        // قفل المشروع حتى لا يأخذ رفعان متزامنان رقم النسخة نفسه.
+        Project::whereKey($project->id)->lockForUpdate()->sole();
         $previous = isset($attributes['project_deliverable_id'])
             ? $project->files()->where('project_deliverable_id', $attributes['project_deliverable_id'])->max('version')
             : 0;
-
         $file = $project->files()->create($attributes + [
             'uploaded_by' => $by->id,
             'version' => (int) $previous + 1,
-            // الاسم للعرض وحده. الملف يُحفظ باسم عشوائي بلا امتداد.
             'original_name' => Str::limit(preg_replace('/[\x00-\x1F\x7F"\/\\\\]+/u', ' ', $upload->getClientOriginalName()) ?? 'file', 200, ''),
-            'path' => Storage::disk('local')->putFileAs('projects/'.$project->id, $upload, Str::random(40)),
+            'path' => $path,
             'size' => $upload->getSize(),
         ]);
         $project->events()->create(['user_id' => $by->id, 'type' => 'file_uploaded', 'meta' => ['file' => $file->id]]);

@@ -56,8 +56,8 @@ abstract class IntakeTestCase extends TestCase
             'manager' => ['email' => 'manager@wesalinnovation.sa', 'name' => 'مدير تجريبي', 'name_en' => 'Sample Manager', 'phone' => '0500000000'],
             'total_sar' => 300, 'duration_days' => 10,
             'phases' => [$phase(1, [$task('T01', 100), $task('T02', 50)]), $phase(2, [$task('T03', 150)])],
-            'gates' => [['code' => 'G1', 'name' => 'الانطلاق', 'name_en' => 'Kickoff', 'day' => 1, 'criteria' => 'النطاق', 'criteria_en' => 'Scope']],
-            'payments' => [['amount_sar' => 300, 'condition' => 'بعد التسليم', 'condition_en' => 'After delivery']],
+            'gates' => [['code' => 'G1', 'name' => 'الانطلاق', 'name_en' => 'Kickoff', 'day' => 1, 'phase' => null, 'criteria' => 'النطاق', 'criteria_en' => 'Scope']],
+            'payments' => [['amount_sar' => 300, 'condition' => 'بعد التسليم', 'condition_en' => 'After delivery', 'gate' => 'G1']],
             'needs' => [['name' => 'ممثل', 'name_en' => 'A representative']],
         ], $changes), JSON_UNESCAPED_UNICODE));
     }

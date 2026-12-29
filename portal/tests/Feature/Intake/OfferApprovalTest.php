@@ -89,7 +89,7 @@ class OfferApprovalTest extends IntakeTestCase
     public function test_a_failure_part_way_leaves_nothing_behind(): void
     {
         // مهمتان برمز واحد تمر من فحص المرحلة الواحدة، فيرفضها القالب قبل أي إنشاء.
-        $this->offer(['payments' => [['amount_sar' => 299, 'condition' => 'x']]]);
+        $this->offer(['payments' => [['amount_sar' => 299, 'condition' => 'x', 'gate' => 'G1']]]);
         $this->deliver($this->payload())->assertStatus(422)->assertJsonPath('error', 'offer_template:payments');
 
         $this->offer(['manager' => ['email' => 'nobody@wesalinnovation.sa', 'name' => 'x', 'phone' => '1']]);

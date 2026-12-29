@@ -3,6 +3,7 @@
     @if (in_array($project->status, ['awaiting_contract', 'delivered', 'support'], true))
         <form method="post" action="{{ route('projects.advance', $project) }}">
             @csrf
+            <input type="hidden" name="from" value="{{ $project->status }}">
             <button class="button secondary">{{ __('projects.manage.advance.'.$project->status) }}</button>
         </form>
     @endif

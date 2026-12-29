@@ -21,7 +21,7 @@ class GateController extends ProjectBaseController
             return $this->back($project, 'error', 'projects.approvals.cannot_open');
         }
 
-        Notify::owners($project, 'gate_opened', $gate);
+        defer(fn () => Gates::announce($project, $gate->refresh()), always: true);
 
         return $this->back($project, 'notice', 'projects.approvals.opened_done');
     }

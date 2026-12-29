@@ -28,4 +28,5 @@ enum AuditAction: string
     case IntakeRejected = 'intake_rejected';
     case ClientCreated = 'client_created';
     case OwnerStopped = 'owner_stopped';
+    case MemberRestored = 'member_restored';
 }

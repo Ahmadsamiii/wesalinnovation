@@ -77,6 +77,8 @@ Route::middleware('auth')->group(function () {
 
         Route::middleware('throttle:forms')->prefix('/projects/{project}')->name('projects.')->group(function () {
             Route::post('/people', [ProjectPeopleController::class, 'invite'])->name('people.invite');
+            Route::post('/people/owner', [ProjectPeopleController::class, 'owner'])->name('people.owner');
+            Route::post('/people/{member}/restore', [ProjectPeopleController::class, 'restore'])->name('people.restore');
             Route::post('/approvals/{approval}/admit', [ProjectPeopleController::class, 'admit'])->name('people.admit');
             Route::post('/people/{member}/stop', [ProjectPeopleController::class, 'stop'])->name('people.stop');
             Route::post('/gates/{gate}/open', [GateController::class, 'open'])->name('gates.open');

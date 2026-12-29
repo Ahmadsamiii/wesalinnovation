@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['invited_by', 'stopped_by', 'project_id', 'user_id', 'role', 'stopped_at'])]
+#[Fillable(['invited_by', 'stopped_by', 'project_id', 'user_id', 'role', 'stopped_at', 'invited_name'])]
 class ProjectMember extends Model
 {
     protected function casts(): array

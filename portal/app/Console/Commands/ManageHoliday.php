@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Holiday;
+use App\Support\Projects\Gates;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -34,6 +35,7 @@ class ManageHoliday extends Command
             Holiday::updateOrCreate(['date' => $date], ['name' => $this->argument('name') ?? $date]);
         }
 
+        Gates::reschedule();
         $this->info('Done.');
 
         return self::SUCCESS;

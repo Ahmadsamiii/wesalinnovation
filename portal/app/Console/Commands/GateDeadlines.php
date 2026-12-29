@@ -19,19 +19,14 @@ class GateDeadlines extends Command
 {
     public function handle(): int
     {
-        $today = WorkingDays::today();
-
         foreach (ProjectGate::where('status', 'open')->get() as $gate) {
-            $project = Project::findOrFail($gate->project_id);
-            $due = $gate->due_on->toDateString();
+            $this->follow(Project::findOrFail($gate->project_id), $gate);
+        }
 
-            if ($due < $today->toDateString()) {
-                if (Gates::decide($gate, 'implicit', null)) {
-                    Notify::decided($project, $gate->refresh(), 'implicit');
-                }
-            } elseif ($this->lastDayBefore($today, $due) && $gate->reminded_at === null) {
-                $gate->update(['reminded_at' => now()]);
-                Notify::owners($project, 'gate_reminder', $gate);
+        // تنبيه الاعتماد الضمني يُعاد حتى يصل.
+        foreach (ProjectGate::where('notice_pending', true)->get() as $gate) {
+            if (Notify::now(Project::findOrFail($gate->project_id), 'gate_implicit', $gate)) {
+                $gate->update(['notice_pending' => false]);
             }
         }
 
@@ -39,6 +34,24 @@ class GateDeadlines extends Command
         app(DeferredCallbackCollection::class)->invoke();
 
         return self::SUCCESS;
+    }
+
+    private function follow(Project $project, ProjectGate $gate): void
+    {
+        $today = WorkingDays::today();
+        $due = $gate->due_on->toDateString();
+
+        if (Gates::owners($project)->isEmpty()) {
+            Gates::hold($gate);
+        } elseif ($gate->notified_at === null) {
+            Gates::announce($project, $gate);
+        } elseif ($due < $today->toDateString()) {
+            if (Gates::decide($gate, 'implicit', null)) {
+                Notify::decided($project, $gate->refresh(), 'implicit');
+            }
+        } elseif ($gate->reminded_at === null && $this->lastDayBefore($today, $due) && Notify::now($project, 'gate_reminder', $gate)) {
+            $gate->update(['reminded_at' => now()]);
+        }
     }
 
     /** اليوم يوم عمل، ويليه آخر يوم في المهلة. */

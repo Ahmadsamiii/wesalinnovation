@@ -8,6 +8,7 @@ use App\Support\Projects\Notify;
 use App\Support\Projects\ProjectFiles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -20,12 +21,24 @@ class FileController extends ProjectBaseController
         $item = $project->deliverables()->findOrFail($deliverable);
         $request->validate(['file' => ProjectFiles::rules()], $this->messages());
 
-        if (! ProjectFiles::accepts($item)) {
+        // يُقفل المخرج أثناء الرفع، فلا تُفتح نقطته على ملف لم يره المالك.
+        $stored = DB::transaction(function () use ($request, $project, $item): bool {
+            $item = $project->deliverables()->lockForUpdate()->findOrFail($item->id);
+
+            if (! ProjectFiles::accepts($item)) {
+                return false;
+            }
+
+            ProjectFiles::store($project, $request->file('file'), ['category' => 'deliverable', 'project_deliverable_id' => $item->id], $request->user());
+            $item->update(['status' => 'ready']);
+
+            return true;
+        });
+
+        if (! $stored) {
             return redirect()->route('projects.deliverables', $project)->with('error', __('projects.deliverables.locked'));
         }
 
-        ProjectFiles::store($project, $request->file('file'), ['category' => 'deliverable', 'project_deliverable_id' => $item->id], $request->user());
-        $item->update(['status' => 'ready']);
         Notify::owners($project, 'deliverable', $item);
 
         return $this->done('projects.deliverables', $project);
@@ -36,7 +49,7 @@ class FileController extends ProjectBaseController
         $this->role($request, $project, 'manager', 'owner');
         $item = $project->needs()->findOrFail($need);
         $request->validate(['file' => ProjectFiles::rules()], $this->messages());
-        ProjectFiles::store($project, $request->file('file'), ['category' => 'need', 'project_need_id' => $item->id], $request->user());
+        DB::transaction(fn () => ProjectFiles::store($project, $request->file('file'), ['category' => 'need', 'project_need_id' => $item->id], $request->user()));
 
         return $this->done('projects.needs', $project);
     }
@@ -48,7 +61,7 @@ class FileController extends ProjectBaseController
             'category' => ['required', 'in:'.implode(',', ProjectFiles::CATEGORIES)],
             'file' => ProjectFiles::rules(),
         ], $this->messages())['category'];
-        ProjectFiles::store($project, $request->file('file'), ['category' => $category], $request->user());
+        DB::transaction(fn () => ProjectFiles::store($project, $request->file('file'), ['category' => $category], $request->user()));
 
         if ($category === 'invoice') {
             Notify::owners($project, 'invoice');

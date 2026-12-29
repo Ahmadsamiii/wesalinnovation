@@ -8,6 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
+        $this->accounts();
+        $this->plan();
+        $this->outputs();
+        $this->people();
+    }
+
+    /** نوع الحساب، والجهات، والمشاريع. */
+    private function accounts(): void
+    {
         Schema::table('users', function (Blueprint $table): void {
             // «staff» موظف وصال، و«client» خارجي لا يرى إلا مشاريعه.
             $table->string('kind', 8)->default('staff')->index();
@@ -38,9 +47,6 @@ return new class extends Migration
             $table->date('kickoff_date')->nullable();
             $table->timestamps();
         });
-
-        $this->plan();
-        $this->people();
     }
 
     public function down(): void
@@ -56,7 +62,7 @@ return new class extends Migration
         });
     }
 
-    /** خطة المشروع: المراحل ومهامها ونقاط الاعتماد والمخرجات والدفعات والمطلوب من العميل. */
+    /** خطة المشروع: المراحل ومهامها ونقاط الاعتماد. */
     private function plan(): void
     {
         Schema::create('project_phases', function (Blueprint $table): void {
@@ -99,7 +105,11 @@ return new class extends Migration
             $table->timestamps();
             $table->unique(['project_id', 'code']);
         });
+    }
 
+    /** المخرجات والدفعات والمطلوب من العميل. */
+    private function outputs(): void
+    {
         Schema::create('project_deliverables', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('project_id')->constrained()->restrictOnDelete();

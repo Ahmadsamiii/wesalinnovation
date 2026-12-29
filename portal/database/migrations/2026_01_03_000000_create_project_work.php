@@ -14,6 +14,13 @@ return new class extends Migration
             $table->string('name');
         });
 
+        $this->extend();
+        $this->records();
+    }
+
+    /** أعمدة المهل والدعوة على الجداول القائمة. */
+    private function extend(): void
+    {
         Schema::table('project_gates', function (Blueprint $table): void {
             // المرحلة التي تُقفلها النقطة، فلا تبدأ التي بعدها قبل اعتمادها.
             $table->unsignedSmallInteger('phase_position')->nullable();
@@ -21,6 +28,9 @@ return new class extends Migration
             $table->date('due_on')->nullable();
             $table->timestamp('decided_at')->nullable();
             $table->timestamp('reminded_at')->nullable();
+            // متى وصل المالكَ تنبيهُ الفتح، ومنه تبدأ المهلة. وما لم يصل لا يُعتمد ضمنًا.
+            $table->timestamp('notified_at')->nullable();
+            $table->boolean('notice_pending')->default(false);
         });
 
         Schema::table('project_payments', function (Blueprint $table): void {
@@ -30,6 +40,8 @@ return new class extends Migration
         Schema::table('project_members', function (Blueprint $table): void {
             $table->foreignId('invited_by')->nullable()->constrained('users')->restrictOnDelete();
             $table->foreignId('stopped_by')->nullable()->constrained('users')->restrictOnDelete();
+            // الاسم الذي كتبه الداعي، فلا تكشف الدعوة اسم صاحب حساب قائم.
+            $table->string('invited_name', 100)->nullable();
         });
 
         Schema::table('offer_approvals', function (Blueprint $table): void {
@@ -39,7 +51,11 @@ return new class extends Migration
             $table->timestamp('manager_notified_at')->nullable();
             $table->timestamp('failure_notified_at')->nullable();
         });
+    }
 
+    /** ملفات المشروع وتعليقاته. */
+    private function records(): void
+    {
         Schema::create('project_files', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('project_id')->constrained()->restrictOnDelete();
@@ -79,11 +95,12 @@ return new class extends Migration
         Schema::table('project_members', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('invited_by');
             $table->dropConstrainedForeignId('stopped_by');
+            $table->dropColumn('invited_name');
         });
 
         Schema::table('project_payments', fn (Blueprint $table) => $table->dropColumn('gate_code'));
         Schema::table('project_gates', fn (Blueprint $table) => $table->dropColumn(
-            ['phase_position', 'opened_at', 'due_on', 'decided_at', 'reminded_at'],
+            ['phase_position', 'opened_at', 'due_on', 'decided_at', 'reminded_at', 'notified_at', 'notice_pending'],
         ));
         Schema::dropIfExists('holidays');
     }

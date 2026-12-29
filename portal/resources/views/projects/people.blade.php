@@ -5,11 +5,18 @@
             @forelse ($members as $member)
                 <li>
                     <div>
-                        <strong><bdi>{{ $member->user->displayName() }}</bdi></strong>
+                        {{-- العميل يرى الاسم الذي كتبه هو، لا اسم الحساب القائم. --}}
+                        <strong><bdi>{{ $manages ? $member->user->displayName() : (app()->getLocale() === 'en' ? Str::headline(Str::before($member->user->email, '@')) : $member->invited_name) }}</bdi></strong>
                         <p class="muted"><bdi dir="ltr">{{ $member->user->email }}</bdi> {{ __('projects.role.'.$member->role->value) }}</p>
                     </div>
                     @if ($member->stopped_at)
                         <span class="tag">{{ __('projects.people.stopped') }}</span>
+                        @if ($manages)
+                            <form method="post" action="{{ route('projects.people.restore', [$project, $member->id]) }}">
+                                @csrf
+                                <button class="button secondary">{{ __('projects.people.restore') }}</button>
+                            </form>
+                        @endif
                     @else
                         <details class="confirm">
                             <summary class="button secondary">{{ __('projects.people.stop') }}</summary>
@@ -42,6 +49,22 @@
             </form>
         </section>
     @endif
+    @if ($manages)
+        <section class="panel" aria-labelledby="owner-title">
+            <h2 id="owner-title">{{ __('projects.people.add_owner') }}</h2>
+            <p class="muted">{{ __('projects.people.add_owner_about') }}</p>
+            <form class="inline-form" method="post" action="{{ route('projects.people.owner', $project) }}">
+                @csrf
+                <label class="field">{{ __('projects.people.name') }}
+                    <input class="input" name="name" maxlength="100" required>
+                </label>
+                <label class="field">{{ __('portal.login.email') }}
+                    <input class="input" type="email" name="email" dir="ltr" maxlength="255" required>
+                </label>
+                <button class="button primary">{{ __('projects.people.add_owner_button') }}</button>
+            </form>
+        </section>
+    @endif
     @if ($approvals->isNotEmpty())
         <section class="panel" aria-labelledby="approvals-title">
             <h2 id="approvals-title">{{ __('projects.people.approvals') }}</h2>
@@ -56,7 +79,7 @@
                         @if ($approval->outcome !== 'approved')
                             <p class="muted">{{ __('projects.notice.why.'.$approval->outcome) }}</p>
                         @endif
-                        @if ($approval->outcome === 'second' && ! $members->contains(fn ($member) => $member->user->email === $approval->approver_email && $member->stopped_at === null))
+                        @if ($approval->outcome !== 'approved' && ! $members->contains(fn ($member) => $member->user->email === $approval->approver_email && $member->role->value === 'owner' && $member->stopped_at === null))
                             <form method="post" action="{{ route('projects.people.admit', [$project, $approval->id]) }}">
                                 @csrf
                                 <button class="button secondary">{{ __('projects.people.admit') }}</button>

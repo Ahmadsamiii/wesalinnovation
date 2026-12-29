@@ -31,20 +31,27 @@ class Notify
         }
     }
 
-    /** بعد القرار: تنبيه المدير، وبدء المرحلة التالية، وما يلزم المالك. */
+    /** يرسل الآن إلى المالكين المفعّلين، ويعود بنعم إن وصل أحدَهم. */
+    public static function now(Project $project, string $key, ?Model $item = null): bool
+    {
+        $sent = Gates::owners($project)->map(fn (User $owner): bool => SafeMail::send(
+            $owner->email, new ProjectNoticeMail($project, $key, $item), $owner->locale ?: 'ar', $owner->id,
+        ));
+
+        return $sent->contains(true);
+    }
+
+    /** بعد القرار: تنبيه المدير، وبدء المرحلة التالية. وتنبيه المالك بالضمني يعيده الأمر المجدول. */
     public static function decided(Project $project, ProjectGate $gate, string $decision): void
     {
         self::manager($project, $decision === 'changes' ? 'gate_changes' : ($decision === 'implicit' ? 'gate_implicit' : 'gate_approved'), $gate);
 
-        if ($decision === 'implicit') {
-            self::owners($project, 'gate_implicit', $gate);
-        }
-
-        if ($decision === 'changes' || $gate->phase_position === null) {
+        if ($decision === 'changes') {
             return;
         }
 
-        $next = $project->phases()->where('position', $gate->phase_position + 1)->first();
+        // نقطة الانطلاق لا تخص مرحلة، واعتمادها يبدأ الأولى.
+        $next = $project->phases()->where('position', ($gate->phase_position ?? 0) + 1)->first();
 
         if ($next !== null) {
             self::owners($project, 'phase_started', $next);

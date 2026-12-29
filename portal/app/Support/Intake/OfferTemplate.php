@@ -26,6 +26,7 @@ class OfferTemplate
         }
 
         self::checkSums($data);
+        self::checkLinks($data);
 
         return $data;
     }
@@ -48,6 +49,27 @@ class OfferTemplate
         foreach (['phases', 'payments'] as $list) {
             if (self::halalas(array_sum(array_column($data[$list], 'amount_sar'))) !== $total) {
                 throw new IntakeRefused('offer_template:'.$list);
+            }
+        }
+    }
+
+    /**
+     * كل نقطة تشير إلى مرحلة موجودة أو لا تخص مرحلة، وكل دفعة تشير إلى نقطة موجودة.
+     * وإلا فلا تُراجَع المخرجات ولا تستحق الدفعة.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private static function checkLinks(array $data): void
+    {
+        foreach ($data['gates'] as $index => $gate) {
+            if ($gate['phase'] !== null && $gate['phase'] > count($data['phases'])) {
+                throw new IntakeRefused('offer_template:gates.'.$index.'.phase');
+            }
+        }
+
+        foreach ($data['payments'] as $index => $payment) {
+            if (! in_array($payment['gate'], array_column($data['gates'], 'code'), true)) {
+                throw new IntakeRefused('offer_template:payments.'.$index.'.gate');
             }
         }
     }
@@ -96,10 +118,10 @@ class OfferTemplate
             'phases.*.tasks.*.code' => ['required', 'string', 'max:8', 'distinct'], 'phases.*.tasks.*.name' => $text,
             'phases.*.tasks.*.description' => ['required', 'string', 'max:2000'], 'phases.*.tasks.*.amount_sar' => $money,
             'phases.*.deliverables' => ['present', 'array'], 'phases.*.deliverables.*.name' => $text,
-            'gates' => ['present', 'array'], 'gates.*.code' => ['required', 'string', 'max:8', 'distinct'], 'gates.*.name' => $text,
-            'gates.*.day' => ['required', 'integer', 'min:1'], 'gates.*.phase' => ['nullable', 'integer', 'min:1'], 'gates.*.criteria' => ['required', 'string', 'max:500'],
+            'gates' => ['required', 'array', 'min:1'], 'gates.*.code' => ['required', 'string', 'max:8', 'distinct'], 'gates.*.name' => $text,
+            'gates.*.day' => ['required', 'integer', 'min:1'], 'gates.*.phase' => ['present', 'nullable', 'integer', 'min:1'], 'gates.*.criteria' => ['required', 'string', 'max:500'],
             'payments' => ['required', 'array', 'min:1'], 'payments.*.amount_sar' => $money,
-            'payments.*.condition' => ['required', 'string', 'max:500'], 'payments.*.gate' => ['nullable', 'string', 'max:8'],
+            'payments.*.condition' => ['required', 'string', 'max:500'], 'payments.*.gate' => ['required', 'string', 'max:8'],
             'needs' => ['present', 'array'], 'needs.*.name' => $text,
         ];
     }

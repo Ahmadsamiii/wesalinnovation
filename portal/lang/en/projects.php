@@ -92,6 +92,8 @@ return [
         'on_day' => 'Working day :day.',
     ],
     'manage' => [
+        'stale' => 'The project status has changed. Check it, then try again.',
+        'not_working_day' => 'Choose a working day, Sunday to Thursday and not a holiday.',
         'title' => 'Manage the project',
         'save' => 'Save',
         'kickoff' => 'Kickoff meeting date',
@@ -105,6 +107,7 @@ return [
         'locked' => 'This deliverable is awaiting approval or already approved, so it takes no new version.',
     ],
     'roadmap' => [
+        'not_started' => 'Work cannot start before the kickoff date.',
         'status' => 'Task status',
         'gate' => 'Approval point: :name',
         'planned' => 'Planned:',
@@ -112,6 +115,7 @@ return [
         'locked' => 'This phase cannot start before the earlier one is approved.',
     ],
     'approvals' => [
+        'last_day' => 'Today is the last day to reply.',
         'rule' => 'You have three working days to reply. Deliverables count as approved if no notes arrive in that time.',
         'left' => 'Working days left to reply: :days.',
         'due' => 'Last day to reply',
@@ -129,6 +133,8 @@ return [
         'opened_done' => 'The approval point is open.',
         'cannot_open' => 'The approval point could not be opened.',
         'blocker' => [
+            'before_kickoff' => 'Opens from the kickoff date.',
+            'no_owner' => 'Opens after the project owner activates the account.',
             'not_openable' => 'The point is open or approved.',
             'no_kickoff' => 'Opens after the kickoff date is set.',
             'earlier_gate' => 'Opens after the earlier point is approved.',
@@ -166,8 +172,13 @@ return [
         'required' => 'Write the comment.',
     ],
     'people' => [
+        'restore' => 'Restore account',
+        'restored_done' => 'The account has been restored.',
         'admit' => 'Add as owner',
         'admitted' => 'This person has been added to the project.',
+        'add_owner' => 'Add a project owner',
+        'add_owner_about' => 'Add the client representative after you verify them. They review and approve deliverables.',
+        'add_owner_button' => 'Add owner',
         'cannot_admit' => 'This address cannot be added.',
         'members' => 'Project members',
         'invitees' => 'People you invited',

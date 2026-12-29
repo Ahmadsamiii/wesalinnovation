@@ -38,6 +38,12 @@ return new class extends Migration
             $table->integer('last_activity')->index();
         });
 
+        $this->access();
+    }
+
+    /** روابط الدخول ورموز الاحتياط وسجل التدقيق. */
+    private function access(): void
+    {
         Schema::create('account_links', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();

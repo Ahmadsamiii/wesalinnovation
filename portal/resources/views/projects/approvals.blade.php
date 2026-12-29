@@ -9,7 +9,9 @@
                 <p><a class="link" href="{{ route('projects.deliverables', $project) }}">{{ $item->text('name') }}</a></p>
             @endforeach
             @if ($gate->status === 'open')
-                <p><strong>{{ __('projects.approvals.left', ['days' => App\Support\Projects\WorkingDays::count(App\Support\Projects\WorkingDays::today(), $gate->due_on)]) }}</strong> {{ __('projects.approvals.due') }} @include('projects._date', ['date' => $gate->due_on])</p>
+                {{-- أيام العمل بعد اليوم. --}}
+                @php($left = App\Support\Projects\WorkingDays::count(App\Support\Projects\WorkingDays::today()->addDay(), $gate->due_on))
+                <p><strong>{{ $left > 0 ? __('projects.approvals.left', ['days' => $left]) : __('projects.approvals.last_day') }}</strong> {{ __('projects.approvals.due') }} @include('projects._date', ['date' => $gate->due_on])</p>
                 @if ($role === 'owner')
                     <form class="inline-form" method="post" action="{{ route('projects.gates.decide', [$project, $gate->id]) }}">
                         @csrf

@@ -2,11 +2,14 @@
 
 namespace App\Support\Projects;
 
+use App\Enums\UserStatus;
 use App\Models\Project;
 use App\Models\ProjectDeliverable;
 use App\Models\ProjectGate;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\DB;
 
 /** نقاط الاعتماد: يفتحها مدير المشروع، ويقرر فيها مالكه، وتُعتمد ضمنًا بانقضاء المهلة. */
@@ -23,6 +26,15 @@ class Gates
 
         if ($project->kickoff_date === null) {
             return 'no_kickoff';
+        }
+
+        if ($project->kickoff_date->toDateString() > WorkingDays::today()->toDateString()) {
+            return 'before_kickoff';
+        }
+
+        // الصمت لا يُحتسب موافقة على من لا يستطيع الرد.
+        if (self::owners($project)->isEmpty()) {
+            return 'no_owner';
         }
 
         if ($project->gates()->where('working_day', '<', $gate->working_day)->where('status', '!=', 'approved')->exists()) {
@@ -53,11 +65,12 @@ class Gates
 
             $gate->update([
                 'status' => 'open', 'opened_at' => now(), 'decided_at' => null, 'reminded_at' => null,
-                'due_on' => WorkingDays::add(WorkingDays::today(), self::REPLY_DAYS)->toDateString(),
+                'notified_at' => null, 'notice_pending' => false,
+                'due_on' => self::window(),
             ]);
             self::deliverables($project, $gate)->each->update(['status' => 'review']);
             $project->update(['status' => 'awaiting_approval']);
-            self::log($project, $gate, 'gate_opened', $by);
+            self::log($project, 'gate_opened', $by, ['gate' => $gate->code]);
 
             return true;
         });
@@ -72,19 +85,66 @@ class Gates
             $gate = self::locked($gate);
             $project = Project::whereKey($gate->project_id)->lockForUpdate()->sole();
 
-            // قرار واحد لكل فتح: الثاني لا يغير شيئًا.
-            if ($gate->status !== 'open') {
+            // قرار واحد لكل فتح: الثاني لا يغير شيئًا. والضمني لا يقع إلا بعد مهلة كاملة لمن أُبلغ.
+            if ($gate->status !== 'open' || ($decision === 'implicit' && ! self::expired($project, $gate))) {
                 return false;
             }
 
             $status = $decision === 'changes' ? 'changes' : 'approved';
-            $gate->update(['status' => $status, 'decided_at' => now()]);
+            $gate->update(['status' => $status, 'decided_at' => now(), 'notice_pending' => $decision === 'implicit']);
             self::deliverables($project, $gate)->each->update(['status' => $status]);
             self::settle($project, $gate);
-            self::log($project, $gate, 'gate_'.($decision === 'implicit' ? 'implicit' : $status), $by, $note);
+            self::log($project, 'gate_'.($decision === 'implicit' ? 'implicit' : $status), $by, ['gate' => $gate->code, 'note' => $note]);
 
             return true;
         });
+    }
+
+    /**
+     * مالكو المشروع القادرون على الرد: حساب مفعّل وعضوية قائمة.
+     *
+     * @return SupportCollection<int, User>
+     */
+    public static function owners(Project $project): SupportCollection
+    {
+        return $project->members()->where('role', 'owner')->whereNull('stopped_at')->with('user')->get()
+            ->pluck('user')->filter(fn (User $user): bool => $user->status === UserStatus::Active)->values();
+    }
+
+    /** يرسل تنبيه الفتح، ومن وصوله تبدأ المهلة. وما لم يصل تبقى المهلة كاملة. */
+    public static function announce(Project $project, ProjectGate $gate): void
+    {
+        if (Notify::now($project, 'gate_opened', $gate)) {
+            $gate->update(['notified_at' => now(), 'due_on' => self::window()]);
+        } else {
+            self::hold($gate);
+        }
+    }
+
+    /** لا مالك يرد أو لم يصل التنبيه: تبدأ المهلة من جديد حين يصل. */
+    public static function hold(ProjectGate $gate): void
+    {
+        $gate->update(['due_on' => self::window(), 'notified_at' => null, 'reminded_at' => null]);
+    }
+
+    /** بعد تسجيل إجازة أو حذفها تُعاد مهل النقاط المفتوحة. */
+    public static function reschedule(): void
+    {
+        foreach (ProjectGate::where('status', 'open')->whereNotNull('notified_at')->get() as $gate) {
+            $sent = CarbonImmutable::parse($gate->notified_at->timezone('Asia/Riyadh')->toDateString());
+            $gate->update(['due_on' => WorkingDays::add($sent, self::REPLY_DAYS)->toDateString()]);
+        }
+    }
+
+    private static function window(): string
+    {
+        return WorkingDays::add(WorkingDays::today(), self::REPLY_DAYS)->toDateString();
+    }
+
+    private static function expired(Project $project, ProjectGate $gate): bool
+    {
+        return $gate->notified_at !== null && $gate->due_on->toDateString() < WorkingDays::today()->toDateString()
+            && self::owners($project)->isNotEmpty();
     }
 
     /** أثر القرار على حالة المشروع ودفعاته. */
@@ -121,11 +181,11 @@ class Gates
         return ProjectGate::whereKey($gate->id)->lockForUpdate()->sole();
     }
 
-    private static function log(Project $project, ProjectGate $gate, string $type, ?User $by, ?string $note = null): void
+    /**
+     * @param  array<string, ?string>  $meta
+     */
+    private static function log(Project $project, string $type, ?User $by, array $meta): void
     {
-        $project->events()->create([
-            'user_id' => $by?->id, 'type' => $type,
-            'meta' => array_filter(['gate' => $gate->code, 'note' => $note]),
-        ]);
+        $project->events()->create(['user_id' => $by?->id, 'type' => $type, 'meta' => array_filter($meta)]);
     }
 }

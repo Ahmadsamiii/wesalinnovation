@@ -22,33 +22,36 @@ use Illuminate\Support\Facades\DB;
 /** دعوة المطّلعين وإيقاف أعضاء العميل. */
 class Members
 {
-    /** حد المطّلعين النشطين لكل داعٍ، فلا تُستعمل الدعوة لإرسال البريد بلا حد. */
+    /** حد من يدعوهم الداعي الواحد، ومنهم من أُوقف، فلا تُستعمل الدعوة لإرسال البريد بلا حد. */
     private const LIMIT = 10;
 
     /** الرد واحد سواء كان للبريد حساب أم لا، فلا يُعرف منه من له حساب. */
     public static function invite(Project $project, string $email, string $name, User $by): bool
     {
-        if ($project->members()->where('invited_by', $by->id)->whereNull('stopped_at')->count() >= self::LIMIT) {
-            return false;
-        }
-
         $email = mb_strtolower($email);
         $user = User::where('email', $email)->first();
+        $member = $user === null ? null : $project->members()->where('user_id', $user->id)->first();
+
+        // عضو قائم لا يتغير، ولا يعيد الداعي إلا من أوقفه هو.
+        if ($member !== null) {
+            if ($member->stopped_at !== null && $member->stopped_by === $by->id && $member->invited_by === $by->id) {
+                self::restore($member, $by);
+            }
+
+            return true;
+        }
+
+        if ($project->members()->where('invited_by', $by->id)->count() >= self::LIMIT) {
+            return false;
+        }
 
         if ($user?->status === UserStatus::Suspended || ($user === null && CompanyEmail::isCompany($email))) {
             return true;
         }
 
         $user ??= ApprovalIntake::client($email, ['name' => $name]);
-        $member = $project->members()->where('user_id', $user->id)->first();
-
-        // عضو قائم لا يتغير، ومن أوقفه مدير المشروع لا يعيده العميل.
-        if ($member !== null && ($member->stopped_at === null || $member->stopped_by === $project->manager_id)) {
-            return true;
-        }
-
-        $project->members()->updateOrCreate(['user_id' => $user->id], [
-            'role' => MemberRole::Viewer, 'invited_by' => $by->id, 'stopped_at' => null, 'stopped_by' => null,
+        $project->members()->create([
+            'user_id' => $user->id, 'role' => MemberRole::Viewer, 'invited_by' => $by->id, 'invited_name' => $name,
         ]);
         $project->events()->create(['user_id' => $by->id, 'type' => 'member_invited', 'meta' => ['member' => $user->id]]);
         self::welcome($project, $user);
@@ -56,24 +59,61 @@ class Members
         return true;
     }
 
-    /** مدير المشروع يضيف صاحب اعتماد ثانٍ مالكًا، بعد أن يتحقق أنه من الجهة. */
+    /** يضيف مدير المشروع صاحب اعتماد لم يُربط حسابه مالكًا، بعد أن يتحقق أنه من الجهة. */
     public static function admit(Project $project, OfferApproval $approval, User $by): bool
     {
-        $email = $approval->approver_email;
+        $contact = ['name' => $approval->approver_name, 'phone' => $approval->approver_phone];
+
+        return self::own($project, $approval->approver_email, $contact, $by);
+    }
+
+    /**
+     * يضيف المدير مالكًا للمشروع. بريد الشركة وحساب الموظف لا يملكان مشروع عميل.
+     *
+     * @param  array{name: string, phone?: ?string}  $contact
+     */
+    public static function own(Project $project, string $email, array $contact, User $by): bool
+    {
+        $email = mb_strtolower($email);
         $user = User::where('email', $email)->first();
 
-        if ($user?->status === UserStatus::Suspended || ($user === null && CompanyEmail::isCompany($email))) {
+        if (CompanyEmail::isCompany($email) || ($user !== null && ! $user->isClient())) {
             return false;
         }
 
-        $user ??= ApprovalIntake::client($email, ['name' => $approval->approver_name, 'phone' => $approval->approver_phone]);
+        $user ??= ApprovalIntake::client($email, $contact);
+        self::reactivate($user);
         $project->members()->updateOrCreate(['user_id' => $user->id], [
             'role' => MemberRole::Owner, 'invited_by' => null, 'stopped_at' => null, 'stopped_by' => null,
         ]);
-        $project->events()->create(['user_id' => $by->id, 'type' => 'member_admitted', 'meta' => ['ref' => $approval->ref]]);
+        $project->events()->create(['user_id' => $by->id, 'type' => 'member_admitted', 'meta' => ['member' => $user->id]]);
         self::welcome($project, $user);
 
         return true;
+    }
+
+    /** يعيد من أُوقف. يستدعيه من له حق إيقافه. */
+    public static function restore(ProjectMember $member, User $by): void
+    {
+        if ($member->stopped_at === null) {
+            return;
+        }
+
+        $project = Project::findOrFail($member->project_id);
+        $person = $member->user;
+        self::reactivate($person);
+        $member->update(['stopped_at' => null, 'stopped_by' => null]);
+        $project->events()->create(['user_id' => $by->id, 'type' => 'member_restored', 'meta' => ['member' => $person->id]]);
+        Audit::record(AuditAction::MemberRestored, $person, meta: ['project' => $project->id, 'by' => $by->id]);
+        self::welcome($project, $person);
+    }
+
+    /** حساب العميل الموقوف لانتهاء عضويته يعود كما كان. حساب الموظف لا يُمس من هنا. */
+    private static function reactivate(User $user): void
+    {
+        if ($user->isClient() && $user->status === UserStatus::Suspended) {
+            $user->forceFill(['status' => $user->password === null ? UserStatus::Invited : UserStatus::Active])->save();
+        }
     }
 
     /** يخرج من المشروع ومعه من دعاهم، وتنتهي جلسات من لم يبق له مشروع. */

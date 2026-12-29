@@ -15,6 +15,7 @@ use App\Models\ProjectTask;
 use App\Models\User;
 use App\Support\Projects\WorkingDays;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -40,7 +41,7 @@ class ProjectWorkTest extends IntakeTestCase
         $this->deliver($this->payload())->assertCreated();
         $this->project = Project::sole();
         $this->owner = User::where('email', 'owner@example.org')->sole();
-        $this->owner->forceFill(['status' => UserStatus::Active])->save();
+        $this->owner->forceFill(['status' => UserStatus::Active, 'password' => 'a-test-password'])->save();
     }
 
     private function asManager(): static
@@ -76,7 +77,7 @@ class ProjectWorkTest extends IntakeTestCase
 
     private function kickoff(): void
     {
-        $this->asManager()->post(route('projects.advance', $this->project));
+        $this->asManager()->post(route('projects.advance', $this->project), ['from' => 'awaiting_contract']);
         $this->asManager()->post(route('projects.kickoff', $this->project), ['date' => '2027-01-03']);
     }
 
@@ -182,6 +183,18 @@ class ProjectWorkTest extends IntakeTestCase
         $this->assertSame([null], ProjectEvent::where('type', 'gate_implicit')->pluck('user_id')->all());
     }
 
+    public function test_the_countdown_counts_the_working_days_after_today(): void
+    {
+        $this->kickoff();
+        $this->open('G1');
+        $page = route('projects.approvals', $this->project);
+
+        $this->asOwner()->get($page)->assertSee(__('projects.approvals.left', ['days' => 3]));
+        $this->travelTo(Carbon::parse('2027-01-06 09:00', 'Asia/Riyadh'));
+        $this->asOwner()->get($page)->assertSee(__('projects.approvals.last_day'));
+        $this->asManager()->post(route('projects.kickoff', $this->project), ['date' => '2027-01-07'])->assertConflict();
+    }
+
     public function test_working_days_skip_friday_saturday_and_holidays(): void
     {
         Holiday::create(['date' => '2027-01-05', 'name' => 'x']);
@@ -235,12 +248,158 @@ class ProjectWorkTest extends IntakeTestCase
         $this->post(route('projects.gates.decide', [$this->project, $this->gate('G1')->id]), ['decision' => 'approved'])->assertForbidden();
         $this->post(route('projects.people.invite', $this->project), ['name' => 'x', 'email' => 'y@example.org'])->assertForbidden();
         $this->post(route('projects.needs.done', [$this->project, $this->project->needs()->value('id')]))->assertForbidden();
+        $this->post(route('projects.comments.store', $this->project), ['task' => ProjectTask::value('id'), 'body' => 'x'])->assertForbidden();
 
         $owner = ProjectMember::where('user_id', $this->owner->id)->sole();
         $this->asManager()->post(route('projects.people.stop', [$this->project, $owner->id]));
 
         $this->assertSame(2, ProjectMember::whereNotNull('stopped_at')->count());
         $this->assertSame(UserStatus::Suspended, $colleague->fresh()->status);
+    }
+
+    public function test_silence_never_approves_without_an_owner_who_can_reply(): void
+    {
+        $this->owner->forceFill(['status' => UserStatus::Invited])->save();
+        $this->kickoff();
+        $this->open('G1');
+        $this->assertSame('pending', $this->gate('G1')->status, 'the owner has not activated');
+
+        $this->owner->forceFill(['status' => UserStatus::Active])->save();
+        $this->open('G1');
+        $owner = ProjectMember::where('user_id', $this->owner->id)->sole();
+        $this->asManager()->post(route('projects.people.stop', [$this->project, $owner->id]));
+        $this->travel(30)->days();
+        $this->artisan('portal:gates');
+        $this->assertSame('open', $this->gate('G1')->status);
+
+        // بعد إعادته تبدأ المهلة كاملة من جديد.
+        $this->asManager()->post(route('projects.people.restore', [$this->project, $owner->id]));
+        $this->assertSame(UserStatus::Active, $this->owner->fresh()->status);
+        $this->artisan('portal:gates');
+        $this->assertSame('open', $this->gate('G1')->status);
+        $this->travel(10)->days();
+        $this->artisan('portal:gates');
+        $this->assertSame('approved', $this->gate('G1')->status);
+    }
+
+    public function test_the_reply_window_starts_only_when_the_notice_arrives(): void
+    {
+        $this->kickoff();
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '127.0.0.1', 'mail.mailers.smtp.port' => 1]);
+        Mail::swap(new MailManager($this->app));
+        $this->open('G1');
+        $this->travel(30)->days();
+        $this->artisan('portal:gates');
+        $this->assertSame(['open', null], [$this->gate('G1')->status, $this->gate('G1')->notified_at]);
+
+        Mail::fake();
+        $this->artisan('portal:gates');
+        $this->assertNotNull($this->gate('G1')->notified_at);
+        $this->assertSame(WorkingDays::add(WorkingDays::today(), 3)->toDateString(), $this->gate('G1')->due_on->toDateString());
+    }
+
+    public function test_no_point_opens_before_kickoff_and_kickoff_is_a_working_day(): void
+    {
+        $this->asManager()->post(route('projects.advance', $this->project), ['from' => 'awaiting_contract']);
+        $address = route('projects.kickoff', $this->project);
+        $this->asManager()->post($address, ['date' => '2027-01-08'])->assertSessionHasErrors('date');
+        $this->assertNull($this->project->fresh()->kickoff_date);
+
+        $this->asManager()->post($address, ['date' => '2027-01-24']);
+        $this->open('G1');
+        $this->assertSame('pending', $this->gate('G1')->status);
+    }
+
+    public function test_a_second_submit_does_not_move_the_project_twice(): void
+    {
+        $this->project->update(['status' => 'delivered']);
+        $this->asManager()->post(route('projects.advance', $this->project), ['from' => 'delivered']);
+        $this->post(route('projects.advance', $this->project), ['from' => 'delivered'])->assertSessionHas('error');
+
+        $this->assertSame('support', $this->project->fresh()->status);
+    }
+
+    public function test_the_point_before_is_required_even_when_the_files_are_ready(): void
+    {
+        $this->kickoff();
+        $this->upload();
+        $this->open('G2');
+
+        $this->assertSame('pending', $this->gate('G2')->status);
+    }
+
+    public function test_the_manager_work_is_closed_to_the_owner(): void
+    {
+        $this->kickoff();
+        $item = $this->project->deliverables()->orderBy('id')->value('id');
+        $this->asOwner()->post(route('projects.advance', $this->project), ['from' => 'delivered'])->assertForbidden();
+        $this->post(route('projects.kickoff', $this->project), ['date' => '2027-01-04'])->assertForbidden();
+        $this->post(route('projects.tasks.update', [$this->project, ProjectTask::where('code', 'T01')->value('id')]), ['status' => 'done'])->assertForbidden();
+        $this->post(route('projects.payments.paid', [$this->project, $this->project->payments()->value('id')]))->assertForbidden();
+        $this->post(route('projects.deliverables.upload', [$this->project, $item]), ['file' => UploadedFile::fake()->create('a.pdf', 1)])->assertForbidden();
+        $this->post(route('projects.people.owner', $this->project), ['name' => 'x', 'email' => 'x@example.org'])->assertForbidden();
+        $this->assertSame(0, ProjectFile::count());
+    }
+
+    public function test_delivery_payment_support_and_closing_follow_in_order(): void
+    {
+        $this->startG2();
+        $this->decide('G2', 'approved');
+        $payment = $this->project->payments()->value('id');
+        $this->asManager()->post(route('projects.payments.paid', [$this->project, $payment]));
+        $this->post(route('projects.advance', $this->project), ['from' => 'delivered']);
+        $this->post(route('projects.advance', $this->project), ['from' => 'support']);
+
+        $this->assertSame(['paid', 'closed'], [$this->project->payments()->value('status'), $this->project->fresh()->status]);
+    }
+
+    public function test_an_owner_who_invites_again_gets_the_colleague_back_and_never_learns_names(): void
+    {
+        User::factory()->create(['email' => 'known@example.org', 'name' => 'اسم مسجل']);
+        $invite = fn (string $email) => $this->asOwner()->post(route('projects.people.invite', $this->project), ['name' => 'زميلي', 'email' => $email]);
+        $invite('known@example.org');
+        $this->get(route('projects.people', $this->project))->assertSee('زميلي')->assertDontSee('اسم مسجل');
+
+        $member = ProjectMember::where('invited_by', $this->owner->id)->sole();
+        $this->asOwner()->post(route('projects.people.stop', [$this->project, $member->id]));
+        $invite('known@example.org');
+        $this->assertNull($member->fresh()->stopped_at);
+
+        foreach (range(1, 9) as $n) {
+            $invite('p'.$n.'@example.org');
+        }
+        $invite('p10@example.org')->assertSessionHas('error');
+        $this->assertSame(0, User::where('email', 'p10@example.org')->count());
+    }
+
+    public function test_the_manager_adds_an_owner_but_never_a_company_address(): void
+    {
+        $address = route('projects.people.owner', $this->project);
+        $this->asManager()->post($address, ['name' => 'ممثل', 'email' => 'rep@example.org']);
+        $this->post($address, ['name' => 'موظف', 'email' => $this->manager->email])->assertSessionHas('error');
+
+        $this->assertSame(2, ProjectMember::where('role', 'owner')->count());
+        Mail::assertSent(InvitationMail::class, fn (InvitationMail $mail) => $mail->hasTo('rep@example.org'));
+    }
+
+    public function test_project_notices_render_in_both_languages(): void
+    {
+        $items = [$this->gate('G1'), $this->project->phases()->first(), ProjectTask::first(), null];
+        foreach (['ar', 'en'] as $locale) {
+            app()->setLocale($locale);
+            foreach (['deliverable', 'gate_opened', 'gate_reminder', 'gate_approved', 'gate_changes', 'gate_implicit', 'phase_started', 'invoice', 'need_done', 'comment', 'added'] as $key) {
+                $html = (new ProjectNoticeMail($this->project, $key, $items[0]))->render();
+                $this->assertStringNotContainsString('projects.notify', $html);
+            }
+        }
+        $this->assertStringContainsString('roadmap', (new ProjectNoticeMail($this->project, 'comment', $items[2]))->render());
+    }
+
+    public function test_a_template_with_a_broken_link_is_refused(): void
+    {
+        $this->offer(['payments' => [['amount_sar' => 300, 'condition' => 'x', 'gate' => 'G9']]], 'BADLINKS');
+        $this->deliver($this->payload(['ref' => 'AP-TEST0008', 'offer' => 'BADLINKS']))
+            ->assertStatus(422)->assertJsonPath('error', 'offer_template:payments.0.gate');
     }
 
     public function test_the_owner_completes_what_is_needed_with_a_file(): void

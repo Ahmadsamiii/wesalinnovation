@@ -7,8 +7,11 @@ use App\Models\ProjectNeed;
 use App\Models\ProjectPayment;
 use App\Models\ProjectTask;
 use App\Support\Projects\Notify;
+use App\Support\Projects\WorkingDays;
+use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 /** عمل مدير المشروع: مراحل المشروع، وحالات المهام، والمطلوب من العميل، والسداد. */
 class WorkController extends ProjectBaseController
@@ -19,10 +22,14 @@ class WorkController extends ProjectBaseController
     public function advance(Request $request, Project $project): RedirectResponse
     {
         $this->role($request, $project, 'manager');
-        $next = self::NEXT[$project->status] ?? null;
-        abort_if($next === null, 409);
+        // الحالة التي رآها المدير على الشاشة: ضغطتان لا تنقلان المشروع خطوتين.
+        $from = $request->validate(['from' => ['required', 'string', 'in:'.implode(',', array_keys(self::NEXT))]])['from'];
+        $next = self::NEXT[$from];
 
-        $project->update(['status' => $next]);
+        if (Project::whereKey($project->id)->where('status', $from)->update(['status' => $next]) === 0) {
+            return redirect()->route('projects.show', $project)->with('error', __('projects.manage.stale'));
+        }
+
         $project->events()->create(['user_id' => $request->user()->id, 'type' => $next]);
 
         return $this->done('projects.show', $project);
@@ -32,7 +39,12 @@ class WorkController extends ProjectBaseController
     {
         $this->role($request, $project, 'manager');
         abort_unless($project->status === 'contract_signed' || $project->status === 'in_progress', 409);
-        $date = $request->validate(['date' => ['required', 'date_format:Y-m-d']])['date'];
+        $working = function (string $attribute, string $value, Closure $fail): void {
+            if (WorkingDays::count(Carbon::parse($value), Carbon::parse($value)) === 0) {
+                $fail(__('projects.manage.not_working_day'));
+            }
+        };
+        $date = $request->validate(['date' => ['bail', 'required', 'date_format:Y-m-d', $working]])['date'];
         // بعد فتح أول نقطة اعتماد تُحسب المهل من الموعد، فلا يُغيَّر.
         abort_if($project->gates()->whereNotNull('opened_at')->exists(), 409);
 
@@ -48,8 +60,8 @@ class WorkController extends ProjectBaseController
         abort_unless($task->project_id === $project->id, 404);
         $status = $request->validate(['status' => ['required', 'in:todo,doing,done']])['status'];
 
-        if ($status !== 'todo' && $this->locked($project, $task)) {
-            return redirect()->route('projects.roadmap', $project)->with('error', __('projects.roadmap.locked'));
+        if ($status !== 'todo' && ($reason = $this->locked($project, $task)) !== null) {
+            return redirect()->route('projects.roadmap', $project)->with('error', __('projects.roadmap.'.$reason));
         }
 
         $task->update(['status' => $status]);
@@ -86,12 +98,21 @@ class WorkController extends ProjectBaseController
         return $this->done('projects.files', $project);
     }
 
-    /** لا تبدأ مرحلة قبل اعتماد ما يُقفل المراحل التي قبلها. */
-    private function locked(Project $project, ProjectTask $task): bool
+    /**
+     * لا عمل قبل الانطلاق، ولا تبدأ مرحلة قبل اعتماد ما يُقفل المراحل التي قبلها.
+     *
+     * @return 'not_started'|'locked'|null
+     */
+    private function locked(Project $project, ProjectTask $task): ?string
     {
-        $position = $project->phases()->whereKey($task->project_phase_id)->value('position');
+        if ($project->kickoff_date === null || $project->kickoff_date->toDateString() > WorkingDays::today()->toDateString()) {
+            return 'not_started';
+        }
 
-        return $project->gates()->where('phase_position', '<', $position)->where('status', '!=', 'approved')->exists();
+        $position = $project->phases()->whereKey($task->project_phase_id)->value('position');
+        $waiting = $project->gates()->where('phase_position', '<', $position)->where('status', '!=', 'approved')->exists();
+
+        return $waiting ? 'locked' : null;
     }
 
     private function done(string $route, Project $project): RedirectResponse
