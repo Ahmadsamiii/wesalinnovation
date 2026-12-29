@@ -234,6 +234,7 @@ return [
         'enter' => 'Sign in',
         'link_life' => 'The link works for :hours hours and only once.',
         'document' => 'Download the project approval document',
+        'document_file' => 'Project information document - :ref.pdf',
     ],
     'notice' => [
         'why' => [

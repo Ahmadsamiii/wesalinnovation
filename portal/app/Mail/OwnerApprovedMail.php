@@ -3,6 +3,8 @@
 namespace App\Mail;
 
 use App\Models\OfferApproval;
+use App\Support\Intake\ApprovalDocument;
+use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -22,6 +24,23 @@ class OwnerApprovedMail extends PortalMail
             replyTo: [new Address(config('intake.reply_to'))],
             subject: __('projects.mail.subject', ['project' => $this->approval->project->displayName()]),
         );
+    }
+
+    /**
+     * @return list<Attachment>
+     */
+    public function attachments(): array
+    {
+        $url = $this->approval->document_url;
+        $pdf = $url === null ? null : ApprovalDocument::pdf($url);
+
+        if ($pdf === null) {
+            return [];
+        }
+
+        $name = __('projects.mail.document_file', ['ref' => $this->approval->ref]);
+
+        return [Attachment::fromData(fn () => $pdf, $name)->withMime('application/pdf')];
     }
 
     protected function body(): array

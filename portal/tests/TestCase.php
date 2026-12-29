@@ -6,11 +6,20 @@ use App\Mail\LoginCodeMail;
 use App\Models\User;
 use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
 
 abstract class TestCase extends BaseTestCase
 {
+    /** لا يخرج من الاختبارات طلب إلى الشبكة إلا ما زُيِّف صراحة. */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Http::preventStrayRequests();
+    }
+
     protected function passwordStep(User $user, string $password = UserFactory::PASSWORD): TestResponse
     {
         return $this->post(route('login.store'), ['email' => $user->email, 'password' => $password]);
