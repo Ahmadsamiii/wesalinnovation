@@ -140,6 +140,8 @@ check_php() {
         "$PHP" -r "exit(extension_loaded('$ext') ? 0 : 1);" || missing="$missing $ext"
     done
     [ -z "$missing" ] || problem "امتدادات PHP ناقصة:$missing"
+    # المهام المجدولة وcomposer تحتاجها، وغيابها لا يظهر إلا صمتًا.
+    "$PHP" -r "exit(function_exists('proc_open') ? 0 : 1);" || problem "دالة proc_open معطلة في PHP سطر الأوامر."
     [ -n "$missing" ] || ok "PHP $("$PHP" -r 'echo PHP_VERSION;') بكل الامتدادات"
 }
 

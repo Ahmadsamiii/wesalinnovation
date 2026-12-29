@@ -7,7 +7,7 @@
 
 | المطلوب | ملاحظة |
 |---|---|
-| نطاق فرعي | المقترح `portal.wesalinnovation.sa` |
+| نطاق فرعي | `portal.wesalinnovation.sa` |
 | قاعدة MariaDB | مستقلة، لا قاعدة الموقع ولا قاعدة مساحة العمل |
 | صندوق بريد للإرسال | خادم SMTP واسم المستخدم وكلمة المرور |
 | بريد مدير المشروع في الشركة | مع بريده الشخصي لتصله الدعوة |
@@ -57,7 +57,11 @@ MAIL_PORT=587
 MAIL_USERNAME=
 MAIL_PASSWORD=
 MAIL_FROM_ADDRESS=no-reply@wesalinnovation.sa
+DEPLOY_PHP_HANDLER=application/x-httpd-alt-php84
 ```
+
+السطر الأخير يجعل النطاق يعمل بـ PHP 8.4. احذفه إن كان الموقع العام نفسه بـ 8.4
+فأحدث.
 
 أي قيمة فيها مسافة أو `#` توضع بين علامتي تنصيص، مثل `MAIL_PASSWORD="ab#cd ef"`.
 
