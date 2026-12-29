@@ -160,8 +160,9 @@ setTimeout(function(){if(!window.HP_READY)r.classList.remove("js")},5000);})(doc
 <li><svg class="" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2"/></svg><span><span class="vh">ساعات العمل: </span>من 9:00 ص إلى 5:00 م</span></li>
 <li><svg class="" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><span><span class="vh">المقر: </span>أبها، المملكة العربية السعودية</span></li>
 </ul></div></div>
-<div class="foot-bottom"><p>جميع الحقوق محفوظة لشركة وصال الابتكار لتقنية المعلومات © <bdi dir="ltr">2026</bdi></p><button class="mo-btn" id="moBtn" type="button" aria-pressed="false" data-off="إيقاف الحركة" data-on="تشغيل الحركة">إيقاف الحركة</button></div>
+<div class="foot-bottom"><p>جميع الحقوق محفوظة لشركة وصال الابتكار لتقنية المعلومات © <bdi dir="ltr" data-year>2026</bdi></p><button class="mo-btn" id="moBtn" type="button" aria-pressed="false" data-off="إيقاف الحركة" data-on="تشغيل الحركة">إيقاف الحركة</button></div>
 </div></footer>
 <noscript><style>.panel[hidden],.ans[hidden]{display:block!important}.menu-btn{display:none!important}.hdr-in{flex-wrap:wrap}.nav{display:block!important;order:3;flex:1 1 100%}.nav ul{flex-wrap:wrap;justify-content:center}</style></noscript>
+<script>/* سنة سطر الحقوق بتوقيت الرياض */document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric'}).format(new Date());});</script>
 </body>
 </html>

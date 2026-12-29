@@ -5353,6 +5353,11 @@ function lpRenderList(box,items,lang){
     box.appendChild(el);n++;
   });
 }
+/* سنة سطر الحقوق تتبع توقيت الرياض، ولو حفظها المحرر سنة سابقة */
+function lpYear(){
+  const y=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric'}).format(new Date());
+  document.querySelectorAll('[data-lp="footer.copy"]').forEach(el=>{el.textContent=el.textContent.replace(/© ?\d{4}/,'© '+y);});
+}
 function applyLanding(doc,lang){
   doc=doc||LP;lang=lang||LANG;if(!doc)return;
   document.querySelectorAll('[data-lp]').forEach(el=>{const v=lpGet(doc,el.dataset.lp);if(v)lpSetText(el,lpText(v,lang));});
@@ -5367,6 +5372,7 @@ function applyLanding(doc,lang){
     if(Array.isArray(l))lpRenderList(box,l,lang);
   });
   document.querySelectorAll('[data-lp-sec]').forEach(el=>{const d=doc[el.dataset.lpSec];el.hidden=!!(d&&d.hidden);});
+  lpYear();
   initAnims();
 }
 async function loadLanding(){
@@ -5944,5 +5950,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
+<script>lpYear();</script>
 </body>
 </html>
