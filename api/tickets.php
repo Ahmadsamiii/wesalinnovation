@@ -219,7 +219,7 @@ function notifyNewTicket(string $ref, string $token, string $name, string $email
     /* فشل البريد لا يوقف إنشاء التذكرة — التذكرة محفوظة والرابط سيصل لاحقاً
        عبر البريد الاحتياطي mail() إن كانت SMTP معطّلة، أو يمكن استرجاعه من
        لوحة المعالج. */
-    try { sendMail($email, 'رقم تذكرتك في وصال: ' . $ref, $html, true); } catch (Throwable $e) { /* التذكرة أهم من فشل الإشعار */ }
+    try { sendMail($email, 'رقم تذكرتك في وصال: ' . $ref, $html, ['copy' => true]); } catch (Throwable $e) { /* التذكرة أهم من فشل الإشعار */ }
 }
 
 /* ---------------- الإجراءات ---------------- */

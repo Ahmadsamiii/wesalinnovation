@@ -278,7 +278,7 @@ function mfSendMail(string $to, string $subject, string $html): void
     $subject = mfHeaderSafe($subject);
     try {
         if (defined('MAHFAL_MAIL_DEBUG_DIR')) { mfMailToDebugDir($to, $subject, $html); return; }
-        if (!sendMail($to, $subject, $html, true)) { error_log('MAHFAL_MAIL_FAIL: لم يُرسل البريد'); }
+        if (!sendMail($to, $subject, $html, ['copy' => true])) { error_log('MAHFAL_MAIL_FAIL: لم يُرسل البريد'); }
     } catch (Throwable $e) {
         error_log('MAHFAL_MAIL_FAIL: ' . get_class($e));
     }
