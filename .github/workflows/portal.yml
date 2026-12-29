@@ -1,0 +1,115 @@
+name: اختبارات بوابة وصال
+
+# portal/ تطبيق Laravel مستقل بقاعدة بياناته وحساباته.
+on:
+  pull_request:
+    paths:
+      - 'portal/**'
+      - '.github/workflows/portal.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'portal/**'
+      - '.github/workflows/portal.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portal
+
+    steps:
+      - name: جلب الكود
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: تجهيز PHP 8.4
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pdo, sqlite, pdo_sqlite, intl, fileinfo, iconv
+          coverage: none
+
+      - name: تثبيت اعتماديات Composer
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: فحص الثغرات في الاعتماديات
+        run: composer audit
+
+      - name: ملف البيئة من النموذج المرفوع
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: فحص الأسلوب
+        run: vendor/bin/pint --test
+
+      - name: فحص صياغة سكربت الواجهة
+        run: node --check public/js/portal.js
+
+      - name: الاختبارات
+        run: php artisan test
+
+  tests-mariadb:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portal
+
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: portal_test
+          MARIADB_USER: portal
+          MARIADB_PASSWORD: secret
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: portal_test
+      DB_USERNAME: portal
+      DB_PASSWORD: secret
+
+    steps:
+      - name: جلب الكود
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: تجهيز PHP 8.4
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, curl, libxml, mbstring, zip, pdo, pdo_mysql, intl, fileinfo, iconv
+          coverage: none
+
+      - name: تثبيت اعتماديات Composer
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: ملف البيئة من النموذج المرفوع
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: الاختبارات على MariaDB
+        run: php artisan test

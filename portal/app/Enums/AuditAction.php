@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Enums;
+
+enum AuditAction: string
+{
+    case LoginSucceeded = 'login_succeeded';
+    case LoginFailed = 'login_failed';
+    case LoginLocked = 'login_locked';
+    case TwoFactorFailed = 'two_factor_failed';
+    case BackupCodeUsed = 'backup_code_used';
+    case LoggedOut = 'logged_out';
+    case SessionExpired = 'session_expired';
+    case Invited = 'invited';
+    case Activated = 'activated';
+    case PasswordResetRequested = 'password_reset_requested';
+    case PasswordChanged = 'password_changed';
+    case TwoFactorEnabled = 'two_factor_enabled';
+    case TwoFactorReset = 'two_factor_reset';
+    case PasswordAccepted = 'password_accepted';
+    case LoginRefused = 'login_refused';
+    case LinkRejected = 'link_rejected';
+}
