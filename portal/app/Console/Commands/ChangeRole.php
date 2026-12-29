@@ -2,11 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Enums\AuditAction;
 use App\Enums\PortalSystem;
-use App\Models\RoleAssignment;
 use App\Models\User;
-use App\Support\Audit;
+use App\Support\Roles\RoleChanges;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -15,6 +13,13 @@ use Illuminate\Console\Command;
 #[Description('يمنح دورًا في نظام أو يسحبه')]
 class ChangeRole extends Command
 {
+    private const REFUSED = [
+        'stale' => 'The roles changed meanwhile. Run the command again.',
+        'client' => 'This is a client account. Client accounts have no staff roles.',
+        'last' => 'This is the only active holder of this role. Grant it to someone else first.',
+        'projects' => 'This person has open projects and nobody can receive them. Grant project_manager to someone else first.',
+    ];
+
     public function handle(): int
     {
         $user = User::where('email', mb_strtolower($this->argument('email')))->first();
@@ -33,28 +38,21 @@ class ChangeRole extends Command
             return self::FAILURE;
         }
 
-        $this->apply($user, $system, $role);
+        $result = RoleChanges::change($user, $system, $role, null, (bool) $this->option('revoke'));
 
-        return self::SUCCESS;
-    }
+        if ($result->refused()) {
+            $this->error(self::REFUSED[$result->reason]);
 
-    /** يُسجَّل التغيير الفعلي وحده: لا منح لممنوح، ولا سحب لما ليس عنده. */
-    private function apply(User $user, PortalSystem $system, string $role): void
-    {
-        $key = ['user_id' => $user->id, 'system' => $system, 'role' => $role];
-        $changed = $this->option('revoke')
-            ? RoleAssignment::where($key)->delete() > 0
-            : RoleAssignment::firstOrCreate($key)->wasRecentlyCreated;
-
-        if (! $changed) {
-            $this->info('Nothing to change.');
-
-            return;
+            return self::FAILURE;
         }
 
-        $action = $this->option('revoke') ? AuditAction::RoleRevoked : AuditAction::RoleGranted;
-        Audit::record($action, $user, meta: ['system' => $system->value, 'role' => $role, 'by' => Audit::operator()]);
-        $this->info('Done.');
+        $this->info($result->changed() ? 'Done.' : 'Nothing to change.');
+
+        if ($result->projectsTo !== null) {
+            $this->info('Open projects moved to '.$result->projectsTo->email);
+        }
+
+        return self::SUCCESS;
     }
 
     private function listRoles(): void

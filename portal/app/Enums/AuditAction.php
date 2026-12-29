@@ -22,6 +22,7 @@ enum AuditAction: string
     case LinkRejected = 'link_rejected';
     case RoleGranted = 'role_granted';
     case RoleRevoked = 'role_revoked';
+    case RoleBackupSet = 'role_backup_set';
     case DepartmentSaved = 'department_saved';
     case MemberMoved = 'member_moved';
     case IntakeAccepted = 'intake_accepted';

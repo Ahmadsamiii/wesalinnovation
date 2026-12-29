@@ -17,6 +17,8 @@ enum PortalSystem: string
     case Business = 'business';
     case Finance = 'finance';
     case Legal = 'legal';
+    case Management = 'management';
+    case Admin = 'admin';
 
     /** ما يملكه كل موظف في النظام دون منح، أو null إن كان النظام لأصحاب أدواره وحدهم. */
     public function baseRole(): ?string
@@ -46,7 +48,21 @@ enum PortalSystem: string
             self::Business => ['sales_manager', 'consultant'],
             self::Finance => ['accountant'],
             self::Legal => ['general_manager', 'lawyer'],
+            self::Management => ['ceo'],
+            self::Admin => ['system_admin'],
         };
+    }
+
+    /**
+     * ترتيب العرض في شاشات الإدارة: ما تتوقف عليه المشاريع والعقود أولًا.
+     *
+     * @return list<self>
+     */
+    public static function forAdmin(): array
+    {
+        $first = [self::Admin, self::Management, self::Projects, self::Legal];
+
+        return [...$first, ...array_values(array_filter(self::cases(), fn (self $case): bool => ! in_array($case, $first, true)))];
     }
 
     public function hasLineManagers(): bool

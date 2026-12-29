@@ -48,6 +48,19 @@ class Access
 
     public static function has(User $user, PortalSystem $system, string $role): bool
     {
-        return in_array($role, self::rolesFor($user)[$system->value] ?? [], true);
+        return in_array($role, self::rolesFor($user)[$system->value] ?? [], true) || self::isAdmin($user);
+    }
+
+    /** مدير النظام يتحكم في كل شيء، ولا يملك هذه الصلاحية دور غيره. */
+    public static function isAdmin(User $user): bool
+    {
+        return self::holds($user, PortalSystem::Admin, 'system_admin');
+    }
+
+    /** الدور ممنوح له باسمه، لا بصلاحية مدير النظام. به وحده يُوقَّع العقد. */
+    public static function holds(User $user, PortalSystem $system, string $role): bool
+    {
+        return ! $user->isClient() && $user->isActive()
+            && RoleAssignment::where(['user_id' => $user->id, 'system' => $system, 'role' => $role])->exists();
     }
 }

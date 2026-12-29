@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\Project;
 use App\Models\ProjectPhase;
 use App\Models\User;
+use App\Support\Roles\ProjectHandover;
 
 /** ينشئ المشروع بخطته من قالب العرض. يُستدعى داخل معاملة واحدة. */
 class ProjectCreator
@@ -21,22 +22,30 @@ class ProjectCreator
             throw new IntakeRefused('manager_account_missing');
         }
 
+        $lead = ProjectHandover::assignee($manager);
         $client = Client::firstOrCreate(['name' => $template['client']['name']], ['name_en' => $template['client']['name_en'] ?? null]);
         $project = Project::create([
             'client_id' => $client->id,
-            'manager_id' => $manager->id,
+            'manager_id' => $lead->id,
             'offer_code' => $offer,
             'name' => $template['project']['name'],
             'name_en' => $template['project']['name_en'] ?? null,
-            'manager_name' => $template['manager']['name'],
-            'manager_name_en' => $template['manager']['name_en'] ?? null,
-            'manager_phone' => $template['manager']['phone'],
+            ...($lead->is($manager) ? self::named($template['manager']) : ProjectHandover::card($lead)),
             'total_halalas' => OfferTemplate::halalas($template['total_sar']),
             'duration_days' => $template['duration_days'],
         ]);
         self::plan($project, $template);
 
         return $project;
+    }
+
+    /**
+     * @param  array<string, mixed>  $manager
+     * @return array<string, ?string>
+     */
+    private static function named(array $manager): array
+    {
+        return ['manager_name' => $manager['name'], 'manager_name_en' => $manager['name_en'] ?? null, 'manager_phone' => $manager['phone']];
     }
 
     /**

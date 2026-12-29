@@ -2,7 +2,7 @@
 @php($arabic = app()->getLocale() === 'ar')
 <!doctype html>
 <html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}">
-<x-head :title="$title"><link rel="stylesheet" href="{{ asset('css/shell.css') }}"></x-head>
+<x-head :title="$title"><link rel="stylesheet" href="{{ asset('css/shell.css') }}">@stack('head')</x-head>
 <body class="shell">
     <a class="skip" href="#main">{{ __('portal.skip') }}</a>
     <header class="top">

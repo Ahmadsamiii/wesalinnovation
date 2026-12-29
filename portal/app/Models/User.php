@@ -101,6 +101,12 @@ class User extends Authenticatable
             return $this->name;
         }
 
+        return $this->englishName();
+    }
+
+    /** ما يُكتب في النسخة الإنجليزية، ولو لم يُدخل اسم إنجليزي. */
+    public function englishName(): string
+    {
         return $this->name_en ?: Str::headline(Str::before($this->email, '@'));
     }
 

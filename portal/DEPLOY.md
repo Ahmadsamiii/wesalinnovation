@@ -111,11 +111,14 @@ DEPLOY_PHP_HANDLER=application/x-httpd-alt-php84
 من `~/wesal-portal/current`. استعمل `php` بإصدار 8.4.
 
 انسخ قالب العرض إلى `storage/app/private/offers/`، واكتب فيه `manager.email`
-ببريد مدير المشروع في الشركة. ثم ادعُ المدير أولًا، ثم افحص القالب:
+ببريد مدير المشروع في الشركة. ثم ادعُ المدير أولًا وامنحه دوره، وامنح أول
+مدير نظام دوره، ثم افحص القالب:
 
 ```bash
 chmod 600 storage/app/private/offers/*.json
 php artisan portal:invite <بريد الشركة> --personal=<البريد الشخصي> --name="الاسم" --name-en="Name" --gender=male --title="المسمى" --title-en="Title"
+php artisan portal:role <بريد الشركة> projects project_manager
+php artisan portal:role <بريد الشركة> admin system_admin
 php artisan portal:offer-check <رمز العرض>
 php artisan portal:holiday <YYYY-MM-DD> "اسم الإجازة"
 ```
@@ -159,3 +162,10 @@ f=~/wesal-backups/portal/db-<التاريخ>.sql.gz; gzip -t "$f" && php artisan
  وملفات المشاريع وقوالب العروض في
 `~/wesal-portal/shared/storage/app/private`، فخذ لها نسخة دورية. ولا نسخة احتياطية
 بلا تجربة استعادة (المادة 77 من الدستور).
+
+التراجع إلى إصدار أقدم من شاشات «إدارة النظام» يلزم قبله حذف دورَي `admin` و`management`،
+لأن الإصدار الأقدم لا يعرفهما فتتعطل الصفحة الرئيسية لمن يحملهما:
+
+```sql
+DELETE FROM role_assignments WHERE system IN ('admin', 'management');
+```

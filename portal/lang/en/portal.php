@@ -135,6 +135,7 @@ return [
         'riyadh' => 'Time now in Riyadh',
         'systems' => 'Systems',
         'not_open' => 'Not open yet',
+        'open' => ['users' => 'Employees and roles', 'invite' => 'Invite an employee', 'contracts' => 'Contracts'],
     ],
 
     'system' => [
@@ -147,6 +148,8 @@ return [
         'business' => ['name' => 'Business Development Management', 'about' => 'Clients, opportunities and tenders.'],
         'finance' => ['name' => 'Financial Resources Management', 'about' => 'Invoices and collection.'],
         'legal' => ['name' => 'Legal Affairs Management', 'about' => 'Your legal requests and the lawyer’s opinions.'],
+        'management' => ['name' => 'Executive Management', 'about' => 'Contract approval and signing.'],
+        'admin' => ['name' => 'System Administration', 'about' => 'Employees, their roles and the change log.'],
     ],
 
     'role' => [
@@ -170,6 +173,8 @@ return [
         'accountant' => ['m' => 'Accountant', 'f' => 'Accountant'],
         'general_manager' => ['m' => 'General management', 'f' => 'General management'],
         'lawyer' => ['m' => 'Lawyer', 'f' => 'Lawyer'],
+        'ceo' => ['m' => 'Chief Executive Officer', 'f' => 'Chief Executive Officer'],
+        'system_admin' => ['m' => 'System administrator', 'f' => 'System administrator'],
     ],
 
     'role_about' => [

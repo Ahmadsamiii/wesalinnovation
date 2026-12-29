@@ -28,7 +28,7 @@ body.shell{display:block;background:#f6f4fc;color:var(--navy)}
 .systems p{color:var(--muted)}
 .system-icon{width:60px;height:60px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--purple),var(--mid));color:#fff}
 .system-icon .icon{width:28px;height:28px}
-.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .tag{padding:2px 12px;border-radius:13px;font-size:13px;font-weight:500;background:#efecf6;color:#4a4570}
 .tag.soft{background:var(--soft);color:#4a2f98}
 .systems h3 a{color:inherit}
@@ -74,3 +74,5 @@ body.shell{display:block;background:#f6f4fc;color:var(--navy)}
 .list form+form{margin-top:10px}
 .file-line{display:inline-flex;flex-wrap:wrap;gap:8px}
 .list .link{word-break:break-word}
+.systems a.open{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:auto;font-size:15px;font-weight:700;color:#4a2f98;text-decoration:underline;text-underline-offset:5px}
+.systems a.open:focus-visible{outline:3px solid var(--mid);outline-offset:2px;border-radius:8px}

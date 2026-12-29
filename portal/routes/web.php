@@ -64,6 +64,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', HomeController::class)->middleware('setup.done')->name('home');
 
     Route::middleware('setup.done')->group(function () {
+        require __DIR__.'/admin.php';
+
         Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {
             Route::get('/', 'show')->name('show');
             Route::get('/roadmap', 'roadmap')->name('roadmap');

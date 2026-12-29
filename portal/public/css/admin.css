@@ -1,0 +1,45 @@
+/* شاشات إدارة النظام. */
+.lk{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 4px;border:0;background:none;color:#4a2f98;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lk:hover span{text-decoration:underline}
+.lk:focus-visible{outline:3px solid var(--mid);outline-offset:2px;border-radius:10px}
+/* سهم الرجوع يشير إلى بداية السطر: يمينًا في العربية. */
+[dir=rtl] .lk.back .icon{transform:scaleX(-1)}
+.input{font-family:inherit}
+.page .button.primary{align-self:flex-start}
+.page-form{display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.bar .lk,.bar .button.primary{align-self:flex-end}
+.people .tag[class*=state-]{justify-self:end}
+.find{display:flex;align-items:flex-end;gap:12px;flex:1 1 320px;max-width:520px}
+.find .field{flex:1;min-width:0}
+.people{list-style:none;margin:0;padding:0}
+.people li+li{border-top:1px solid #efecf6}
+.people a{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) 150px;align-items:center;gap:14px;padding:12px 8px;border-radius:14px}
+.people a:hover{background:#faf8ff}
+.people .name{display:flex;flex-direction:column;line-height:1.5;min-width:0}
+.people .name .muted{font-size:14px}
+.held{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.tag{white-space:nowrap}
+.tag.strong{background:var(--mid);color:#fff}
+.tag.state-active{background:rgba(11,97,64,.11);color:#0b6140}
+.tag.state-suspended{background:rgba(179,38,30,.1);color:#8f1b14}
+.tag.state-invited,.tag.vacant{background:#fdf1d6;color:#7a4f00}
+.role-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px}
+.role-groups fieldset{min-width:0}
+.role-groups legend{font-weight:900;font-size:16px;padding:0;margin-bottom:6px}
+.shell .check{align-items:flex-start;padding:9px 0;font-size:15px;cursor:pointer}
+.shell .check input{accent-color:var(--mid);margin-top:2px}
+.shell .check small{display:block;font-size:13px;line-height:1.6;color:var(--muted)}
+.shell .check .warned{color:#7a4f00}
+.roles .field{flex:0 1 300px;min-width:min(100%,240px)}
+.list li:first-child{border-top:0}
+.pages{display:flex;gap:20px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 20px;align-items:start}
+.pair small{font-size:13px;font-weight:400}
+@media (max-width:760px){
+  .people a{grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:14px 0}
+  .people .held,.people .tag[class*=state-]{grid-column:2;justify-self:start}
+  .find{flex-basis:100%;max-width:none}
+  .page .button.primary{align-self:stretch;width:100%}
+}
+.shell .pick .alert{margin-top:10px}
