@@ -380,12 +380,18 @@
      "key": "b2",
      "type": "clause",
      "number": "11.2",
-     "text": "The Second Party bears external provider subscriptions not stated as included in Annex 1, held in its own name and accounts."
+     "text": "The included hosting and databases have specifications and usage limits set in Annex 1. If usage exceeds them, the Second Party pays the additional amount at the providers' published prices, after the First Party notifies it."
     },
     {
      "key": "b3",
      "type": "clause",
      "number": "11.3",
+     "text": "The Second Party bears external provider subscriptions not stated as included in Annex 1, held in its own name and accounts."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "11.4",
      "text": "At the end of the period, the First Party hands over the data and hosting access, and helps with moving to another provider for up to 10 working days."
     }
    ]
