@@ -43,6 +43,11 @@ class OwnerApprovedMail extends PortalMail
         return [Attachment::fromData(fn () => $pdf, $name)->withMime('application/pdf')];
     }
 
+    public function copied(): bool
+    {
+        return $this->activationUrl === null;
+    }
+
     protected function body(): array
     {
         $project = $this->approval->project;

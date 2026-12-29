@@ -67,6 +67,15 @@ class MailsTest extends ContractTestCase
         }
     }
 
+    public function test_the_gmail_app_is_told_to_keep_the_light_colours(): void
+    {
+        $html = (new OwnerApprovedMail($this->project->approvals()->sole()->load('user'), null))->render();
+        $head = strstr($html, '</head>', true);
+
+        $this->assertStringContainsString('<meta name="color-scheme" content="light only">', $head);
+        $this->assertStringNotContainsString('content="light dark"', $head);
+    }
+
     public function test_the_texts_match_in_both_languages(): void
     {
         foreach (['contracts/server', 'contract_mail'] as $file) {

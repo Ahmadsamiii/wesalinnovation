@@ -43,7 +43,7 @@ function companyMailBody(string $html): string
 /** sendMail() بجسم مطبَّع الأسطر */
 function companySendMail(string $to, string $subject, string $html): bool
 {
-    return sendMail($to, $subject, companyMailBody($html));
+    return sendMail($to, $subject, companyMailBody($html), true);
 }
 
 function companyHeaderSafe(string $s): string { return trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $s) ?? ''); }

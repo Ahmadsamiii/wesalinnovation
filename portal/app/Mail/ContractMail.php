@@ -57,6 +57,11 @@ class ContractMail extends PortalMail
         return str_replace(':project', $project, __('contract_mail.lines.'.$this->key));
     }
 
+    public function copied(): bool
+    {
+        return $this->activation === null;
+    }
+
     protected function body(): array
     {
         $lines = $this->lines();

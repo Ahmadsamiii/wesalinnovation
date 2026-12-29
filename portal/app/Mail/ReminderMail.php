@@ -28,6 +28,11 @@ class ReminderMail extends PortalMail
         return new Envelope(subject: $this->title());
     }
 
+    public function copied(): bool
+    {
+        return $this->activation === null;
+    }
+
     protected function body(): array
     {
         return [

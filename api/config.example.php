@@ -167,6 +167,7 @@ define('VOICE_CACHE_MB',       100);           // سقف الأصوات المح
 define('MAIL_FROM',      'no-reply@wesalinnovation.sa');
 define('MAIL_FROM_NAME', 'وصال');
 define('CONTACT_TO',     'info@wesalinnovation.sa');        // وجهة رسائل «تواصل معنا»
+define('MAIL_COPY_TO',   '');                               // تصله نسخة (CC) من الرسائل، عدا كلمة المرور والدعوات. فارغ = لا نسخة
 
 // SMTP — بيانات Hostinger الافتراضية لصندوق بريد على نطاقك؛ فعّله بوضع
 // SMTP_PASS فقط (كلمة مرور صندوق info@wesalinnovation.sa من hPanel ← البريد).

@@ -20,10 +20,11 @@ try {
     fail(APP_DEBUG ? $e->getMessage() : 'تعذّر حفظ رسالتك. حاول مرة أخرى.', 500);
 }
 
+$cc = mailCopyFor(CONTACT_TO);
 // إشعار بالبريد (اختياري — يعمل إذا كان mail() مفعّلاً في الاستضافة)
 @mail(CONTACT_TO,
     '=?UTF-8?B?' . base64_encode('رسالة جديدة من ' . SITE_NAME . ': ' . $subject) . '?=',
     "الاسم: $name\nالبريد: $email\nالموضوع: $subject\n\n$message\n",
-    "From: " . MAIL_FROM . "\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n");
+    "From: " . MAIL_FROM . "\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n" . ($cc !== '' ? "Cc: <$cc>\r\n" : ''));
 
 out(['ok' => true, 'message' => 'وصلتنا رسالتك. نرد عليك خلال يوم عمل واحد.']);

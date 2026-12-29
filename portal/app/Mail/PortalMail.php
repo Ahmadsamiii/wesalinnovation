@@ -31,6 +31,12 @@ abstract class PortalMail extends Mailable
         return new Headers(text: ['Auto-Submitted' => 'auto-generated']);
     }
 
+    /** هل تصل نسخة منها إلى متابع الرسائل؟ الرمز ورابط الحساب لصاحبهما وحده. */
+    public function copied(): bool
+    {
+        return true;
+    }
+
     /** الرسمية للعملاء. رسائل الحساب (الرمز والاستعادة) ليست رسمية لأحد. */
     protected function isFormal(): bool
     {

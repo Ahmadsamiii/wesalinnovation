@@ -18,6 +18,9 @@ return [
         'linkedin' => 'https://www.linkedin.com/company/wesalksa0',
     ],
 
+    // من تصله نسخة (CC) من رسائل البوابة. فارغ: لا نسخة.
+    'copy_to' => env('MAIL_COPY_TO'),
+
     'invite_hours' => 72,
     'reset_minutes' => 30,
 

@@ -99,6 +99,7 @@ foreach ([
     'SMTP_ENCRYPTION'        => 'ssl',
     'SMTP_USER'              => '',
     'SMTP_PASS'              => '',
+    'MAIL_COPY_TO'           => '',
     'IDLE_MINUTES_USER'       => 30,
     'IDLE_MINUTES_STAFF'      => 15,
     'SESSION_MAX_HOURS_USER'  => 24,
@@ -1117,19 +1118,36 @@ function roleName(string $r): string {
 }
 
 /** إرسال بريد HTML من عنوان المنصة — SMTP مصادَق إن كانت SMTP_PASS مضبوطة،
- *  وإلا mail() المحلي في الاستضافة كما كان دائماً. */
-function sendMail(string $to, string $subject, string $html): bool {
-    if (SMTP_PASS !== '' && smtpSend($to, $subject, $html)) return true;
+ *  وإلا mail() المحلي في الاستضافة كما كان دائماً.
+ *  $copy: نسخة (CC) لمتابع الرسائل. لا تُطلب لكلمة المرور والدعوات، فروابطها لصاحبها وحده. */
+function sendMail(string $to, string $subject, string $html, bool $copy = false): bool {
+    $cc = $copy ? mailCopyFor($to) : '';
+    $html = mailDocument($html);
+    if (SMTP_PASS !== '' && smtpSend($to, $subject, $html, $cc)) return true;
     if (SMTP_PASS !== '') error_log('WESAL_MAIL_FAIL: فشل SMTP، رجعنا لـmail() المحلي كبديل مؤقت');
     $fname = '=?UTF-8?B?' . base64_encode(MAIL_FROM_NAME) . '?=';
-    $headers = "From: $fname <" . MAIL_FROM . ">\r\nReply-To: " . MAIL_FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n";
+    $headers = "From: $fname <" . MAIL_FROM . ">\r\nReply-To: " . MAIL_FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
+             . ($cc !== '' ? "Cc: <$cc>\r\n" : '');
     return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, '-f' . MAIL_FROM);
+}
+
+/** صفحة كاملة حول نص الرسالة. تطبيق Gmail يقلب الألوان في الوضع الداكن ما لم يجد light only في رأسها */
+function mailDocument(string $html): string {
+    if (stripos($html, '<html') !== false) return $html;
+    return "<!doctype html>\r\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n"
+         . "<meta name=\"color-scheme\" content=\"light only\"><meta name=\"supported-color-schemes\" content=\"light only\"></head>\r\n"
+         . "<body style=\"margin:0;padding:16px;background:#ffffff\">\r\n" . $html . "\r\n</body></html>";
+}
+
+/** عنوان متابع الرسائل، أو فارغ إن لم يُضبط أو كانت الرسالة له */
+function mailCopyFor(string $to): string {
+    return strcasecmp($to, MAIL_COPY_TO) === 0 ? '' : MAIL_COPY_TO;
 }
 
 /** اتصال SMTP مصادَق مباشر بالبروتوكول الخام (بلا PHPMailer ولا أي اعتمادية،
  *  بنفس فلسفة هذا المشروع بأكمله). يدعم SSL الفوري (المنفذ 465 عادة)
  *  وSTARTTLS (587)، ويُسجّل سبب أي فشل في سجل الأخطاء للتشخيص. */
-function smtpSend(string $to, string $subject, string $html): bool {
+function smtpSend(string $to, string $subject, string $html, string $cc = ''): bool {
     $host = SMTP_HOST . ''; $port = (int)SMTP_PORT; $enc = SMTP_ENCRYPTION;
     $transport = $enc === 'ssl' ? 'ssl://' : 'tcp://';
     $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true]]);
@@ -1184,12 +1202,16 @@ function smtpSend(string $to, string $subject, string $html): bool {
     $r = $read(); if (!$ok($r, '250')) return $fail('رفض المرسل', $r);
     $cmd('RCPT TO:<' . $to . '>');
     $r = $read(); if (!$ok($r, '250', '251')) return $fail('رفض المستلم', $r);
+    if ($cc !== '') {   // رفض النسخة لا يمنع وصول الرسالة لصاحبها
+        $cmd('RCPT TO:<' . $cc . '>');
+        if (!$ok($read(), '250', '251')) { error_log('WESAL_MAIL_FAIL: رفض مستلم النسخة'); $cc = ''; }
+    }
     $cmd('DATA');
     $r = $read(); if (!$ok($r, '354')) return $fail('رفض بدء المحتوى', $r);
 
     $fname   = '=?UTF-8?B?' . base64_encode(MAIL_FROM_NAME) . '?=';
     $subjEnc = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    $headers = "From: $fname <" . MAIL_FROM . ">\r\nTo: <$to>\r\nSubject: $subjEnc\r\n"
+    $headers = "From: $fname <" . MAIL_FROM . ">\r\nTo: <$to>\r\n" . ($cc !== '' ? "Cc: <$cc>\r\n" : '') . "Subject: $subjEnc\r\n"
              . "Reply-To: " . MAIL_FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
              . "Date: " . date('r') . "\r\n\r\n";
     $bodyEscaped = preg_replace('/^\./m', '..', $html);   // نقطة في بداية سطر تُضاعَف — قاعدة SMTP لإنهاء DATA

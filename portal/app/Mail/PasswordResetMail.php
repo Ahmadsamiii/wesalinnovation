@@ -13,6 +13,11 @@ class PasswordResetMail extends PortalMail
         return new Envelope(subject: __('portal.mail.reset_subject'));
     }
 
+    public function copied(): bool
+    {
+        return false;
+    }
+
     protected function isFormal(): bool
     {
         return false;

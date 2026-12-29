@@ -18,6 +18,11 @@ class InvitationMail extends PortalMail
         return new Envelope(subject: __('portal.mail.invite_subject'));
     }
 
+    public function copied(): bool
+    {
+        return false;
+    }
+
     protected function body(): array
     {
         return [
