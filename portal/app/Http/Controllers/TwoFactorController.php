@@ -102,7 +102,7 @@ class TwoFactorController extends Controller
      */
     private function methods(User $user): array
     {
-        return $user->needsSetup()
+        return $user->needsSetup() || $user->isClient()
             ? [TwoFactorMethod::Mail]
             : [TwoFactorMethod::Mail, TwoFactorMethod::App, TwoFactorMethod::Backup];
     }
@@ -110,7 +110,7 @@ class TwoFactorController extends Controller
     private function method(User $user): TwoFactorMethod
     {
         $chosen = TwoFactorMethod::tryFrom((string) session('two_factor_method'));
-        $primary = $user->needsSetup() ? TwoFactorMethod::Mail : $user->two_factor_primary;
+        $primary = $user->needsSetup() || $user->isClient() ? TwoFactorMethod::Mail : $user->two_factor_primary;
 
         return in_array($chosen, $this->methods($user), true) ? $chosen : $primary;
     }

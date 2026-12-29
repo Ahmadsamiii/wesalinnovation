@@ -30,10 +30,13 @@ class LoginTest extends TestCase
         $this->get(route('home'))->assertRedirect(route('login'));
     }
 
-    public function test_only_a_full_company_email_is_accepted(): void
+    /** العميل يدخل ببريده، فيُطلب بريد كامل بأحرف إنجليزية لا بريد الشركة وحده. */
+    public function test_only_a_full_email_in_english_letters_is_accepted(): void
     {
-        $this->post(route('login.store'), ['email' => 'someone@example.com', 'password' => 'x'])
-            ->assertSessionHasErrors(['email' => __('portal.login.email_company', ['domain' => 'wesalinnovation.sa'])]);
+        foreach (['someone', 'someone@wesalinnovation', 'sára@wesalinnovation.sa'] as $email) {
+            $this->post(route('login.store'), ['email' => $email, 'password' => 'x'])
+                ->assertSessionHasErrors(['email' => __('portal.login.email_invalid')]);
+        }
     }
 
     public function test_a_wrong_password_and_an_unknown_email_look_the_same_and_are_logged(): void

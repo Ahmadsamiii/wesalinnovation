@@ -17,7 +17,7 @@ class LoginCodeMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'mail.message', with: [
+        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
             'title' => __('portal.mail.code_subject'),
             'lines' => [__('portal.mail.code_line', ['minutes' => config('portal.code_minutes')])],
             'code' => $this->code,

@@ -1,4 +1,4 @@
-<x-layout :title="__('portal.reset.title')" :look="$user->gender->look()">
+<x-layout :title="__('portal.reset.title')" :look="$user->look()">
     <form class="stack" method="post" action="{{ route('password.update', $token) }}" novalidate>
         @csrf
         <x-heading :title="__('portal.reset.title')" />

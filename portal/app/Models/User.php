@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AccountKind;
 use App\Enums\Gender;
 use App\Enums\TwoFactorMethod;
 use App\Enums\UserStatus;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'name_en', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id'])]
+#[Fillable(['name', 'name_en', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id', 'kind', 'phone'])]
 #[Hidden(['password', 'two_factor_secret'])]
 class User extends Authenticatable
 {
@@ -23,6 +24,8 @@ class User extends Authenticatable
     /** لا يوجد «تذكرني»: لا تبقى جلسة بعد انتهاء مهلتها. */
     protected $rememberTokenName = '';
 
+    protected $attributes = ['kind' => 'staff'];
+
     /**
      * @return array<string, string>
      */
@@ -31,6 +34,7 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
             'gender' => Gender::class,
+            'kind' => AccountKind::class,
             'status' => UserStatus::class,
             'two_factor_primary' => TwoFactorMethod::class,
             'two_factor_secret' => 'encrypted',
@@ -48,14 +52,26 @@ class User extends Authenticatable
         return $this->hasMany(BackupCode::class);
     }
 
+    public function isClient(): bool
+    {
+        return $this->kind === AccountKind::Client;
+    }
+
+    /** صورة الدخول وصيغة الخطاب. من لم يُعرف جنسه يأخذ الصورة الافتراضية. */
+    public function look(): string
+    {
+        return $this->gender?->look() ?? 'm';
+    }
+
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
     }
 
+    /** العميل يتحقق برمز البريد وحده، فلا إعداد له. */
     public function needsSetup(): bool
     {
-        return $this->two_factor_setup_at === null;
+        return ! $this->isClient() && $this->two_factor_setup_at === null;
     }
 
     /** النسخة الإنجليزية تخلو من العربية، فيُستعمل جزء البريد إن غاب الاسم اللاتيني. */

@@ -19,11 +19,11 @@ class InvitationMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'mail.message', with: [
+        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
             'title' => __('portal.mail.invite_subject'),
             'lines' => [
                 __('portal.mail.hello', ['name' => $this->user->displayName()]),
-                __('portal.mail.invite_username', ['email' => $this->user->email]),
+                __($this->user->isClient() ? 'portal.mail.client_username' : 'portal.mail.invite_username', ['email' => $this->user->email]),
                 __('portal.mail.invite_line', ['hours' => config('portal.invite_hours')]),
             ],
             'code' => null,

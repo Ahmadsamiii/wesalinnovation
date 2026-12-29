@@ -17,6 +17,11 @@ class Access
      */
     public static function rolesFor(User $user): array
     {
+        // العميل ليس موظفًا: لا نظام له من أنظمة وصال.
+        if ($user->isClient()) {
+            return [];
+        }
+
         $granted = RoleAssignment::where('user_id', $user->id)->get()->groupBy(fn (RoleAssignment $row) => $row->system->value);
         $manages = Department::where('manager_id', $user->id)->exists();
         $systems = [];

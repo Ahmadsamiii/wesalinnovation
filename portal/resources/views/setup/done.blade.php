@@ -1,4 +1,4 @@
-<x-layout :title="__('portal.setup.done')" :look="$user->gender->look()">
+<x-layout :title="__('portal.setup.done')" :look="$user->look()">
     <div class="stack">
         <p class="alert alert-success" role="status"><x-icon name="check" /><span>{{ __('portal.setup.done') }}</span></p>
         <x-who :user="$user" />

@@ -5,6 +5,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\Projects\ProjectController;
+use App\Http\Controllers\Projects\ProjectPeopleController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\TwoFactorController;
@@ -31,6 +33,7 @@ Route::middleware(['guest', 'throttle:forms'])->group(function () {
         Route::post('/reset-password/{token}', 'update')->name('password.update');
     });
 
+    Route::post('/activate/resend', [ActivationController::class, 'resend'])->name('activate.resend');
     Route::get('/activate/{token}', [ActivationController::class, 'show'])->name('activate');
     Route::post('/activate/{token}', [ActivationController::class, 'store'])->name('activate.store');
 });
@@ -55,4 +58,11 @@ Route::middleware('auth')->group(function () {
         });
 
     Route::get('/', HomeController::class)->middleware('setup.done')->name('home');
+
+    Route::middleware('setup.done')->group(function () {
+        Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+        Route::get('/projects/{project}/people', [ProjectPeopleController::class, 'index'])->name('projects.people');
+        Route::post('/projects/{project}/people/{member}/stop', [ProjectPeopleController::class, 'stop'])
+            ->middleware('throttle:forms')->name('projects.people.stop');
+    });
 });

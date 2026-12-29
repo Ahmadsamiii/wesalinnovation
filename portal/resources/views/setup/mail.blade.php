@@ -1,4 +1,4 @@
-<x-layout :title="__('portal.setup.title')" :look="$user->gender->look()">
+<x-layout :title="__('portal.setup.title')" :look="$user->look()">
     <div class="stack">
         <x-heading :title="__('portal.setup.title')" step="4">
             <p class="muted">{{ __('portal.two_factor.sent_to') }} <bdi dir="ltr">{{ $user->email }}</bdi></p>

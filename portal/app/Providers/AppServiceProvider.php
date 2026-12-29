@@ -20,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
+        RateLimiter::for('intake', fn (Request $request): Limit => Limit::perMinute(30)->by($request->ip()));
+
         // لكل مسار حده، فلا يستهلك مكتب كامل خلف عنوان واحد رصيدًا مشتركًا.
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(60)
             ->by(($request->user()?->id ?? $request->ip()).'|'.$request->route()?->getName()));

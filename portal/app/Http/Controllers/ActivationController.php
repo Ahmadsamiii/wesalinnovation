@@ -4,16 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Enums\AuditAction;
 use App\Enums\LinkPurpose;
+use App\Enums\TwoFactorMethod;
 use App\Enums\UserStatus;
+use App\Mail\InvitationMail;
 use App\Models\AccountLink;
+use App\Models\User;
 use App\Support\AccountLinks;
 use App\Support\Audit;
+use App\Support\CompanyEmail;
 use App\Support\NewPassword;
 use App\Support\SignIn;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 
 class ActivationController extends Controller
 {
@@ -45,6 +51,7 @@ class ActivationController extends Controller
                 'status' => UserStatus::Active,
                 'activated_at' => now(),
                 'locale' => app()->getLocale(),
+                'two_factor_primary' => $user->isClient() ? TwoFactorMethod::Mail : null,
             ])->save();
 
             return true;
@@ -57,7 +64,30 @@ class ActivationController extends Controller
         Audit::record(AuditAction::Activated, $user);
         SignIn::complete($user);
 
-        return redirect()->route('setup.methods');
+        return redirect()->route($user->isClient() ? 'home' : 'setup.methods');
+    }
+
+    /** رابط العميل المنتهي: يطلب غيره ببريده. الرد واحد سواء وُجد الحساب أم لم يوجد. */
+    public function resend(Request $request): RedirectResponse
+    {
+        $email = CompanyEmail::normalize($request->validate(
+            ['email' => CompanyEmail::signInRules()],
+            CompanyEmail::signInMessages(),
+        )['email']);
+        $limiter = 'activation:'.sha1($email);
+        $user = User::where('email', $email)->first();
+        $eligible = $user?->isClient() && $user->status === UserStatus::Invited;
+
+        if ($eligible && ! RateLimiter::tooManyAttempts($limiter, 3)) {
+            RateLimiter::hit($limiter, config('portal.lock_minutes') * 60);
+            $expires = now()->addHours(config('portal.invite_hours'));
+            $url = route('activate', AccountLinks::issue($user, LinkPurpose::Invite, $expires));
+            $locale = app()->getLocale();
+            Audit::record(AuditAction::Invited, $user);
+            defer(fn () => Mail::to($user->email)->locale($locale)->send(new InvitationMail($user, $url)));
+        }
+
+        return redirect()->route('login')->with('notice', __('portal.link.sent'));
     }
 
     private function invalid(): View

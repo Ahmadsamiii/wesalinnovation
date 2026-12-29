@@ -17,7 +17,7 @@ class PasswordResetMail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'mail.message', with: [
+        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
             'title' => __('portal.mail.reset_subject'),
             'lines' => [__('portal.mail.reset_line', ['minutes' => config('portal.reset_minutes')])],
             'code' => null,

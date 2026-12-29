@@ -21,6 +21,24 @@ class CompanyEmail
     }
 
     /**
+     * الدخول والاستعادة: أي بريد بأحرف لاتينية وحدها، فالعملاء بريدهم خارج الشركة.
+     *
+     * @return list<string>
+     */
+    public static function signInRules(): array
+    {
+        return ['required', 'string', 'max:255', 'regex:/\\A[A-Za-z0-9._%+\\-]+@[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)+\\z/'];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function signInMessages(): array
+    {
+        return ['email.required' => __('portal.login.email_required'), 'email.*' => __('portal.login.email_invalid')];
+    }
+
+    /**
      * @return array<string, string>
      */
     public static function messages(): array

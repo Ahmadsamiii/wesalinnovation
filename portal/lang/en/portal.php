@@ -13,8 +13,9 @@ return [
     'offline' => 'The portal cannot be reached. Check the internet connection and try again.',
 
     'login' => [
+        'email_invalid' => 'Enter the full email address in English letters.',
         'title' => 'Sign in',
-        'email' => 'Company email',
+        'email' => 'Email',
         'password' => 'Password',
         'submit' => 'Sign in',
         'forgot' => 'Forgot your password?',
@@ -106,9 +107,11 @@ return [
     ],
 
     'link' => [
+        'client_email' => 'Project owner account email',
+        'sent' => 'If this email has an account that is not activated yet, a new link has been sent.',
         'title' => 'This link no longer works',
         'body' => 'It has expired or was already used.',
-        'invite' => 'The HR department can send a new invitation.',
+        'invite' => 'Employees get a new invitation from Human Resources. Project owners can request a new link here.',
         'again' => 'Request a new link',
     ],
 
@@ -170,6 +173,7 @@ return [
     ],
 
     'mail' => [
+        'client_username' => 'Username: :email',
         'code_subject' => 'Your Wesal Portal verification code',
         'code_line' => 'The code is valid for :minutes minutes and works once.',
         'reset_subject' => 'Reset your Wesal Portal password',

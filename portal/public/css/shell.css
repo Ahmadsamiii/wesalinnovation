@@ -31,3 +31,19 @@ body.shell{display:block;background:#f6f4fc;color:var(--navy)}
 .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .tag{padding:2px 12px;border-radius:13px;font-size:13px;font-weight:500;background:#efecf6;color:#4a4570}
 .tag.soft{background:var(--soft);color:#4a2f98}
+.systems h3 a{color:inherit}
+.panel{background:#fff;border:1px solid #e6e1f3;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rows{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.rows dt{font-size:13px;color:var(--muted)}
+.rows dd{margin:0;font-weight:700}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #efecf6}
+.list li>div{flex:1;min-width:min(100%,260px)}
+.list p{margin:0}
+.phase summary{cursor:pointer;min-height:44px;padding:8px 0;display:list-item}
+.phase summary:focus-visible,.confirm summary:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.confirm summary{list-style:none;cursor:pointer;display:inline-flex}
+.confirm summary::-webkit-details-marker{display:none}
+.confirm form{margin-top:10px;display:flex;flex-direction:column;gap:10px;max-width:320px}
+.button.danger{background:#a1211a;color:#fff}
+.shell .alert{margin:0}

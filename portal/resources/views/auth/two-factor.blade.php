@@ -1,4 +1,4 @@
-<x-layout :title="__('portal.two_factor.title')" :look="$user->gender->look()">
+<x-layout :title="__('portal.two_factor.title')" :look="$user->look()">
     <div class="stack">
         <x-heading :title="__('portal.two_factor.title')">
             @switch($method->value)
@@ -20,7 +20,7 @@
             <button class="button primary wide">{{ __('portal.confirm') }}</button>
         </form>
         <div class="row between">
-            @if ($user->needsSetup())
+            @if ($user->needsSetup() || $user->isClient())
                 <a class="link" href="{{ route('login') }}">{{ __('portal.back') }}</a>
             @else
                 <a class="link" href="{{ route('two-factor.options') }}">{{ __('portal.two_factor.other') }}</a>

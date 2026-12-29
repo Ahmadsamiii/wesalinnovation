@@ -1,4 +1,4 @@
-<x-layout :title="__('portal.two_factor.title')" :look="$user->gender->look()">
+<x-layout :title="__('portal.two_factor.title')" :look="$user->look()">
     <form class="stack" method="post" action="{{ route('two-factor.method') }}">
         @csrf
         <x-heading :title="__('portal.two_factor.title')" />

@@ -24,9 +24,9 @@ class LoginController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'email' => CompanyEmail::rules(),
+            'email' => CompanyEmail::signInRules(),
             'password' => ['required', 'string', 'max:255', 'not_regex:/\x00/'],
-        ], CompanyEmail::messages() + ['password.*' => __('portal.login.password_required')]);
+        ], CompanyEmail::signInMessages() + ['password.*' => __('portal.login.password_required')]);
         $email = CompanyEmail::normalize($data['email']);
         $user = User::where('email', $email)->first();
 

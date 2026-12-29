@@ -25,7 +25,7 @@ class SignIn
 
         $user->forceFill(['last_login_at' => now()])->save();
         // تُعرض في الزيارة القادمة على هذا الجهاز صورة تطابق صاحب الحساب.
-        Cookie::queue(self::LOOK_COOKIE, $user->gender->look(), 60 * 24 * 365);
+        Cookie::queue(self::LOOK_COOKIE, $user->look(), 60 * 24 * 365);
         // جهاز جديد: يأخذ لغة صاحب الحساب المحفوظة.
         if (request()->cookie(SetLocale::COOKIE) === null && $user->locale !== null) {
             SetLocale::remember($user->locale);

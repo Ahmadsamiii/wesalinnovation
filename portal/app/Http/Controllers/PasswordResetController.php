@@ -33,8 +33,8 @@ class PasswordResetController extends Controller
     public function email(Request $request): RedirectResponse
     {
         $email = CompanyEmail::normalize($request->validate(
-            ['email' => CompanyEmail::rules()],
-            CompanyEmail::messages(),
+            ['email' => CompanyEmail::signInRules()],
+            CompanyEmail::signInMessages(),
         )['email']);
         $limiter = 'password-reset:'.sha1($email);
 
