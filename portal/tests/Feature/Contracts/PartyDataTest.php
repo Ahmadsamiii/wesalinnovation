@@ -75,6 +75,37 @@ class PartyDataTest extends ContractTestCase
         }
     }
 
+    public function test_a_title_joined_by_a_hyphen_is_another_title(): void
+    {
+        $this->reach('drafting');
+        $this->draft($this->lawyer, 'en', ['caddr' => '1 Sample Street', 'csign' => 'Khalid Sample', 'ctitle' => 'President', 'crep' => 'Salma Sample']);
+        $this->complete('None');
+        $text = $this->unit('parties.b3');
+
+        foreach (['Vice-President' => false, 'Co/President' => false, 'President' => true] as $title => $passes) {
+            $this->savePart($this->lawyer, 'parties', ['blocks' => ['b3' => str_replace(', President', ', '.$title, $text)]])->assertOk();
+            $sent = $this->draftAndSend();
+            $passes ? $sent->assertSessionMissing('error') : $sent->assertSessionHas('error');
+        }
+    }
+
+    public function test_an_honorific_or_a_bracket_beside_a_name_is_kept(): void
+    {
+        $text = $this->drafted();
+        $edited = str_replace('العقد خالد التجريبي بصفة', 'العقد السيد/ خالد التجريبي (هوية رقم 1010) بصفة', $text);
+        $this->assertNotSame($text, $edited);
+        $this->savePart($this->lawyer, 'parties', ['blocks' => ['b3' => $edited]])->assertOk();
+        $this->draftAndSend()->assertSessionMissing('error');
+    }
+
+    public function test_hidden_direction_marks_in_the_details_do_not_block_the_draft(): void
+    {
+        $text = $this->drafted(['entity_name' => "\u{202B}جهة\u{202C} تجريبية"]);
+        $this->assertStringContainsString('جهة تجريبية', $text);
+        $this->savePart($this->lawyer, 'parties', ['blocks' => ['b3' => $text]])->assertOk();
+        $this->draftAndSend()->assertSessionMissing('error');
+    }
+
     public function test_punctuation_and_text_after_a_value_do_not_block_the_draft(): void
     {
         $text = $this->drafted();

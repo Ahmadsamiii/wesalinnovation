@@ -19,14 +19,16 @@
     let dirty = false;
     let running = null;
     let target = null;
-    /* بنود حُذفت، أو بند أُضيف، ووصلت إلى الخادم. تُعاد الصفحة بعدها، فلا يُرسل ذلك مرة أخرى. */
-    let settled = false;
+    /* بند أُضيف، وبنود حُذفت، ووصلت إلى الخادم. تُعاد الصفحة بعدها، فلا يُرسل ذلك مرة أخرى. */
+    let joined = false;
     let gone = [];
 
     const isText = function (field) { return /^(title$|name$|blocks|cells)/.test(field.name); };
     const texts = function () { return Array.from(form.elements).filter(isText); };
-    const removals = function () { return settled ? [] : all('[name="remove[]"]:checked', form).map(function (box) { return box.value; }); };
-    const added = function () { return form.elements.add && !settled ? form.elements.add.value.trim() : ''; };
+    const removals = function () {
+        return all('[name="remove[]"]:checked', form).map(function (box) { return box.value; }).filter(function (id) { return !gone.includes(id); });
+    };
+    const added = function () { return form.elements.add && !joined ? form.elements.add.value.trim() : ''; };
     const removed = function () { return gone.concat(removals()).map(function (id) { return 'blocks[' + id + ']'; }); };
     /* البند الجديد والحذف يغيران ترقيم المادة، فلا يُحفظان تلقائيًا، بل بزر الحفظ أو عند المغادرة. */
     const structural = function () { return removals().length > 0 || added() !== ''; };
@@ -51,10 +53,20 @@
 
     function payload(whole) {
         const data = new FormData(form);
-        ['reason'].concat(whole && !settled ? [] : ['add', 'remove[]']).forEach(function (name) { data.delete(name); });
-        removed().forEach(function (name) { data.delete(name); });
+        ['reason', 'add', 'remove[]'].concat(removed()).forEach(function (name) { data.delete(name); });
+
+        if (whole) {
+            if (added()) { data.set('add', added()); }
+            removals().forEach(function (id) { data.append('remove[]', id); });
+        }
 
         return data;
+    }
+
+    /* ما أُرسل من إضافة أو حذف لا يتغير حتى يصل الرد. وما يُكتب بعده يُحفظ في المرة التالية. */
+    function lock(add, ids, on) {
+        if (add) { form.elements.add.readOnly = on; }
+        all('[name="remove[]"]', form).forEach(function (box) { if (ids.includes(box.value)) { box.disabled = on; } });
     }
 
     function refuse(message) {
@@ -71,16 +83,21 @@
         if (emptied()) { return refuse(error.dataset.empty); }
         dirty = false;
         status.textContent = status.dataset.saving;
-        running = request('POST', form.dataset.save, payload(whole)).then(function (reply) {
+        const [add, ids] = whole ? [added() !== '', removals()] : [false, []];
+        const sent = request('POST', form.dataset.save, payload(whole));
+        lock(add, ids, true);
+        running = sent.then(function (reply) {
             loaded.value = reply.loaded;
-            if (whole && structural()) { gone = gone.concat(removals()); settled = true; }
-            status.textContent = dirty ? '' : status.dataset.done;
+            joined = joined || add;
+            gone = gone.concat(ids);
+            status.textContent = pending() ? '' : status.dataset.done;
             show(error, '');
-            if (whole && !dirty) { kept.drop(key); } else { remember(); }
+            remember();
 
             return true;
         }, function (problem) {
             dirty = true;
+            lock(add, ids, false);
             // يلزم تحديث الصفحة لعرض النص الجديد، وما كُتب محفوظ في التبويب.
             if (problem.status === 409) { form.dataset.left = '1'; }
 
@@ -202,7 +219,7 @@
         if (pending() && !form.dataset.left && !ending) { event.preventDefault(); }
     });
     window.addEventListener('pageshow', function () {
-        if (settled) { form.dataset.left = '1'; location.reload(); return; }
+        if (joined || gone.length) { form.dataset.left = '1'; location.reload(); return; }
         without(false);
         delete form.dataset.left;
     });

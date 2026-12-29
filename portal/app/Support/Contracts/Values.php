@@ -32,6 +32,8 @@ class Values
         foreach (self::ORDER as $key) {
             $kinds = array_keys(array_filter($used, fn (array $fields): bool => in_array($key, $fields, true)));
             [$source, $value] = $found[$key] ?? (isset($terms[$key]) ? ['proposed', $terms[$key]] : [null, null]);
+            // العلامات الخفية تُحذف من نص المادة عند حفظها، فتُحذف من القيمة أيضًا.
+            $value = $value === null ? null : PartEditor::plain($value);
             // النسخة الإنجليزية بلا حرف عربي: ما لم تُكتب ترجمته ناقص.
             $raw = $source === 'details' ? $value : null;
             $value = blank($value) || ($locale === 'en' && preg_match('/\p{Arabic}/u', $value) === 1) ? null : $value;
@@ -74,7 +76,7 @@ class Values
         $values = [];
 
         foreach (self::rows($contract, $locale) as $row) {
-            $own = trim((string) ($written[$row['key']] ?? ''));
+            $own = PartEditor::plain((string) ($written[$row['key']] ?? ''));
             $values[$row['key']] = $own === '' || $own === $row['value'] || ! in_array($row['source'], [null, 'proposed'], true)
                 ? ['value' => $row['value'], 'source' => $row['source']]
                 : ['value' => $own, 'source' => 'written'];

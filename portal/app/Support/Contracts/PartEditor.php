@@ -98,6 +98,12 @@ class PartEditor
         return $new === null && $text !== '' && array_key_exists($key, $written) ? throw new ContractRefused('empty_clause') : $new ?? $text;
     }
 
+    /** بلا رموز تحكم ولا علامات اتجاه خفية. */
+    public static function plain(string $value): string
+    {
+        return trim((string) preg_replace(['/\r\n?/', '/[\x00-\x09\x0B-\x1F\x7F]+/u', self::TURNS, '/\n{3,}/'], ["\n", ' ', '', "\n\n"], $value));
+    }
+
     /** النص كما يُحفظ في العقد: بلا رموز تحكم، وضمن الحد، ولا حرف لا يستطيع ملف PDF رسمه. */
     public static function text(mixed $value): ?string
     {
@@ -105,8 +111,7 @@ class PartEditor
             return null;
         }
 
-        $clean = preg_replace(['/\r\n?/', '/[\x00-\x09\x0B-\x1F\x7F]+/u', self::TURNS, '/\n{3,}/'], ["\n", ' ', '', "\n\n"], $value);
-        $clean = trim((string) $clean);
+        $clean = self::plain($value);
 
         if ($clean === '') {
             return null;

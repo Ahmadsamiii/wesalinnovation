@@ -15,6 +15,9 @@ class PartyText
     /** أسماء وبريد يُحدَّث ذكرها أينما وردت في البند. أما الأرقام والصفات ففي موضعها وحده. */
     private const NAMES = ['client', 'csign', 'crep', 'cmail'];
 
+    /** «السيد/ خالد» و«Mr. Khalid» قبل اسم الشخص. */
+    private const HONORIFIC = '(?:(?:السيدة?|الأستاذة?|المهندسة?|الدكتورة?|[مدأ]|Mr|Mrs|Ms|Eng|Dr)(?:\s*[.\/]+\s*|\s+))?';
+
     /**
      * النص يحمل كل قيمة في موضعها من الصيغة.
      *
@@ -102,7 +105,7 @@ class PartyText
 
         for ($i = 1; $i < count($pieces); $i += 2) {
             if (in_array($pieces[$i], PartyData::KEYS, true)) {
-                $slots[] = [$pieces[$i], self::before($pieces[$i], $pieces[$i - 1]), self::after($pieces[$i + 1])];
+                $slots[] = [$pieces[$i], self::before($pieces[$i], $pieces[$i - 1]), self::after($pieces[$i], $pieces[$i + 1])];
             }
         }
 
@@ -113,20 +116,25 @@ class PartyText
     private static function before(string $key, string $piece): string
     {
         if ($key === 'client') {
-            return '(?<!'.self::LETTER.')';
+            return '(?<!'.self::LETTER.')(?<!-)';
         }
 
-        return preg_match('/('.self::LETTER.'+)'.self::BREAK.'$/u', $piece, $found) === 1
+        // الشرطة لا تفصل، فليس «Vice-President» هو «President».
+        $before = preg_match('/('.self::LETTER.'+)'.self::BREAK.'$/u', $piece, $found) === 1
             ? '(?<!'.self::LETTER.')'.preg_quote($found[1], '/').self::BREAK
-            : '(?:^|[^\p{L}\p{M}\p{N}\s])\s*';
+            : '(?:^|[،,؛;:.(«"“])\s*';
+
+        return in_array($key, ['csign', 'crep'], true) ? $before.self::HONORIFIC : $before;
     }
 
-    /** نهاية النص، أو علامة ترقيم، أو الكلمة التي تلي الخانة في الصيغة. */
-    private static function after(string $piece): string
+    /** نهاية النص، أو علامة ترقيم، أو الكلمة التي تلي الخانة في الصيغة، أو قوس بعد اسم. */
+    private static function after(string $key, string $piece): string
     {
         // «و» قبل خانة أخرى تلتصق بقيمتها، فلا يُشترط بعدها فراغ.
         $next = preg_match('/^'.self::BREAK.'('.self::LETTER.'+)(.?)/us', $piece, $found) === 1
             ? '|'.self::BREAK.preg_quote($found[1], '/').($found[2] === '' ? '' : '(?!'.self::LETTER.')') : '';
+
+        $next .= in_array($key, self::NAMES, true) ? '|\s*\(' : '';
 
         return '(?='.self::BREAK.'$|\s*[،,؛;.:)»"”](?:[\s)»"”]|$)'.$next.')';
     }
