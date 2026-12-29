@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'name_en', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status'])]
+#[Fillable(['name', 'name_en', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id'])]
 #[Hidden(['password', 'two_factor_secret'])]
 class User extends Authenticatable
 {

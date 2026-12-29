@@ -114,12 +114,52 @@ return [
 
     'home' => [
         'title' => 'Home',
-        'morning' => 'Good morning, :name',
-        'evening' => 'Good evening, :name',
-        'signed_in' => 'You are signed in to Wesal Portal.',
-        'security' => 'Security',
-        'primary' => 'Main verification method',
-        'codes_left' => 'Backup codes left',
+        'welcome' => 'Welcome :name,',
+        'riyadh' => 'Time now in Riyadh',
+        'systems' => 'Systems',
+        'not_open' => 'Not open yet',
+    ],
+
+    'system' => [
+        'attendance' => ['name' => 'Attendance', 'about' => 'Check in and out, and request short leave or remote work.'],
+        'projects' => ['name' => 'Project Management', 'about' => 'Tasks, project board and files.'],
+        'it' => ['name' => 'IT Management', 'about' => 'Request a device or access, report a fault and follow your requests.'],
+        'training' => ['name' => 'Training Programmes Management', 'about' => 'Courses, paths and certificates.'],
+        'hr' => ['name' => 'Human Resources Management', 'about' => 'Your file, leave, payslip and documents.'],
+        'internship' => ['name' => 'Internship Management', 'about' => 'Openings, applicants and trainees.'],
+        'business' => ['name' => 'Business Development Management', 'about' => 'Clients, opportunities and tenders.'],
+        'finance' => ['name' => 'Financial Resources Management', 'about' => 'Invoices and collection.'],
+        'legal' => ['name' => 'Legal Affairs Management', 'about' => 'Your legal requests and the lawyer’s opinions.'],
+    ],
+
+    'role' => [
+        'employee' => ['m' => 'Employee', 'f' => 'Employee'],
+        'requester' => ['m' => 'Requester', 'f' => 'Requester'],
+        'trainee' => ['m' => 'Trainee', 'f' => 'Trainee'],
+        'line_manager' => ['m' => 'Line manager', 'f' => 'Line manager'],
+        'attendance_officer' => ['m' => 'Attendance officer', 'f' => 'Attendance officer'],
+        'project_manager' => ['m' => 'Project manager', 'f' => 'Project manager'],
+        'member' => ['m' => 'Team member', 'f' => 'Team member'],
+        'access_officer' => ['m' => 'Access officer', 'f' => 'Access officer'],
+        'technician' => ['m' => 'Support technician', 'f' => 'Support technician'],
+        'training_admin' => ['m' => 'Administrator', 'f' => 'Administrator'],
+        'trainer' => ['m' => 'Trainer', 'f' => 'Trainer'],
+        'hr_officer' => ['m' => 'HR officer', 'f' => 'HR officer'],
+        'payroll' => ['m' => 'Payroll specialist', 'f' => 'Payroll specialist'],
+        'coordinator' => ['m' => 'Internship coordinator', 'f' => 'Internship coordinator'],
+        'supervisor' => ['m' => 'Training supervisor', 'f' => 'Training supervisor'],
+        'sales_manager' => ['m' => 'Sales manager', 'f' => 'Sales manager'],
+        'consultant' => ['m' => 'Consultant', 'f' => 'Consultant'],
+        'accountant' => ['m' => 'Accountant', 'f' => 'Accountant'],
+        'general_manager' => ['m' => 'General management', 'f' => 'General management'],
+        'lawyer' => ['m' => 'Lawyer', 'f' => 'Lawyer'],
+    ],
+
+    'role_about' => [
+        'supervisor' => 'Your trainees, their goals and reviews.',
+        'consultant' => 'Your booked consultations and their times.',
+        'training_admin' => 'Users, roles, courses and follow up.',
+        'access_officer' => 'Tickets, access requests and access reviews.',
     ],
 
     'session' => [

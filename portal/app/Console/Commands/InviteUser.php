@@ -7,6 +7,7 @@ use App\Enums\Gender;
 use App\Enums\LinkPurpose;
 use App\Enums\UserStatus;
 use App\Mail\InvitationMail;
+use App\Models\Department;
 use App\Models\User;
 use App\Support\AccountLinks;
 use App\Support\Audit;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-#[Signature('portal:invite {email : بريد الشركة} {--personal= : البريد الشخصي} {--name=} {--name-en=} {--gender= : male أو female} {--title=} {--title-en=}')]
+#[Signature('portal:invite {email : بريد الشركة} {--personal= : البريد الشخصي} {--name=} {--name-en=} {--gender= : male أو female} {--title=} {--title-en=} {--department= : رمز القسم}')]
 #[Description('ينشئ حسابًا في البوابة ويرسل دعوة التفعيل إلى البريد الشخصي')]
 class InviteUser extends Command
 {
@@ -34,6 +35,16 @@ class InviteUser extends Command
             }
 
             return self::FAILURE;
+        }
+
+        if (($code = $this->option('department')) !== null) {
+            $data['department_id'] = Department::where('code', $code)->value('id');
+
+            if ($data['department_id'] === null) {
+                $this->error('No department with code '.$code);
+
+                return self::FAILURE;
+            }
         }
 
         $user = $this->save($data);
@@ -106,6 +117,6 @@ class InviteUser extends Command
         $token = AccountLinks::issue($user, LinkPurpose::Invite, $expires);
         Mail::to($user->personal_email)->locale($user->locale ?? 'ar')
             ->send(new InvitationMail($user, route('activate', $token)));
-        Audit::record(AuditAction::Invited, $user);
+        Audit::record(AuditAction::Invited, $user, meta: ['department' => $user->department_id, 'by' => Audit::operator()]);
     }
 }

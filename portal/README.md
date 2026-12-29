@@ -28,6 +28,17 @@ php artisan portal:invite name@wesalinnovation.sa --personal=name@example.com --
 php artisan portal:reset-two-factor name@wesalinnovation.sa
 ```
 
+## الأقسام والأدوار
+
+```bash
+php artisan portal:department legal --name="الشؤون القانونية" --name-en="Legal Affairs" --manager=name@wesalinnovation.sa
+php artisan portal:member name@wesalinnovation.sa legal
+php artisan portal:role name@wesalinnovation.sa finance accountant
+```
+
+`--manager=` فارغًا يعفي المدير، و`--none` يخرج العضو من قسمه، و`--revoke` يسحب
+الدور. «المدير المباشر» لا يُمنح، بل يتبع إدارة القسم.
+
 ## ما يلزم قبل الإنتاج
 
 - نطاق للبوابة يشير جذره إلى `portal/public`، مع HTTPS.

@@ -9,6 +9,14 @@ use Illuminate\Support\Str;
 
 class Audit
 {
+    /** من نفّذ أمرًا من الطرفية: حساب نظام التشغيل، إذ لا مستخدم داخلًا هناك. */
+    public static function operator(): ?string
+    {
+        $account = function_exists('posix_geteuid') ? posix_getpwuid(posix_geteuid()) : false;
+
+        return $account['name'] ?? (getenv('USERNAME') ?: null);
+    }
+
     /**
      * @param  array<string, mixed>  $meta
      */

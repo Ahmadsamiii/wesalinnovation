@@ -20,4 +20,8 @@ enum AuditAction: string
     case PasswordAccepted = 'password_accepted';
     case LoginRefused = 'login_refused';
     case LinkRejected = 'link_rejected';
+    case RoleGranted = 'role_granted';
+    case RoleRevoked = 'role_revoked';
+    case DepartmentSaved = 'department_saved';
+    case MemberMoved = 'member_moved';
 }

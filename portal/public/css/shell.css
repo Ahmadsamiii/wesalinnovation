@@ -1,0 +1,33 @@
+/* صفحة البوابة بعد الدخول: شريط علوي، ثم ترحيب، ثم بطاقات الأنظمة. */
+body.shell{display:block;background:#f6f4fc;color:var(--navy)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(20px,4vw);background:#fff;border-bottom:1px solid #e6e1f3}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--mid)}
+/* 160 بكسل أدنى عرض للشعار الأفقي (المادة 34). */
+.brand img{width:170px;height:auto;display:block}
+.tools{display:flex;align-items:center;gap:8px}
+.tool{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center}
+.tool:hover,.me summary:hover{background:var(--soft)}
+.me{position:relative}
+.me summary{list-style:none;cursor:pointer;padding:4px 8px;border-radius:14px}
+.me summary::-webkit-details-marker{display:none}
+.me summary:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.me .who{font-size:14px}
+.menu{position:absolute;z-index:20;inset-inline-end:0;top:calc(100% + 8px);min-width:200px;background:#fff;border:1px solid #e6e1f3;border-radius:16px;padding:8px;box-shadow:0 26px 44px -24px rgba(32,19,79,.5)}
+.menu button{width:100%;min-height:44px;border:0;background:none;border-radius:10px;text-align:start;padding:0 12px;font-weight:500}
+.menu button:hover{background:var(--soft)}
+.shell .offline{margin:12px max(20px,4vw) 0}
+.hero{padding:34px max(20px,4vw);color:#fff;background:linear-gradient(170deg,var(--navy),#190e42)}
+.hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.4}
+.hero p{color:#d9d1f2}
+.clock bdi{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+.page{padding:28px max(20px,4vw) 48px;display:flex;flex-direction:column;gap:18px}
+.page h2{font-size:22px;font-weight:900}
+.systems{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.systems li{display:flex;flex-direction:column;gap:12px;padding:24px;background:#fff;border:1px solid #e6e1f3;border-radius:24px;box-shadow:0 24px 40px -34px rgba(32,19,79,.6)}
+.systems h3{font-size:20px;font-weight:900;line-height:1.45}
+.systems p{color:var(--muted)}
+.system-icon{width:60px;height:60px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--purple),var(--mid));color:#fff}
+.system-icon .icon{width:28px;height:28px}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:2px 12px;border-radius:13px;font-size:13px;font-weight:500;background:#efecf6;color:#4a4570}
+.tag.soft{background:var(--soft);color:#4a2f98}

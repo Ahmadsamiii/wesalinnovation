@@ -164,6 +164,35 @@
         }, 1000);
     }
 
+    /* الوقت الحي بتوقيت الرياض، بأرقام لاتينية. */
+    function clock(node) {
+        var locale = node.dataset.clock === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : 'en-US';
+        var format = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Riyadh' });
+        var day = document.querySelector('[data-day]');
+        var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' });
+
+        setInterval(function () {
+            node.textContent = format.format(new Date());
+            // يوم جديد في الرياض: تُطلب الصفحة من جديد ليتغير التاريخ.
+            if (day && today.format(new Date()) > day.dataset.day) { location.reload(); }
+        }, 1000);
+    }
+
+    /* قائمة الحساب تُغلق بزر الخروج من لوحة المفاتيح أو بالضغط خارجها. */
+    function menu(details) {
+        document.addEventListener('click', function (event) {
+            if (!details.contains(event.target)) { details.open = false; }
+        });
+        details.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape' || !details.open) { return; }
+            details.open = false;
+            details.querySelector('summary').focus();
+        });
+    }
+
+    all('.me').forEach(menu);
+
+    all('[data-clock]').forEach(clock);
     all('.six').forEach(codeBoxes);
     passwordFields();
     copyAndDownload();
