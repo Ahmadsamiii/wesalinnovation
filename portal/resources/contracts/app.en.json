@@ -1,0 +1,918 @@
+{
+ "kind": "app",
+ "locale": "en",
+ "name": "Mobile application development contract",
+ "label": "Mobile application",
+ "about": "The app, its store release and support",
+ "summary": [
+  [
+   "Client name",
+   "{{client}}"
+  ],
+  [
+   "Offer number",
+   "{{offer}}"
+  ],
+  [
+   "Contract value",
+   "{{amount}}"
+  ],
+  [
+   "Delivery time",
+   "{{days}}"
+  ],
+  [
+   "Support period",
+   "{{support}}"
+  ]
+ ],
+ "agreed": "Both parties confirm that they have read and agreed to this Contract and its annexes, and sign it on the date shown with each signature.",
+ "parts": [
+  {
+   "key": "parties",
+   "kind": "parties",
+   "number": null,
+   "title": "Parties",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "text",
+     "number": null,
+     "text": "This Contract is made on {{date}} between:"
+    },
+    {
+     "key": "b2",
+     "type": "text",
+     "number": null,
+     "text": "Wesal Innovation for Information Technology, a limited liability company, commercial registration number 7055054287, located in Abha, Kingdom of Saudi Arabia, represented in this Contract by Lamia Ali Alshahrani, Chief Executive Officer, and referred to as the \"First Party\"."
+    },
+    {
+     "key": "b3",
+     "type": "text",
+     "number": null,
+     "text": "{{client}}, registration or license number {{creg}}, national address {{caddr}}, represented in this Contract by {{csign}}, {{ctitle}}, under {{cauth}}, and referred to as the \"Second Party\"."
+    }
+   ]
+  },
+  {
+   "key": "a0",
+   "kind": "article",
+   "number": null,
+   "title": "Preamble",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "text",
+     "number": null,
+     "text": "The First Party submitted offer number {{offer}} for {{project}}, and the Second Party approved it on {{approved}}. Both parties confirm their legal capacity and authority to contract, and agree to the following articles."
+    }
+   ]
+  },
+  {
+   "key": "a1",
+   "kind": "article",
+   "number": 1,
+   "title": "Contract documents",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "1.1",
+     "text": "The preamble and annexes form an integral part of this Contract."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "1.2",
+     "text": "In case of conflict, the articles of this Contract prevail, then the annexes, then the approved offer."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "1.3",
+     "text": "This Contract replaces all earlier correspondence and understandings between the parties on its subject, except the approved offer."
+    }
+   ]
+  },
+  {
+   "key": "a2",
+   "kind": "article",
+   "number": 2,
+   "title": "Definitions",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "2.1",
+     "text": "\"Project\": {{project}}, with the scope set out in Annex 1."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "2.2",
+     "text": "\"Deliverables\": what the First Party must deliver under Annex 2."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "2.3",
+     "text": "\"Approval\": the Second Party accepting a deliverable in writing, through its account in Wesal Portal, or under the review and approval article."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "2.4",
+     "text": "\"Change order\": a document signed by both parties that sets out a change in scope and its effect on time and value."
+    },
+    {
+     "key": "b5",
+     "type": "clause",
+     "number": "2.5",
+     "text": "\"Working day\": Sunday to Thursday, except official holidays in the Kingdom of Saudi Arabia."
+    },
+    {
+     "key": "b6",
+     "type": "clause",
+     "number": "2.6",
+     "text": "\"Confidential information\": any non-public information that a party learns because of this Contract."
+    }
+   ]
+  },
+  {
+   "key": "a3",
+   "kind": "article",
+   "number": 3,
+   "title": "Scope of work",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "3.1",
+     "text": "The First Party designs, develops, tests and publishes the application on the operating systems listed in Annex 1."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "3.2",
+     "text": "Anything not listed in Annex 1 is outside the scope, and is carried out under the article on changes to the scope."
+    }
+   ]
+  },
+  {
+   "key": "a4",
+   "kind": "article",
+   "number": 4,
+   "title": "Term and schedule",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "4.1",
+     "text": "The delivery time is {{days}}, starting from the kickoff meeting, which is held after this Contract takes effect and whose date is recorded in writing. Phases and dates are set out in Annex 2."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "4.2",
+     "text": "The launch date is the date the Deliverables become available for actual use, as recorded in the handover record. The support period starts on that date, and this Contract ends when it ends."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "4.3",
+     "text": "If the Second Party is late in providing what is needed or in reviewing deliverables, the time is extended by the length of that delay after written notice from the First Party."
+    }
+   ]
+  },
+  {
+   "key": "a5",
+   "kind": "article",
+   "number": 5,
+   "title": "First Party obligations",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "5.1",
+     "text": "Perform the work with the care of a qualified professional, within the agreed scope and schedule."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "5.2",
+     "text": "Appoint {{pm}} as project manager, and notify the Second Party in writing of any change."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "5.3",
+     "text": "Report on progress, and give early warning of anything that may affect time or value."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "5.4",
+     "text": "Test the Deliverables before delivery for performance, security and compatibility with devices and browsers."
+    }
+   ]
+  },
+  {
+   "key": "a6",
+   "kind": "article",
+   "number": 6,
+   "title": "Second Party obligations",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "6.1",
+     "text": "Appoint {{crep}} as its representative, with authority to review and approve."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "6.2",
+     "text": "Provide the information, content and access needed for the work on time."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "6.3",
+     "text": "Ensure that the content and materials it provides do not breach the law or the rights of others."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "6.4",
+     "text": "Pay amounts due on time."
+    },
+    {
+     "key": "b5",
+     "type": "clause",
+     "number": "6.5",
+     "text": "Open the store developer accounts in its own name, pay their fees, and give the First Party publishing access."
+    }
+   ]
+  },
+  {
+   "key": "a7",
+   "kind": "article",
+   "number": 7,
+   "title": "Review and approval",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "7.1",
+     "text": "The Second Party reviews each deliverable within {{review}} of delivery, and either approves it or sends specific written notes."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "7.2",
+     "text": "The First Party addresses notes that fall within the scope at no extra cost, then delivers again, and a new review period starts."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "7.3",
+     "text": "The First Party reminds the Second Party one working day before the period ends. If it ends after this reminder with no notes, the deliverable is deemed approved."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "7.4",
+     "text": "Approval does not prevent the Second Party from requiring repair of a hidden defect that could not have been found on review."
+    }
+   ]
+  },
+  {
+   "key": "a8",
+   "kind": "article",
+   "number": 8,
+   "title": "Changes to the scope",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "8.1",
+     "text": "No work outside the scope is carried out without a change order signed by both parties."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "8.2",
+     "text": "The First Party states the effect of the requested change on time and value before the change order is signed."
+    }
+   ]
+  },
+  {
+   "key": "a9",
+   "kind": "article",
+   "number": 9,
+   "title": "Contract value and payment",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "9.1",
+     "text": "The contract value is {{amount}} ({{amountw}})."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "9.2",
+     "text": "Payments fall due as set out in Annex 3, and are paid within {{pay}} of receiving the invoice, to the bank account shown on it."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "9.3",
+     "text": "The value does not increase or decrease except by a change order signed by both parties, or under an option stated in Annex 3."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "9.4",
+     "text": "If payment is late, the First Party may suspend the work after written notice and {{cure}} without payment, and the time is extended by the length of the suspension. No interest is charged on late payment."
+    }
+   ]
+  },
+  {
+   "key": "a10",
+   "kind": "article",
+   "number": 10,
+   "title": "Store publication",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "10.1",
+     "text": "The First Party prepares the release files, submits the application and addresses technical notes from the stores."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "10.2",
+     "text": "The store decides on acceptance and its timing, and its review time is not counted in the delivery time."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "10.3",
+     "text": "The privacy policy and application details are published after the Second Party approves them."
+    }
+   ]
+  },
+  {
+   "key": "a11",
+   "kind": "article",
+   "number": 11,
+   "title": "Final handover",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "11.1",
+     "text": "Handover covers the full source code, system documentation, user guides and access to the Project accounts."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "11.2",
+     "text": "Both parties sign a handover record showing what was delivered, the date and any remaining notes."
+    }
+   ]
+  },
+  {
+   "key": "a12",
+   "kind": "article",
+   "number": 12,
+   "title": "Hosting and operation",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "12.1",
+     "text": "Hosting is in {{hosting}} during the support period, with daily backup and service monitoring."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "12.2",
+     "text": "The Second Party bears external provider subscriptions not stated as included in Annex 1, held in its own name and accounts."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "12.3",
+     "text": "At the end of the period, the First Party hands over the data and hosting access, and helps with moving to another provider for up to 10 working days."
+    }
+   ]
+  },
+  {
+   "key": "a13",
+   "kind": "article",
+   "number": 13,
+   "title": "Warranty and technical support",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "13.1",
+     "text": "The First Party repairs any defect or difference in the Deliverables from the approved specifications at no cost for {{support}} from the launch date."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "13.2",
+     "text": "Support receives requests by email and WhatsApp on working days, and starts on faults that stop the service within {{response}}."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "13.3",
+     "text": "The warranty does not cover faults caused by changes made by others, by an outage at an external provider, or by use that does not follow the user guides."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "13.4",
+     "text": "Support does not renew automatically. It is renewed by written agreement."
+    }
+   ]
+  },
+  {
+   "key": "a14",
+   "kind": "article",
+   "number": 14,
+   "title": "Intellectual property",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "14.1",
+     "text": "After full payment, the economic rights in the source code, designs and documents developed specifically for the Project pass to the Second Party, including use, copying, modification and publication, with no limit of time or place. The consideration for them is included in the contract value."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "14.2",
+     "text": "The First Party keeps the general tools and components it owned before the Project, and the Second Party has a permanent, free license to use those included in the Project."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "14.3",
+     "text": "Open source components remain under their own licenses, and the First Party provides a list of them. Until payment, the Second Party has a temporary license to use what it has received."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "14.4",
+     "text": "The First Party guarantees that its work does not infringe the rights of others, and handles any such claim. The Second Party's logo, content and data remain its property."
+    }
+   ]
+  },
+  {
+   "key": "a15",
+   "kind": "article",
+   "number": 15,
+   "title": "Confidentiality",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "15.1",
+     "text": "Each party keeps the other party's information confidential, uses it only to perform this Contract, and discloses it only to team members who need it and are bound by the same duty."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "15.2",
+     "text": "This duty continues for {{conf}} after this Contract ends. It does not cover public information, or information that the law or a court requires to be disclosed."
+    }
+   ]
+  },
+  {
+   "key": "a16",
+   "kind": "article",
+   "number": 16,
+   "title": "Personal data protection",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "16.1",
+     "text": "Both parties comply with the Personal Data Protection Law and its regulations. The Second Party is the controller, which sets the purpose and legal basis of processing. The First Party is the processor, which acts on its written instructions."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "16.2",
+     "text": "The First Party applies suitable technical and organizational measures to protect the data, and limits access to those who need it."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "16.3",
+     "text": "The First Party notifies the Second Party without delay, and no later than 24 hours after becoming aware, of any leak or unauthorized access, so that it can notify the competent authority within the legal period."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "16.4",
+     "text": "The First Party does not engage another processor without the Second Party's prior written approval, and binds it to the same duties. Data is transferred outside the Kingdom only as the law and the transfer regulation allow."
+    },
+    {
+     "key": "b5",
+     "type": "clause",
+     "number": "16.5",
+     "text": "Where data of a minor or a person lacking capacity is collected, the Second Party verifies legal guardianship and obtains the guardian's consent as the law requires. The First Party helps it prepare the impact assessment where one is required."
+    },
+    {
+     "key": "b6",
+     "type": "clause",
+     "number": "16.6",
+     "text": "When this Contract ends, the First Party hands the data to the Second Party, then deletes its own copies, except what the law requires it to keep."
+    },
+    {
+     "key": "b7",
+     "type": "clause",
+     "number": "16.7",
+     "text": "Processing details are set out in Annex 4."
+    }
+   ]
+  },
+  {
+   "key": "a17",
+   "kind": "article",
+   "number": 17,
+   "title": "Delay and compensation",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "17.1",
+     "text": "If the First Party is late in delivery for a reason attributable to it, the Second Party is entitled to compensation of {{rate}} of the contract value for each week of delay, up to {{cap}} of the contract value."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "17.2",
+     "text": "No compensation is due for delay caused by the Second Party, force majeure or a change order."
+    }
+   ]
+  },
+  {
+   "key": "a18",
+   "kind": "article",
+   "number": 18,
+   "title": "Liability",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "18.1",
+     "text": "Each party bears direct damage caused by its breach, provided that its total liability does not exceed {{liab}}."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "18.2",
+     "text": "This limit does not apply to fraud or gross negligence, or to a breach of confidentiality, personal data protection or intellectual property, or to bodily injury and anything the law does not allow to be limited. The limit does not cover payment of the contract value."
+    }
+   ]
+  },
+  {
+   "key": "a19",
+   "kind": "article",
+   "number": 19,
+   "title": "Force majeure",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "19.1",
+     "text": "Neither party is in breach if an event beyond its control, which it could not foresee or prevent, stops it from performing, provided that it notifies the other party in writing within 5 working days of learning of it."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "19.2",
+     "text": "The time is extended for as long as the event lasts. If it exceeds 60 days, either party may end this Contract by written notice, and the value of completed work is settled."
+    }
+   ]
+  },
+  {
+   "key": "a20",
+   "kind": "article",
+   "number": 20,
+   "title": "Termination",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "20.1",
+     "text": "This Contract may be ended by written agreement of both parties."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "20.2",
+     "text": "If a party breaches a material obligation and does not correct it within {{cure}} of written notice, the other party may rescind this Contract by written notice without a court judgment, and keeps its right to compensation."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "20.3",
+     "text": "The Second Party may end this Contract without breach by written notice of {{notice}}, and pays for completed work and for documented costs that the First Party committed for the Project and cannot recover."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "20.4",
+     "text": "On termination, the First Party hands over the completed and paid work and the Second Party's data, and returns amounts received for work or periods not performed. The articles on confidentiality, data, ownership and disputes remain in force."
+    }
+   ]
+  },
+  {
+   "key": "a21",
+   "kind": "article",
+   "number": 21,
+   "title": "Assignment and subcontracting",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "21.1",
+     "text": "Neither party assigns this Contract or any part of it without the other party's written consent."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "21.2",
+     "text": "The First Party may use specialists for part of the work, and remains responsible for their work to the Second Party."
+    }
+   ]
+  },
+  {
+   "key": "a22",
+   "kind": "article",
+   "number": 22,
+   "title": "Notices",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "22.1",
+     "text": "Notices are sent in writing to the First Party at info@wesalinnovation.sa and to the Second Party at {{cmail}}, or through Wesal Portal."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "22.2",
+     "text": "A notice is deemed received on the working day after it is sent, unless a delivery failure is reported. Each party notifies the other of any change of address."
+    }
+   ]
+  },
+  {
+   "key": "a23",
+   "kind": "article",
+   "number": 23,
+   "title": "Electronic signature and effect",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "23.1",
+     "text": "Both parties agree to conclude this Contract and to exchange and sign its documents electronically through Wesal Portal, or through a licensed certification service provider."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "23.2",
+     "text": "The signatory's identity is verified before signing by a code sent to the registered email or mobile: {{cmail}} and {{cphone}}. A log showing the signatory identity, signing time and file fingerprint is kept with the Contract."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "23.3",
+     "text": "The parties agree that Wesal Portal, their registered emails and the codes sent to the registered email or mobile are approved digital means between them, and that signatures, approvals and notices issued through them are evidence against them under the Law of Evidence and the Electronic Transactions Law."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "23.4",
+     "text": "This Contract takes effect on the date the last party signs."
+    }
+   ]
+  },
+  {
+   "key": "a24",
+   "kind": "article",
+   "number": 24,
+   "title": "Governing law and disputes",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "24.1",
+     "text": "This Contract is governed by and interpreted under the laws of the Kingdom of Saudi Arabia."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "24.2",
+     "text": "Any dispute is settled amicably within {{amicable}} of one party notifying the other. If that fails, it is referred to the competent court in {{city}}."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "24.3",
+     "text": "Both parties continue to perform obligations not related to the dispute while it is being resolved."
+    }
+   ]
+  },
+  {
+   "key": "a25",
+   "kind": "article",
+   "number": 25,
+   "title": "General provisions",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "clause",
+     "number": "25.1",
+     "text": "This Contract is amended only by an annex or change order signed by both parties."
+    },
+    {
+     "key": "b2",
+     "type": "clause",
+     "number": "25.2",
+     "text": "If a clause is void, the others remain valid. A party not claiming a right does not waive it."
+    },
+    {
+     "key": "b3",
+     "type": "clause",
+     "number": "25.3",
+     "text": "Each party declares that it has no conflict of interest in this Contract, and complies with anti-bribery laws."
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "25.4",
+     "text": "This Contract is made in two copies, one for each party, and each party receives an electronic copy when it is signed electronically. If it is translated, the Arabic text prevails."
+    }
+   ]
+  },
+  {
+   "key": "x1",
+   "kind": "annex",
+   "number": 1,
+   "title": "Scope of work",
+   "blocks": [
+    {
+     "type": "slot",
+     "slot": "items"
+    },
+    {
+     "key": "b1",
+     "type": "heading",
+     "number": null,
+     "text": "Details this type must specify"
+    },
+    {
+     "key": "b2",
+     "type": "table",
+     "head": [
+      "Element",
+      "Details"
+     ],
+     "rows": [
+      [
+       "Operating systems and minimum supported version",
+       "................................"
+      ],
+      [
+       "Stores to publish on",
+       "................................"
+      ],
+      [
+       "Services to integrate with",
+       "................................"
+      ]
+     ],
+     "widths": [
+      62,
+      112
+     ],
+     "locked": false
+    },
+    {
+     "key": "b3",
+     "type": "heading",
+     "number": null,
+     "text": "Outside the scope"
+    },
+    {
+     "key": "b4",
+     "type": "clause",
+     "number": "1",
+     "text": "................................"
+    },
+    {
+     "type": "slot",
+     "slot": "needs"
+    }
+   ]
+  },
+  {
+   "key": "x2",
+   "kind": "annex",
+   "number": 2,
+   "title": "Schedule and deliverables",
+   "blocks": [
+    {
+     "type": "slot",
+     "slot": "schedule"
+    }
+   ]
+  },
+  {
+   "key": "x3",
+   "kind": "annex",
+   "number": 3,
+   "title": "Payments",
+   "blocks": [
+    {
+     "type": "slot",
+     "slot": "payments"
+    }
+   ]
+  },
+  {
+   "key": "x4",
+   "kind": "annex",
+   "number": 4,
+   "title": "Personal data processing",
+   "blocks": [
+    {
+     "key": "b1",
+     "type": "table",
+     "head": [
+      "Item",
+      "Details"
+     ],
+     "rows": [
+      [
+       "Purpose of processing",
+       "Operating the Project and serving its users"
+      ],
+      [
+       "Categories of data",
+       "................................"
+      ],
+      [
+       "Data subjects",
+       "................................"
+      ],
+      [
+       "Duration of processing",
+       "The contract term and any support period"
+      ],
+      [
+       "Storage location",
+       "{{hosting}}"
+      ],
+      [
+       "Approved sub-processors",
+       "................................"
+      ],
+      [
+       "Whether foreign laws apply",
+       "................................"
+      ],
+      [
+       "Breach notice period",
+       "24 hours from awareness"
+      ],
+      [
+       "Data at contract end",
+       "Handed over within 10 working days, then deleted with its backups within 30 days"
+      ],
+      [
+       "Contact person at each party",
+       "First Party: {{pm}}. Second Party: {{crep}}."
+      ]
+     ],
+     "widths": [
+      52,
+      122
+     ],
+     "locked": false
+    }
+   ]
+  }
+ ]
+}

@@ -51,7 +51,7 @@ class OwnerApprovedMail extends PortalMail
             'title' => __('projects.mail.subject', ['project' => $project->displayName()]),
             'lines' => [__('projects.mail.approved', ['project' => $project->displayName()]), __('projects.mail.details')],
             'facts' => $this->facts(),
-            'after' => [__('projects.mail.abilities'), __('projects.mail.next')],
+            'after' => [__('projects.mail.abilities'), ...__('contract_mail.steps')],
             'actionUrl' => $this->activationUrl ?? route('login'),
             'actionLabel' => __($this->activationUrl ? 'projects.mail.activate' : 'projects.mail.enter'),
             'note' => $this->activationUrl ? __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]) : null,

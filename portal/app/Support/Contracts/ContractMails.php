@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Support\Contracts;
+
+use App\Enums\LinkPurpose;
+use App\Enums\UserStatus;
+use App\Mail\ContractMail;
+use App\Models\Contract;
+use App\Models\Project;
+use App\Models\User;
+use App\Support\AccountLinks;
+use App\Support\Projects\Notify;
+use Illuminate\Support\Collection;
+
+/** رسائل خطوات العقد: واحدة لكل شخص، ولا رسالة لمن نفّذ الخطوة إلا تأكيدًا. */
+class ContractMails
+{
+    private const KEYS = [
+        'request' => 'request', 'drafting' => 'drafting', 'pm_review' => 'pm_review', 'ceo_approval' => 'ceo_approval',
+        'client_review' => 'draft', 'client_sign' => 'sign', 'ceo_sign' => 'ceo_sign',
+    ];
+
+    /** وصل العقد إلى خطوة جديدة: يُبلَّغ من تنتظره. */
+    public static function entered(Contract $contract, User $by): void
+    {
+        if ($contract->isDone()) {
+            self::toAll($contract, 'signed', self::parties($contract)->reject(fn (User $user): bool => $user->id === $by->id));
+
+            return;
+        }
+
+        $people = ContractAccess::waiting($contract);
+
+        if ($people->isEmpty()) {
+            self::toAll($contract, 'nobody', ContractAccess::rescuers($contract));
+        }
+
+        $waiting = $people->reject(fn (User $user): bool => $user->id === $by->id);
+        self::toAll($contract, self::stopped($contract) ?? self::KEYS[$contract->step], $waiting);
+
+        // من وافق على المسودة يصله تأكيد بما وافق عليه، ومعه بقية المالكين.
+        if ($contract->step === 'client_sign') {
+            self::toAll($contract, 'approved', ContractAccess::owners($contract)->reject(fn (User $user): bool => $waiting->contains('id', $user->id)));
+        }
+    }
+
+    /** رسالة خطوة لا يستطيع أحد تنفيذها الآن، أو لا شيء. */
+    public static function stopped(Contract $contract): ?string
+    {
+        return match (true) {
+            Signing::blocked($contract) => 'vacant',
+            ContractAccess::waiting($contract)->isEmpty() => 'nobody',
+            default => null,
+        };
+    }
+
+    public static function notes(Contract $contract, User $by): void
+    {
+        self::toAll($contract, 'notes', ContractAccess::waiting($contract)->reject(fn (User $user): bool => $user->id === $by->id));
+    }
+
+    public static function returned(Contract $contract, User $by): void
+    {
+        $owners = ContractAccess::owners($contract);
+        self::toAll($contract, $owners->isEmpty() ? 'nobody' : 'returned', $owners->isEmpty() ? ContractAccess::rescuers($contract)
+            : $owners->reject(fn (User $user): bool => $user->id === $by->id));
+    }
+
+    public static function changeRequested(Contract $contract, User $by): void
+    {
+        self::toAll($contract, 'change_requested', ContractAccess::rescuers($contract));
+    }
+
+    /** بعد أن يفعّل المالك حسابه، أو فور الاعتماد إن كان مفعّلًا: طلب بيانات الجهة. */
+    public static function details(User $owner, ?Project $project = null): void
+    {
+        $contracts = Contract::where('step', 'details')->with('project')
+            ->when($project !== null, fn ($query) => $query->where('project_id', $project->id))
+            ->whereHas('project.members', fn ($members) => $members->where('user_id', $owner->id)->where('role', 'owner')->whereNull('stopped_at'))
+            ->get();
+
+        foreach ($contracts as $contract) {
+            self::toAll($contract, 'data', collect([$owner]));
+        }
+    }
+
+    public static function mail(Contract $contract, string $key, User $user): ContractMail
+    {
+        $signs = in_array($key, ['sign', 'ceo_sign', 'r_client_sign', 'r_ceo_sign'], true);
+
+        return (new ContractMail($contract, $key, route($signs ? 'contract.sign' : 'contract.show', $contract->project_id), self::activation($user)))->greet($user);
+    }
+
+    /** رابط تفعيل جديد للعميل الذي لم يفعّل حسابه، فلا تصله رسالة لا يستطيع فتح ما فيها. */
+    public static function activation(User $user): ?string
+    {
+        if (! $user->isClient() || $user->status !== UserStatus::Invited) {
+            return null;
+        }
+
+        return route('activate', AccountLinks::issue($user, LinkPurpose::Invite, now()->addHours(config('portal.invite_hours'))));
+    }
+
+    /**
+     * @param  Collection<int, User>  $users
+     */
+    private static function toAll(Contract $contract, string $key, Collection $users): void
+    {
+        foreach ($users->unique('id') as $user) {
+            if ($user->status !== UserStatus::Suspended) {
+                Notify::send($user, self::mail($contract, $key, $user));
+            }
+        }
+    }
+
+    /**
+     * كل من له نسخة من العقد الموقّع.
+     *
+     * @return Collection<int, User>
+     */
+    private static function parties(Contract $contract): Collection
+    {
+        return ContractAccess::owners($contract)
+            ->push($contract->signatory, ContractAccess::manager($contract), User::find($contract->drafter_id))
+            ->filter()->unique('id')->values();
+    }
+}

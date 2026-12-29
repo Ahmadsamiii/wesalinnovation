@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Support\AccountLinks;
 use App\Support\Audit;
 use App\Support\CompanyEmail;
+use App\Support\Contracts\ContractMails;
 use App\Support\Intake\ApprovalIntake;
 use App\Support\SignIn;
 use Illuminate\Support\Facades\DB;
@@ -90,7 +91,63 @@ class Members
         $project->events()->create(['user_id' => $by->id, 'type' => 'member_admitted', 'meta' => ['member' => $user->id]]);
         self::welcome($project, $user);
 
+        // من لم يفعّل حسابه تصله بعد التفعيل.
+        if ($user->isActive()) {
+            ContractMails::details($user, $project);
+        }
+
         return true;
+    }
+
+    /**
+     * حساب المفوّض بالتوقيع على العقد: يُربط بالمشروع مطّلعًا إن لم يكن من أعضائه. بريد الشركة
+     * وحساب الموظف والحساب الموقوف لا توقّع عن العميل.
+     *
+     * @param  array{name: string, phone?: ?string}  $contact
+     */
+    public static function signatory(Project $project, string $email, array $contact, User $by): ?User
+    {
+        $email = mb_strtolower($email);
+        $user = User::where('email', $email)->first();
+
+        if ($email === '' || CompanyEmail::isCompany($email) || ($user !== null && (! $user->isClient() || $user->status === UserStatus::Suspended))) {
+            return null;
+        }
+
+        $user ??= ApprovalIntake::client($email, $contact);
+
+        // من لم يفعّل حسابه بعد ولا اسم إنجليزيًا له يأخذ الاسم المكتوب في بيانات الجهة.
+        if ($user->status === UserStatus::Invited && blank($user->name_en)) {
+            $user->update(['name_en' => ApprovalIntake::latin($contact['name'])]);
+        }
+
+        $member = $project->members()->firstOrCreate(['user_id' => $user->id], [
+            'role' => MemberRole::Viewer, 'invited_name' => $contact['name'],
+        ]);
+
+        if ($member->wasRecentlyCreated) {
+            $project->events()->create(['user_id' => $by->id, 'type' => 'member_invited', 'meta' => ['member' => $user->id]]);
+        } elseif ($member->stopped_at !== null) {
+            self::readmit($member, $project, $by);
+        }
+
+        return $user;
+    }
+
+    /**
+     * يوقف وصول من دخل المشروع للتوقيع وحده. حسابه لا يُوقف، فقد يعود مفوّضًا بعد تصحيح بياناته،
+     * لكن رابط تفعيله السابق يتوقف.
+     */
+    public static function release(Project $project, User $signatory, User $by): void
+    {
+        $member = $project->members()->where('user_id', $signatory->id)->whereNull('stopped_at')->first();
+
+        if ($member === null || $member->role !== MemberRole::Viewer) {
+            return;
+        }
+
+        self::close($member, $project, $by);
+        AccountLinks::revoke($signatory, LinkPurpose::Invite);
     }
 
     /** يعيد من أُوقف. يستدعيه من له حق إيقافه. */
@@ -103,10 +160,22 @@ class Members
         $project = Project::findOrFail($member->project_id);
         $person = $member->user;
         self::reactivate($person);
-        $member->update(['stopped_at' => null, 'stopped_by' => null]);
-        $project->events()->create(['user_id' => $by->id, 'type' => 'member_restored', 'meta' => ['member' => $person->id]]);
-        Audit::record(AuditAction::MemberRestored, $person, meta: ['project' => $project->id, 'by' => $by->id]);
+        self::readmit($member, $project, $by);
         self::welcome($project, $person);
+    }
+
+    private static function readmit(ProjectMember $member, Project $project, User $by): void
+    {
+        $member->update(['stopped_at' => null, 'stopped_by' => null]);
+        $project->events()->create(['user_id' => $by->id, 'type' => 'member_restored', 'meta' => ['member' => $member->user_id]]);
+        Audit::record(AuditAction::MemberRestored, $member->user, meta: ['project' => $project->id, 'by' => $by->id]);
+    }
+
+    private static function close(ProjectMember $member, Project $project, User $by): void
+    {
+        $member->update(['stopped_at' => now(), 'stopped_by' => $by->id]);
+        $project->events()->create(['user_id' => $by->id, 'type' => 'member_stopped', 'meta' => ['member' => $member->user_id]]);
+        Audit::record(AuditAction::OwnerStopped, $member->user, meta: ['project' => $project->id, 'by' => $by->id]);
     }
 
     /** حساب العميل الموقوف لانتهاء عضويته يعود كما كان. حساب الموظف لا يُمس من هنا. */
@@ -133,12 +202,8 @@ class Members
 
     private static function end(ProjectMember $member, User $by): void
     {
-        $member->update(['stopped_at' => now(), 'stopped_by' => $by->id]);
+        self::close($member, Project::findOrFail($member->project_id), $by);
         $person = $member->user;
-        Project::findOrFail($member->project_id)->events()->create([
-            'user_id' => $by->id, 'type' => 'member_stopped', 'meta' => ['member' => $person->id],
-        ]);
-        Audit::record(AuditAction::OwnerStopped, $person, meta: ['project' => $member->project_id, 'by' => $by->id]);
 
         if (! $person->isClient() || ProjectMember::where('user_id', $person->id)->whereNull('stopped_at')->exists()) {
             return;

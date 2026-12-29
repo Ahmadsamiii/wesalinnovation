@@ -55,7 +55,7 @@ jobs:
         run: vendor/bin/pint --test
 
       - name: فحص صياغة سكربت الواجهة
-        run: node --check public/js/portal.js
+        run: for f in public/js/*.js; do node --check "$f" || exit 1; done
 
       - name: فحص صياغة سكربت النشر
         run: bash -n deploy.sh

@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Contract;
+use App\Support\Contracts\ContractFacts;
+use App\Support\Contracts\ContractFiles;
+use Illuminate\Mail\Attachment;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Throwable;
+
+/** رسالة خطوة من خطوات العقد. نصها في lang/contract_mail بمفتاحها، وبياناتها من ContractFacts. */
+class ContractMail extends PortalMail
+{
+    /** رسائل يُرفق معها ملف العقد. */
+    private const DRAFT = ['draft', 'r_client_review'];
+
+    /**
+     * @param  string|null  $activation  رابط تفعيل لمن لم يفعّل حسابه بعد
+     */
+    public function __construct(
+        public readonly Contract $contract,
+        public readonly string $key,
+        public readonly string $url,
+        public readonly ?string $activation = null,
+    ) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: $this->lines()[0]);
+    }
+
+    /**
+     * @return list<Attachment>
+     */
+    public function attachments(): array
+    {
+        // تعذّر الملف لا يمنع وصول الرسالة: النسخة نفسها في الحساب.
+        try {
+            return $this->file();
+        } catch (Throwable $error) {
+            Log::warning('Contract attachment failed', ['contract' => $this->contract->id, 'error' => $error::class]);
+
+            return [];
+        }
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function lines(): array
+    {
+        $project = $this->contract->project->displayName();
+
+        return str_replace(':project', $project, __('contract_mail.lines.'.$this->key));
+    }
+
+    protected function body(): array
+    {
+        $lines = $this->lines();
+
+        return [
+            'title' => $lines[0],
+            'lines' => $lines,
+            'facts' => ContractFacts::of($this->contract, $this->key, $this->recipient),
+            'actionUrl' => $this->activation ?? $this->url,
+            'actionLabel' => __($this->activation === null ? 'contract_mail.action.'.$this->key : 'contract_mail.action.activate'),
+            'note' => $this->activation === null ? null : __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
+        ];
+    }
+
+    /**
+     * @return list<Attachment>
+     */
+    private function file(): array
+    {
+        if ($this->key === 'signed' && $this->contract->signed_path !== null) {
+            $pdf = Storage::disk('local')->get($this->contract->signed_path);
+
+            return $pdf === null ? [] : [Attachment::fromData(fn () => $pdf, ContractFiles::signedName($this->contract))->withMime('application/pdf')];
+        }
+
+        $version = in_array($this->key, self::DRAFT, true) ? $this->contract->shared() : null;
+
+        if ($version === null) {
+            return [];
+        }
+
+        $pdf = app(ContractFiles::class)->draft($version);
+
+        return [Attachment::fromData(fn () => $pdf, ContractFiles::draftName($version))->withMime('application/pdf')];
+    }
+}

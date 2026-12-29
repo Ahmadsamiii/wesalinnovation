@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Contract;
+use App\Models\User;
+use App\Support\Contracts\ContractAccess;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Support\Collection;
+
+/** رسالة واحدة تجمع عقود شخص: ما ينتظره، وما تأخر عند غيره، أو مهام انتقلت إليه مع دور جديد. */
+class ReminderMail extends PortalMail
+{
+    /**
+     * @param  Collection<int, Contract>  $contracts
+     * @param  'many'|'late'|'mixed'|'assigned'  $key
+     * @param  Collection<int, Contract>  $late
+     */
+    public function __construct(
+        public readonly Collection $contracts,
+        public readonly string $key,
+        public readonly ?string $activation = null,
+        public readonly Collection $late = new Collection,
+    ) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: $this->title());
+    }
+
+    protected function body(): array
+    {
+        return [
+            'title' => $this->title(),
+            'lines' => array_values(array_filter([
+                $this->title(),
+                $this->contracts->isEmpty() ? null : __('contract_mail.grouped.about'),
+                $this->late->isEmpty() ? null : __('contract_mail.grouped.about_late'),
+            ])),
+            'facts' => [
+                ...$this->contracts->map(fn (Contract $contract): array => [
+                    $contract->project->displayName(), __('contracts.server.waiting.'.$contract->step),
+                ])->values(),
+                ...$this->late->map(fn (Contract $contract): array => [$contract->project->displayName(), self::delay($contract)])->values(),
+            ],
+            'actionUrl' => $this->activation ?? route('home'),
+            'actionLabel' => __($this->activation === null ? 'contract_mail.grouped.action' : 'contract_mail.action.activate'),
+            'note' => $this->activation === null ? null : __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
+        ];
+    }
+
+    private function title(): string
+    {
+        return __('contract_mail.grouped.'.$this->key, ['count' => $this->contracts->count() + $this->late->count()]);
+    }
+
+    /** الخطوة المتأخرة ومن هي عنده. */
+    private static function delay(Contract $contract): string
+    {
+        $people = ContractAccess::waiting($contract)->map(fn (User $user): string => $user->displayName())->implode(__('contracts.server.place.separator'));
+
+        return __('contract_mail.grouped.'.($people === '' ? 'delayed' : 'delayed_with'), [
+            'step' => __('contracts.server.waiting.'.$contract->step), 'people' => $people,
+        ]);
+    }
+}

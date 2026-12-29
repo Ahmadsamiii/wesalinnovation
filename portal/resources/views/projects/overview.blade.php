@@ -13,14 +13,21 @@
     </section>
     <section class="panel" aria-labelledby="waiting-title">
         <h2 id="waiting-title">{{ __('projects.show.waiting') }}</h2>
+        @php($contract = App\Support\Contracts\Tasks::for($user)->firstWhere('contract_id', $project->contract?->id))
         <ul class="list">
+            @if ($contract)
+                <li>
+                    <div><strong>{{ __('contracts.ui.overview.row') }}</strong><p class="muted">{{ $contract['title'] }}</p></div>
+                    <a class="button primary" href="{{ $contract['url'] }}"><x-icon name="doc" /><span>{{ $contract['action'] }}</span></a>
+                </li>
+            @endif
             @forelse ($waiting as $gate)
                 <li>
                     <div><strong>{{ $gate->text('name') }}</strong><p class="muted">{{ __('projects.approvals.due') }} @include('projects._date', ['date' => $gate->due_on])</p></div>
-                    <a class="button primary" href="{{ route('projects.approvals', $project) }}">{{ __($role === 'owner' ? 'projects.show.decide' : 'projects.show.view') }}</a>
+                    <a class="button {{ $contract ? 'secondary' : 'primary' }}" href="{{ route('projects.approvals', $project) }}">{{ __($role === 'owner' ? 'projects.show.decide' : 'projects.show.view') }}</a>
                 </li>
             @empty
-                <li>{{ __('projects.show.nothing_waiting') }}</li>
+                @if (! $contract)<li>{{ __('projects.show.nothing_waiting') }}</li>@endif
             @endforelse
         </ul>
     </section>

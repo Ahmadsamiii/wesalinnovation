@@ -94,7 +94,7 @@ class User extends Authenticatable
         return ! $this->isClient() && $this->two_factor_setup_at === null;
     }
 
-    /** النسخة الإنجليزية تخلو من العربية، فيُستعمل جزء البريد إن غاب الاسم اللاتيني. */
+    /** النسخة الإنجليزية تخلو من العربية، فيُستعمل البريد إن غاب الاسم اللاتيني. */
     public function displayName(): string
     {
         if (app()->getLocale() !== 'en') {
@@ -107,7 +107,8 @@ class User extends Authenticatable
     /** ما يُكتب في النسخة الإنجليزية، ولو لم يُدخل اسم إنجليزي. */
     public function englishName(): string
     {
-        return $this->name_en ?: Str::headline(Str::before($this->email, '@'));
+        // بريد العميل قد يكون لمنصب لا لشخص، فلا يُصاغ منه اسم، ويظهر كما هو.
+        return $this->name_en ?: ($this->isClient() ? $this->email : Str::headline(Str::before($this->email, '@')));
     }
 
     public function displayTitle(): ?string

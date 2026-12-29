@@ -1,6 +1,7 @@
 <section class="panel" aria-labelledby="manage-title">
     <h2 id="manage-title">{{ __('projects.manage.title') }}</h2>
-    @if (in_array($project->status, ['awaiting_contract', 'delivered', 'support'], true))
+    {{-- توقيع العقد يُسجَّل من شاشاته. التسجيل اليدوي لمدير النظام وحده، لعقد وُقّع خارج البوابة. --}}
+    @if (in_array($project->status, ['delivered', 'support'], true) || ($project->status === 'awaiting_contract' && App\Support\Access::isAdmin($user)))
         <form method="post" action="{{ route('projects.advance', $project) }}">
             @csrf
             <input type="hidden" name="from" value="{{ $project->status }}">

@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers\Projects;
 
+use App\Models\Contract;
 use App\Models\Project;
 use App\Models\ProjectNeed;
 use App\Models\ProjectPayment;
 use App\Models\ProjectTask;
+use App\Support\Access;
+use App\Support\Contracts\Flow;
 use App\Support\Projects\Notify;
 use App\Support\Projects\WorkingDays;
 use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /** عمل مدير المشروع: مراحل المشروع، وحالات المهام، والمطلوب من العميل، والسداد. */
 class WorkController extends ProjectBaseController
@@ -25,12 +29,27 @@ class WorkController extends ProjectBaseController
         // الحالة التي رآها المدير على الشاشة: ضغطتان لا تنقلان المشروع خطوتين.
         $from = $request->validate(['from' => ['required', 'string', 'in:'.implode(',', array_keys(self::NEXT))]])['from'];
         $next = self::NEXT[$from];
+        $user = $request->user();
+        // العقد يُوقّع في البوابة. تسجيل عقد وُقّع خارجها لمدير النظام وحده.
+        abort_if($from === 'awaiting_contract' && ! Access::isAdmin($user), 403);
 
-        if (Project::whereKey($project->id)->where('status', $from)->update(['status' => $next]) === 0) {
+        $moved = DB::transaction(function () use ($project, $from, $next, $user): bool {
+            if (Project::whereKey($project->id)->where('status', $from)->update(['status' => $next]) === 0) {
+                return false;
+            }
+
+            if ($from === 'awaiting_contract') {
+                Flow::manual(Contract::of($project), $user);
+            }
+
+            $project->events()->create(['user_id' => $user->id, 'type' => $next]);
+
+            return true;
+        });
+
+        if (! $moved) {
             return redirect()->route('projects.show', $project)->with('error', __('projects.manage.stale'));
         }
-
-        $project->events()->create(['user_id' => $request->user()->id, 'type' => $next]);
 
         return $this->done('projects.show', $project);
     }

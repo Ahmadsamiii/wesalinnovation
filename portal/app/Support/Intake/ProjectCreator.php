@@ -3,6 +3,7 @@
 namespace App\Support\Intake;
 
 use App\Models\Client;
+use App\Models\Contract;
 use App\Models\Project;
 use App\Models\ProjectPhase;
 use App\Models\User;
@@ -35,6 +36,7 @@ class ProjectCreator
             'duration_days' => $template['duration_days'],
         ]);
         self::plan($project, $template);
+        Contract::of($project);
 
         return $project;
     }

@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('setup.done')->group(function () {
         require __DIR__.'/admin.php';
+        require __DIR__.'/contracts.php';
 
         Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {
             Route::get('/', 'show')->name('show');

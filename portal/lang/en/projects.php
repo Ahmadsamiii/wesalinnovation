@@ -58,6 +58,10 @@ return [
     ],
     'event' => [
         'approved' => 'Offer approved',
+        'contract_details_sent' => 'Entity details sent',
+        'contract_shared' => 'Contract draft ready for review',
+        'contract_client_approved' => 'Contract draft approved',
+        'contract_client_signed' => 'Client signed the contract',
         'contract_signed' => 'Contract signed',
         'kickoff_set' => 'Kickoff date set',
         'file_uploaded' => 'File uploaded',
@@ -227,7 +231,6 @@ return [
         'role' => 'Role',
         'owner' => 'Project owner',
         'abilities' => 'With this account you can follow the work, view and download deliverables, and approve them or request changes.',
-        'next' => 'Next step: the contract is sent for signature, then the kickoff meeting is scheduled.',
         'manager' => 'Project manager',
         'manager_phone' => 'Manager mobile',
         'activate' => 'Activate the account and set a password',

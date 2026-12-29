@@ -97,11 +97,17 @@ class ApprovalIntake
         $user = User::create([
             'kind' => AccountKind::Client, 'status' => UserStatus::Invited,
             'email' => $email, 'personal_email' => $email,
-            'name' => $approver['name'], 'phone' => $approver['phone'] ?? null,
+            'name' => $approver['name'], 'name_en' => self::latin($approver['name']), 'phone' => $approver['phone'] ?? null,
         ]);
         Audit::record(AuditAction::ClientCreated, $user);
 
         return $user;
+    }
+
+    /** الاسم المكتوب بلا حرف عربي يصلح للنسخة الإنجليزية كما هو. */
+    public static function latin(string $name): ?string
+    {
+        return preg_match('/\p{Arabic}/u', $name) === 1 ? null : $name;
     }
 
     /**

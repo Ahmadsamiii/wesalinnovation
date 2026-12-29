@@ -10,6 +10,7 @@ use App\Models\OfferApproval;
 use App\Models\ProjectMember;
 use App\Models\User;
 use App\Support\AccountLinks;
+use App\Support\Contracts\ContractMails;
 use App\Support\SafeMail;
 
 /** تنبيه مدير المشروع وبريد مالكه. يُرسل كلٌّ منهما مرة، ويُعاد ما فشل. */
@@ -62,6 +63,8 @@ class ApprovalNotices
 
         if (SafeMail::send($user->inbox(), $mail, $user->locale ?: 'ar', $user->id)) {
             $approval->forceFill(['mail_sent_at' => now()])->save();
+            // من لم يفعّل حسابه يصله هذا بعد التفعيل.
+            $user->status !== UserStatus::Active || ContractMails::details($user, $approval->project);
         }
     }
 

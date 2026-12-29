@@ -27,7 +27,7 @@ BACKUPS="${PORTAL_BACKUPS:-$HOME/wesal-backups/portal}"
 KEEP_RELEASES=5
 KEEP_BACKUPS=10
 MIN_PHP=8.4.1
-EXTENSIONS=(ctype dom fileinfo filter hash iconv intl json libxml mbstring openssl pcre session tokenizer pdo_mysql)
+EXTENSIONS=(ctype dom fileinfo filter hash iconv intl json libxml mbstring openssl pcre session tokenizer zlib pdo_mysql)
 
 PHP=""
 COMPOSER=""

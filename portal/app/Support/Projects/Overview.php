@@ -9,7 +9,7 @@ class Overview
 {
     /** ما يظهر للعميل من سجل المشروع. ما عداه داخلي. */
     public const PUBLIC_EVENTS = [
-        'approved', 'contract_signed', 'kickoff_set', 'file_uploaded', 'gate_opened', 'gate_approved',
+        'approved', 'contract_details_sent', 'contract_shared', 'contract_client_approved', 'contract_client_signed', 'contract_signed', 'kickoff_set', 'file_uploaded', 'gate_opened', 'gate_approved',
         'gate_changes', 'gate_implicit', 'need_done', 'payment_paid', 'delivered', 'support', 'closed',
     ];
 

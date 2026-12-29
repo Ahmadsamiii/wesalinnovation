@@ -75,9 +75,15 @@ class ProjectWorkTest extends IntakeTestCase
         $this->asManager()->post(route('projects.deliverables.upload', [$this->project, $item->id]), ['file' => UploadedFile::fake()->create($name, 10)]);
     }
 
+    /** توقيع العقد نفسه في اختبارات العقود. هنا ما بعده. */
+    private function contractSigned(): void
+    {
+        $this->project->update(['status' => 'contract_signed']);
+    }
+
     private function kickoff(): void
     {
-        $this->asManager()->post(route('projects.advance', $this->project), ['from' => 'awaiting_contract']);
+        $this->contractSigned();
         $this->asManager()->post(route('projects.kickoff', $this->project), ['date' => '2027-01-03']);
     }
 
@@ -326,7 +332,7 @@ class ProjectWorkTest extends IntakeTestCase
 
     public function test_no_point_opens_before_kickoff_and_kickoff_is_a_working_day(): void
     {
-        $this->asManager()->post(route('projects.advance', $this->project), ['from' => 'awaiting_contract']);
+        $this->contractSigned();
         $address = route('projects.kickoff', $this->project);
         $this->asManager()->post($address, ['date' => '2027-01-08'])->assertSessionHasErrors('date');
         $this->assertNull($this->project->fresh()->kickoff_date);

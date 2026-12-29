@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Support\AccountLinks;
 use App\Support\Audit;
 use App\Support\CompanyEmail;
+use App\Support\Contracts\ContractMails;
 use App\Support\NewPassword;
 use App\Support\SafeMail;
 use App\Support\SignIn;
@@ -67,6 +68,8 @@ class ActivationController extends Controller
 
         Audit::record(AuditAction::Activated, $user);
         SignIn::complete($user);
+        // بعد التفعيل يصل المالك طلب بيانات الجهة لإعداد العقد.
+        ContractMails::details($user);
 
         return redirect()->route($user->isClient() ? 'home' : 'setup.methods');
     }

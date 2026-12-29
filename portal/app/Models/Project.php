@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable(['manager_name_en', 'client_id', 'manager_id', 'offer_code', 'name', 'name_en', 'status', 'manager_name', 'manager_phone', 'total_halalas', 'duration_days', 'kickoff_date'])]
 class Project extends Model
@@ -99,6 +100,14 @@ class Project extends Model
     }
 
     /**
+     * @return BelongsTo<User, $this>
+     */
+    public function manager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'manager_id');
+    }
+
+    /**
      * @return HasMany<ProjectFile, $this>
      */
     public function files(): HasMany
@@ -112,6 +121,14 @@ class Project extends Model
     public function comments(): HasMany
     {
         return $this->hasMany(ProjectComment::class);
+    }
+
+    /**
+     * @return HasOne<Contract, $this>
+     */
+    public function contract(): HasOne
+    {
+        return $this->hasOne(Contract::class);
     }
 
     public function displayName(): string

@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Support\Pdf;
+
+use InvalidArgumentException;
+
+/**
+ * صورة تُضمَّن في الملف دون امتداد gd. ملف PDF يفهم ترشيح PNG، فلا تُفك إلا الصور ذات
+ * الشفافية، ولفصل قناتها وحدها: ترشيح PNG يعمل على كل قناة مستقلة، فتُفصل البايتات كما هي.
+ */
+class Picture
+{
+    private const SIGNATURE = "\x89PNG\r\n\x1a\n";
+
+    /** الألوان في البكسل، والشفافية منها، لكل نوع في ترويسة PNG. */
+    private const CHANNELS = [0 => [1, false], 2 => [3, false], 3 => [1, false], 4 => [1, true], 6 => [3, true]];
+
+    /** حد يكفي ختمًا بدقة الطباعة، ويمنع صورة تستهلك ذاكرة الخادم. */
+    private const MAX_PIXELS = 2_000_000;
+
+    /** الشعار المجهز في tools/pdf-fonts.py. */
+    public static function logo(PdfFile $file): int
+    {
+        $data = file_get_contents(resource_path('pdf/logo.bin'));
+        $parts = [];
+
+        while ($data !== '') {
+            $length = unpack('N', $data)[1];
+            $parts[] = substr($data, 4, $length);
+            $data = substr($data, 4 + $length);
+        }
+
+        [, $width, $height] = unpack('N2', $parts[0]);
+        $mask = $file->rawStream(self::entries($width, $height, '/DeviceGray').' /Filter /FlateDecode', $parts[2]);
+
+        return $file->rawStream(self::entries($width, $height, '/DeviceRGB')." /Filter /FlateDecode /SMask {$mask} 0 R", $parts[1]);
+    }
+
+    /** @return callable(PdfFile): int */
+    public static function png(string $path): callable
+    {
+        $chunks = self::chunks(is_file($path) ? file_get_contents($path) : '');
+        $header = unpack('Nwidth/Nheight/Cdepth/Ctype/Ccompression/Cfilter/Cinterlace', $chunks['IHDR']);
+
+        if (! isset(self::CHANNELS[$header['type']]) || $header['interlace'] !== 0 || $header['width'] * $header['height'] > self::MAX_PIXELS) {
+            throw new InvalidArgumentException('صورة PNG بنوع غير مدعوم أو أكبر من الحد.');
+        }
+
+        [$colors, $alpha] = self::CHANNELS[$header['type']];
+        // الفصل هنا لا عند التضمين، فتظهر الصورة التالفة قبل بدء الرسم.
+        $layers = $alpha ? self::separate($chunks['IDAT'], $colors, $header) : null;
+
+        return fn (PdfFile $file) => self::embed($file, $chunks, $header, $layers);
+    }
+
+    /** @return array<string, string> */
+    private static function chunks(string $data): array
+    {
+        if (! str_starts_with($data, self::SIGNATURE)) {
+            throw new InvalidArgumentException('الملف ليس صورة PNG.');
+        }
+
+        $chunks = ['IDAT' => '', 'IHDR' => ''];
+        $position = strlen(self::SIGNATURE);
+
+        while ($position + 8 <= strlen($data)) {
+            ['length' => $length, 'type' => $type] = unpack('Nlength/a4type', $data, $position);
+            $chunks[$type] = ($chunks[$type] ?? '').substr($data, $position + 8, $length);
+            $position += $length + 12;
+        }
+
+        if (strlen($chunks['IHDR']) !== 13 || $chunks['IDAT'] === '') {
+            throw new InvalidArgumentException('صورة PNG ناقصة.');
+        }
+
+        return $chunks;
+    }
+
+    /** @param ?array{string, string} $layers الألوان والشفافية بعد فصلهما. */
+    private static function embed(PdfFile $file, array $chunks, array $header, ?array $layers): int
+    {
+        [$colors] = self::CHANNELS[$header['type']];
+        $entries = self::entries($header['width'], $header['height'], self::colorSpace($chunks, $header['type']), $header['depth']);
+
+        if ($layers === null) {
+            $mask = self::paletteMask($chunks, $header['type']);
+
+            return $file->rawStream($entries.self::filtered($colors, $header).$mask, $chunks['IDAT']);
+        }
+
+        [$pixels, $opacity] = $layers;
+        $mask = $file->rawStream(
+            self::entries($header['width'], $header['height'], '/DeviceGray', $header['depth']).self::filtered(1, $header),
+            gzcompress($opacity),
+        );
+
+        return $file->rawStream($entries.self::filtered($colors, $header)." /SMask {$mask} 0 R", gzcompress($pixels));
+    }
+
+    private static function entries(int $width, int $height, string $colors, int $depth = 8): string
+    {
+        return "/Type /XObject /Subtype /Image /Width {$width} /Height {$height} /ColorSpace {$colors} /BitsPerComponent {$depth}";
+    }
+
+    private static function filtered(int $colors, array $header): string
+    {
+        return " /Filter /FlateDecode /DecodeParms <</Predictor 15 /Colors {$colors} /BitsPerComponent {$header['depth']} /Columns {$header['width']}>>";
+    }
+
+    private static function colorSpace(array $chunks, int $type): string
+    {
+        return match ($type) {
+            0, 4 => '/DeviceGray',
+            2, 6 => '/DeviceRGB',
+            3 => '[/Indexed /DeviceRGB '.(intdiv(strlen($chunks['PLTE']), 3) - 1).' <'.bin2hex($chunks['PLTE']).'>]',
+        };
+    }
+
+    /** لوحة ألوان فيها لون شفاف تمامًا: يُخفى بمداه. */
+    private static function paletteMask(array $chunks, int $type): string
+    {
+        $clear = $type === 3 ? strpos($chunks['tRNS'] ?? '', "\0") : false;
+
+        return $clear === false ? '' : " /Mask [{$clear} {$clear}]";
+    }
+
+    /** @return array{string, string} سطور الألوان وسطور الشفافية، ولكل سطر بايت ترشيحه. */
+    private static function separate(string $data, int $colors, array $header): array
+    {
+        $data = @gzuncompress($data);
+        $sample = intdiv($header['depth'], 8);
+        $row = $header['width'] * ($colors + 1) * $sample;
+
+        if ($data === false || strlen($data) < ($row + 1) * $header['height']) {
+            throw new InvalidArgumentException('صورة PNG ناقصة.');
+        }
+
+        $pixel = '/(.{'.$colors * $sample.'})(.{'.$sample.'})/s';
+        $pixels = $opacity = '';
+
+        for ($y = 0; $y < $header['height']; $y++) {
+            $start = $y * ($row + 1);
+            $line = substr($data, $start + 1, $row);
+            $pixels .= $data[$start].preg_replace($pixel, '$1', $line);
+            $opacity .= $data[$start].preg_replace($pixel, '$2', $line);
+        }
+
+        return [$pixels, $opacity];
+    }
+}

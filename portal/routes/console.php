@@ -12,3 +12,5 @@ Schedule::call(fn () => AuditLog::where('created_at', '<', now()->subDays(config
     ->daily();
 
 Schedule::command('portal:gates')->hourly()->withoutOverlapping(30);
+
+Schedule::command('portal:contract-reminders')->dailyAt('10:00')->timezone('Asia/Riyadh')->withoutOverlapping(60);

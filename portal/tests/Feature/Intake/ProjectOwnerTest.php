@@ -43,7 +43,8 @@ class ProjectOwnerTest extends IntakeTestCase
         $this->post($path, $this->activation(self::PASSWORD))
             ->assertRedirect(route('home'));
         $this->get(route('home'))->assertRedirect(route('projects.show', Project::sole()));
-        $this->get(route('projects.show', Project::sole()))->assertOk()->assertSee('منصة تجريبية')->assertDontSee('150');
+        // النص وحده: رقم المشروع في الروابط قد يكون 150.
+        $this->get(route('projects.show', Project::sole()))->assertOk()->assertSee('منصة تجريبية')->assertDontSeeText('150');
 
         Auth::logout();
         $this->flushSession();
