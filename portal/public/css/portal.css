@@ -88,6 +88,19 @@ bdi{overflow-wrap:anywhere}
 .choice strong{font-size:17px}
 .choice small{display:block;font-size:13px;color:var(--muted)}
 .choice input,.check input{width:22px;height:22px;accent-color:#0b6140;flex:none}
+.pick-label{font-weight:500;font-size:14px;margin-bottom:8px;display:block;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;text-decoration:none;color:inherit;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14px;line-height:1.5}
+.chip b{font-weight:500}
+.chip:hover span{border-color:var(--purple)}
+.chip input:checked+span,.chip[aria-current] span{background:var(--mid);border-color:var(--mid);color:#fff}
+.chip input:focus-visible+span,.chip:focus-visible span{outline:2px solid var(--primary);outline-offset:2px}
+.g-f{display:none}
+form:has([name=gender][value=female]:checked) .g-m{display:none}
+form:has([name=gender][value=female]:checked) .g-f{display:inline}
+form:has([name=gender][value=female]:checked) .men{display:none}
 .check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500}
 .primary-choice legend{font-weight:700;font-size:15px}
 /* تحديد الأساسية يظهر حين تُختار الطريقتان. */

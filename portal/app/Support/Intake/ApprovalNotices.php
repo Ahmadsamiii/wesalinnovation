@@ -99,7 +99,7 @@ class ApprovalNotices
         $manager = User::find($approval->project->manager_id);
 
         return $manager !== null && $manager->status !== UserStatus::Suspended && SafeMail::send(
-            $manager->inbox(), new ManagerNoticeMail($approval, $event), $manager->locale ?: 'ar', $manager->id,
+            $manager->inbox(), (new ManagerNoticeMail($approval, $event))->greet($manager), $manager->locale ?: 'ar', $manager->id,
         );
     }
 

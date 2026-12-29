@@ -447,7 +447,7 @@ footer{padding:var(--s12) 0 var(--s8);border-top:1px solid var(--border)}
 </div>
 </div>
 <div class="foot-bottom">
-<span>© 2026 وصال الابتكار لتقنية المعلومات. جميع الحقوق محفوظة.</span>
+<span>© <span data-year>2026</span> وصال الابتكار لتقنية المعلومات. جميع الحقوق محفوظة.</span>
 <span>info@wesalinnovation.sa</span>
 </div>
 </div>
@@ -530,5 +530,6 @@ document.getElementById('trackForm').addEventListener('submit', e=>{
 });
 </script>
 
+<script>/* سنة سطر الحقوق بتوقيت الرياض */document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric'}).format(new Date());});</script>
 </body>
 </html>

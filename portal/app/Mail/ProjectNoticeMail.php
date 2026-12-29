@@ -5,12 +5,10 @@ namespace App\Mail;
 use App\Models\Project;
 use App\Models\ProjectTask;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** تنبيه حدث في المشروع. اسم العنصر بلغة المستلم. */
-class ProjectNoticeMail extends Mailable
+class ProjectNoticeMail extends PortalMail
 {
     /** صفحة المشروع التي يفتحها كل تنبيه. */
     private const PAGES = [
@@ -27,16 +25,14 @@ class ProjectNoticeMail extends Mailable
         return new Envelope(subject: $this->title());
     }
 
-    public function content(): Content
+    protected function body(): array
     {
-        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
+        return [
             'title' => $this->title(),
-            'lines' => [__('projects.notify.source', ['project' => $this->project->displayName()])],
-            'code' => null,
+            'lines' => [$this->title(), __('projects.notify.source', ['project' => $this->project->displayName()])],
             'actionUrl' => route($this->item instanceof ProjectTask ? 'projects.roadmap' : self::PAGES[$this->key], $this->project),
             'actionLabel' => __('projects.notify.open'),
-            'footer' => __('portal.company'),
-        ]);
+        ];
     }
 
     private function title(): string

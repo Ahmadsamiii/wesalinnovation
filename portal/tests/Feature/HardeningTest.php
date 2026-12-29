@@ -76,7 +76,7 @@ class HardeningTest extends TestCase
 
         $token = AccountLinks::issue(User::factory()->invited()->create(), LinkPurpose::Invite, now()->addHour());
         $long = str_repeat('ب', 37);
-        $this->post(route('activate.store', $token), ['password' => $long, 'password_confirmation' => $long])
+        $this->post(route('activate.store', $token), $this->activation($long))
             ->assertSessionHasErrors(['password' => __('portal.password.long')]);
     }
 

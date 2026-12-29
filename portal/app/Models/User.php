@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\AccountKind;
 use App\Enums\Gender;
+use App\Enums\Honorific;
 use App\Enums\TwoFactorMethod;
 use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'name_en', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id', 'kind', 'phone'])]
+#[Fillable(['name', 'name_en', 'honorific', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id', 'kind', 'phone'])]
 #[Hidden(['password', 'two_factor_secret'])]
 class User extends Authenticatable
 {
@@ -34,6 +35,7 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
             'gender' => Gender::class,
+            'honorific' => Honorific::class,
             'kind' => AccountKind::class,
             'status' => UserStatus::class,
             'two_factor_primary' => TwoFactorMethod::class,

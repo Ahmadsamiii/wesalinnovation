@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\User;
+use App\Support\Greeting;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Headers;
+
+/** القالب الموحد لرسائل البوابة: الشعار، ثم السلام والمخاطبة، ثم المتن. */
+abstract class PortalMail extends Mailable
+{
+    public ?User $recipient = null;
+
+    public function greet(User $user): static
+    {
+        $this->recipient = $user;
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, mixed> العنوان والأسطر، وما يلزم من رمز وبيانات وزر.
+     */
+    abstract protected function body(): array;
+
+    /** رسالة آلية: لا ترد عليها أنظمة الرد التلقائي. */
+    public function headers(): Headers
+    {
+        return new Headers(text: ['Auto-Submitted' => 'auto-generated']);
+    }
+
+    /** الرسمية للعملاء. رسائل الحساب (الرمز والاستعادة) ليست رسمية لأحد. */
+    protected function isFormal(): bool
+    {
+        return (bool) $this->recipient?->isClient();
+    }
+
+    public function content(): Content
+    {
+        $formal = $this->isFormal() || (bool) $this->recipient?->honorific?->isAlwaysFormal();
+        $greeting = $this->recipient === null
+            ? null
+            : ($formal ? Greeting::formal($this->recipient) : Greeting::daily($this->recipient));
+
+        $look = $this->recipient?->look() ?? 'm';
+
+        return new Content(view: 'mail.message', text: 'mail.message-text', with: $this->body() + [
+            'greeting' => $greeting,
+            'look' => $look,
+            'signoff' => __('portal.mail.signoff.'.$look),
+            'signer' => __('portal.mail.signer'),
+            // السنة من يوم الإرسال بتوقيت الرياض.
+            'rights' => __('portal.mail.rights', ['year' => now('Asia/Riyadh')->year]),
+            'lines' => [], 'facts' => [], 'after' => [], 'code' => null, 'actionUrl' => null,
+            'actionLabel' => null, 'note' => null, 'secondUrl' => null, 'secondLabel' => null, 'footer' => null,
+        ]);
+    }
+}

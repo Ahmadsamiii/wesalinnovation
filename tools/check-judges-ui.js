@@ -230,7 +230,7 @@ const check = (name, ok, extra = '') => { ok ? passed++ : failed++; console.log(
   check('الحسابات أيقونات: أربعة، بلا نص، باسم مقروء', ft.soc.length === 4 && ft.soc.every(x => x.text === '' && x.svg && x.label), JSON.stringify(ft.soc));
   check('روابط الحسابات من بيانات التواصل', [contact.whatsapp, contact.instagram, contact.linkedin, contact.x].every(u => ft.soc.some(x => x.href === u)), JSON.stringify(ft.soc.map(x => x.href)));
   check('الشعار وثلاثة شعارات للشركاء بنص بديل', ft.logo && ft.parts.length === 3 && ft.parts.every(Boolean), JSON.stringify(ft.parts));
-  check('الشريط السفلي: سطر الحقوق وحده', ft.bottom.length === 1 && /^© 2026/.test(ft.bottom[0]) && !/\.$/.test(ft.bottom[0]), JSON.stringify(ft.bottom));
+  check('الشريط السفلي: سطر الحقوق وحده', ft.bottom.length === 1 && ft.bottom[0].startsWith(`© ${new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Riyadh' }).format()}`) && !/\.$/.test(ft.bottom[0]), JSON.stringify(ft.bottom));
 
   /* مطابقة فوتر الرئيسية: الأنماط المحسوبة وإحداثيات أفقية لكل عنصر مقابل (المحتوى يختلف فلا تُقارن أطوال النصوص) */
   /* أعمدة الرئيسية (الروابط والحساب والتواصل بأيقوناته) تخصها وحدها، فالمقارنة للهوية والشريط السفلي */

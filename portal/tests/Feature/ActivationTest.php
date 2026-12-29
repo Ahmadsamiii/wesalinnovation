@@ -58,7 +58,7 @@ class ActivationTest extends TestCase
     {
         $url = $this->invite();
         $this->get($url)->assertOk()->assertSee('هديل')->assertSee('login-f.jpg');
-        $this->post($url, ['password' => 'a-long-password', 'password_confirmation' => 'a-long-password'])
+        $this->post($url, $this->activation())
             ->assertRedirect(route('setup.methods'));
 
         $this->post(route('setup.methods.store'), ['methods' => ['mail', 'app'], 'primary' => 'app'])
@@ -103,7 +103,7 @@ class ActivationTest extends TestCase
     public function test_the_link_works_once_and_expires(): void
     {
         $url = $this->invite();
-        $this->post($url, ['password' => 'a-long-password', 'password_confirmation' => 'a-long-password']);
+        $this->post($url, $this->activation());
         $this->post(route('logout'));
         $this->get($url)->assertOk()->assertSee(__('portal.link.title'));
 
@@ -116,9 +116,9 @@ class ActivationTest extends TestCase
     {
         $url = $this->invite();
 
-        $this->post($url, ['password' => 'short', 'password_confirmation' => 'short'])
+        $this->post($url, $this->activation('short'))
             ->assertSessionHasErrors(['password' => __('portal.password.short', ['min' => 12])]);
-        $this->post($url, ['password' => 'a-long-password', 'password_confirmation' => 'another-password'])
+        $this->post($url, $this->activation(changes: ['password_confirmation' => 'another-password']))
             ->assertSessionHasErrors(['password' => __('portal.password.mismatch')]);
     }
 

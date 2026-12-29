@@ -37,7 +37,7 @@ class EmailCode
         $code = (string) random_int(100000, 999999);
 
         // يُرسل أولًا: إن تعذّر البريد فلا يبقى رمز يقول للمستخدم إنه أُرسل.
-        if (! SafeMail::send($user->inbox(), new LoginCodeMail($code), app()->getLocale(), $user->id)) {
+        if (! SafeMail::send($user->inbox(), (new LoginCodeMail($code))->greet($user), $user->locale ?: app()->getLocale(), $user->id)) {
             return 'mail_failed';
         }
 

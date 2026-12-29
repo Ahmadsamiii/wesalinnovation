@@ -3,6 +3,7 @@
 namespace App\Support\Projects;
 
 use App\Enums\UserStatus;
+use App\Mail\PortalMail;
 use App\Mail\ProjectNoticeMail;
 use App\Models\Project;
 use App\Models\ProjectGate;
@@ -40,7 +41,7 @@ class Notify
     public static function now(Project $project, string $key, ?Model $item = null): array
     {
         return Gates::owners($project)->filter(fn (User $owner): bool => SafeMail::send(
-            $owner->inbox(), new ProjectNoticeMail($project, $key, $item), $owner->locale ?: 'ar', $owner->id,
+            $owner->inbox(), (new ProjectNoticeMail($project, $key, $item))->greet($owner), $owner->locale ?: 'ar', $owner->id,
         ))->pluck('id')->values()->all();
     }
 
@@ -68,6 +69,8 @@ class Notify
         }
 
         $locale = $user->locale ?: 'ar';
+
+        $mail instanceof PortalMail && $mail->greet($user);
 
         defer(fn () => SafeMail::send($user->inbox(), $mail, $locale, $user->id), always: true);
     }

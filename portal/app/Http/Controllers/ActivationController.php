@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Enums\AuditAction;
+use App\Enums\Gender;
+use App\Enums\Honorific;
 use App\Enums\LinkPurpose;
 use App\Enums\TwoFactorMethod;
 use App\Enums\UserStatus;
@@ -20,6 +22,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
 
 class ActivationController extends Controller
 {
@@ -29,7 +32,7 @@ class ActivationController extends Controller
 
         return $link === null
             ? $this->invalid()
-            : view('auth.activate', ['user' => $link->user, 'token' => $token]);
+            : view('auth.activate', ['user' => $link->user, 'token' => $token, 'askName' => self::needsLatinName($link->user)]);
     }
 
     public function store(Request $request, string $token): View|RedirectResponse
@@ -39,14 +42,15 @@ class ActivationController extends Controller
         }
 
         $user = $link->user;
+        $profile = $this->profile($request, $user);
         $password = NewPassword::validate($request, $user);
 
-        $activated = DB::transaction(function () use ($link, $user, $password): bool {
+        $activated = DB::transaction(function () use ($link, $user, $password, $profile): bool {
             if (! AccountLinks::consume($link)) {
                 return false;
             }
 
-            $user->forceFill([
+            $user->forceFill($profile + [
                 'password' => $password,
                 'status' => UserStatus::Active,
                 'activated_at' => now(),
@@ -88,6 +92,35 @@ class ActivationController extends Controller
         }
 
         return redirect()->route('login')->with('notice', __('portal.link.sent'));
+    }
+
+    /**
+     * ما يختاره المدعو أول مرة: منه صيغة المخاطبة في البوابة ورسائلها.
+     *
+     * @return array<string, string>
+     */
+    private function profile(Request $request, User $user): array
+    {
+        $rules = [
+            'gender' => ['required', Rule::enum(Gender::class)],
+            'honorific' => ['required', Honorific::rule($request->input('gender'))],
+        ];
+
+        // من اختار الإنجليزية وليس له اسم لاتيني يكتبه، وإلا خوطب بلا اسم.
+        if (self::needsLatinName($user)) {
+            $rules['name_en'] = ['required', 'string', 'max:100', "regex:/^\\p{Latin}[\\p{Latin} .'\\-]*$/u"];
+        }
+
+        return $request->validate($rules, [
+            'gender.*' => __('portal.setup.gender_required'),
+            'honorific.*' => __('portal.setup.honorific_required'),
+            'name_en.*' => __('portal.setup.name_en_required'),
+        ]);
+    }
+
+    private static function needsLatinName(User $user): bool
+    {
+        return app()->getLocale() === 'en' && blank($user->name_en) && preg_match('/\p{Arabic}/u', $user->name) === 1;
     }
 
     private function invalid(): View

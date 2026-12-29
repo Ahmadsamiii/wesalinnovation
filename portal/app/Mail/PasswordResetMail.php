@@ -2,11 +2,9 @@
 
 namespace App\Mail;
 
-use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
-class PasswordResetMail extends Mailable
+class PasswordResetMail extends PortalMail
 {
     public function __construct(public readonly string $url) {}
 
@@ -15,15 +13,19 @@ class PasswordResetMail extends Mailable
         return new Envelope(subject: __('portal.mail.reset_subject'));
     }
 
-    public function content(): Content
+    protected function isFormal(): bool
     {
-        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
+        return false;
+    }
+
+    protected function body(): array
+    {
+        return [
             'title' => __('portal.mail.reset_subject'),
             'lines' => [__('portal.mail.reset_line', ['minutes' => config('portal.reset_minutes')])],
-            'code' => null,
             'actionUrl' => $this->url,
             'actionLabel' => __('portal.mail.reset_action'),
             'footer' => __('portal.mail.ignore'),
-        ]);
+        ];
     }
 }

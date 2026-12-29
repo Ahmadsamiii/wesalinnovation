@@ -42,4 +42,18 @@ abstract class TestCase extends BaseTestCase
     {
         return $right === '000000' ? '111111' : '000000';
     }
+
+    /**
+     * ما يرسله نموذج التفعيل.
+     *
+     * @param  array<string, string>  $changes
+     * @return array<string, string>
+     */
+    protected function activation(string $password = 'a-long-password', array $changes = []): array
+    {
+        return $changes + [
+            'gender' => 'female', 'honorific' => 'eng',
+            'password' => $password, 'password_confirmation' => $password,
+        ];
+    }
 }

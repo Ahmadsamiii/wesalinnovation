@@ -7,6 +7,17 @@ return [
     'lock_attempts' => 5,
     'lock_minutes' => 15,
 
+    // روابط أيقونات تذييل البريد، بترتيب ظهورها من اليسار.
+    'links' => [
+        'web' => 'https://wesalinnovation.sa',
+        'phone' => 'tel:+966500039204',
+        'whatsapp' => 'https://wa.me/966500039204',
+        'mail' => 'mailto:info@wesalinnovation.sa',
+        'x' => 'https://x.com/Wesalhub',
+        'instagram' => 'https://www.instagram.com/wesalhub',
+        'linkedin' => 'https://www.linkedin.com/company/wesalksa0',
+    ],
+
     'invite_hours' => 72,
     'reset_minutes' => 30,
 

@@ -867,7 +867,7 @@ function renderFoot(){
   '<div><h4>'+esc(T('f_links'))+'</h4><a class="flink" href="'+esc(c.site)+'" target="_blank" rel="noopener">'+esc(T('f_site'))+': <span class="ltr">wesalinnovation.sa</span></a><a class="flink" href="'+esc(c.repo)+'" target="_blank" rel="noopener">'+esc(T('f_repo'))+'</a></div>'+
   '<div class="fcol"><h4>'+esc(T('f_contact'))+'</h4><p><a href="mailto:'+esc(c.email)+'" dir="ltr">'+esc(c.email)+'</a></p><p><a class="fph" href="tel:'+esc(c.phone.replace(/\s/g,''))+'" dir="ltr">'+esc(c.phone)+'</a></p><p>'+esc(c.hours[L])+'</p></div>'+
   '</div><div class="fpart"><div class="fpart-l">'+pl+'</div></div>'+
-  '<div class="fbottom"><span>'+esc(T('f_legal'))+'</span></div></div>';
+  '<div class="fbottom"><span>'+esc(T('f_legal').replace(/© \d{4}/,'© '+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Riyadh',year:'numeric'}).format(new Date())))+'</span></div></div>';
 }
 function renderChips(){
   var L=LI();

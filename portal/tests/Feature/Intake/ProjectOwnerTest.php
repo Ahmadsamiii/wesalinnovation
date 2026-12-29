@@ -32,7 +32,7 @@ class ProjectOwnerTest extends IntakeTestCase
 
     private function activate(string $path): void
     {
-        $this->post($path, ['password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD]);
+        $this->post($path, $this->activation(self::PASSWORD));
     }
 
     public function test_the_owner_activates_once_and_reaches_the_project(): void
@@ -40,7 +40,7 @@ class ProjectOwnerTest extends IntakeTestCase
         $owner = $this->approve();
         $path = $this->activationPath();
 
-        $this->post($path, ['password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD])
+        $this->post($path, $this->activation(self::PASSWORD))
             ->assertRedirect(route('home'));
         $this->get(route('home'))->assertRedirect(route('projects.show', Project::sole()));
         $this->get(route('projects.show', Project::sole()))->assertOk()->assertSee('منصة تجريبية')->assertDontSee('150');

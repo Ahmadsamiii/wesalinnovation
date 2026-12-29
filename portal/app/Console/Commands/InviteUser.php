@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\AuditAction;
 use App\Enums\Gender;
+use App\Enums\Honorific;
 use App\Enums\LinkPurpose;
 use App\Enums\UserStatus;
 use App\Mail\InvitationMail;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-#[Signature('portal:invite {email : بريد الشركة} {--personal= : البريد الشخصي} {--name=} {--name-en=} {--gender= : male أو female} {--title=} {--title-en=} {--department= : رمز القسم}')]
+#[Signature('portal:invite {email : بريد الشركة} {--personal= : البريد الشخصي} {--name=} {--name-en=} {--gender= : male أو female} {--honorific= : hrh أو hh أو mali أو fadl أو sheikh أو prof أو dr أو eng أو ust، ويغيّره المدعو عند التفعيل} {--title=} {--title-en=} {--department= : رمز القسم}')]
 #[Description('ينشئ حسابًا في البوابة ويرسل دعوة التفعيل إلى البريد الشخصي')]
 class InviteUser extends Command
 {
@@ -72,6 +73,7 @@ class InviteUser extends Command
             'name' => $this->option('name'),
             'name_en' => $this->option('name-en'),
             'gender' => $this->option('gender'),
+            'honorific' => $this->option('honorific'),
             'job_title' => $this->option('title'),
             'job_title_en' => $this->option('title-en'),
         ];
@@ -88,6 +90,7 @@ class InviteUser extends Command
             'name' => ['required', 'string', 'max:100'],
             'name_en' => ['nullable', 'string', 'max:100'],
             'gender' => ['required', Rule::enum(Gender::class)],
+            'honorific' => ['nullable', Honorific::rule($this->option('gender'))],
             'job_title' => ['nullable', 'string', 'max:100'],
             'job_title_en' => ['nullable', 'string', 'max:100'],
         ];

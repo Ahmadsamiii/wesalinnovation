@@ -3,12 +3,10 @@
 namespace App\Mail;
 
 use App\Models\OfferApproval;
-use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** تنبيه مدير المشروع: اعتماد جديد، أو اعتماد ثانٍ، أو تعذّر بريد المالك. */
-class ManagerNoticeMail extends Mailable
+class ManagerNoticeMail extends PortalMail
 {
     public function __construct(public readonly OfferApproval $approval, public readonly string $event) {}
 
@@ -25,23 +23,22 @@ class ManagerNoticeMail extends Mailable
         return __('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]);
     }
 
-    public function content(): Content
+    protected function body(): array
     {
-        $title = $this->title();
+        $check = $this->event === 'approved' || $this->event === 'mail_failed';
 
-        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
-            'title' => $title,
-            'lines' => [
-                __('projects.notice.approver', ['name' => $this->approval->approver_name]),
-                __('projects.notice.email', ['email' => $this->approval->approver_email]),
-                __('projects.notice.phone', ['phone' => $this->approval->approver_phone]),
-                __('projects.mail.ref', ['ref' => $this->approval->ref]),
-                __($this->event === 'approved' || $this->event === 'mail_failed' ? 'projects.notice.check' : 'projects.notice.why.'.$this->event),
+        return [
+            'title' => $this->title(),
+            'lines' => [$this->title()],
+            'facts' => [
+                [__('projects.notice.approver'), $this->approval->approver_name],
+                [__('projects.notice.email'), $this->approval->approver_email],
+                [__('projects.notice.phone'), $this->approval->approver_phone],
+                [__('projects.mail.ref'), $this->approval->ref],
             ],
-            'code' => null,
+            'after' => [__($check ? 'projects.notice.check' : 'projects.notice.why.'.$this->event)],
             'actionUrl' => route('projects.people', $this->approval->project_id),
             'actionLabel' => __('projects.notice.action'),
-            'footer' => __('portal.company'),
-        ]);
+        ];
     }
 }

@@ -2,11 +2,9 @@
 
 namespace App\Mail;
 
-use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
-class LoginCodeMail extends Mailable
+class LoginCodeMail extends PortalMail
 {
     public function __construct(public readonly string $code) {}
 
@@ -15,15 +13,18 @@ class LoginCodeMail extends Mailable
         return new Envelope(subject: __('portal.mail.code_subject'));
     }
 
-    public function content(): Content
+    protected function isFormal(): bool
     {
-        return new Content(view: 'mail.message', text: 'mail.message-text', with: [
+        return false;
+    }
+
+    protected function body(): array
+    {
+        return [
             'title' => __('portal.mail.code_subject'),
             'lines' => [__('portal.mail.code_line', ['minutes' => config('portal.code_minutes')])],
             'code' => $this->code,
-            'actionUrl' => null,
-            'actionLabel' => null,
             'footer' => __('portal.mail.ignore'),
-        ]);
+        ];
     }
 }

@@ -114,9 +114,9 @@ class PasswordResetController extends Controller
         $expires = now()->addMinutes(config('portal.reset_minutes'));
         $token = AccountLinks::issue($user, LinkPurpose::Reset, $expires);
         $url = route('password.reset', $token);
-        $locale = app()->getLocale();
+        $locale = $user->locale ?: app()->getLocale();
         Audit::record(AuditAction::PasswordResetRequested, $user);
 
-        defer(fn () => SafeMail::send($user->inbox(), new PasswordResetMail($url), $locale, $user->id));
+        defer(fn () => SafeMail::send($user->inbox(), (new PasswordResetMail($url))->greet($user), $locale, $user->id));
     }
 }
