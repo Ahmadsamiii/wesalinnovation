@@ -57,6 +57,9 @@ jobs:
       - name: فحص صياغة سكربت الواجهة
         run: node --check public/js/portal.js
 
+      - name: فحص صياغة سكربت النشر
+        run: bash -n deploy.sh
+
       - name: الاختبارات
         run: php artisan test
 

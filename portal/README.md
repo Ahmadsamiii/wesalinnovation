@@ -77,7 +77,7 @@ php artisan portal:holiday 2027-09-23 "اليوم الوطني"
 - حد الرفع 20 ميجابايت، ويضبطه `public/.user.ini`. إن تجاهله الخادم فاضبط
   `upload_max_filesize` و`post_max_size` على 20 و25 ميجابايت.
 
-`deploy.sh` في جذر المستودع لا ينشر هذا المجلد.
+خطوات النشر في [DEPLOY.md](DEPLOY.md). و`deploy.sh` في جذر المستودع لا ينشر هذا المجلد.
 
 ## لاحقًا
 
