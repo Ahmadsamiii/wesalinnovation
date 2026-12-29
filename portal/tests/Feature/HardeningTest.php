@@ -241,4 +241,14 @@ class HardeningTest extends TestCase
 
         $this->assertSame(0, AuditLog::count());
     }
+
+    public function test_the_server_file_repeats_the_same_headers_over_inherited_ones(): void
+    {
+        $htaccess = (string) file_get_contents(public_path('.htaccess'));
+        $headers = $this->get(route('login'))->headers;
+
+        foreach (['Content-Security-Policy', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy'] as $name) {
+            $this->assertStringContainsString('Header always set '.$name.' "'.$headers->get($name).'"', $htaccess);
+        }
+    }
 }

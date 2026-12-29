@@ -59,6 +59,8 @@ MAIL_PASSWORD=
 MAIL_FROM_ADDRESS=no-reply@wesalinnovation.sa
 ```
 
+أي قيمة فيها مسافة أو `#` توضع بين علامتي تنصيص، مثل `MAIL_PASSWORD="ab#cd ef"`.
+
 قيمة `INTAKE_SECRET` نفسها تُوضع على خادم صفحة العرض، من خادم إلى خادم.
 انسخ `APP_KEY` إلى مكان آمن: ضياعه يُبطل رموز تطبيقات التحقق.
 
@@ -87,18 +89,32 @@ bash ~/wesal-portal/repo/portal/deploy.sh
 إن لم يجد PHP أو composer، فاكتب المسار في `DEPLOY_PHP_BIN` أو
 `DEPLOY_COMPOSER_BIN` داخل `.env`.
 
+ويسأل السكربتُ النطاقَ نفسه عن إصدار PHP الذي يشغّله، فهو غير إصدار سطر الأوامر.
+لا يُعرف هذا قبل أول نشر. إن فشل أول نشر أو قال الفحص إن الإصدار أقدم من 8.4.1،
+فأضف إلى `.env` ثم أعد النشر:
+
+```ini
+DEPLOY_PHP_HANDLER=application/x-httpd-alt-php84
+```
+
 ## ٥. التشغيل أول مرة
 
 من `~/wesal-portal/current`. استعمل `php` بإصدار 8.4.
 
 انسخ قالب العرض إلى `storage/app/private/offers/`، واكتب فيه `manager.email`
-ببريد مدير المشروع في الشركة، ثم:
+ببريد مدير المشروع في الشركة. ثم ادعُ المدير أولًا، ثم افحص القالب:
 
 ```bash
 chmod 600 storage/app/private/offers/*.json
-php artisan portal:offer-check <رمز العرض>
 php artisan portal:invite <بريد الشركة> --personal=<البريد الشخصي> --name="الاسم" --name-en="Name" --gender=male --title="المسمى" --title-en="Title"
+php artisan portal:offer-check <رمز العرض>
 php artisan portal:holiday <YYYY-MM-DD> "اسم الإجازة"
+```
+
+الإعدادات محفوظة في ذاكرة التطبيق، فبعد أي تعديل لاحق على `.env`:
+
+```bash
+php artisan config:cache
 ```
 
 ثم أضف من hPanel مهمة مجدولة كل دقيقة، بمسار PHP الفعلي ومسار حسابك:
@@ -110,6 +126,8 @@ cd ~/wesal-portal/current && php artisan schedule:run >/dev/null 2>&1
 ## ٦. التجربة قبل التسليم
 
 - ادخل بحساب مدير المشروع، وتأكد من وصول رمز الدخول إلى البريد.
+- تأكد من ترويسات الأمان: `curl -sI https://portal.wesalinnovation.sa/login`،
+  فيكون `referrer-policy` فيها `no-referrer` و`frame-ancestors 'none'`.
 - أضف سجلات SPF وDKIM وDMARC للنطاق، حتى لا يقع البريد في المزعج.
 - رابط الاستقبال: `https://portal.wesalinnovation.sa/api/intake/offer-approved`.
 - جرّب طلبًا واحدًا من صفحة العرض، وتأكد من المشروع وبريد المالك.
@@ -121,7 +139,13 @@ cd ~/wesal-portal/current && php artisan schedule:run >/dev/null 2>&1
 git -C ~/wesal-portal/repo pull && bash ~/wesal-portal/repo/portal/deploy.sh
 ```
 
-يطبع السكربت سطر التراجع بعد كل نشر. نسخة القاعدة قبل كل نشر في
-`~/wesal-backups/portal`. وملفات المشاريع وقوالب العروض في
+إن لم يرد الإصدار الجديد بعد التبديل، رجع السكربت إلى السابق وحده. ويطبع سطر
+التراجع بعد كل نشر ناجح. التراجع يعيد الشيفرة، لا قاعدة البيانات. نسخة القاعدة قبل
+كل نشر في `~/wesal-backups/portal`، واستعادتها تمحو ما أُدخل بعدها:
+
+```bash
+gunzip < ~/wesal-backups/portal/db-<التاريخ>.sql.gz | mysql -u <المستخدم> -p <القاعدة>
+```
+ وملفات المشاريع وقوالب العروض في
 `~/wesal-portal/shared/storage/app/private`، فخذ لها نسخة دورية. ولا نسخة احتياطية
 بلا تجربة استعادة (المادة 77 من الدستور).

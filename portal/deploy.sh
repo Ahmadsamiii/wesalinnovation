@@ -31,15 +31,20 @@ EXTENSIONS=(ctype dom fileinfo filter hash iconv intl json libxml mbstring opens
 
 PHP=""
 COMPOSER=""
+PHP_HANDLER=""
 PROBLEMS=0
+DOCROOT_LINKED=0
 IN_MAINTENANCE=0
+SWITCHED=0
+release=""
+previous=""
+probe_dir=""
 db_conf=""
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 ok()  { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 die() {
     printf '\n\033[31m✗ %s\033[0m\n' "$*" >&2
-    [ "$IN_MAINTENANCE" -eq 0 ] || printf '  البوابة في وضع الصيانة. بعد الإصلاح: %s %s/artisan up\n' "$PHP" "$CURRENT" >&2
     exit 1
 }
 # عائق يمنع النشر: يوقفه فورًا، ويُعَدّ في وضع الفحص ليكتمل التقرير.
@@ -48,13 +53,40 @@ problem() {
     printf '  \033[31m✗\033[0m %s\n' "$*"
     PROBLEMS=$((PROBLEMS + 1))
 }
-trap '[ -z "$db_conf" ] || rm -f "$db_conf"' EXIT
 
-# قيمة من shared/.env بلا علامات التنصيص المحيطة ولا \r. الغائب قيمة فارغة.
+remove_probe() {
+    [ -z "$probe_dir" ] || rm -rf "$probe_dir"
+    probe_dir=""
+}
+
+# عند أي خروج: لا يبقى ملف فحص ولا إصدار لم يكتمل، ولا صيانة بلا تنبيه.
+on_exit() {
+    [ -z "$db_conf" ] || rm -f "$db_conf"
+    remove_probe
+    [ "$SWITCHED" -eq 1 ] || [ -z "$release" ] || rm -rf "$release"
+    [ "$IN_MAINTENANCE" -eq 0 ] || printf '  البوابة في وضع الصيانة. بعد الإصلاح: %s %s/artisan up\n' "$PHP" "$CURRENT" >&2
+}
+trap on_exit EXIT
+trap 'exit 130' HUP INT TERM
+
+# قيمة من shared/.env كما يقرؤها التطبيق: تنصيص محيط، أو قيمة تنتهي عند #.
 env_value() {
     [ -f "$SHARED/.env" ] || return 0
-    { grep -E "^$1[[:space:]]*=" "$SHARED/.env" || true; } | tail -1 | cut -d= -f2- | tr -d '\r' \
-        | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'\$//"
+    local raw
+    raw="$({ grep -E "^$1[[:space:]]*=" "$SHARED/.env" || true; } | tail -1 | cut -d= -f2- | tr -d '\r' \
+        | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+    case "$raw" in
+      \"*) raw="${raw#\"}"; printf '%s' "${raw%%\"*}" ;;
+      \'*) raw="${raw#\'}"; printf '%s' "${raw%%\'*}" ;;
+      *) printf '%s' "${raw%%#*}" | sed 's/[[:space:]]*$//' ;;
+    esac
+}
+
+# قيمة فيها مسافة أو # بلا تنصيص تُقطع أو تُفسد الملف. تُطبع الأسماء لا القيم.
+unquoted_keys() {
+    sed -e 's/\r$//' -e 's/[[:space:]]*$//' "$SHARED/.env" \
+        | awk -F= '/^[A-Za-z_][A-Za-z0-9_]*=/ { v = substr($0, index($0, "=") + 1)
+              if (v !~ /^["\047]/ && v ~ /[#[:space:]]/) printf "%s ", $1 }'
 }
 
 # إعداد نشر: متغير البيئة أولًا، ثم shared/.env، ثم القيمة الافتراضية.
@@ -71,6 +103,9 @@ expect() {
 check_env() {
     [ -f "$SHARED/.env" ] || { problem "لا يوجد $SHARED/.env (DEPLOY.md، الخطوة ٢)."; return 0; }
     [ -n "$(env_value APP_KEY)" ] || problem "APP_KEY فارغ في .env."
+    local keys
+    keys="$(unquoted_keys)"
+    [ -z "$keys" ] || problem "ضع قيمة هذه المتغيرات بين علامتي تنصيص: $keys"
     expect APP_ENV production
     expect APP_DEBUG false
     expect MAIL_MAILER smtp
@@ -142,9 +177,49 @@ check_docroot() {
     local docroot
     docroot="$(setting DEPLOY_DOCROOT "$HOME/domains/wesalinnovation.sa/public_html/portal")"
     if [ "$(readlink "$docroot" 2>/dev/null || true)" = "$CURRENT/public" ]; then
+        DOCROOT_LINKED=1
         ok "مجلد النطاق مربوط بالإصدار الحالي"
     else
         problem "مجلد النطاق $docroot لم يُربط بـ $CURRENT/public (DEPLOY.md، الخطوة ٣)."
+    fi
+}
+
+check_handler() {
+    PHP_HANDLER="$(setting DEPLOY_PHP_HANDLER)"
+    case "$PHP_HANDLER" in
+      ''|application/x-httpd-*) ;;
+      *) problem "DEPLOY_PHP_HANDLER يجب أن يبدأ بـ application/x-httpd- (مثل application/x-httpd-alt-php84)." ;;
+    esac
+}
+
+# إصدار PHP الذي يشغّل النطاق غير إصدار سطر الأوامر، فيُسأل النطاق نفسه قبل أي تغيير.
+check_web_php() {
+    local url web
+    url="$(env_value APP_URL)"
+    [ "$DOCROOT_LINKED" -eq 1 ] && [ -n "$url" ] && [ -n "$PHP" ] || return 0
+    # قبل أول نشر لا مجلد يُعرض. ورابط مؤقت يبقى في ذاكرة PHP فيخدم مجلدًا محذوفًا.
+    if [ ! -d "$CURRENT/public" ]; then
+        printf '  إصدار PHP الذي يشغّل النطاق يُعرف بعد أول نشر.\n'
+        return 0
+    fi
+    probe_dir="$CURRENT/public/wesal-probe-$$-$RANDOM"
+    mkdir "$probe_dir"
+    [ -z "$PHP_HANDLER" ] || printf 'AddHandler %s .php\n' "$PHP_HANDLER" > "$probe_dir/.htaccess"
+    printf '<?php echo PHP_VERSION;\n' > "$probe_dir/index.php"
+    web="$(curl -s --max-time 20 "$url/${probe_dir##*/}/index.php" || true)"
+    remove_probe
+    judge_web_php "$web" "$url"
+}
+
+judge_web_php() {
+    if [ "${1:0:5}" = '<?php' ]; then
+        problem "النطاق يعرض ملفات PHP نصًا بلا تشغيل. راجع DEPLOY_PHP_HANDLER."
+    elif ! printf '%s' "$1" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+'; then
+        problem "لم يرد $2 على ملف الفحص. تأكد من النطاق الفرعي وشهادة SSL في hPanel."
+    elif "$PHP" -r 'exit(version_compare($argv[1], $argv[2], ">=") ? 0 : 1);' -- "$1" "$MIN_PHP"; then
+        ok "النطاق يعمل بـ PHP $1"
+    else
+        problem "النطاق يعمل بـ PHP $1 ويلزم $MIN_PHP فأحدث. اضبط DEPLOY_PHP_HANDLER (DEPLOY.md، الخطوة ٤)."
     fi
 }
 
@@ -160,15 +235,26 @@ checks() {
     check_tools
     [ ! -f "$SHARED/.env" ] || check_database
     check_docroot
+    check_handler
+    check_web_php
 }
 
 # composer ملف PHP في الغالب، فيُشغَّل بالإصدار المختار لا بما يقع في المسار.
 run_composer() {
+    # يُستدعى داخل صدفة فرعية، فالتعديل لا يتسرب.
+    PATH="$(dirname "$PHP"):$PATH"
     if head -n 1 "$COMPOSER" 2>/dev/null | grep -q php; then
         "$PHP" "$COMPOSER" "$@"
     else
         "$COMPOSER" "$@"
     fi
+}
+
+set_handler() {
+    [ -n "$PHP_HANDLER" ] || return 0
+    local htaccess="$release/public/.htaccess"
+    { printf 'AddHandler %s .php .php8 .phtml\n\n' "$PHP_HANDLER"; cat "$htaccess"; } > "$htaccess.new"
+    mv "$htaccess.new" "$htaccess"
 }
 
 build() {
@@ -177,6 +263,7 @@ build() {
     mkdir -p "$RELEASES" "$SHARED/storage"
     chmod 700 "$SHARED"
     rsync -a --ignore-existing --include='*/' --include='.gitignore' --exclude='*' "$SRC/storage/" "$SHARED/storage/"
+    mkdir -p "$SHARED/storage/app/private/offers"
     rsync -a --exclude=/.env --exclude=/storage/ --exclude=/vendor/ --exclude=/tests/ \
         --exclude=/database/database.sqlite "$SRC/" "$release/"
     ln -s "$SHARED/.env" "$release/.env"
@@ -184,6 +271,7 @@ build() {
     (cd "$release" && run_composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress) \
         || die "فشل composer install، والإصدار الحالي لم يُمس."
     "$PHP" "$release/artisan" --version >/dev/null || die "الإصدار الجديد لا يقلع، والإصدار الحالي لم يُمس."
+    set_handler
     ok "الإصدار جاهز: ${release##*/}"
 }
 
@@ -195,9 +283,14 @@ backup() {
     chmod 700 "$BACKUPS"
     dump="$BACKUPS/db-${release##*/}.sql.gz"
     "$dumper" --defaults-extra-file="$db_conf" --single-transaction --quick --no-tablespaces \
-        "$(env_value DB_DATABASE)" | gzip > "$dump" || die "فشل النسخ الاحتياطي، فأُلغي النشر قبل الترحيل."
+        "$(env_value DB_DATABASE)" | gzip > "$dump" \
+        || { rm -f "$dump"; die "فشل النسخ الاحتياطي، فأُلغي النشر قبل الترحيل."; }
     ok "$dump"
-    ls -1t "$BACKUPS"/db-*.sql.gz | tail -n +$((KEEP_BACKUPS + 1)) | while read -r old; do rm -f "$old"; done
+}
+
+point_current() {
+    ln -sfn "$1" "$BASE/current.new"
+    mv -Tf "$BASE/current.new" "$CURRENT"
 }
 
 switch_release() {
@@ -213,28 +306,53 @@ switch_release() {
     for step in config:cache route:cache view:cache event:cache; do
         "$PHP" "$release/artisan" "$step" --no-interaction >/dev/null || die "فشل $step، والإصدار السابق ما زال الحالي."
     done
-    ln -sfn "$release" "$BASE/current.new"
-    mv -Tf "$BASE/current.new" "$CURRENT"
+    point_current "$release"
+    SWITCHED=1
     [ "$IN_MAINTENANCE" -eq 0 ] || "$PHP" "$CURRENT/artisan" up >/dev/null
     IN_MAINTENANCE=0
     ok "الإصدار الحالي: ${release##*/}"
 }
 
+# سبب شائع لفشل أول نشر، يظهر في جسم الرد.
+web_hint() {
+    case "$(curl -s --max-time 20 "$1" || true)" in
+      *'<?php'*) printf '. النطاق يعرض ملفات PHP نصًا، فقيمة DEPLOY_PHP_HANDLER غير صحيحة' ;;
+      *'Composer detected issues'*) printf '. النطاق يعمل بإصدار PHP قديم، فاضبط DEPLOY_PHP_HANDLER' ;;
+    esac
+}
+
+# الإصدار الجديد لا يرد: يعود السابق. ولا يُحذف الجديد، فقد تبقى عمليات PHP تحفظ
+# مساره دقيقتين. الترحيلات تبقى.
+roll_back() {
+    [ -n "$previous" ] || die "$1. لا إصدار سابق للرجوع إليه. راجع $SHARED/storage/logs"
+    point_current "$previous"
+    die "$1. رجعت إلى الإصدار السابق، ونسخة القاعدة قبل الترحيل في $BACKUPS"
+}
+
+# يُحذف القديم بعد نشر ناجح وحده: إعادة المحاولة بعد فشل لا تطرد آخر نسخة سليمة.
+prune() {
+    local old
+    ls -1dt "$RELEASES"/*/ | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
+        old="${old%/}"
+        [ "$old" = "$release" ] || [ "$old" = "$previous" ] || rm -rf "$old"
+    done
+    ls -1t "$BACKUPS"/db-*.sql.gz | tail -n +$((KEEP_BACKUPS + 1)) | while read -r old; do
+        find "$old" -mtime +30 -delete
+    done
+}
+
 verify() {
     say "٥/٥ التحقق"
-    local url code hint=""
+    local url code path
     url="$(env_value APP_URL)"
-    [ -z "$previous" ] || hint=" للتراجع: ln -sfn $previous $CURRENT"
     for path in /up /login; do
         code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url$path" || true)"
-        [ "$code" = "200" ] || die "$url$path يرد ${code:-000} لا 200.$hint"
+        [ "$code" = "200" ] || roll_back "$url$path يرد ${code:-000} لا 200$(web_hint "$url$path")"
         ok "$path يرد 200"
     done
-    ls -1dt "$RELEASES"/*/ | tail -n +$((KEEP_RELEASES + 1)) | while read -r old; do
-        [ "${old%/}" = "$(readlink "$CURRENT")" ] || rm -rf "$old"
-    done
+    prune
     say "تم نشر البوابة."
-    [ -z "$previous" ] || printf 'للتراجع:%s\n' "${hint#* للتراجع:}"
+    [ -z "$previous" ] || printf 'للتراجع: ln -sfn %s %s\n' "$previous" "$CURRENT"
 }
 
 checks

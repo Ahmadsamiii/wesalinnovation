@@ -30,6 +30,7 @@ return new class extends Migration
             $table->timestamp('reminded_at')->nullable();
             // متى وصل المالكَ تنبيهُ الفتح، ومنه تبدأ المهلة. وما لم يصل لا يُعتمد ضمنًا.
             $table->timestamp('notified_at')->nullable();
+            $table->json('notified_to')->nullable();
             $table->boolean('notice_pending')->default(false);
         });
 
@@ -100,7 +101,7 @@ return new class extends Migration
 
         Schema::table('project_payments', fn (Blueprint $table) => $table->dropColumn('gate_code'));
         Schema::table('project_gates', fn (Blueprint $table) => $table->dropColumn(
-            ['phase_position', 'opened_at', 'due_on', 'decided_at', 'reminded_at', 'notified_at', 'notice_pending'],
+            ['phase_position', 'opened_at', 'due_on', 'decided_at', 'reminded_at', 'notified_at', 'notified_to', 'notice_pending'],
         ));
         Schema::dropIfExists('holidays');
     }

@@ -282,6 +282,32 @@ class ProjectWorkTest extends IntakeTestCase
         $this->assertSame('approved', $this->gate('G1')->status);
     }
 
+    public function test_a_new_owner_is_told_before_silence_counts_against_them(): void
+    {
+        $this->kickoff();
+        $this->open('G1');
+        $this->asManager()->post(route('projects.people.owner', $this->project), ['name' => 'ممثل', 'email' => 'rep@example.org']);
+        User::where('email', 'rep@example.org')->sole()->forceFill(['status' => UserStatus::Active])->save();
+        $owner = ProjectMember::where('user_id', $this->owner->id)->sole();
+        $this->asManager()->post(route('projects.people.stop', [$this->project, $owner->id]));
+
+        $this->travel(30)->days();
+        $this->artisan('portal:gates');
+        $this->assertSame('open', $this->gate('G1')->status, 'the new owner had no notice');
+        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'gate_opened' && $mail->hasTo('rep@example.org'));
+
+        $this->travel(10)->days();
+        $this->artisan('portal:gates');
+        $this->assertSame('approved', $this->gate('G1')->status);
+    }
+
+    public function test_an_owner_cannot_add_company_staff_as_readers(): void
+    {
+        $this->asOwner()->post(route('projects.people.invite', $this->project), ['name' => 'موظف', 'email' => $this->manager->email]);
+
+        $this->assertSame(0, ProjectMember::where('invited_by', $this->owner->id)->count());
+    }
+
     public function test_the_reply_window_starts_only_when_the_notice_arrives(): void
     {
         $this->kickoff();

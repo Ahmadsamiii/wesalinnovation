@@ -65,7 +65,7 @@ class Gates
 
             $gate->update([
                 'status' => 'open', 'opened_at' => now(), 'decided_at' => null, 'reminded_at' => null,
-                'notified_at' => null, 'notice_pending' => false,
+                'notified_at' => null, 'notified_to' => null, 'notice_pending' => false,
                 'due_on' => self::window(),
             ]);
             self::deliverables($project, $gate)->each->update(['status' => 'review']);
@@ -114,17 +114,28 @@ class Gates
     /** يرسل تنبيه الفتح، ومن وصوله تبدأ المهلة. وما لم يصل تبقى المهلة كاملة. */
     public static function announce(Project $project, ProjectGate $gate): void
     {
-        if (Notify::now($project, 'gate_opened', $gate)) {
-            $gate->update(['notified_at' => now(), 'due_on' => self::window()]);
-        } else {
+        $reached = Notify::now($project, 'gate_opened', $gate);
+
+        if ($reached === []) {
             self::hold($gate);
+
+            return;
         }
+
+        $gate->update(['notified_at' => now(), 'notified_to' => $reached, 'due_on' => self::window(), 'reminded_at' => null]);
+    }
+
+    /** هل بين المالكين القادرين على الرد الآن من وصله تنبيه الفتح؟ */
+    public static function informed(Project $project, ProjectGate $gate): bool
+    {
+        return $gate->notified_at !== null
+            && self::owners($project)->pluck('id')->intersect($gate->notified_to ?? [])->isNotEmpty();
     }
 
     /** لا مالك يرد أو لم يصل التنبيه: تبدأ المهلة من جديد حين يصل. */
     public static function hold(ProjectGate $gate): void
     {
-        $gate->update(['due_on' => self::window(), 'notified_at' => null, 'reminded_at' => null]);
+        $gate->update(['due_on' => self::window(), 'notified_at' => null, 'notified_to' => null, 'reminded_at' => null]);
     }
 
     /** بعد تسجيل إجازة أو حذفها تُعاد مهل النقاط المفتوحة. */
@@ -143,8 +154,7 @@ class Gates
 
     private static function expired(Project $project, ProjectGate $gate): bool
     {
-        return $gate->notified_at !== null && $gate->due_on->toDateString() < WorkingDays::today()->toDateString()
-            && self::owners($project)->isNotEmpty();
+        return $gate->due_on->toDateString() < WorkingDays::today()->toDateString() && self::informed($project, $gate);
     }
 
     /** أثر القرار على حالة المشروع ودفعاته. */

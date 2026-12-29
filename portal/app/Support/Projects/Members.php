@@ -45,7 +45,8 @@ class Members
             return false;
         }
 
-        if ($user?->status === UserStatus::Suspended || ($user === null && CompanyEmail::isCompany($email))) {
+        // موظفو الشركة يصلون بأدوارهم، لا بدعوة العميل. وإضافتهم إن كان لهم حساب تكشف من له حساب.
+        if (CompanyEmail::isCompany($email) || $user?->status === UserStatus::Suspended) {
             return true;
         }
 

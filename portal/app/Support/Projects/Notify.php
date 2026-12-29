@@ -31,14 +31,16 @@ class Notify
         }
     }
 
-    /** يرسل الآن إلى المالكين المفعّلين، ويعود بنعم إن وصل أحدَهم. */
-    public static function now(Project $project, string $key, ?Model $item = null): bool
+    /**
+     * يرسل الآن إلى المالكين المفعّلين.
+     *
+     * @return array<int, int> أرقام من وصلهم، وفارغة إن لم يصل أحدًا
+     */
+    public static function now(Project $project, string $key, ?Model $item = null): array
     {
-        $sent = Gates::owners($project)->map(fn (User $owner): bool => SafeMail::send(
+        return Gates::owners($project)->filter(fn (User $owner): bool => SafeMail::send(
             $owner->email, new ProjectNoticeMail($project, $key, $item), $owner->locale ?: 'ar', $owner->id,
-        ));
-
-        return $sent->contains(true);
+        ))->pluck('id')->values()->all();
     }
 
     /** بعد القرار: تنبيه المدير، وبدء المرحلة التالية. وتنبيه المالك بالضمني يعيده الأمر المجدول. */

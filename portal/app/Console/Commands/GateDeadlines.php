@@ -43,7 +43,8 @@ class GateDeadlines extends Command
 
         if (Gates::owners($project)->isEmpty()) {
             Gates::hold($gate);
-        } elseif ($gate->notified_at === null) {
+        } elseif (! Gates::informed($project, $gate)) {
+            // لم يصل التنبيه، أو تغيّر المالكون ولم يبق ممن وصلهم أحد: يُرسل وتبدأ المهلة.
             Gates::announce($project, $gate);
         } elseif ($due < $today->toDateString()) {
             if (Gates::decide($gate, 'implicit', null)) {
