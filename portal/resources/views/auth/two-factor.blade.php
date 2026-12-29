@@ -2,7 +2,7 @@
     <div class="stack">
         <x-heading :title="__('portal.two_factor.title')">
             @switch($method->value)
-                @case('mail')<p class="muted">{{ __('portal.two_factor.sent_to') }} <bdi dir="ltr">{{ $user->email }}</bdi></p>@break
+                @case('mail')<p class="muted">{{ __('portal.two_factor.sent_to') }} <bdi dir="ltr">{{ $user->maskedInbox() }}</bdi></p>@break
                 @case('app')<p class="muted">{{ __('portal.two_factor.from_app') }}</p>@break
                 @default<p class="muted">{{ __('portal.two_factor.backup_hint') }}</p>
             @endswitch

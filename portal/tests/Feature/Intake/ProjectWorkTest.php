@@ -113,8 +113,8 @@ class ProjectWorkTest extends IntakeTestCase
         $this->assertSame('delivered', $this->project->fresh()->status);
         $this->assertSame([$this->owner->id], ProjectEvent::where('type', 'gate_changes')->pluck('user_id')->all());
         $this->asOwner()->get(route('projects.approvals', $this->project))->assertOk()->assertSee('عدّلوا الشاشة الأولى')->assertSee($this->owner->name);
-        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'gate_opened' && $mail->hasTo($this->owner->email));
-        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'gate_changes' && $mail->hasTo($this->manager->email));
+        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'gate_opened' && $mail->hasTo($this->owner->inbox()));
+        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'gate_changes' && $mail->hasTo($this->manager->inbox()));
     }
 
     public function test_only_the_owner_decides_and_only_the_manager_opens(): void
@@ -437,6 +437,6 @@ class ProjectWorkTest extends IntakeTestCase
 
         $this->assertNotNull($this->project->needs()->value('done_at'));
         $this->assertSame(1, ProjectFile::where('project_need_id', $need)->count());
-        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'need_done' && $mail->hasTo($this->manager->email));
+        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail) => $mail->key === 'need_done' && $mail->hasTo($this->manager->inbox()));
     }
 }

@@ -84,7 +84,7 @@ class ActivationController extends Controller
             $url = route('activate', AccountLinks::issue($user, LinkPurpose::Invite, $expires));
             $locale = app()->getLocale();
             Audit::record(AuditAction::Invited, $user);
-            defer(fn () => SafeMail::send($user->email, new InvitationMail($user, $url), $locale, $user->id));
+            defer(fn () => SafeMail::send($user->inbox(), new InvitationMail($user, $url), $locale, $user->id));
         }
 
         return redirect()->route('login')->with('notice', __('portal.link.sent'));

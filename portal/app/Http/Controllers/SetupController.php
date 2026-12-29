@@ -21,8 +21,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
- * إعداد التحقق الثنائي أول مرة: اختيار الطريقة الأساسية، ثم التأكد من تطبيق
- * التحقق ومن البريد، ثم الرموز الاحتياطية. الخطوة المنجزة تُحفظ في الجلسة.
+ * إعداد التحقق الثنائي أول مرة: اختيار البريد أو التطبيق أو كليهما، ثم التأكد مما
+ * اختير، ثم الرموز الاحتياطية. الخطوة المنجزة تُحفظ في الجلسة.
  */
 class SetupController extends Controller
 {
@@ -37,18 +37,40 @@ class SetupController extends Controller
             return $done;
         }
 
-        $data = $request->validate(
-            ['primary' => ['required', Rule::in([TwoFactorMethod::Mail->value, TwoFactorMethod::App->value])]],
-            ['primary.*' => __('portal.setup.primary_required')],
-        );
-        $request->session()->put('setup', ['primary' => $data['primary']]);
+        $request->session()->put('setup', $this->choice($request));
 
-        return redirect()->route('setup.app');
+        return redirect()->route(in_array('app', $request->session()->get('setup.methods'), true) ? 'setup.app' : 'setup.mail');
+    }
+
+    /**
+     * طريقة واحدة على الأقل. ومن اختار الاثنتين يحدد الأساسية منهما.
+     *
+     * @return array{methods: list<string>, primary: string}
+     */
+    private function choice(Request $request): array
+    {
+        $allowed = [TwoFactorMethod::Mail->value, TwoFactorMethod::App->value];
+        $data = $request->validate([
+            'methods' => ['required', 'array', 'min:1'],
+            'methods.*' => ['distinct', Rule::in($allowed)],
+        ], ['methods.*' => __('portal.setup.methods_required'), 'methods.*.*' => __('portal.setup.methods_required')]);
+        $methods = array_values($data['methods']);
+
+        if (count($methods) === 1) {
+            return ['methods' => $methods, 'primary' => $methods[0]];
+        }
+
+        $primary = $request->validate(
+            ['primary' => ['required', Rule::in($methods)]],
+            ['primary.*' => __('portal.setup.primary_required')],
+        )['primary'];
+
+        return ['methods' => $methods, 'primary' => $primary];
     }
 
     public function app(Request $request): View|RedirectResponse
     {
-        if ($redirect = $this->guard($request, 'primary')) {
+        if ($redirect = $this->guard($request, 'methods') ?? $this->unchosen($request, 'app')) {
             return $redirect;
         }
 
@@ -79,12 +101,14 @@ class SetupController extends Controller
 
         $request->session()->put('setup.step', $step);
 
-        return redirect()->route('setup.mail');
+        return in_array('mail', $request->session()->get('setup.methods'), true)
+            ? redirect()->route('setup.mail')
+            : $this->backupCodes($request);
     }
 
     public function mail(Request $request): View|RedirectResponse
     {
-        if ($redirect = $this->guard($request, 'step')) {
+        if ($redirect = $this->mailGuard($request)) {
             return $redirect;
         }
 
@@ -97,7 +121,7 @@ class SetupController extends Controller
 
     public function resendMail(Request $request): RedirectResponse
     {
-        if ($redirect = $this->guard($request, 'step')) {
+        if ($redirect = $this->mailGuard($request)) {
             return $redirect;
         }
 
@@ -109,7 +133,7 @@ class SetupController extends Controller
 
     public function verifyMail(Request $request): RedirectResponse
     {
-        if ($redirect = $this->guard($request, 'step')) {
+        if ($redirect = $this->mailGuard($request)) {
             return $redirect;
         }
 
@@ -121,9 +145,7 @@ class SetupController extends Controller
             return $this->rejected($request, $result, 'mail');
         }
 
-        $request->session()->put('setup.codes', BackupCodes::generate($request->user()));
-
-        return redirect()->route('setup.codes');
+        return $this->backupCodes($request);
     }
 
     public function codes(Request $request): View|RedirectResponse
@@ -142,9 +164,10 @@ class SetupController extends Controller
         $setup = $request->session()->pull('setup');
 
         $request->user()->forceFill([
-            'two_factor_secret' => $setup['secret'],
+            'two_factor_secret' => $setup['secret'] ?? null,
             'two_factor_primary' => $setup['primary'],
-            'two_factor_last_step' => $setup['step'],
+            'two_factor_mail' => in_array('mail', $setup['methods'], true),
+            'two_factor_last_step' => $setup['step'] ?? null,
             'two_factor_setup_at' => now(),
         ])->save();
         Audit::record(AuditAction::TwoFactorEnabled, $request->user(), meta: ['primary' => $setup['primary']]);
@@ -157,6 +180,28 @@ class SetupController extends Controller
         return $request->user()->needsSetup()
             ? redirect()->route('setup.methods')
             : view('setup.done', ['user' => $request->user()]);
+    }
+
+    private function backupCodes(Request $request): RedirectResponse
+    {
+        $request->session()->put('setup.codes', BackupCodes::generate($request->user()));
+
+        return redirect()->route('setup.codes');
+    }
+
+    /** خطوة البريد لمن اختاره، وبعد خطوة التطبيق إن اختارهما. */
+    private function mailGuard(Request $request): ?RedirectResponse
+    {
+        $needs = in_array('app', (array) $request->session()->get('setup.methods'), true) ? 'step' : 'methods';
+
+        return $this->guard($request, $needs) ?? $this->unchosen($request, 'mail');
+    }
+
+    private function unchosen(Request $request, string $method): ?RedirectResponse
+    {
+        return in_array($method, (array) $request->session()->get('setup.methods'), true)
+            ? null
+            : redirect()->route('setup.methods');
     }
 
     /** بعد خمس محاولات خاطئة يُقفل الحساب وتنتهي الجلسة، فالرابط المسرَّب لا يكفي للتخمين. */
@@ -181,7 +226,8 @@ class SetupController extends Controller
             return redirect()->route('home');
         }
 
-        if ($needs !== null && ! $request->session()->has('setup.'.$needs)) {
+        // جلسة بلا اختيار محفوظ (بدأت قبل تحديث) تعود إلى أول خطوة.
+        if ($needs !== null && ! $request->session()->has(['setup.methods', 'setup.'.$needs])) {
             return redirect()->route('setup.methods');
         }
 

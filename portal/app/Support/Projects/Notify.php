@@ -2,6 +2,7 @@
 
 namespace App\Support\Projects;
 
+use App\Enums\UserStatus;
 use App\Mail\ProjectNoticeMail;
 use App\Models\Project;
 use App\Models\ProjectGate;
@@ -39,7 +40,7 @@ class Notify
     public static function now(Project $project, string $key, ?Model $item = null): array
     {
         return Gates::owners($project)->filter(fn (User $owner): bool => SafeMail::send(
-            $owner->email, new ProjectNoticeMail($project, $key, $item), $owner->locale ?: 'ar', $owner->id,
+            $owner->inbox(), new ProjectNoticeMail($project, $key, $item), $owner->locale ?: 'ar', $owner->id,
         ))->pluck('id')->values()->all();
     }
 
@@ -62,8 +63,12 @@ class Notify
 
     public static function send(User $user, Mailable $mail): void
     {
+        if ($user->status === UserStatus::Suspended) {
+            return;
+        }
+
         $locale = $user->locale ?: 'ar';
 
-        defer(fn () => SafeMail::send($user->email, $mail, $locale, $user->id), always: true);
+        defer(fn () => SafeMail::send($user->inbox(), $mail, $locale, $user->id), always: true);
     }
 }

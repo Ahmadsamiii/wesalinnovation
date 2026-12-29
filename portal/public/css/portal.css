@@ -89,6 +89,9 @@ bdi{overflow-wrap:anywhere}
 .choice small{display:block;font-size:13px;color:var(--muted)}
 .choice input,.check input{width:22px;height:22px;accent-color:#0b6140;flex:none}
 .check{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500}
+.primary-choice legend{font-weight:700;font-size:15px}
+/* تحديد الأساسية يظهر حين تُختار الطريقتان. */
+form:has(#use-mail:not(:checked)) .primary-choice,form:has(#use-app:not(:checked)) .primary-choice{display:none}
 
 .rules{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .rules li{display:flex;align-items:center;gap:10px;color:var(--muted)}

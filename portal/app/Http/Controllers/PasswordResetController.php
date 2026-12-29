@@ -117,6 +117,6 @@ class PasswordResetController extends Controller
         $locale = app()->getLocale();
         Audit::record(AuditAction::PasswordResetRequested, $user);
 
-        defer(fn () => SafeMail::send($user->email, new PasswordResetMail($url), $locale, $user->id));
+        defer(fn () => SafeMail::send($user->inbox(), new PasswordResetMail($url), $locale, $user->id));
     }
 }

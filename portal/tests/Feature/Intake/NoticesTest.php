@@ -47,7 +47,7 @@ class NoticesTest extends IntakeTestCase
 
     private function toManager(string $key): int
     {
-        $subject = 'manager@wesalinnovation.sa: '.__('projects.notice.'.$key, ['project' => 'منصة تجريبية'], 'ar');
+        $subject = 'manager.inbox@example.com: '.__('projects.notice.'.$key, ['project' => 'منصة تجريبية'], 'ar');
 
         return count(array_keys($this->sent(), $subject, true));
     }
@@ -62,7 +62,7 @@ class NoticesTest extends IntakeTestCase
 
     public function test_the_manager_alert_is_retried_until_it_arrives_and_sent_once(): void
     {
-        $this->refused = ['manager@wesalinnovation.sa'];
+        $this->refused = ['manager.inbox@example.com'];
         $this->deliver($this->payload())->assertCreated();
         $this->assertSame(0, $this->toManager('approved'));
 
@@ -146,7 +146,7 @@ class NoticesTest extends IntakeTestCase
 
     public function test_a_refused_login_code_leaves_no_address_in_the_log(): void
     {
-        $this->refused = ['manager@wesalinnovation.sa'];
+        $this->refused = ['manager.inbox@example.com'];
         Log::spy();
 
         $this->passwordStep($this->manager);

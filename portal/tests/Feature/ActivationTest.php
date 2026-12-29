@@ -61,7 +61,8 @@ class ActivationTest extends TestCase
         $this->post($url, ['password' => 'a-long-password', 'password_confirmation' => 'a-long-password'])
             ->assertRedirect(route('setup.methods'));
 
-        $this->post(route('setup.methods.store'), ['primary' => 'app'])->assertRedirect(route('setup.app'));
+        $this->post(route('setup.methods.store'), ['methods' => ['mail', 'app'], 'primary' => 'app'])
+            ->assertRedirect(route('setup.app'));
         $this->get(route('setup.app'))->assertOk()->assertSee('<svg', false);
         $secret = session('setup.secret');
         $code = Totp::codeAt($secret, intdiv(now()->getTimestamp(), 30));

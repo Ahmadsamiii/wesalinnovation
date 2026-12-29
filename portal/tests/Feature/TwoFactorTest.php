@@ -27,8 +27,8 @@ class TwoFactorTest extends TestCase
     {
         $user = User::factory()->create();
         $this->passwordStep($user);
-        $this->get(route('two-factor'))->assertOk()->assertSee($user->email);
-        Mail::assertSent(LoginCodeMail::class, fn (LoginCodeMail $mail) => $mail->hasTo($user->email));
+        $this->get(route('two-factor'))->assertOk()->assertSee($user->maskedInbox());
+        Mail::assertSent(LoginCodeMail::class, fn (LoginCodeMail $mail) => $mail->hasTo($user->personal_email));
 
         $response = $this->post(route('two-factor.verify'), $this->boxes($this->sentCode()));
 

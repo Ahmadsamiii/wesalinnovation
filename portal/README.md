@@ -16,7 +16,10 @@ php artisan serve
 
 ## الحسابات
 
-لا يوجد تسجيل ذاتي. تُنشأ الحسابات بأمر، وتصل الدعوة إلى البريد الشخصي:
+لا يوجد تسجيل ذاتي. تُنشأ الحسابات بأمر، وتصل الدعوة إلى البريد الشخصي. وكذلك رموز
+الدخول واستعادة كلمة المرور والإشعارات. بريد الشركة للدخول وحده. فإغلاق بريد من
+ترك العمل لا يمنع دخوله، ويلزم إيقاف حسابه في البوابة
+بالأمر `php artisan portal:suspend name@wesalinnovation.sa`:
 
 ```bash
 php artisan portal:invite name@wesalinnovation.sa --personal=name@example.com --name="الاسم" --name-en="Name" --gender=female --title="المسمى" --title-en="Title"

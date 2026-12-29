@@ -60,7 +60,7 @@ class ApprovalNotices
         $approval->forceFill(['mail_attempts' => $approval->mail_attempts + 1])->save();
         $mail = new OwnerApprovedMail($approval, self::activationUrl($user));
 
-        if (SafeMail::send($user->email, $mail, $user->locale ?: 'ar', $user->id)) {
+        if (SafeMail::send($user->inbox(), $mail, $user->locale ?: 'ar', $user->id)) {
             $approval->forceFill(['mail_sent_at' => now()])->save();
         }
     }
@@ -98,8 +98,8 @@ class ApprovalNotices
     {
         $manager = User::find($approval->project->manager_id);
 
-        return $manager !== null && SafeMail::send(
-            $manager->email, new ManagerNoticeMail($approval, $event), $manager->locale ?: 'ar', $manager->id,
+        return $manager !== null && $manager->status !== UserStatus::Suspended && SafeMail::send(
+            $manager->inbox(), new ManagerNoticeMail($approval, $event), $manager->locale ?: 'ar', $manager->id,
         );
     }
 

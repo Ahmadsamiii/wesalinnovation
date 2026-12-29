@@ -65,6 +65,10 @@ class TwoFactorController extends Controller
             return $this->restart();
         }
 
+        if (! in_array(TwoFactorMethod::Mail, $this->methods($user), true)) {
+            return redirect()->route('two-factor');
+        }
+
         $reason = EmailCode::send($user);
 
         return redirect()->route('two-factor')
@@ -96,15 +100,21 @@ class TwoFactorController extends Controller
     }
 
     /**
-     * ما أُعدّ من الطرق. من لم يكمل الإعداد يتحقق ببريد الشركة وحده قبل أن يكمله.
+     * ما اختاره صاحب الحساب من الطرق. من لم يكمل الإعداد يتحقق برمز البريد وحده قبل أن يكمله.
      *
      * @return list<TwoFactorMethod>
      */
     private function methods(User $user): array
     {
-        return $user->needsSetup() || $user->isClient()
-            ? [TwoFactorMethod::Mail]
-            : [TwoFactorMethod::Mail, TwoFactorMethod::App, TwoFactorMethod::Backup];
+        if ($user->needsSetup() || $user->isClient()) {
+            return [TwoFactorMethod::Mail];
+        }
+
+        return array_values(array_filter([
+            $user->two_factor_mail ? TwoFactorMethod::Mail : null,
+            $user->two_factor_secret !== null ? TwoFactorMethod::App : null,
+            TwoFactorMethod::Backup,
+        ]));
     }
 
     private function method(User $user): TwoFactorMethod

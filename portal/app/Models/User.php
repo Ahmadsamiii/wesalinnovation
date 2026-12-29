@@ -24,7 +24,7 @@ class User extends Authenticatable
     /** لا يوجد «تذكرني»: لا تبقى جلسة بعد انتهاء مهلتها. */
     protected $rememberTokenName = '';
 
-    protected $attributes = ['kind' => 'staff'];
+    protected $attributes = ['kind' => 'staff', 'two_factor_mail' => true];
 
     /**
      * @return array<string, string>
@@ -37,6 +37,7 @@ class User extends Authenticatable
             'kind' => AccountKind::class,
             'status' => UserStatus::class,
             'two_factor_primary' => TwoFactorMethod::class,
+            'two_factor_mail' => 'boolean',
             'two_factor_secret' => 'encrypted',
             'two_factor_setup_at' => 'datetime',
             'activated_at' => 'datetime',
@@ -55,6 +56,23 @@ class User extends Authenticatable
     public function isClient(): bool
     {
         return $this->kind === AccountKind::Client;
+    }
+
+    /**
+     * كل ما ترسله البوابة (الرموز والاستعادة والإشعارات) يذهب إلى البريد الشخصي،
+     * وبريد الشركة للدخول. من لا بريد شخصيًا له يصله على بريد الدخول.
+     */
+    public function inbox(): string
+    {
+        return $this->personal_email ?: $this->email;
+    }
+
+    /** يُعرض في صفحات التحقق فيعرفه صاحبه، ولا يُكشف كاملًا لمن عرف كلمة المرور وحدها. */
+    public function maskedInbox(): string
+    {
+        $inbox = $this->inbox();
+
+        return $inbox === $this->email ? $inbox : Str::substr($inbox, 0, 2).'•••@'.Str::afterLast($inbox, '@');
     }
 
     /** صورة الدخول وصيغة الخطاب. من لم يُعرف جنسه يأخذ الصورة الافتراضية. */

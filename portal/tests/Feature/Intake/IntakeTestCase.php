@@ -25,7 +25,7 @@ abstract class IntakeTestCase extends TestCase
         $this->offers = sys_get_temp_dir().'/offers-'.bin2hex(random_bytes(6));
         File::makeDirectory($this->offers);
         config(['intake.secret' => self::SECRET, 'intake.offers_path' => $this->offers]);
-        $this->manager = User::factory()->create(['email' => 'manager@wesalinnovation.sa']);
+        $this->manager = User::factory()->create(['email' => 'manager@wesalinnovation.sa', 'personal_email' => 'manager.inbox@example.com']);
         $this->offer();
     }
 

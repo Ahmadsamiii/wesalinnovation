@@ -56,10 +56,12 @@ return [
 
     'setup' => [
         'title' => 'Set up your account',
-        'methods_hint' => 'Both methods are set up. One of them is the main one at each sign in.',
+        'methods_hint' => 'Choose at least one method. You can choose both.',
         'step' => 'Step :step of 5',
-        'methods_legend' => 'Main method',
-        'mail_note' => 'A code sent to your company email',
+        'methods_legend' => 'Verification methods',
+        'methods_required' => 'Choose at least one method.',
+        'primary_legend' => 'Main method for every sign in',
+        'mail_note' => 'A code sent to your personal email',
         'app_note' => 'Google, Microsoft or any similar app',
         'primary_required' => 'Choose the main method.',
         'app_hint' => 'Scan the QR code with the authenticator app, or type the key.',
@@ -100,7 +102,7 @@ return [
     'reset' => [
         'title' => 'Reset your password',
         'send' => 'Send the link',
-        'sent' => 'If this email is registered, you will get a message within minutes. The link is valid for :minutes minutes and works once.',
+        'sent' => 'If this email is registered, a message will reach the email saved for the account within minutes. The link is valid for :minutes minutes and works once.',
         'change' => 'Change the email',
         'lost_phone' => 'Lost your phone? A backup code works in the second step. Without one, the IT department checks your identity and resets the verification.',
         'changed' => 'Your password has changed',

@@ -93,7 +93,7 @@ class HardeningTest extends TestCase
     public function test_guessing_the_setup_code_locks_and_signs_out(): void
     {
         $user = User::factory()->withoutTwoFactor()->create();
-        $this->signedIn($user)->withSession(['setup' => ['primary' => 'mail', 'secret' => 'A', 'step' => 1]]);
+        $this->signedIn($user)->withSession(['setup' => ['methods' => ['mail', 'app'], 'primary' => 'mail', 'secret' => 'A', 'step' => 1]]);
         $this->get(route('setup.mail'))->assertOk();
         $wrong = $this->boxes($this->wrongCode($this->sentCode()));
 

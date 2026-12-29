@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * رمز من ستة أرقام يُرسل إلى بريد الشركة. تُحفظ بصمته في الجلسة (على الخادم)،
+ * رمز من ستة أرقام يُرسل إلى البريد الشخصي. تُحفظ بصمته في الجلسة (على الخادم)،
  * فلا يصلح إلا للمتصفح الذي طلبه.
  */
 class EmailCode
@@ -37,7 +37,7 @@ class EmailCode
         $code = (string) random_int(100000, 999999);
 
         // يُرسل أولًا: إن تعذّر البريد فلا يبقى رمز يقول للمستخدم إنه أُرسل.
-        if (! SafeMail::send($user->email, new LoginCodeMail($code), app()->getLocale(), $user->id)) {
+        if (! SafeMail::send($user->inbox(), new LoginCodeMail($code), app()->getLocale(), $user->id)) {
             return 'mail_failed';
         }
 
