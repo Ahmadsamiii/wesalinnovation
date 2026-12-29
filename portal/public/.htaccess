@@ -8,9 +8,14 @@
     Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()"
 </IfModule>
 
-# لا تُخزَّن الأنماط والسكربت ساعة بعد تحديث.
+# أسماء الأنماط والسكربت ثابتة بين الإصدارات، فيسأل المتصفح عنها كل مرة.
 <IfModule mod_expires.c>
     ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
 </IfModule>
 
 <IfModule mod_rewrite.c>

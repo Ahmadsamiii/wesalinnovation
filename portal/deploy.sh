@@ -202,6 +202,12 @@ check_web_php() {
         printf '  إصدار PHP الذي يشغّل النطاق يُعرف بعد أول نشر.\n'
         return 0
     fi
+    # مجلد الفحص يرث معالج الإصدار العامل. إن أُزيل المعالج من ‎.env فلا يمثل الفحص
+    # الإصدار الجديد، ولا يمنع النشر الذي يزيله. يتحقق منه التحقق بعد التبديل.
+    if [ -z "$PHP_HANDLER" ] && grep -q '^AddHandler ' "$CURRENT/public/.htaccess" 2>/dev/null; then
+        printf '  أُزيل DEPLOY_PHP_HANDLER، فيُعرف إصدار PHP للنطاق بعد النشر.\n'
+        return 0
+    fi
     probe_dir="$CURRENT/public/wesal-probe-$$-$RANDOM"
     mkdir "$probe_dir"
     [ -z "$PHP_HANDLER" ] || printf 'AddHandler %s .php\n' "$PHP_HANDLER" > "$probe_dir/.htaccess"
@@ -306,8 +312,9 @@ switch_release() {
     for step in config:cache route:cache view:cache event:cache; do
         "$PHP" "$release/artisan" "$step" --no-interaction >/dev/null || die "فشل $step، والإصدار السابق ما زال الحالي."
     done
-    point_current "$release"
+    # قبل التبديل: انقطاع أثناءه لا يحذف إصدارًا صار هو الحالي.
     SWITCHED=1
+    point_current "$release"
     [ "$IN_MAINTENANCE" -eq 0 ] || "$PHP" "$CURRENT/artisan" up >/dev/null
     IN_MAINTENANCE=0
     ok "الإصدار الحالي: ${release##*/}"
@@ -315,7 +322,7 @@ switch_release() {
 
 # سبب شائع لفشل أول نشر، يظهر في جسم الرد.
 web_hint() {
-    case "$(curl -s --max-time 20 "$1" || true)" in
+    case "$1" in
       *'<?php'*) printf '. النطاق يعرض ملفات PHP نصًا، فقيمة DEPLOY_PHP_HANDLER غير صحيحة' ;;
       *'Composer detected issues'*) printf '. النطاق يعمل بإصدار PHP قديم، فاضبط DEPLOY_PHP_HANDLER' ;;
     esac
@@ -327,6 +334,19 @@ roll_back() {
     [ -n "$previous" ] || die "$1. لا إصدار سابق للرجوع إليه. راجع $SHARED/storage/logs"
     point_current "$previous"
     die "$1. رجعت إلى الإصدار السابق، ونسخة القاعدة قبل الترحيل في $BACKUPS"
+}
+
+# الرمز 200 وحده لا يكفي: معالج PHP خاطئ يعرض الملف نصًا بالرمز نفسه.
+probe_page() {
+    local reply code body
+    reply="$(curl -s --max-time 20 -w '\n%{http_code}' "$1" || true)"
+    code="${reply##*$'\n'}"
+    body="${reply%$'\n'*}"
+    [ "$code" = "200" ] || roll_back "$1 يرد ${code:-000} لا 200$(web_hint "$body")"
+    case "$body" in
+      *"$2"*) ;;
+      *) roll_back "$1 لا يعرض صفحة البوابة$(web_hint "$body")" ;;
+    esac
 }
 
 # يُحذف القديم بعد نشر ناجح وحده: إعادة المحاولة بعد فشل لا تطرد آخر نسخة سليمة.
@@ -343,13 +363,12 @@ prune() {
 
 verify() {
     say "٥/٥ التحقق"
-    local url code path
+    local url
     url="$(env_value APP_URL)"
-    for path in /up /login; do
-        code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url$path" || true)"
-        [ "$code" = "200" ] || roll_back "$url$path يرد ${code:-000} لا 200$(web_hint "$url$path")"
-        ok "$path يرد 200"
-    done
+    probe_page "$url/up" 'Application up'
+    ok "/up يرد 200"
+    probe_page "$url/login" '<form'
+    ok "/login يرد 200"
     prune
     say "تم نشر البوابة."
     [ -z "$previous" ] || printf 'للتراجع: ln -sfn %s %s\n' "$previous" "$CURRENT"

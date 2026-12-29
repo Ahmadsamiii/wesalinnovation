@@ -141,10 +141,11 @@ git -C ~/wesal-portal/repo pull && bash ~/wesal-portal/repo/portal/deploy.sh
 
 إن لم يرد الإصدار الجديد بعد التبديل، رجع السكربت إلى السابق وحده. ويطبع سطر
 التراجع بعد كل نشر ناجح. التراجع يعيد الشيفرة، لا قاعدة البيانات. نسخة القاعدة قبل
-كل نشر في `~/wesal-backups/portal`، واستعادتها تمحو ما أُدخل بعدها:
+كل نشر في `~/wesal-backups/portal`، واستعادتها تمحو ما أُدخل بعدها. تُفرَّغ القاعدة
+قبلها، وإلا بقيت جداول الترحيل الأحدث ففشل النشر التالي. من `~/wesal-portal/current`:
 
 ```bash
-gunzip < ~/wesal-backups/portal/db-<التاريخ>.sql.gz | mysql -u <المستخدم> -p <القاعدة>
+f=~/wesal-backups/portal/db-<التاريخ>.sql.gz; gzip -t "$f" && php artisan db:wipe --force && gunzip < "$f" | mysql -u <المستخدم> -p <القاعدة>
 ```
  وملفات المشاريع وقوالب العروض في
 `~/wesal-portal/shared/storage/app/private`، فخذ لها نسخة دورية. ولا نسخة احتياطية
