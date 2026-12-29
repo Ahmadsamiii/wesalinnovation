@@ -13,8 +13,8 @@ return [
         'phone' => 'tel:+966500039204',
         'whatsapp' => 'https://wa.me/966500039204',
         'mail' => 'mailto:info@wesalinnovation.sa',
-        'x' => 'https://x.com/Wesalhub',
-        'instagram' => 'https://www.instagram.com/wesalhub',
+        'x' => 'https://x.com/wesalInnovation',
+        'instagram' => 'https://www.instagram.com/wesalInnovation',
         'linkedin' => 'https://www.linkedin.com/company/wesalksa0',
     ],
 

@@ -20,9 +20,9 @@
     email: 'info@wesalinnovation.sa',
     phone: '+966 50 112 0161',
     whatsapp: 'https://wa.me/966500039204',
-    x: 'https://x.com/Wesalhub',
+    x: 'https://x.com/wesalInnovation',
     linkedin: 'https://www.linkedin.com/company/wesalksa0',
-    instagram: 'https://www.instagram.com/wesalhub',
+    instagram: 'https://www.instagram.com/wesalInnovation',
     repo: 'https://github.com/Ahmadsamiii/wesalinnovation',
     hours: ['الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً', 'Sunday to Thursday, 8 AM to 6 PM']
   };
