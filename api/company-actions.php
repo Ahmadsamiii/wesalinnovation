@@ -100,23 +100,6 @@ function companyCreate(array $rec, array $uploads, string $lang, ?string $idem =
     return $made + ['token' => $token];
 }
 
-/** يرد على الزائر فوراً ثم يُكمل السكربت في الخلفية (البريد). على LiteSpeed وPHP-FPM يُغلق الاتصال فعلاً */
-function companyRespondThenContinue(array $data): void
-{
-    discardStrayOutput();
-    $json = json_encode($data, JSON_UNESCAPED_UNICODE);
-    http_response_code(200);
-    header('Content-Length: ' . strlen($json));
-    header('Connection: close');
-    ignore_user_abort(true);   // قبل أي إخراج: لا ينقطع إرسال البريد إن أغلق الزائر الاتصال
-    if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); }   // لا يحجز قفل الجلسة طلب الزائر التالي أثناء إرسال البريد
-    echo $json;
-    while (ob_get_level() > 0) { @ob_end_flush(); }
-    flush();
-    if (function_exists('fastcgi_finish_request')) { fastcgi_finish_request(); }
-    elseif (function_exists('litespeed_finish_request')) { litespeed_finish_request(); }
-}
-
 /** عدد استشارات البريد المعلّقة (booked) */
 function companyOpenConsults(string $email): int
 {
@@ -178,7 +161,7 @@ function companySubmit(string $kind, array $in): void
     $row = ['id' => $made['id'], 'kind' => $kind, 'ref' => $made['ref'], 'token' => $made['token'], 'lang' => $lang, 'name' => $rec['name'],
             'phone' => $rec['phone'], 'email' => $rec['email'], 'gender' => $rec['gender'], 'body' => $rec['text']];
     companyNotifyStaff($made['id'], $made['ref'], $kind, $rec['name'], companyNotifyDetail($kind, $rec['data'], $rec['slot']));
-    companyRespondThenContinue(['ok' => true, 'ref' => $made['ref'], 'token' => $made['token']]);
+    respondThenContinue(['ok' => true, 'ref' => $made['ref'], 'token' => $made['token']]);
     companyNotify($row, $rec['data'], $rec['slot'], array_map(fn($u) => ['orig_name' => $u['name'], 'size' => $u['size']], $uploads));
     exit;
 }

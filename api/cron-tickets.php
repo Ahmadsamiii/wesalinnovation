@@ -281,7 +281,7 @@ function taskWeeklyReport(): int
     $sent = 0;
     foreach (db()->query("SELECT email FROM users WHERE support_level IN ('lead','exec')")->fetchAll() as $u) {
         try {   // النص واحد للجميع، فتكفي نسخة واحدة مع أول رسالة
-            if (sendMail($u['email'], 'التقرير الأسبوعي لتذاكر الدعم', $html, $sent === 0)) $sent++;
+            if (sendMail($u['email'], 'التقرير الأسبوعي لتذاكر الدعم', $html, ['copy' => $sent === 0])) $sent++;
         } catch (Throwable $e) { error_log('WESAL_CRON_WEEKLY_MAIL_FAIL: ' . $e->getMessage()); }
     }
 

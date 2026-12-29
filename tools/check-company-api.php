@@ -117,7 +117,9 @@ function sinkMails(): array
         $subject = '';
         if (preg_match('/^Subject: (.*)$/mi', $m, $sj)) { $subject = preg_match('/=\?UTF-8\?B\?(.*?)\?=/', $sj[1], $b) ? base64_decode($b[1]) : trim($sj[1]); }
         $parts = preg_split("/\r?\n\r?\n/", $m, 2);
-        $out[] = ['to' => trim($to[1]), 'subject' => $subject, 'body' => $parts[1] ?? ''];
+        $body = $parts[1] ?? '';
+        if (stripos($parts[0], 'Content-Transfer-Encoding: base64') !== false) { $body = (string)base64_decode($body); }
+        $out[] = ['to' => trim($to[1]), 'subject' => $subject, 'body' => $body];
     }
     return $out;
 }
@@ -911,9 +913,9 @@ check('الفريق: staff_list بجلسة المعدِّل نفسها لا ين
 proc_terminate($server3); proc_close($server3); $server3 = null; $base = $keep;
 
 /* (2) ignore_user_abort قبل أول إخراج */
-$fn = (string)preg_replace('/^.*?function companyRespondThenContinue/s', '', (string)file_get_contents("$ROOT/api/company-actions.php"));
+$fn = (string)preg_replace('/^.*?function respondThenContinue/s', '', (string)file_get_contents("$ROOT/api/db.php"));
 $fn = substr($fn, 0, (int)strpos($fn, "\n}\n"));
-check('companyRespondThenContinue: ignore_user_abort وإغلاق الجلسة قبل echo وflush', ($a = strpos($fn, 'ignore_user_abort(true)')) !== false && ($b = strpos($fn, 'echo $json')) !== false && $a < $b
+check('respondThenContinue: ignore_user_abort وإغلاق الجلسة قبل echo وflush', ($a = strpos($fn, 'ignore_user_abort(true)')) !== false && ($b = strpos($fn, 'echo $json')) !== false && $a < $b
     && strpos($fn, 'session_write_close') !== false && strpos($fn, 'session_write_close') < $b && strpos($fn, 'flush()') > $b);
 
 /* (4) إعادة المحاولة بعد تشابك أقفال 40001 بعد نقل الملف لا تفقد المرفق */

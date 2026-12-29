@@ -7,7 +7,7 @@ function mailStub(): void
 {
     $server = stream_socket_server('tcp://127.0.0.1:0');
     echo stream_socket_get_name($server, false), "\n";
-    for ($n = 0; $n < 4; $n++) {
+    for ($n = 0; $n < 5; $n++) {
         $c = stream_socket_accept($server, 15);
         $data = false; $auth = 0; $rcpt = 0; $seen = '';
         fwrite($c, "220 stub\r\n");
@@ -37,19 +37,25 @@ $source = file_get_contents(__DIR__ . '/../api/db.php');
 $from = strpos($source, '/** إرسال بريد HTML');
 eval(substr($source, $from, strpos($source, '/** «20 أكتوبر 2026»') - $from));
 
-$sent = [sendMail('a@example.sa', 's', '<p>one</p>'), sendMail('a@example.sa', 's', '<p>two</p>', true),
-         sendMail('a@example.sa', 's', '<p>three</p>', true), sendMail('Copy@example.sa', 's', '<p>four</p>', true)];
+$sent = [sendMail('a@example.sa', 's', '<p>one</p>'), sendMail('a@example.sa', 's', '<p>two</p>', ['copy' => true, 'reply_to' => 'visitor@example.sa']),
+         sendMail('a@example.sa', 's', '<p>three</p>', ['copy' => true, 'reply_to' => "x@example.sa\r\nBcc: y@example.sa"]), sendMail('Copy@example.sa', 's', '<p>four</p>', ['copy' => true]),
+         sendMail('a@example.sa', 's', str_repeat('ن', 4000), ['reply_to' => "\"a\\\nbcc:v@evil.sa,b\"@x.sa"])];
 $mail = array_map(fn() => base64_decode((string)fgets($pipes[1])), $sent);
+$body = fn(string $m): string => base64_decode(substr($m, strpos($m, "\r\n\r\n") + 4));
 proc_close($proc);
 
 $rcpt = fn(string $m): int => substr_count($m, 'RCPT TO:');
 $checks = [
-    'الرسائل الأربع خرجت' => $sent === [true, true, true, true],
+    'الرسائل الخمس خرجت' => $sent === [true, true, true, true, true],
     'الرسالة الخاصة بلا نسخة' => $rcpt($mail[0]) === 1 && !str_contains($mail[0], 'copy@example.sa'),
     'النسخة تصل وتظهر في الترويسة' => $rcpt($mail[1]) === 2 && str_contains($mail[1], "\r\nCc: <copy@example.sa>\r\n"),
-    'رفض النسخة لا يوقف الرسالة' => str_contains($mail[2], '<p>three</p>') && !str_contains($mail[2], 'Cc:'),
+    'رفض النسخة لا يوقف الرسالة' => str_contains($body($mail[2]), '<p>three</p>') && !str_contains($mail[2], 'Cc:'),
+    'الرد يصل إلى صاحب الرسالة' => str_contains($mail[1], "\r\nReply-To: visitor@example.sa\r\n"),
+    'بريد رد غير صالح لا يدخل الترويسة' => !str_contains($mail[2], 'Bcc') && str_contains($mail[2], "\r\nReply-To: no-reply@example.sa\r\n"),
+    'سطر جديد داخل بريد مقتبس لا يدخل الترويسة' => !str_contains($mail[4], 'evil.sa') && !sendMail("\"a\\\nb\"@x.sa", 's', 'x'),
+    'النص الطويل بلا مسافات يصل كاملًا في أسطر قصيرة' => str_contains($body($mail[4]), str_repeat('ن', 4000)) && max(array_map('strlen', explode("\r\n", $mail[4]))) < 200,
     'رسالة المتابع نفسه بلا نسخة ثانية' => $rcpt($mail[3]) === 1,
-    'رأس الصفحة يمنع قلب الألوان' => str_contains($mail[0], '<meta name="color-scheme" content="light only">'),
+    'رأس الصفحة يمنع قلب الألوان' => str_contains($body($mail[0]), '<meta name="color-scheme" content="light only">'),
     'الصفحة الكاملة لا تُغلَّف مرتين' => mailDocument('<!DOCTYPE html><html></html>') === '<!DOCTYPE html><html></html>',
 ];
 foreach ($checks as $name => $ok) { echo $ok ? '✓ ' : '✗ ', $name, "\n"; }

@@ -1117,19 +1117,45 @@ function roleName(string $r): string {
     return ROLE_LABELS[$r] ?? 'مستفيد';
 }
 
+/** يرد على الزائر فوراً ثم يُكمل السكربت في الخلفية (البريد). على LiteSpeed وPHP-FPM يُغلق الاتصال فعلاً */
+function respondThenContinue(array $data): void
+{
+    discardStrayOutput();
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE);
+    http_response_code(200);
+    header('Content-Length: ' . strlen($json));
+    header('Connection: close');
+    ignore_user_abort(true);   // قبل أي إخراج: لا ينقطع إرسال البريد إن أغلق الزائر الاتصال
+    if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); }   // لا يحجز قفل الجلسة طلب الزائر التالي أثناء إرسال البريد
+    echo $json;
+    while (ob_get_level() > 0) { @ob_end_flush(); }
+    flush();
+    if (function_exists('fastcgi_finish_request')) { fastcgi_finish_request(); }
+    elseif (function_exists('litespeed_finish_request')) { litespeed_finish_request(); }
+}
+
 /** إرسال بريد HTML من عنوان المنصة — SMTP مصادَق إن كانت SMTP_PASS مضبوطة،
  *  وإلا mail() المحلي في الاستضافة كما كان دائماً.
- *  $copy: نسخة (CC) لمتابع الرسائل. لا تُطلب لكلمة المرور والدعوات، فروابطها لصاحبها وحده. */
-function sendMail(string $to, string $subject, string $html, bool $copy = false): bool {
-    $cc = $copy ? mailCopyFor($to) : '';
+ *  $options: copy نسخة (CC) لمتابع الرسائل، ولا تُطلب لكلمة المرور والدعوات فروابطها لصاحبها وحده.
+ *  وreply_to بريد يصله الرد بدل بريد المنصة.
+ *  عنوان فيه محرف تحكم لا يدخل الترويسة: صيغة البريد المقتبسة تسمح بسطر جديد داخلها. */
+function sendMail(string $to, string $subject, string $html, array $options = []): bool {
+    $cc = !empty($options['copy']) ? mailCopyFor($to) : '';
+    $safe = fn(string $v): bool => !preg_match('/[\x00-\x1F\x7F]/', $v);
+    if (!$safe($to)) { error_log('WESAL_MAIL_FAIL: عنوان المستلم فيه محرف تحكم'); return false; }
+    $reply = $options['reply_to'] ?? '';
+    $reply = filter_var($reply, FILTER_VALIDATE_EMAIL) && $safe($reply) ? $reply : MAIL_FROM;
     $html = mailDocument($html);
-    if (SMTP_PASS !== '' && smtpSend($to, $subject, $html, $cc)) return true;
+    if (SMTP_PASS !== '' && smtpSend($to, $subject, $html, ['cc' => $cc, 'reply_to' => $reply])) return true;
     if (SMTP_PASS !== '') error_log('WESAL_MAIL_FAIL: فشل SMTP، رجعنا لـmail() المحلي كبديل مؤقت');
     $fname = '=?UTF-8?B?' . base64_encode(MAIL_FROM_NAME) . '?=';
-    $headers = "From: $fname <" . MAIL_FROM . ">\r\nReply-To: " . MAIL_FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
+    $headers = "From: $fname <" . MAIL_FROM . ">\r\nReply-To: $reply\r\n" . MAIL_BODY_HEADERS
              . ($cc !== '' ? "Cc: <$cc>\r\n" : '');
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, '-f' . MAIL_FROM);
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($html)), $headers, '-f' . MAIL_FROM);
 }
+
+/** base64 يبقي كل سطر قصيرًا مهما كان نص الزائر */
+const MAIL_BODY_HEADERS = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
 
 /** صفحة كاملة حول نص الرسالة. تطبيق Gmail يقلب الألوان في الوضع الداكن ما لم يجد light only في رأسها */
 function mailDocument(string $html): string {
@@ -1147,7 +1173,8 @@ function mailCopyFor(string $to): string {
 /** اتصال SMTP مصادَق مباشر بالبروتوكول الخام (بلا PHPMailer ولا أي اعتمادية،
  *  بنفس فلسفة هذا المشروع بأكمله). يدعم SSL الفوري (المنفذ 465 عادة)
  *  وSTARTTLS (587)، ويُسجّل سبب أي فشل في سجل الأخطاء للتشخيص. */
-function smtpSend(string $to, string $subject, string $html, string $cc = ''): bool {
+function smtpSend(string $to, string $subject, string $html, array $options = []): bool {
+    $cc = $options['cc'] ?? ''; $reply = $options['reply_to'] ?? MAIL_FROM;
     $host = SMTP_HOST . ''; $port = (int)SMTP_PORT; $enc = SMTP_ENCRYPTION;
     $transport = $enc === 'ssl' ? 'ssl://' : 'tcp://';
     $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'SNI_enabled' => true]]);
@@ -1212,12 +1239,13 @@ function smtpSend(string $to, string $subject, string $html, string $cc = ''): b
     $fname   = '=?UTF-8?B?' . base64_encode(MAIL_FROM_NAME) . '?=';
     $subjEnc = '=?UTF-8?B?' . base64_encode($subject) . '?=';
     $headers = "From: $fname <" . MAIL_FROM . ">\r\nTo: <$to>\r\n" . ($cc !== '' ? "Cc: <$cc>\r\n" : '') . "Subject: $subjEnc\r\n"
-             . "Reply-To: " . MAIL_FROM . "\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
+             . "Reply-To: $reply\r\n" . MAIL_BODY_HEADERS
              . "Date: " . date('r') . "\r\n\r\n";
-    $bodyEscaped = preg_replace('/^\./m', '..', $html);   // نقطة في بداية سطر تُضاعَف — قاعدة SMTP لإنهاء DATA
-    $cmd($headers . $bodyEscaped . "\r\n.");
+    $cmd($headers . chunk_split(base64_encode($html)) . '.');
     $r = $read();
     fclose($fp);
+    // انقطع الرد بعد تسليم الرسالة كاملة: الأرجح أنها وصلت، فلا تُرسل ثانية من طريق آخر
+    if ($r === '') { error_log('WESAL_MAIL_FAIL: لا تأكيد بعد DATA'); return true; }
     if (!$ok($r, '250')) { error_log('WESAL_MAIL_FAIL: رُفضت الرسالة بعد DATA: ' . trim(mb_substr($r, 0, 200))); return false; }
     return true;
 }

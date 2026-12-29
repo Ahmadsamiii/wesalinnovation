@@ -20,11 +20,9 @@ try {
     fail(APP_DEBUG ? $e->getMessage() : 'تعذّر حفظ رسالتك. حاول مرة أخرى.', 500);
 }
 
-$cc = mailCopyFor(CONTACT_TO);
-// إشعار بالبريد (اختياري — يعمل إذا كان mail() مفعّلاً في الاستضافة)
-@mail(CONTACT_TO,
-    '=?UTF-8?B?' . base64_encode('رسالة جديدة من ' . SITE_NAME . ': ' . $subject) . '?=',
-    "الاسم: $name\nالبريد: $email\nالموضوع: $subject\n\n$message\n",
-    "From: " . MAIL_FROM . "\r\nReply-To: $email\r\nContent-Type: text/plain; charset=UTF-8\r\n" . ($cc !== '' ? "Cc: <$cc>\r\n" : ''));
-
-out(['ok' => true, 'message' => 'وصلتنا رسالتك. نرد عليك خلال يوم عمل واحد.']);
+// يُرد على الزائر أولًا، ثم يُرسل الإشعار. الرد على الإشعار يصل إلى صاحب الرسالة
+respondThenContinue(['ok' => true, 'message' => 'وصلتنا رسالتك. نرد عليك خلال يوم عمل واحد.']);
+$e = fn(string $v): string => nl2br(htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
+$html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.8;color:#20134f">'
+      . "<p>الاسم: {$e($name)}<br>البريد: {$e($email)}<br>الموضوع: {$e($subject)}</p><p>{$e($message)}</p></div>";
+sendMail(CONTACT_TO, 'رسالة جديدة من ' . SITE_NAME . ': ' . $subject, $html, ['copy' => true, 'reply_to' => $email]);
