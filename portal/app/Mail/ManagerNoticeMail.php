@@ -23,6 +23,15 @@ class ManagerNoticeMail extends PortalMail
         return __('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]);
     }
 
+    public function notice(): array
+    {
+        return [
+            'kind' => 'project', 'project' => $this->approval->project_id, 'title' => $this->title(),
+            'place' => $this->approval->project->displayName(), 'action' => __('projects.notice.action'),
+            'path' => route('projects.people', $this->approval->project_id, false), 'once' => 'approval:'.$this->approval->id.':'.$this->event,
+        ];
+    }
+
     protected function body(): array
     {
         $check = $this->event === 'approved' || $this->event === 'mail_failed';

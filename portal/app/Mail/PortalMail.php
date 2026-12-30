@@ -25,6 +25,17 @@ abstract class PortalMail extends Mailable
      */
     abstract protected function body(): array;
 
+    /**
+     * ما يظهر منها في مركز الإشعارات، بلغة الصفحة الحالية. رسائل الدخول والحساب لا تظهر فيه،
+     * ولا يُحفظ مع الإشعار رابط تفعيل.
+     *
+     * @return array{kind: 'project'|'contract', project: ?int, title: string, place: ?string, action: string, path: string, once: ?string}|null
+     */
+    public function notice(): ?array
+    {
+        return null;
+    }
+
     /** رسالة آلية: لا ترد عليها أنظمة الرد التلقائي. */
     public function headers(): Headers
     {

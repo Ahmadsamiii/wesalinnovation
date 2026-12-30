@@ -33,6 +33,7 @@ return [
     // تنتهي الجلسة بعد 15 دقيقة خمول أو 12 ساعة من الدخول (الدستور: المادة 113).
     // المادة 76 من الدستور: 90 يومًا ما لم يحدد المستخدم غيرها.
     'audit_days' => 90,
+    'notice_days' => 90,
 
     'idle_minutes' => (int) env('SESSION_IDLE_TIMEOUT', 15),
     'absolute_minutes' => (int) env('SESSION_ABSOLUTE_TIMEOUT', 720),

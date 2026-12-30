@@ -65,7 +65,7 @@ return [
             'auth_line' => ':type no. :number dated :date',
             'comma' => ', ',
             'download' => 'Download the authorization',
-            'next_text' => 'Wesal Innovation prepares the contract draft. An email arrives when it is ready for review.',
+            'next_text' => 'Wesal Innovation prepares the contract draft. You will receive an email when the contract is ready for review.',
             'change' => 'Request a change',
             'change_note' => 'What needs to change',
             'change_send' => 'Send the change request',

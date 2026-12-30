@@ -22,6 +22,12 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
 .menu button:hover{background:var(--soft)}
 .shell .offline{margin:12px var(--gut) 0}
 .shell .alert{margin-block:0}
+/* رسالة «تم»: صغيرة في أسفل يسار الشاشة في اللغتين، وفوق شريط الأزرار الثابت على الجوال. */
+.toast{position:fixed;z-index:30;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:min(340px,calc(100vw - 32px));display:flex;align-items:center;gap:9px;padding:6px 14px;min-height:44px;border-radius:12px;background:var(--okbg);color:var(--ok);border:1px solid currentColor;box-shadow:0 18px 34px -18px rgba(20,10,52,.55);font-size:14px;font-weight:500;line-height:1.6}
+.toast .icon{flex:none;width:18px;height:18px}
+.toast button{flex:none;width:32px;height:32px;margin-inline-end:-8px;padding:0;border:0;border-radius:9px;background:none;display:inline-flex;align-items:center;justify-content:center}
+.toast button:hover{background:rgba(128,128,128,.18)}
+.toast .icon[data-icon=close]{width:16px;height:16px}
 
 /* رأس الصفحة. */
 .hero{padding:22px var(--wide);color:#fff;background:var(--night)}
@@ -115,12 +121,21 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
   .list .button,.confirm .button,.panel>form>.button.secondary,.list .task-form .input,.list .task-form .button,.talk summary{min-height:44px}
   .talk summary{padding-block:10px}
   .side a{min-height:44px}
+  .toast{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .toast{padding-block:0}
+  .toast button{width:44px;height:44px;margin-inline-end:-14px}
 }
+@media (max-width:900px){
+  body:has(.with-bar) .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body:has(.tool-add) .toast{bottom:calc(144px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.toast{display:none}}
 /* الجوال: القائمة تبويبات تُمرَّر أفقيًا، والبطاقات قائمة واحدة، والبيانات سطر لكل بيان. */
 @media (max-width:760px){
   body.shell{--gut:16px}
   .top{height:66px}
   .brand span{display:none}
+  .brand{gap:0}
   .me .who div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .menu p{display:block}
   .hero h1{font-size:21px}

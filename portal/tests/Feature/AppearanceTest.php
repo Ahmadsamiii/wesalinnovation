@@ -29,6 +29,20 @@ class AppearanceTest extends TestCase
         $this->assertStringNotContainsString(' both', $css);
     }
 
+    public function test_a_done_message_is_a_small_toast_in_the_shell_and_errors_stay_in_the_page(): void
+    {
+        $this->signedIn(User::factory()->create());
+        session()->flash('notice', 'تم الحفظ.');
+        $page = $this->get(route('home'))->assertOk()
+            ->assertSee('<div class="toast" role="status">', false)->assertSee('تم الحفظ.')->assertDontSee('alert-success');
+        $this->assertStringNotContainsString('class="toast"', (string) strstr($page->getContent(), '</main>', true));
+
+        foreach (glob(resource_path('views/components/*.blade.php')) as $view) {
+            str_ends_with($view, 'toast.blade.php') || str_ends_with($view, 'layout.blade.php')
+                || $this->assertStringNotContainsString("session('notice')", (string) file_get_contents($view), basename($view));
+        }
+    }
+
     private function assertAppearance(TestResponse $page): void
     {
         $page->assertOk()

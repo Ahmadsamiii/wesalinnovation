@@ -23,7 +23,7 @@
 
   .busy::before{animation:turn .8s linear infinite}
 
-  .button,.pill,.lk,.link,.tool,.round,.nb,.input,.choice,.chip span,.tpl label,.drop,.systems li,.side a,.me summary,.menu button,.parts a,.people a,.note,.track i,.tag,.check,.tool-add{
+  .button,.pill,.lk,.link,.tool,.round,.nb,.input,.choice,.chip span,.tpl label,.drop,.systems li,.side a,.me summary,.menu button,.parts a,.people a,.nt,.nt-tabs a,.note,.track i,.tag,.check,.tool-add{
     transition:color var(--t1),background-color var(--t1),border-color var(--t1),box-shadow var(--t2) var(--ease),transform var(--t2) var(--ease),opacity var(--t1)}
   .icon{transition:transform var(--t2) var(--ease)}
   .button:active,.pill:active,.lk:active,.tool:active,.round:active,.nb:active,.chip:active span,.choice:active,.tpl label:active{transform:scale(.98);transition-duration:var(--t1)}
@@ -42,10 +42,17 @@
   /* ما فيه عناصر تتحرك وحدها أو ثابت فوق الصفحة لا يتحرك كله. */
   .page>:is(.systems,.board,.role-board,.two,.rv){animation:none}
 
-  .menu{transform-origin:top;animation:pop var(--t2) var(--ease)}
+  @keyframes slip{from{opacity:0;transform:translateY(16px)}}
+  .toast{animation:slip var(--t3) .15s var(--ease) backwards;transition:opacity var(--t2),transform var(--t2) var(--ease)}
+  .toast.gone{opacity:0;transform:translateY(16px)}
+  .toast [data-icon=check] path{stroke-dasharray:26;animation:draw var(--t3) .35s var(--ease) backwards}
+  .menu,.bell-menu{transform-origin:top;animation:pop var(--t2) var(--ease)}
+  @keyframes ring{20%{transform:rotate(14deg)}40%{transform:rotate(-11deg)}60%{transform:rotate(7deg)}80%{transform:rotate(-4deg)}}
+  .rang summary .icon{transform-origin:50% 12%;animation:ring .8s ease-in-out}
+  .rang .count{animation:tick var(--t2) var(--ease)}
   dialog[open]{animation:pop var(--t2) var(--ease)}
   dialog[open]::backdrop{animation:fade var(--t2) linear}
-  details:not(.me)[open]>:not(summary){animation:rise var(--t2) var(--ease)}
+  details:not(.me,.bell)[open]>:not(summary){animation:rise var(--t2) var(--ease)}
   .tpl label:has(:checked)::after{animation:tick var(--t2) var(--ease)}
   .alert-success .icon path,.track .done .icon path,.settled .icon path{stroke-dasharray:26;animation:draw var(--t3) .15s var(--ease) backwards}
   .meter progress.grow::-webkit-progress-value{transition:inline-size var(--t3) var(--ease)}

@@ -5,6 +5,7 @@ return [
     'company' => 'Wesal Innovation for Information Technology',
     'switch_language' => 'Switch to Arabic',
     'back' => 'Back',
+    'close' => 'Close',
     'confirm' => 'Confirm',
     'continue' => 'Continue',
     'sign_in' => 'Sign in',

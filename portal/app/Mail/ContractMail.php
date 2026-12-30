@@ -17,6 +17,9 @@ class ContractMail extends PortalMail
     /** رسائل يُرفق معها ملف العقد. */
     private const DRAFT = ['draft', 'r_client_review'];
 
+    /** رسائل تفتح صفحة التوقيع. */
+    private const SIGN = ['sign', 'ceo_sign', 'r_client_sign', 'r_ceo_sign'];
+
     /**
      * @param  string|null  $activation  رابط تفعيل لمن لم يفعّل حسابه بعد
      */
@@ -26,6 +29,11 @@ class ContractMail extends PortalMail
         public readonly string $url,
         public readonly ?string $activation = null,
     ) {}
+
+    public static function page(Contract $contract, string $key, bool $absolute = true): string
+    {
+        return route(in_array($key, self::SIGN, true) ? 'contract.sign' : 'contract.show', $contract->project_id, $absolute);
+    }
 
     public function envelope(): Envelope
     {
@@ -60,6 +68,15 @@ class ContractMail extends PortalMail
     public function copied(): bool
     {
         return $this->activation === null;
+    }
+
+    public function notice(): array
+    {
+        return [
+            'kind' => 'contract', 'project' => $this->contract->project_id, 'title' => $this->lines()[0],
+            'place' => $this->contract->project->displayName(), 'action' => __('contract_mail.action.'.$this->key),
+            'path' => self::page($this->contract, $this->key, false), 'once' => null,
+        ];
     }
 
     protected function body(): array

@@ -17,6 +17,7 @@ use App\Support\Audit;
 use App\Support\CompanyEmail;
 use App\Support\Contracts\ContractMails;
 use App\Support\Intake\ApprovalIntake;
+use App\Support\Notices\Notices;
 use App\Support\SignIn;
 use Illuminate\Support\Facades\DB;
 
@@ -174,6 +175,7 @@ class Members
     private static function close(ProjectMember $member, Project $project, User $by): void
     {
         $member->update(['stopped_at' => now(), 'stopped_by' => $by->id]);
+        Notices::forget($member->user_id, $project->id);
         $project->events()->create(['user_id' => $by->id, 'type' => 'member_stopped', 'meta' => ['member' => $member->user_id]]);
         Audit::record(AuditAction::OwnerStopped, $member->user, meta: ['project' => $project->id, 'by' => $by->id]);
     }

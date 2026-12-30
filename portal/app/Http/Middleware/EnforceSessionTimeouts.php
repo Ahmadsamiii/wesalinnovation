@@ -43,7 +43,10 @@ class EnforceSessionTimeouts
                 : redirect()->route('login')->with('notice', __('portal.session.expired'));
         }
 
-        $request->session()->put('auth.seen_at', $now);
+        // الجرس يُحدَّث وحده في الصفحة المفتوحة، وليس ذلك نشاطًا من صاحبها.
+        if (! $request->routeIs('notices.bell')) {
+            $request->session()->put('auth.seen_at', $now);
+        }
 
         return $next($request);
     }

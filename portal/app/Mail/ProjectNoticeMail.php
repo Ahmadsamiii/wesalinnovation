@@ -30,9 +30,35 @@ class ProjectNoticeMail extends PortalMail
         return [
             'title' => $this->title(),
             'lines' => [$this->title(), __('projects.notify.source', ['project' => $this->project->displayName()])],
-            'actionUrl' => route($this->item instanceof ProjectTask ? 'projects.roadmap' : self::PAGES[$this->key], $this->project),
+            'actionUrl' => $this->page(),
             'actionLabel' => __('projects.notify.open'),
         ];
+    }
+
+    public function notice(): array
+    {
+        return [
+            'kind' => 'project', 'project' => $this->project->id, 'title' => $this->title(), 'place' => $this->project->displayName(),
+            'action' => __('projects.notify.open'), 'path' => $this->page(false), 'once' => $this->once(),
+        ];
+    }
+
+    /** تنبيهات النقاط تُعاد حتى تصل، فيُعرف كل حدث بالنقطة ووقته. */
+    private function once(): ?string
+    {
+        $moment = match ($this->key) {
+            'gate_opened' => $this->item?->opened_at,
+            'gate_reminder' => $this->item?->due_on,
+            'gate_implicit' => $this->item?->decided_at,
+            default => null,
+        };
+
+        return $moment === null ? null : $this->key.':'.$this->item->getKey().':'.$moment->getTimestamp();
+    }
+
+    private function page(bool $absolute = true): string
+    {
+        return route($this->item instanceof ProjectTask ? 'projects.roadmap' : self::PAGES[$this->key], $this->project, $absolute);
     }
 
     private function title(): string

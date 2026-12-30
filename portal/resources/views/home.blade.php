@@ -5,9 +5,6 @@
         <p data-day="{{ $now->format('Y-m-d') }}">{{ $now->locale($locale)->isoFormat('dddd D MMMM YYYY') }}</p>
         <p class="clock">{{ __('portal.home.riyadh') }} <bdi data-clock="{{ $locale }}">{{ $now->locale($locale)->isoFormat($locale === 'ar' ? 'h:mm:ss a' : 'h:mm:ss A') }}</bdi></p>
     </section>
-    @if (session('notice'))
-        <div class="page"><p class="alert alert-success" role="status"><x-icon name="check" /><span>{{ session('notice') }}</span></p></div>
-    @endif
     @includeIf('contracts._tasks')
     @if ($projects->isNotEmpty())
         <section class="page" aria-labelledby="projects-title">

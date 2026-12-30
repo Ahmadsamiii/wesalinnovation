@@ -152,9 +152,4 @@ class MailsTest extends ContractTestCase
     {
         $this->assertSame([$arabic, $english], [AmountWords::of($halalas, 'ar'), AmountWords::of($halalas, 'en')]);
     }
-
-    private function assertNoArabic(string $html, string $key): void
-    {
-        $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', strip_tags(preg_replace('~<style.*?</style>~s', '', $html)), $key);
-    }
 }

@@ -4,16 +4,21 @@ namespace App\Support;
 
 use App\Mail\PortalMail;
 use App\Models\User;
+use App\Support\Notices\Notices;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
-/** يرسل ولا يرمي: رد خادم البريد عند الرفض يحمل عنوان المستلم، فلا يُكتب في سجل الخادم. */
+/**
+ * يرسل ولا يرمي: رد خادم البريد عند الرفض يحمل عنوان المستلم، فلا يُكتب في سجل الخادم.
+ * كل بريد البوابة يمر من هنا، فمنه يُكتب إشعار المستلم أيضًا قبل الإرسال.
+ */
 class SafeMail
 {
     public static function send(string $to, Mailable $mail, string $locale, ?int $userId = null): bool
     {
+        Notices::keep($mail, $userId);
         $copy = self::copy($to, $mail);
 
         // خادم البريد يرفض الرسالة كلها إن رفض عنوان النسخة، فتُعاد لصاحبها وحده.

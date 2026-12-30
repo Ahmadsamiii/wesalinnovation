@@ -4,6 +4,7 @@ use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\Projects\CommentController;
 use App\Http\Controllers\Projects\FileController;
@@ -66,6 +67,14 @@ Route::middleware('auth')->group(function () {
     Route::middleware('setup.done')->group(function () {
         require __DIR__.'/admin.php';
         require __DIR__.'/contracts.php';
+
+        Route::controller(NoticeController::class)->prefix('/notices')->name('notices.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/bell', 'bell')->name('bell');
+            Route::get('/{notice}', 'open')->whereNumber('notice')->name('open');
+            Route::post('/read', 'readAll')->middleware('throttle:forms')->name('read-all');
+            Route::post('/{notice}/read', 'read')->whereNumber('notice')->middleware('throttle:forms')->name('read');
+        });
 
         Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {
             Route::get('/', 'show')->name('show');

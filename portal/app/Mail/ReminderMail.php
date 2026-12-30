@@ -33,6 +33,15 @@ class ReminderMail extends PortalMail
         return $this->activation === null;
     }
 
+    /** تجمع عقودًا من مشاريع مختلفة، وقائمتها في الصفحة الرئيسية. */
+    public function notice(): array
+    {
+        return [
+            'kind' => 'contract', 'project' => null, 'title' => $this->title(), 'place' => null,
+            'action' => __('notices.contracts'), 'path' => route('home', [], false), 'once' => null,
+        ];
+    }
+
     protected function body(): array
     {
         return [

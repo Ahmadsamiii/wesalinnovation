@@ -86,9 +86,7 @@ class ContractMails
 
     public static function mail(Contract $contract, string $key, User $user): ContractMail
     {
-        $signs = in_array($key, ['sign', 'ceo_sign', 'r_client_sign', 'r_ceo_sign'], true);
-
-        return (new ContractMail($contract, $key, route($signs ? 'contract.sign' : 'contract.show', $contract->project_id), self::activation($user)))->greet($user);
+        return (new ContractMail($contract, $key, ContractMail::page($contract, $key), self::activation($user)))->greet($user);
     }
 
     /** رابط تفعيل جديد للعميل الذي لم يفعّل حسابه، فلا تصله رسالة لا يستطيع فتح ما فيها. */

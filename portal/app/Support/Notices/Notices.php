@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Support\Notices;
+
+use App\Mail\PortalMail;
+use App\Models\Notice;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Mail\Mailable;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Traits\Localizable;
+use Throwable;
+
+/** مركز الإشعارات: كل ما ترسله البوابة بالبريد عن العمل يظهر فيه أيضًا، وصل البريد أم لا. */
+class Notices
+{
+    use Localizable;
+
+    /** ما يظهر في قائمة الجرس، والباقي في الصفحة. */
+    private const LATEST = 5;
+
+    /** لا يرمي: تعذّر الإشعار لا يمنع البريد، ونص الخطأ قد يحمل أسماء فلا يُكتب في السجل. */
+    public static function keep(Mailable $mail, ?int $userId): void
+    {
+        if ($userId === null || ! $mail instanceof PortalMail) {
+            return;
+        }
+
+        try {
+            (new self)->write($mail, $userId);
+        } catch (Throwable $error) {
+            Log::warning('Notice failed', ['user' => $userId, 'mail' => $mail::class, 'error' => $error::class]);
+        }
+    }
+
+    /**
+     * @return Builder<Notice>
+     */
+    public static function of(User $user): Builder
+    {
+        return Notice::where('user_id', $user->id);
+    }
+
+    public static function unread(User $user): int
+    {
+        return self::of($user)->whereNull('read_at')->count();
+    }
+
+    /**
+     * @return Collection<int, Notice>
+     */
+    public static function latest(User $user): Collection
+    {
+        return self::of($user)->orderByDesc('id')->limit(self::LATEST)->get();
+    }
+
+    /** من خرج من المشروع لا تبقى عنده أخباره. */
+    public static function forget(int $userId, int $projectId): void
+    {
+        Notice::where('user_id', $userId)->where('project_id', $projectId)->delete();
+    }
+
+    private function write(PortalMail $mail, int $userId): void
+    {
+        $arabic = $this->withLocale('ar', fn (): ?array => $mail->notice());
+
+        if ($arabic === null) {
+            return;
+        }
+
+        $english = $this->withLocale('en', fn (): array => $mail->notice());
+
+        // الرسالة قد تُعاد حتى تصل، والحدث واحد: القيد الفريد يمنع تكراره.
+        Notice::insertOrIgnore([
+            'user_id' => $userId,
+            'project_id' => $arabic['project'],
+            'kind' => $arabic['kind'],
+            'title' => rtrim($arabic['title'], '.'),
+            'title_en' => rtrim($english['title'], '.'),
+            'place' => $arabic['place'],
+            'place_en' => $english['place'],
+            'action' => $arabic['action'],
+            'action_en' => $english['action'],
+            'path' => $arabic['path'],
+            'once' => $arabic['once'],
+            'created_at' => now(),
+        ]);
+    }
+}

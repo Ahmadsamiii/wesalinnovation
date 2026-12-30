@@ -48,6 +48,17 @@ class OwnerApprovedMail extends PortalMail
         return $this->activationUrl === null;
     }
 
+    public function notice(): array
+    {
+        $project = $this->approval->project;
+
+        return [
+            'kind' => 'project', 'project' => $project->id, 'title' => __('projects.mail.subject', ['project' => $project->displayName()]),
+            'place' => $project->displayName(), 'action' => __('projects.notify.open'),
+            'path' => route('projects.show', $project, false), 'once' => 'approval:'.$this->approval->id.':owner',
+        ];
+    }
+
     protected function body(): array
     {
         $project = $this->approval->project;

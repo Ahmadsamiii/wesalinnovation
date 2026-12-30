@@ -190,6 +190,62 @@
         });
     }
 
+    /* الجرس يُحدَّث وحده كل دقيقة والصفحة ظاهرة، ويُعلن الجديد لقارئ الشاشة. */
+    function bell(details) {
+        var EVERY = 60000;
+        var status = document.querySelector('[data-bell-status]');
+        var last = Date.now();
+        var stopped = false;
+
+        function unread() { return Number(details.querySelector('[data-unread]').dataset.unread); }
+
+        function show(html) {
+            var before = unread();
+            // قائمة مفتوحة لا تتبدل تحت يد القارئ، والمؤشر يبقى مكانه.
+            if (details.open || details.contains(document.activeElement)) { return; }
+            details.innerHTML = html;
+            if (unread() <= before) { return; }
+            details.classList.add('rang');
+            status.textContent = details.querySelector('summary').getAttribute('aria-label');
+        }
+
+        function refresh() {
+            if (stopped || document.hidden || !navigator.onLine || Date.now() - last < EVERY) { return; }
+            last = Date.now();
+            fetch(details.dataset.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (response) {
+                // انتهت الجلسة أو تعذّر الرد: مؤقت الخمول والطلب التالي يتوليان الباقي.
+                if (!response.ok || response.redirected) { stopped = true; return; }
+                return response.text().then(show);
+            }).catch(function () {});
+        }
+
+        // لا طلب مع نموذج يُرسل، حتى لا تضيع رسالة الحفظ بينهما.
+        document.addEventListener('submit', function () { last = Date.now(); });
+        document.addEventListener('visibilitychange', refresh);
+        setInterval(refresh, 5000);
+    }
+
+    /* رسالة «تم» تختفي بعد ثماني ثوانٍ، ولا تختفي والمؤشر أو التركيز عليها. */
+    function toast(box) {
+        var close = box.querySelector('[data-close]');
+        var timer;
+
+        function hide() {
+            box.classList.add('gone');
+            setTimeout(function () { box.remove(); }, 260);
+        }
+
+        function wait() { clearTimeout(timer); timer = setTimeout(hide, 8000); }
+
+        function hold() { clearTimeout(timer); }
+
+        close.hidden = false;
+        close.addEventListener('click', hide);
+        ['pointerenter', 'focusin'].forEach(function (name) { box.addEventListener(name, hold); });
+        ['pointerleave', 'focusout'].forEach(function (name) { box.addEventListener(name, wait); });
+        wait();
+    }
+
     /* التبويب أو الخطوة الحالية تظهر في القائمة الأفقية من غير تمرير. */
     function showCurrent(list) {
         var item = list.querySelector('[aria-current]');
@@ -230,7 +286,9 @@
         });
     }
 
-    all('.me').forEach(menu);
+    all('.me, .bell').forEach(menu);
+    all('.bell').forEach(bell);
+    all('.toast').forEach(toast);
     all('.side ul, .track').forEach(showCurrent);
     all('.meter progress').forEach(growMeter);
 

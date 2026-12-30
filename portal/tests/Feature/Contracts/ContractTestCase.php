@@ -283,4 +283,9 @@ abstract class ContractTestCase extends TestCase
     {
         return $this->project->events()->where('type', 'like', 'contract%')->orderBy('id')->pluck('type')->all();
     }
+
+    protected function assertNoArabic(string $html, string $key): void
+    {
+        $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', strip_tags(preg_replace('~<style.*?</style>~s', '', $html)), $key);
+    }
 }

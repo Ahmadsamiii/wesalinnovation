@@ -97,7 +97,7 @@ return [
         'done' => 'The contract is complete, and the kickoff date is set.',
         'client' => [
             'details' => 'Next, the project owner completes the entity details.',
-            'preparation' => 'Wesal Innovation is preparing the contract draft. An email is sent when it is ready for review.',
+            'preparation' => 'Wesal Innovation is preparing the contract draft. You will receive an email when the contract is ready for review.',
             'client_review' => 'The draft is with the project owner for review.',
             'client_sign' => 'The contract is waiting for the client\'s authorized signatory.',
             'ceo_sign' => 'The client has signed. The contract is waiting for the CEO of Wesal Innovation.',
