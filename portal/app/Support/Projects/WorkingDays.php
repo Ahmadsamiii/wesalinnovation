@@ -28,6 +28,28 @@ class WorkingDays
         return $day;
     }
 
+    /**
+     * آخر $count أيام عمل حتى $to شاملًا، بترتيبها.
+     *
+     * @return list<CarbonImmutable>
+     */
+    public static function before(CarbonInterface $to, int $count): array
+    {
+        $holidays = self::holidays();
+        $day = CarbonImmutable::parse($to->toDateString());
+        $days = [];
+
+        while (count($days) < $count) {
+            if (self::isWorking($day, $holidays)) {
+                array_unshift($days, $day);
+            }
+
+            $day = $day->subDay();
+        }
+
+        return $days;
+    }
+
     /** عدد أيام العمل من $from إلى $to شاملًا الطرفين، وصفر إن لم يبدأ. */
     public static function count(CarbonInterface $from, CarbonInterface $to): int
     {

@@ -3,7 +3,9 @@
 namespace App\Mail;
 
 use App\Models\Project;
+use App\Models\ProjectGate;
 use App\Models\ProjectTask;
+use App\Support\Projects\ReplyWindow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -12,11 +14,14 @@ class ProjectNoticeMail extends PortalMail
 {
     /** صفحة المشروع التي يفتحها كل تنبيه. */
     private const PAGES = [
-        'deliverable' => 'projects.deliverables', 'gate_opened' => 'projects.approvals', 'gate_reminder' => 'projects.approvals',
+        'deliverable' => 'projects.deliverables', 'gate_opened' => 'projects.approvals', 'gate_reminder' => 'projects.approvals', 'gate_last' => 'projects.approvals',
         'gate_approved' => 'projects.approvals', 'gate_changes' => 'projects.approvals', 'gate_implicit' => 'projects.approvals',
         'phase_started' => 'projects.roadmap', 'invoice' => 'projects.files', 'need_done' => 'projects.needs',
         'comment' => 'projects.deliverables', 'added' => 'projects.show',
     ];
+
+    /** رسائل تطلب قرار المالك، وفيها المهلة وزر يفتح صفحة الاعتماد. */
+    private const DECISIONS = ['gate_opened', 'gate_reminder', 'gate_last'];
 
     public function __construct(public readonly Project $project, public readonly string $key, public readonly ?Model $item = null) {}
 
@@ -31,7 +36,8 @@ class ProjectNoticeMail extends PortalMail
             'title' => $this->title(),
             'lines' => [$this->say('notify_body')],
             'actionUrl' => $this->page(),
-            'actionLabel' => __('projects.notify.open'),
+            'actionLabel' => $this->action(),
+            'window' => $this->window(),
         ];
     }
 
@@ -39,7 +45,7 @@ class ProjectNoticeMail extends PortalMail
     {
         return [
             'kind' => 'project', 'project' => $this->project->id, 'title' => $this->title(), 'place' => $this->project->displayName(),
-            'action' => __('projects.notify.open'), 'path' => $this->page(false), 'once' => $this->once(),
+            'action' => $this->action(), 'path' => $this->page(false), 'once' => $this->once(),
         ];
     }
 
@@ -48,12 +54,23 @@ class ProjectNoticeMail extends PortalMail
     {
         $moment = match ($this->key) {
             'gate_opened' => $this->item?->opened_at,
-            'gate_reminder' => $this->item?->due_on,
+            'gate_reminder', 'gate_last' => $this->item?->due_on,
             'gate_implicit' => $this->item?->decided_at,
             default => null,
         };
 
         return $moment === null ? null : $this->key.':'.$this->item->getKey().':'.$moment->getTimestamp();
+    }
+
+    private function action(): string
+    {
+        return __(in_array($this->key, self::DECISIONS, true) ? 'projects.window.open_page' : 'projects.notify.open');
+    }
+
+    private function window(): ?ReplyWindow
+    {
+        return in_array($this->key, self::DECISIONS, true) && $this->item instanceof ProjectGate && $this->item->due_on !== null
+            ? ReplyWindow::inMail($this->item) : null;
     }
 
     private function page(bool $absolute = true): string
