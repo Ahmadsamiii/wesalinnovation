@@ -16,7 +16,7 @@
 @if ($facts)
 
 @foreach ($facts as [$label, $value])
-{!! $label !!}: {!! $value !!}
+{!! $label !!}: {!! \App\Support\Riyal::words($value) !!}
 @endforeach
 @endif
 @if ($after)

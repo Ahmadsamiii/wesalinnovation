@@ -131,7 +131,7 @@ class GuardsTest extends ContractTestCase
         $this->reach('drafting');
         $this->draft($this->lawyer, 'ar', ['amount' => '1 ريال سعودي', 'review' => '4 أيام عمل']);
         $text = implode("\n", Document::units($this->contract()->current()->document));
-        $this->assertStringContainsString('24,000 ريال سعودي', $text);
+        $this->assertStringContainsString("24,000\u{A0}\u{20C1}", $text);
         $this->assertStringNotContainsString('1 ريال سعودي (', $text);
         $this->assertStringContainsString('4 أيام عمل', $text);
         $this->on($this->lawyer)->post($this->to('draft.send'), ['step' => 'drafting'])->assertSessionHas('error', fn (string $error): bool => str_contains($error, 'الملحق 4'));

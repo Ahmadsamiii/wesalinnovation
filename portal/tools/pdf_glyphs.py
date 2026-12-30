@@ -18,6 +18,8 @@ INFERIOR = dict(zip('0123456789', '₀₁₂₃₄₅₆₇₈₉'))
 FRACTIONS = {'⅓': '13', '⅔': '23', '⅕': '15', '⅖': '25', '⅗': '35', '⅘': '45', '⅙': '16', '⅚': '56', '⅛': '18', '⅜': '38', '⅝': '58', '⅞': '78'}
 # في الخط الأصل، وخارج نطاق الحروف التي يبقيها القص.
 COPIED = '﴾﴿'
+# شعار الريال: رسمه في الخط على الرمز القديم للعملة، ورمزه الموحد اليوم U+20C1.
+MOVED = {'\u20c1': '\ufdfc'}
 ACCENTS = {0x301: '´', 0x302: 'ˆ', 0x303: '˜', 0x304: '¯', 0x306: '˘', 0x307: '˙', 0x308: '¨', 0x30A: '˚', 0x30B: '˝',
            0x30C: 'ˇ', 0x327: '¸', 0x328: '˛'}
 ACCENTED = [*range(0x100, 0x180), *range(0x1E00, 0x1F00)]
@@ -255,8 +257,8 @@ def extend(font, source, heavy):
         sketch = Sketch(font, heavy)
         width = round(draw(sketch))
         add(font, char, sketch.pen, width)
-    for char in COPIED:
+    for char, drawn in ({char: char for char in COPIED} | MOVED).items():
         sketch = Sketch(font, heavy)
-        sketch.char(char, font=source)
-        add(font, char, sketch.pen, sketch.width(char, source))
+        sketch.char(drawn, font=source)
+        add(font, char, sketch.pen, sketch.width(drawn, source))
     return [chr(c) for c in blank if c not in font.getBestCmap()]

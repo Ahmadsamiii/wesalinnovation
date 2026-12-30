@@ -29,7 +29,7 @@ return [
     ],
 
     'text' => [
-        'money' => ':amount ريال سعودي',
+        'money' => ':amount ⃁‏',
         'working_days' => '{1} يوم عمل واحد|{2} يومي عمل|[3,10] :days أيام عمل|[11,*] :days يوم عمل',
         'numbered' => 'رقم :number', 'dated' => 'بتاريخ :date', 'draft' => 'مسودة',
         'draft_file' => 'مسودة العقد، النسخة :number.pdf', 'signed_file' => 'العقد الموقّع :number.pdf',
@@ -39,7 +39,7 @@ return [
         'phase' => 'المرحلة :number: :name', 'total' => 'الإجمالي', 'free' => 'مجانًا', 'needs' => 'المطلوب من الطرف الثاني',
         'gate' => ':name: :criteria', 'single_payment' => 'دفعة واحدة', 'payment' => 'الدفعة :number',
         'head' => [
-            'number' => 'الرقم', 'item' => 'البند', 'description' => 'الوصف', 'value' => 'القيمة (ريال)', 'value_only' => 'القيمة',
+            'number' => 'الرقم', 'item' => 'البند', 'description' => 'الوصف', 'value' => 'القيمة (⃁)', 'value_only' => 'القيمة',
             'phase' => 'المرحلة', 'time' => 'المدة', 'deliverables' => 'المخرجات', 'approved' => 'معيار القبول', 'payment' => 'الدفعة', 'due' => 'موعد الاستحقاق',
         ],
     ],

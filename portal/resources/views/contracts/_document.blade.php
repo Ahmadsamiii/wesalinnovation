@@ -16,7 +16,7 @@
     <h3><i class="sl" aria-hidden="true"></i><i class="bx" aria-hidden="true"></i><span class="ti">{{ $say('data') }}</span></h3>
     <div class="tw"><table><tbody>
         @foreach ($document['summary'] as [$label, $value])
-            <tr><td class="k">{{ $label }}</td><td>{{ $value }}</td></tr>
+            <tr><td class="k">{{ $label }}</td><td>{{ \App\Support\Riyal::html($value) }}</td></tr>
         @endforeach
     </tbody></table></div>
     @foreach ($document['parts'] as $part)

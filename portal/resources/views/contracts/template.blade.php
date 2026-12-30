@@ -51,7 +51,7 @@
                                         <small class="alert alert-error" id="value-{{ $item['key'] }}-help"><x-icon name="warn" /><span>{{ $message }}</span></small>
                                     @enderror
                                 @else
-                                    {{ $item['value'] }}
+                                    {{ \App\Support\Riyal::html($item['value']) }}
                                 @endif
                             </td>
                             <td class="{{ blank($item['value']) && $item['required'] ? 'miss' : 'muted' }}">

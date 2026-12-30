@@ -111,7 +111,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 @foreach ($facts as [$label, $value])
 <tr>
 <td class="label muted" width="36%" valign="top" align="{{ $side }}" style="padding:5px 16px;{{ $sans }};font-size:13px;line-height:1.8;color:#5b5680;text-align:{{ $side }}">{{ $label }}</td>
-<td class="value ink" valign="top" align="{{ $side }}" style="padding:5px 16px;{{ $sans }};font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }};word-break:break-word">@if (preg_match('/^[\x20-\x7E]+$/', (string) $value) === 1)<span dir="ltr" style="unicode-bidi:embed">{{ $value }}</span>@else{{ $value }}@endif</td>
+<td class="value ink" valign="top" align="{{ $side }}" style="padding:5px 16px;{{ $sans }};font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }};word-break:break-word">@if (preg_match('/^[\x20-\x7E]+$/', (string) $value) === 1)<span dir="ltr" style="unicode-bidi:embed">{{ $value }}</span>@else{{ \App\Support\Riyal::mail($value) }}@endif</td>
 </tr>
 @endforeach
 <tr><td colspan="2" height="8" style="height:8px;font-size:8px;line-height:8px">&nbsp;</td></tr>

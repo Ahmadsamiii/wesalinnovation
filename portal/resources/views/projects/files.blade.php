@@ -5,13 +5,13 @@
         @php($paid = $payments->where('status', 'paid')->sum('amount_halalas'))
         <section class="panel" aria-labelledby="payments-title">
             <x-panel-head icon="pay" id="payments-title" :title="__('projects.show.payments')"
-                          :about="__('projects.payment.sum', ['paid' => number_format($paid / 100), 'total' => number_format($payments->sum('amount_halalas') / 100)])" />
+                          :about="\App\Support\Riyal::html(__('projects.payment.sum', ['paid' => number_format($paid / 100), 'total' => number_format($payments->sum('amount_halalas') / 100)]))" />
             <progress class="bar-line" max="{{ max(1, $payments->sum('amount_halalas')) }}" value="{{ $paid }}" aria-labelledby="payments-title"></progress>
             <ul class="cards">
                 @foreach ($payments as $payment)
                     <li @class(['item', 'hot' => $payment->status === 'due'])>
                         <span class="item-mark" aria-hidden="true">{{ $loop->iteration }}</span>
-                        <div class="item-body"><strong class="amount">{{ __('projects.show.sar', ['amount' => number_format($payment->amount_halalas / 100)]) }}</strong><p class="muted">{{ $payment->text('condition') }}</p></div>
+                        <div class="item-body"><strong class="amount">{{ \App\Support\Riyal::html(__('projects.show.sar', ['amount' => number_format($payment->amount_halalas / 100)])) }}</strong><p class="muted">{{ $payment->text('condition') }}</p></div>
                         <div class="item-end">
                             <x-state :of="$payment->status" :text="__('projects.payment.'.$payment->status)" />
                             @if ($manages && $payment->status === 'due')

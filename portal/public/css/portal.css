@@ -3,6 +3,11 @@
 @font-face{font-family:'Thmanyah Sans';font-weight:500;font-display:swap;src:url('../fonts/thmanyahsans-Medium.woff2') format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-weight:700;font-display:swap;src:url('../fonts/thmanyahsans-Bold.woff2') format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-weight:900;font-display:swap;src:url('../fonts/thmanyahsans-Black.woff2') format('woff2')}
+/* شعار الريال برمزه الموحد. الملف واحد لكل الأوزان، ويُحمَّل حيث يظهر الشعار وحده. */
+@font-face{font-family:'Thmanyah Sans';font-weight:400;font-display:block;src:url('../fonts/riyal.woff2') format('woff2');unicode-range:U+20C1}
+@font-face{font-family:'Thmanyah Sans';font-weight:500;font-display:block;src:url('../fonts/riyal.woff2') format('woff2');unicode-range:U+20C1}
+@font-face{font-family:'Thmanyah Sans';font-weight:700;font-display:block;src:url('../fonts/riyal.woff2') format('woff2');unicode-range:U+20C1}
+@font-face{font-family:'Thmanyah Sans';font-weight:900;font-display:block;src:url('../fonts/riyal.woff2') format('woff2');unicode-range:U+20C1}
 
 :root{
   --navy:#20134f;--deep:#1d1047;--shade:29,16,71;--tip:#20134f;--grad:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);--night:linear-gradient(170deg,#20134f,#190e42);

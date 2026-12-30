@@ -132,6 +132,8 @@ return [
         'again' => 'Request a new link',
     ],
 
+    'riyal' => 'SAR',
+
     'side' => [
         'main' => 'Main menu',
         'open' => 'Open the menu',

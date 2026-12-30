@@ -29,7 +29,7 @@ return [
     ],
 
     'text' => [
-        'money' => 'SAR :amount',
+        'money' => '⃁ :amount',
         'working_days' => '{1} 1 working day|[2,*] :days working days',
         'numbered' => 'no. :number', 'dated' => 'dated :date', 'draft' => 'Draft',
         'draft_file' => 'Contract draft, version :number.pdf', 'signed_file' => 'Signed contract :number.pdf',
@@ -39,7 +39,7 @@ return [
         'phase' => 'Phase :number: :name', 'total' => 'Total', 'free' => 'Free', 'needs' => 'Required from the Second Party',
         'gate' => ':name: :criteria', 'single_payment' => 'Single payment', 'payment' => 'Payment :number',
         'head' => [
-            'number' => 'No.', 'item' => 'Item', 'description' => 'Description', 'value' => 'Value (SAR)', 'value_only' => 'Value',
+            'number' => 'No.', 'item' => 'Item', 'description' => 'Description', 'value' => 'Value (⃁)', 'value_only' => 'Value',
             'phase' => 'Phase', 'time' => 'Duration', 'deliverables' => 'Deliverables', 'approved' => 'Acceptance criteria', 'payment' => 'Payment', 'due' => 'Due',
         ],
     ],
