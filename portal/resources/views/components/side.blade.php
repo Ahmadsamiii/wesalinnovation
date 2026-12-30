@@ -19,7 +19,7 @@
             </ul>
         @endforeach
         <ul class="side-end">
-            @if (! request()->routeIs('home', 'notices.*') && \App\Support\SideNav::hasHome($user))
+            @if (! request()->routeIs('home', 'notices.*', 'meetings.*') && \App\Support\SideNav::hasHome($user))
                 <li><a href="{{ route('home') }}" data-tip="{{ __('portal.home.title') }}"><x-icon name="home" /><span>{{ __('portal.home.title') }}</span></a></li>
             @endif
             <li><form method="post" action="{{ route('logout') }}">@csrf<button class="side-exit" data-tip="{{ __('portal.sign_out') }}"><x-icon name="exit" /><span>{{ __('portal.sign_out') }}</span></button></form></li>

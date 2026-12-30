@@ -6,6 +6,7 @@ use App\Enums\PortalSystem;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Meetings\Hosts;
 use App\Support\Roles\RoleHolders;
 use Illuminate\Support\Collection;
 
@@ -70,14 +71,19 @@ class SideNav
     }
 
     /**
-     * الصفحة الرئيسية والإشعارات: المشاريع، وما فُتح من الأنظمة.
+     * الصفحة الرئيسية والإشعارات والمواعيد: المشاريع، وما فُتح من الأنظمة.
      *
      * @return list<Group>
      */
-    public static function home(User $user, bool $notices = false): array
+    public static function home(User $user, string $tab = 'home'): array
     {
-        $main = self::hasHome($user) ? [self::item(route('home'), __('portal.home.title'), 'home', ! $notices)] : [];
-        $main[] = self::item(route('notices.index'), __('notices.title'), 'bell', $notices);
+        $main = self::hasHome($user) ? [self::item(route('home'), __('portal.home.title'), 'home', $tab === 'home')] : [];
+        $main[] = self::item(route('notices.index'), __('notices.title'), 'bell', $tab === 'notices');
+
+        if (Hosts::managedBy($user)->isNotEmpty()) {
+            $main[] = self::item(route('meetings.index'), __('meetings.title'), 'cal', $tab === 'meetings');
+        }
+
         $projects = ProjectAccess::visibleTo($user)->orderByDesc('id')->limit(self::PROJECTS)->get()
             ->map(fn (Project $project): array => self::item(route('projects.show', $project), $project->displayName(), 'system-projects'))->all();
         $systems = [];

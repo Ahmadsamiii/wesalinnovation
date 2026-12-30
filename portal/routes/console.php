@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\AuditLog;
+use App\Models\Meeting;
+use App\Models\MeetingHours;
 use App\Support\Notices\Notices;
 use Illuminate\Support\Facades\Schedule;
 
@@ -15,6 +17,11 @@ Schedule::call(fn () => AuditLog::where('created_at', '<', now()->subDays(config
 Schedule::call(fn () => Notices::prune())
     ->name('prune-notices')
     ->daily();
+
+Schedule::call(function (): void {
+    Meeting::where('starts_at', '<', now()->subDays(config('portal.meeting.keep_days')))->delete();
+    MeetingHours::where('day', '!=', MeetingHours::USUAL)->where('day', '<', now('Asia/Riyadh')->toDateString())->delete();
+})->name('prune-meetings')->daily();
 
 Schedule::command('portal:gates')->hourly()->withoutOverlapping(30);
 

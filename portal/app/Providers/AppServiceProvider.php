@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\Meetings\MeetController;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -21,6 +22,10 @@ class AppServiceProvider extends ServiceProvider
         }
 
         RateLimiter::for('intake', fn (Request $request): Limit => Limit::perMinute(30)->by($request->ip()));
+
+        // كل حجز يرسل رسالتين، فلا يُغرق أحد بريد غيره من رابط واحد. وما لا توقيع له لا يستهلك رصيد الجهة.
+        RateLimiter::for('meet', fn (Request $request): Limit => Limit::perMinutes(10, 10)
+            ->by('meet|'.($request->hasValidSignatureWhileIgnoring(MeetController::CHOICES) ? $request->route('offer') : $request->ip())));
 
         // لكل مسار حده، فلا يستهلك مكتب كامل خلف عنوان واحد رصيدًا مشتركًا.
         RateLimiter::for('forms', fn (Request $request): Limit => Limit::perMinute(60)

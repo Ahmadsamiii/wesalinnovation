@@ -1,4 +1,4 @@
-<x-shell :title="__('notices.title')" :user="$user" :nav="\App\Support\SideNav::home($user, true)">
+<x-shell :title="__('notices.title')" :user="$user" :nav="\App\Support\SideNav::home($user, 'notices')">
     <div class="page">
         <p class="about"><span>{{ $count ? __('notices.unread', ['count' => $count]) : __($notices->isEmpty() ? 'notices.about' : 'notices.none_unread') }}</span></p>
         <div class="nt-bar">

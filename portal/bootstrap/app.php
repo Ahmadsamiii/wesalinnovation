@@ -24,6 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // عامة لا ضمن web: تشمل 404 و405 و429 وصفحة الصيانة أيضًا.
         $middleware->prepend([ScrubUserAgent::class, SetLocale::class, SecurityHeaders::class]);
         $middleware->web(append: [EnforceSessionTimeouts::class, DownloadIsNotAPage::class]);
+        // الرابط الموقّع هو الإذن، وتبقى صفحة الموعد صالحة مهما طال فتحها.
+        $middleware->validateCsrfTokens(except: ['meet/*']);
         $middleware->encryptCookies(except: [SetLocale::COOKIE, Theme::COOKIE]);
         $middleware->trustHosts(at: fn (): array => [
             '^'.preg_quote((string) parse_url((string) config('app.url'), PHP_URL_HOST)).'$',

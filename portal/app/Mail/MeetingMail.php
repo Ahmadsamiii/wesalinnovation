@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Meeting;
+use App\Support\Meetings\CalendarFile;
+use App\Support\Meetings\MeetingOffer;
+use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Mail\Mailables\Envelope;
+
+/** حجز موعد الاجتماع أو تغييره أو إلغاؤه: نسخة للجهة، ونسخة لمدير المشروع فيها بيانات التواصل. */
+class MeetingMail extends PortalMail
+{
+    /**
+     * @param  'booked'|'moved'|'cancelled'  $event
+     */
+    public function __construct(public readonly Meeting $meeting, public readonly string $event, public readonly bool $forManager = false) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(subject: $this->title());
+    }
+
+    /**
+     * @return list<Attachment>
+     */
+    public function attachments(): array
+    {
+        $title = __('meetings.mail.calendar', ['with' => $this->forManager ? $this->meeting->text('organisation') : __('portal.company')]);
+
+        return [Attachment::fromData(fn (): string => CalendarFile::of($this->meeting, $title), 'meeting.ics')->withMime('text/calendar; charset=utf-8; method='.CalendarFile::method($this->meeting))];
+    }
+
+    public function notice(): ?array
+    {
+        return $this->forManager ? [
+            'kind' => 'meeting', 'project' => null, 'title' => $this->title(),
+            'place' => $this->meeting->day().__('meetings.comma').$this->meeting->hours(), 'action' => $this->pageName(),
+            'path' => $this->page(false), 'once' => 'meeting:'.$this->meeting->id.':'.$this->event.':'.$this->meeting->starts_at->getTimestamp().':'.$this->meeting->updated_at->getTimestamp(),
+        ] : null;
+    }
+
+    protected function body(): array
+    {
+        $side = $this->forManager ? 'manager' : 'organisation';
+
+        return [
+            'title' => $this->title(),
+            'lines' => [__('meetings.mail.'.$side.'.'.$this->event)],
+            'facts' => $this->facts(),
+            'after' => $this->event === 'cancelled' ? [__('meetings.mail.removed')] : [__('meetings.mail.'.$side.'.place'), __('meetings.mail.attached')],
+            'actionUrl' => $this->forManager ? $this->page() : MeetingOffer::url($this->meeting->offer),
+            'actionLabel' => $this->forManager ? $this->pageName() : __('meetings.mail.action.'.$this->event),
+        ];
+    }
+
+    private function title(): string
+    {
+        return __('meetings.mail.title.'.$this->event, ['organisation' => $this->meeting->text('organisation')]);
+    }
+
+    /**
+     * @return list<array{string, string}>
+     */
+    private function facts(): array
+    {
+        $meeting = $this->meeting;
+        $facts = [
+            [__('meetings.fact.day'), $meeting->day()],
+            [__('meetings.fact.time'), $meeting->hours()],
+            [__('meetings.fact.length'), __('meetings.length')],
+            [__('meetings.fact.organisation'), $meeting->text('organisation')],
+            [__('meetings.fact.project'), $meeting->text('project')],
+        ];
+
+        if (! $this->forManager) {
+            return [...$facts, [__('meetings.fact.manager'), $meeting->manager->displayName()]];
+        }
+
+        return array_values(array_filter([
+            ...$facts,
+            [__('meetings.fact.name'), $meeting->contact_name],
+            [__('meetings.fact.email'), $meeting->contact_email],
+            [__('meetings.fact.phone'), (string) $meeting->contact_phone],
+        ], fn (array $fact): bool => $fact[1] !== ''));
+    }
+
+    private function pageName(): string
+    {
+        return __($this->event === 'cancelled' ? 'meetings.portal' : 'meetings.open');
+    }
+
+    private function page(bool $absolute = true): string
+    {
+        // بعد الإلغاء قد لا يكون من وصلته الرسالة مدير مشروع، فتفتح له الرئيسية.
+        return $this->event === 'cancelled' ? route('home', absolute: $absolute) : route('meetings.index', ['manager' => $this->meeting->manager_id], $absolute);
+    }
+}

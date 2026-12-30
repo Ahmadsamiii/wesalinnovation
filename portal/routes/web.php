@@ -4,6 +4,8 @@ use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\Meetings\MeetController;
+use App\Http\Controllers\Meetings\MeetingController;
 use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\Projects\CommentController;
@@ -20,6 +22,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/language/{locale}', LanguageController::class)->name('language');
 Route::get('/theme/{theme}', ThemeController::class)->name('theme');
+
+// تحديد موعد الاجتماع: رابط موقّع لكل عرض، يفتحه من عنده الرابط بلا حساب.
+Route::controller(MeetController::class)->prefix('/meet/{offer}')->whereAlphaNumeric('offer')->group(function () {
+    Route::get('/', 'show')->middleware('throttle:forms')->name('meet');
+    Route::post('/', 'store')->middleware('throttle:meet')->name('meet.store');
+});
 
 Route::middleware(['guest', 'throttle:forms'])->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -76,6 +84,12 @@ Route::middleware('auth')->group(function () {
             Route::get('/{notice}', 'open')->whereNumber('notice')->name('open');
             Route::post('/read', 'readAll')->middleware('throttle:forms')->name('read-all');
             Route::post('/{notice}/read', 'read')->whereNumber('notice')->middleware('throttle:forms')->name('read');
+        });
+
+        Route::controller(MeetingController::class)->prefix('/meetings')->name('meetings.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/hours', 'hours')->middleware('throttle:forms')->name('hours');
+            Route::post('/{meeting}/cancel', 'cancel')->whereNumber('meeting')->middleware('throttle:forms')->name('cancel');
         });
 
         Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {

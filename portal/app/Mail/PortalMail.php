@@ -29,7 +29,7 @@ abstract class PortalMail extends Mailable
      * ما يظهر منها في مركز الإشعارات، بلغة الصفحة الحالية. رسائل الدخول والحساب لا تظهر فيه،
      * ولا يُحفظ مع الإشعار رابط تفعيل.
      *
-     * @return array{kind: 'project'|'contract', project: ?int, title: string, place: ?string, action: string, path: string, once: ?string}|null
+     * @return array{kind: 'project'|'contract'|'meeting', project: ?int, title: string, place: ?string, action: string, path: string, once: ?string}|null
      */
     public function notice(): ?array
     {
