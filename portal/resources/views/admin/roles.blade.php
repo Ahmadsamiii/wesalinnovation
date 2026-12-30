@@ -3,6 +3,7 @@
     <form class="page-form" method="post" action="{{ route('admin.roles.save') }}">
         @csrf
         <input type="hidden" name="seen" value="{{ $seen }}">
+        <div class="role-board">
         @foreach ($systems as $system => $rows)
             <section class="panel" aria-labelledby="system-{{ $system }}">
                 <h2 id="system-{{ $system }}">{{ __('portal.system.'.$system.'.name') }}</h2>
@@ -44,6 +45,7 @@
                 </ul>
             </section>
         @endforeach
+        </div>
         <button class="button primary"><x-icon name="save" /><span>{{ __('admin.backups.save') }}</span></button>
     </form>
 </x-admin>

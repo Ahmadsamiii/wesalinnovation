@@ -2,9 +2,11 @@
     <p class="muted">{{ __('projects.approvals.rule') }}</p>
     @foreach ($gates as $gate)
         <section class="panel" aria-labelledby="gate-{{ $gate->id }}">
-            <h2 id="gate-{{ $gate->id }}">{{ $gate->text('name') }}</h2>
+            <div class="panel-head">
+                <h2 id="gate-{{ $gate->id }}">{{ $gate->text('name') }}</h2>
+                <span class="tag">{{ __('projects.gate.'.$gate->status) }}</span>
+            </div>
             <p>{{ $gate->text('criteria') }}</p>
-            <p><span class="tag">{{ __('projects.gate.'.$gate->status) }}</span></p>
             @foreach ($attached[$gate->id] as $item)
                 <p><a class="link" href="{{ route('projects.deliverables', $project) }}">{{ $item->text('name') }}</a></p>
             @endforeach

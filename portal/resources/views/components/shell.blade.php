@@ -7,7 +7,10 @@
     <a class="skip" href="#main">{{ __('portal.skip') }}</a>
     <header class="top">
         <a class="brand" href="{{ route('home') }}">
-            <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}">
+            <picture>
+                <source srcset="{{ asset('images/logo-white.png') }}" media="(prefers-color-scheme: dark)">
+                <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}" width="160" height="53">
+            </picture>
             <span>{{ __('portal.brand') }}</span>
         </a>
         <div class="tools">
@@ -15,6 +18,8 @@
             <details class="me">
                 <summary><x-who :user="$user" /></summary>
                 <div class="menu">
+                    {{-- على الجوال لا يتسع الشريط للاسم، فيظهر هنا. --}}
+                    <p aria-hidden="true"><strong>{{ $user->displayName() }}</strong><span class="muted">{{ $user->displayTitle() }}</span></p>
                     <form method="post" action="{{ route('logout') }}">@csrf<button>{{ __('portal.sign_out') }}</button></form>
                 </div>
             </details>

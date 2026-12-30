@@ -65,8 +65,10 @@
                     @endforeach
                 </tbody>
             </table>
-            <button class="button primary"><x-icon name="doc" /><span>{{ $t('create') }}</span></button>
-            <a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="eye" /><span>{{ __('contracts.ui.log_link') }}</span></a>
+            <div class="act">
+                <button class="button primary"><x-icon name="doc" /><span>{{ $t('create') }}</span></button>
+                <a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="eye" /><span>{{ __('contracts.ui.log_link') }}</span></a>
+            </div>
         </section>
     </form>
 </x-contract>

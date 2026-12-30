@@ -41,8 +41,10 @@
                 @if ($ceoVacant)
                     @include('contracts._reason')
                 @endif
-                <button class="button primary" formaction="{{ route('contract.draft.send', $project) }}"><x-icon name="send" /><span>{{ $sendLabel ?? $landing }}</span></button>
-                <button class="lk mid" formnovalidate><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+                <div class="act">
+                    <button class="button primary" formaction="{{ route('contract.draft.send', $project) }}"><x-icon name="send" /><span>{{ $sendLabel ?? $landing }}</span></button>
+                    <button class="lk mid" formnovalidate><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+                </div>
             </form>
             <nav class="pager" aria-label="{{ $t('articles') }}">
                 @if ($at > 0)<a class="lk" href="{{ $go($parts[$at - 1]['key']) }}" rel="prev"><span>{{ $t('previous') }}: {{ $parts[$at - 1]['title'] }}</span></a>@endif

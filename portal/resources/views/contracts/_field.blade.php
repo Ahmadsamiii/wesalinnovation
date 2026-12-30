@@ -1,5 +1,5 @@
-{{-- حقل واحد: $name و$label، ومعه $value و$hint و$attrs عند الحاجة. --}}
-<label class="field">{{ $label }}
+{{-- حقل واحد: $name و$label، ومعه $value و$hint عند الحاجة. $half: نصف السطر على الجوال. --}}
+<label class="field{{ ($half ?? false) ? ' half' : '' }}">{{ $label }}
     <input class="input" name="{{ $name }}" value="{{ old($name, $value ?? null) }}" type="{{ $type ?? 'text' }}"
            maxlength="{{ $max ?? 255 }}" @if (! empty($ltr)) dir="ltr" @endif
            @isset($autocomplete) autocomplete="{{ $autocomplete }}" @endisset

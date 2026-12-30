@@ -45,8 +45,8 @@
                         @endforeach
                     </select>
                 </label>
-                @include('contracts._field', ['name' => 'auth_number', 'label' => $t('auth_number'), 'value' => $details->auth_number, 'max' => 60])
-                @include('contracts._field', ['name' => 'auth_date', 'label' => $t('auth_date'), 'value' => $details->auth_date?->toDateString(), 'type' => 'date'])
+                @include('contracts._field', ['name' => 'auth_number', 'label' => $t('auth_number'), 'value' => $details->auth_number, 'max' => 60, 'half' => true])
+                @include('contracts._field', ['name' => 'auth_date', 'label' => $t('auth_date'), 'value' => $details->auth_date?->toDateString(), 'type' => 'date', 'half' => true])
             </div>
             <div class="field">
                 <span id="auth-label">{{ $t('auth_file') }}</span>
@@ -77,8 +77,10 @@
         <section class="panel" aria-labelledby="submit-title">
             <h2 id="submit-title">{{ $t('submit_title') }}</h2>
             <p class="muted">{{ $t('submit_about') }}</p>
-            <button class="button primary" name="intent" value="send"><x-icon name="send" /><span>{{ $t('send') }}</span></button>
-            <button class="lk mid" name="intent" value="save" formnovalidate><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+            <div class="act">
+                <button class="button primary" name="intent" value="send"><x-icon name="send" /><span>{{ $t('send') }}</span></button>
+                <button class="lk mid" name="intent" value="save" formnovalidate><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+            </div>
         </section>
     </form>
 </x-contract>

@@ -11,6 +11,7 @@
             <div><dt>{{ __('projects.show.manager') }}</dt><dd>{{ $project->text('manager_name') }} <bdi dir="ltr">{{ $project->manager_phone }}</bdi></dd></div>
         </dl>
     </section>
+    <div class="board lead">
     <section class="panel" aria-labelledby="waiting-title">
         <h2 id="waiting-title">{{ __('projects.show.waiting') }}</h2>
         @php($contract = App\Support\Contracts\Tasks::for($user)->firstWhere('contract_id', $project->contract?->id))
@@ -42,4 +43,5 @@
             @endforeach
         </ul>
     </section>
+    </div>
 </x-project>

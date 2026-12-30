@@ -1,7 +1,7 @@
 @php($t = fn (string $key, array $with = []): string => __('contracts.ui.index.'.$key, $with))
 <x-legal :user="$user" :title="__('contracts.ui.nav_'.$tab)" :about="$t($tab.'_about')" :tag="$t('count', ['count' => count($rows)])" :tab="$tab">
     <section class="panel" aria-label="{{ __('contracts.ui.nav_'.$tab) }}">
-        <ul class="list">
+        <ul class="list deals">
             @forelse ($rows as $row)
                 <li>
                     <div>

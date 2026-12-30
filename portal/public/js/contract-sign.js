@@ -11,7 +11,7 @@
     const SVG = 'http://www.w3.org/2000/svg';
     const PHONE_HEIGHT = 260;
 
-    const { show, kept, once } = window.Contract;
+    const { show, kept, once, glide } = window.Contract;
     const form = document.getElementById('sign-form');
     const pad = form.querySelector('[data-pad]');
     const ink = pad.querySelector('g');
@@ -120,7 +120,7 @@
         if (drawing.lines.length) { return; }
         event.preventDefault();
         show(error, error.dataset.empty);
-        pad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        pad.scrollIntoView({ block: 'center', behavior: glide });
     });
     once(form);
     draw();

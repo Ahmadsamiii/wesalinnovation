@@ -63,5 +63,8 @@
     // التوقيع المرسوم لا يبقى في التبويب بعد اكتمال التوقيع.
     all('[data-signed]').forEach(function (mark) { kept.forget('sign.' + mark.dataset.signed + '.'); });
 
-    window.Contract = { all: all, request: request, show: show, kept: kept, once: once };
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const glide = calm ? 'auto' : 'smooth';
+
+    window.Contract = { glide: glide, all: all, request: request, show: show, kept: kept, once: once };
 })();

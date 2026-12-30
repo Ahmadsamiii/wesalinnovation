@@ -1,5 +1,8 @@
 <div class="lockup">
-    <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}" width="170" height="56">
+    <picture>
+        <source srcset="{{ asset('images/logo-white.png') }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}" width="160" height="53">
+    </picture>
     <span aria-hidden="true"></span>
     {{-- قفل الشعار يبقى كما هو في اللغتين: الاسم بالعربية فوق الإنجليزية. --}}
     <h1 aria-label="{{ __('portal.brand') }}">

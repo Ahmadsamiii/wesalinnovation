@@ -190,12 +190,55 @@
         });
     }
 
+    /* التبويب أو الخطوة الحالية تظهر في القائمة الأفقية من غير تمرير. */
+    function showCurrent(list) {
+        var item = list.querySelector('[aria-current]');
+        if (!item || list.scrollWidth <= list.clientWidth) { return; }
+        var box = item.getBoundingClientRect();
+        var frame = list.getBoundingClientRect();
+        list.scrollLeft += box.left + box.width / 2 - frame.left - frame.width / 2;
+    }
+
+    /* الزر الذي أُرسل به النموذج يظهر مشغولًا حتى تفتح الصفحة التالية. */
+    function busyButtons() {
+        document.addEventListener('submit', function (event) {
+            var button = event.submitter || event.target.querySelector('button:not([type=button])');
+            // بعد بقية المستمعين، فقد يوقف أحدهم الإرسال ليحفظ أولًا.
+            setTimeout(function () {
+                if (!button || event.defaultPrevented) { return; }
+                button.classList.add('busy');
+                button.setAttribute('aria-busy', 'true');
+            });
+        });
+        // الرجوع إلى صفحة محفوظة يعيد الزر.
+        window.addEventListener('pageshow', function () {
+            all('.busy').forEach(function (button) {
+                button.classList.remove('busy');
+                button.removeAttribute('aria-busy');
+            });
+        });
+    }
+
+    /* شريط الإنجاز يمتد إلى قيمته مرة واحدة. */
+    function growMeter(meter) {
+        var value = meter.value;
+        if (!value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+        meter.value = 0;
+        meter.classList.add('grow');
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () { meter.value = value; });
+        });
+    }
+
     all('.me').forEach(menu);
+    all('.side ul, .track').forEach(showCurrent);
+    all('.meter progress').forEach(growMeter);
 
     all('[data-clock]').forEach(clock);
     all('.six').forEach(codeBoxes);
     passwordFields();
     copyAndDownload();
     offlineGuard();
+    busyButtons();
     all('.idle').forEach(idleWatch);
 })();

@@ -239,7 +239,7 @@
             one('#notes').focus({ preventScroll: true });
         } catch (error) {
             show(errorBox, error.text || say.action_failed);
-            one('.decision').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            one('.decision').scrollIntoView({ block: 'nearest', behavior: window.Contract.glide });
         }
     }
 
@@ -247,7 +247,7 @@
         active = id;
         draw();
         const target = showText ? one('mark[data-note="' + id + '"]') : document.getElementById('note-' + id);
-        if (target) { target.scrollIntoView({ block: showText ? 'center' : 'nearest', behavior: 'smooth' }); }
+        if (target) { target.scrollIntoView({ block: showText ? 'center' : 'nearest', behavior: window.Contract.glide }); }
     }
 
     function onNotes(event) {

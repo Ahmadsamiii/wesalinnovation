@@ -8,6 +8,7 @@
             @endif
         </section>
     @endif
+    <div class="board">
     @foreach (App\Support\Projects\ProjectFiles::CATEGORIES as $category)
         <section class="panel" aria-labelledby="files-{{ $category }}">
             <h2 id="files-{{ $category }}">{{ __('projects.files.'.$category) }}</h2>
@@ -23,6 +24,7 @@
             </ul>
         </section>
     @endforeach
+    </div>
     <section class="panel" aria-labelledby="payments-title">
         <h2 id="payments-title">{{ __('projects.show.payments') }}</h2>
         <ul class="list">

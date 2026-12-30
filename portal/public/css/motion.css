@@ -1,0 +1,63 @@
+/* الحركة في البوابة: تحريك وشفافية فقط، ولا شيء منها لمن طلب تقليل الحركة. النص ظاهر بلا هذا الملف وبلا برمجة. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+
+/* الزر المشغول: علامة انتظار مكان الأيقونة، والنص باقٍ. */
+.busy{pointer-events:none}
+.busy>.icon{display:none!important}
+.busy::before{content:"";flex:none;width:16px;height:16px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%}
+
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:180ms;animation-timing-function:var(--ease)}
+  .top{view-transition-name:top}
+  .side{view-transition-name:side}
+  .side a[aria-current]::before{view-transition-name:here}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes tick{from{transform:scale(0)}}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  @keyframes draw{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+  @keyframes sheet{from{opacity:0;transform:translateY(24px)}}
+
+  .busy::before{animation:turn .8s linear infinite}
+
+  .button,.pill,.lk,.link,.tool,.round,.nb,.input,.choice,.chip span,.tpl label,.drop,.systems li,.side a,.me summary,.menu button,.parts a,.people a,.note,.track i,.tag,.check,.tool-add{
+    transition:color var(--t1),background-color var(--t1),border-color var(--t1),box-shadow var(--t2) var(--ease),transform var(--t2) var(--ease),opacity var(--t1)}
+  .icon{transition:transform var(--t2) var(--ease)}
+  .button:active,.pill:active,.lk:active,.tool:active,.round:active,.nb:active,.chip:active span,.choice:active,.tpl label:active{transform:scale(.98);transition-duration:var(--t1)}
+  .seg::before{transition:transform var(--t2) var(--ease)}
+  .rules .icon{transition:background-color var(--t1),transform var(--t2) var(--ease)}
+  .rules .met .icon{animation:tick var(--t2) var(--ease)}
+
+  /* الظهور عند فتح الصفحة: مرة واحدة وبترتيب، ثم يبقى كل شيء ظاهرًا. */
+  .hero>*,.page>*,.systems>li,.board>*,.role-board>*,.two>*{animation:rise var(--t3) var(--ease) backwards}
+  .card{animation:pop var(--t3) var(--ease) backwards}
+  :is(.page,.systems,.board,.role-board)>:nth-child(2){animation-delay:50ms}
+  :is(.page,.systems,.board,.role-board)>:nth-child(3){animation-delay:.1s}
+  :is(.page,.systems,.board,.role-board)>:nth-child(4){animation-delay:.15s}
+  :is(.page,.systems,.board,.role-board)>:nth-child(5){animation-delay:.2s}
+  :is(.page,.systems,.board,.role-board)>:nth-child(n+6){animation-delay:.25s}
+  /* ما فيه عناصر تتحرك وحدها أو ثابت فوق الصفحة لا يتحرك كله. */
+  .page>:is(.systems,.board,.role-board,.two,.rv){animation:none}
+
+  .menu{transform-origin:top;animation:pop var(--t2) var(--ease)}
+  dialog[open]{animation:pop var(--t2) var(--ease)}
+  dialog[open]::backdrop{animation:fade var(--t2) linear}
+  details:not(.me)[open]>:not(summary){animation:rise var(--t2) var(--ease)}
+  .tpl label:has(:checked)::after{animation:tick var(--t2) var(--ease)}
+  .alert-success .icon path,.track .done .icon path,.settled .icon path{stroke-dasharray:26;animation:draw var(--t3) .15s var(--ease) backwards}
+  .meter progress.grow::-webkit-progress-value{transition:inline-size var(--t3) var(--ease)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .button:hover,.pill:hover{transform:translateY(-2px)}
+  .button.primary:hover{box-shadow:0 16px 28px -14px rgba(40,38,146,.85)}
+  .systems li:has(a):hover,.tpl label:hover,.choice:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+  [dir=ltr] a:hover>[data-icon=back]{transform:translateX(-3px)}
+  [dir=rtl] a:hover>[data-icon=back]{transform:translateX(3px) scaleX(-1)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:900px){.editor{animation:sheet var(--t2) var(--ease)}}
+@media (max-width:760px){.systems li:has(a):hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
