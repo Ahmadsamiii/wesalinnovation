@@ -37,7 +37,10 @@
             event.preventDefault();
             fetch(link.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (reply) {
                 if (reply.status !== 204) { throw new Error(); }
+                // من انتقل إلى حقل يكتب فيه لا يُنزع منه المؤشر.
+                var here = document.activeElement === link;
                 root.dataset.theme = link.dataset.themeTo;
+                if (!here) { return; }
                 document.querySelector('[data-theme-to]:not([data-theme-to=' + link.dataset.themeTo + '])').focus({ preventScroll: true });
             }).catch(function () { location.assign(link.href); });
         });

@@ -22,7 +22,9 @@
   color-scheme:dark}}
 @media (prefers-contrast:more){:root{--line2:#6d6498;--muted:#3d3862}}
 @media not print and (prefers-contrast:more){:root[data-theme=dark]{--line2:#8a8a8a;--muted:#dedede}}
-html[data-theme=light] .on-dark,html[data-theme=dark] .on-light{display:none}
+html[data-theme=light] .on-dark{display:none}
+@media not print{html[data-theme=dark] .on-light{display:none}}
+@media print{html[data-theme=dark] .on-dark{display:none}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

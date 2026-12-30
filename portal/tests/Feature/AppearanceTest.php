@@ -43,6 +43,13 @@ class AppearanceTest extends TestCase
         }
     }
 
+    public function test_no_style_or_script_follows_the_device_colour_setting(): void
+    {
+        foreach ([...glob(public_path('css/*.css')), ...glob(public_path('js/*.js'))] as $file) {
+            $this->assertStringNotContainsString('prefers-color-scheme', (string) file_get_contents($file), basename($file));
+        }
+    }
+
     private function assertAppearance(TestResponse $page): void
     {
         $page->assertOk()
