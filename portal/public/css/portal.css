@@ -12,8 +12,8 @@
   --shadow:0 18px 34px -30px rgba(32,19,79,.55);--lift:0 20px 34px -24px rgba(32,19,79,.6);
   color-scheme:light;
 }
-/* الداكن فحمي محايد في المنصة كلها، والبنفسجي للأزرار والروابط والعنصر المحدد. */
-@media (prefers-color-scheme:dark){:root{
+/* النهاري هو الأساس مهما كان إعداد الجهاز، والليلي لمن اختاره. وهو فحمي محايد في المنصة كلها، والبنفسجي للأزرار والروابط والعنصر المحدد. */
+@media not print{:root[data-theme=dark]{
   --night:#191919;--deep:#141414;--shade:20,20,20;--tip:#3d3d3d;
   --ink:#f3f3f3;--body:#d6d6d6;--muted:#b0b0b0;--bg:#191919;--card:#212121;--soft:#303030;--soft2:#282828;--line:#363636;--line2:#4f4f4f;--field:#8a8a8a;
   --accent:#b9a2ff;--link:#c9b8ff;--solid:#6a4fc4;--ring:rgba(185,162,255,.4);
@@ -21,7 +21,8 @@
   --shadow:0 18px 34px -30px rgba(0,0,0,.9);--lift:0 20px 34px -22px rgba(0,0,0,.95);
   color-scheme:dark}}
 @media (prefers-contrast:more){:root{--line2:#6d6498;--muted:#3d3862}}
-@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--muted:#dedede}}
+@media not print and (prefers-contrast:more){:root[data-theme=dark]{--line2:#8a8a8a;--muted:#dedede}}
+html[data-theme=light] .on-dark,html[data-theme=dark] .on-light{display:none}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

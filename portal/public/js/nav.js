@@ -30,6 +30,19 @@
         });
     }
 
+    /* المظهر يتبدل في الصفحة المفتوحة نفسها، فلا يضيع ما كُتب فيها. وإن تعذر حفظه يُفتح الرابط. */
+    function theming(link) {
+        link.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) { return; }
+            event.preventDefault();
+            fetch(link.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (reply) {
+                if (reply.status !== 204) { throw new Error(); }
+                root.dataset.theme = link.dataset.themeTo;
+                document.querySelector('[data-theme-to]:not([data-theme-to=' + link.dataset.themeTo + '])').focus({ preventScroll: true });
+            }).catch(function () { location.assign(link.href); });
+        });
+    }
+
     /* متصفح لا يعرف popover: القائمة تُفتح بصنف. */
     function older(side) {
         document.querySelectorAll('[popovertarget=side]').forEach(function (button) {
@@ -90,6 +103,7 @@
         folding(side.querySelector('.side-fold'));
         drawer(side);
         fit(side, document.getElementById('side-nav'));
+        document.querySelectorAll('[data-theme-to]').forEach(theming);
         reveal(document.getElementById('side-nav'));
     });
 })();

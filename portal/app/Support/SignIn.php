@@ -30,6 +30,8 @@ class SignIn
         if ($user->locale !== null) {
             SetLocale::remember($user->locale);
         }
+        // وبمظهره، فلا يبقى على الجهاز مظهر من استعمله قبله.
+        Theme::remember($user->theme ?? Theme::LIGHT);
 
         Audit::record(AuditAction::LoginSucceeded, $user);
     }

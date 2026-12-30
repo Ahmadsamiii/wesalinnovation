@@ -75,7 +75,7 @@
   .small .cd-timer{grid-auto-columns:58px}
   .small :is(.cd-days,.cd-foot){grid-column:1/-1}
 }
-@media (prefers-color-scheme:dark){.countdown:is(.last,.passed,.unsent):not(.small){background:#2b2b2b}.countdown.last.small{--rail:rgba(243,207,133,.2)}}
+@media not print{[data-theme=dark] .countdown:is(.last,.passed,.unsent):not(.small){background:#2b2b2b}[data-theme=dark] .countdown.last.small{--rail:rgba(243,207,133,.2)}}
 /* بلا برمجة لا تتحرك الثواني، فلا تُعرض. */
 @media (scripting:none){.cd-cell[data-unit=seconds]{display:none}}
 @media (prefers-contrast:more){.countdown:not(.small){--say2:#fff;--edge:rgba(255,255,255,.6)}}

@@ -3,10 +3,7 @@
 <aside class="side" id="side" popover>
     <div class="side-head">
         <a class="brand" href="{{ route('home') }}">
-            <picture>
-                <source srcset="{{ asset('images/logo-white.png') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}" width="160" height="53">
-            </picture>
+            <x-logo />
         </a>
         <button class="tool side-close" type="button" popovertarget="side" popovertargetaction="hide" aria-label="{{ __('portal.side.close') }}"><x-icon name="close" /></button>
         <button class="side-fold" type="button" aria-expanded="true" aria-controls="side-nav" aria-label="{{ __('portal.side.fold') }}" data-unfold="{{ __('portal.side.unfold') }}" hidden><x-icon name="fold" /></button>

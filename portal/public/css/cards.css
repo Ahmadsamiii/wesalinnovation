@@ -1,6 +1,6 @@
 /* بطاقات تبويبات المشروع: رأس بأيقونة، وعناصر مرتبة، وملفات تُحمَّل بضغطة على السطر كله. */
 :root{--save:#7540b8;--save2:#61329d;--up:#282692;--up2:#1d1b74;--pay:#0b6140;--pay2:#084a31;--wait:#7a4f00;--waitbg:#fdf1d6}
-@media (prefers-color-scheme:dark){:root{--save:#8a5ad0;--save2:#7746bd;--up:#5553cf;--up2:#4543b5;--pay:#187a53;--pay2:#126343;--wait:#f3cf85;--waitbg:#382d15}}
+@media not print{:root[data-theme=dark]{--save:#8a5ad0;--save2:#7746bd;--up:#5553cf;--up2:#4543b5;--pay:#187a53;--pay2:#126343;--wait:#f3cf85;--waitbg:#382d15}}
 
 /* الأزرار: لون وأيقونة لكل فعل. */
 .button.save{background:var(--save);color:#fff}

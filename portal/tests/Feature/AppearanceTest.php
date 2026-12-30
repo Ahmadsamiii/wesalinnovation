@@ -46,8 +46,8 @@ class AppearanceTest extends TestCase
     private function assertAppearance(TestResponse $page): void
     {
         $page->assertOk()
-            ->assertSee('<meta name="color-scheme" content="light dark">', false)
-            ->assertSee('<source srcset="'.asset('images/logo-white.png').'" media="(prefers-color-scheme: dark)">', false)
+            ->assertSee('<meta name="color-scheme" content="light">', false)
+            ->assertSee('<img class="on-dark" src="'.asset('images/logo-white.png').'"', false)
             ->assertSee(asset('css/motion.css'), false);
         $this->assertFileExists(public_path('images/logo-white.png'));
     }

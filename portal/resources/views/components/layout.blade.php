@@ -4,7 +4,7 @@
     $look ??= request()->cookie(\App\Support\SignIn::LOOK_COOKIE) === 'f' ? 'f' : 'm';
 @endphp
 <!doctype html>
-<html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}">
+<html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}" data-theme="{{ \App\Support\Theme::current() }}">
 <x-head :title="$title" />
 <body>
     <a class="skip" href="#main">{{ __('portal.skip') }}</a>

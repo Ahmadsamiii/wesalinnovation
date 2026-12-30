@@ -7,7 +7,10 @@ use App\Enums\Gender;
 use App\Http\Middleware\SetLocale;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Support\SignIn;
+use App\Support\Theme;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cookie;
 use Tests\TestCase;
 
 class SessionAndPagesTest extends TestCase
@@ -73,6 +76,33 @@ class SessionAndPagesTest extends TestCase
     {
         $this->from('https://evil.example/page')->get(route('language', 'en'))->assertRedirect(route('login'));
         $this->get(route('language', 'fr'))->assertNotFound();
+    }
+
+    public function test_the_portal_is_light_until_the_person_chooses_dark(): void
+    {
+        $this->get(route('login'))->assertSee('data-theme="light"', false);
+        $user = User::factory()->create();
+        $this->assertSame(Theme::LIGHT, $user->fresh()->theme);
+        $this->signedIn($user);
+        $this->get(route('home'))->assertSee('data-theme="light"', false);
+
+        $this->from(route('home'))->get(route('theme', 'dark'))->assertRedirect(route('home'))->assertPlainCookie(Theme::COOKIE, Theme::DARK);
+        $this->assertSame(Theme::DARK, $user->fresh()->theme);
+        $this->withUnencryptedCookie(Theme::COOKIE, Theme::DARK)->get(route('home'))->assertSee('data-theme="dark"', false);
+        $this->get(route('theme', 'light'), ['X-Requested-With' => 'XMLHttpRequest'])->assertNoContent();
+        $this->assertSame(Theme::LIGHT, $user->fresh()->theme);
+        $this->get(route('theme', 'blue'))->assertNotFound();
+        $this->from('https://evil.example/page')->get(route('theme', 'dark'))->assertRedirect(route('login'));
+    }
+
+    public function test_signing_in_brings_the_theme_of_the_account_to_any_device(): void
+    {
+        foreach ([Theme::LIGHT, Theme::DARK] as $theme) {
+            $user = User::factory()->create();
+            $user->forceFill(['theme' => $theme])->save();
+            SignIn::complete($user->fresh());
+            $this->assertSame($theme, Cookie::queued(Theme::COOKIE)->getValue());
+        }
     }
 
     private function assertEnglishOnly(string $html, string $page): void

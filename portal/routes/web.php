@@ -14,10 +14,12 @@ use App\Http\Controllers\Projects\ProjectPeopleController;
 use App\Http\Controllers\Projects\WorkController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\TwoFactorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/language/{locale}', LanguageController::class)->name('language');
+Route::get('/theme/{theme}', ThemeController::class)->name('theme');
 
 Route::middleware(['guest', 'throttle:forms'])->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

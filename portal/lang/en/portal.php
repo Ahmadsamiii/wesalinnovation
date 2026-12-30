@@ -60,6 +60,8 @@ return [
         'methods_hint' => 'Choose at least one method. You can choose both.',
         'step' => 'Step :step of 5',
         'language' => 'Language',
+        'dark' => 'Switch to dark mode',
+        'light' => 'Switch to light mode',
         'arabic' => 'Arabic',
         'english' => 'English',
         'gender' => 'Gender',

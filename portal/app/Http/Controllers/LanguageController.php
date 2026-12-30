@@ -15,10 +15,6 @@ class LanguageController extends Controller
         SetLocale::remember($locale);
         $request->user()?->forceFill(['locale' => $locale])->save();
 
-        // لا يُعاد إلى عنوان خارج البوابة مهما قال المتصفح عن الصفحة السابقة.
-        $previous = url()->previous();
-        $internal = parse_url($previous, PHP_URL_HOST) === $request->getHost();
-
-        return redirect()->to($internal ? $previous : route('login'));
+        return $this->backInside($request);
     }
 }

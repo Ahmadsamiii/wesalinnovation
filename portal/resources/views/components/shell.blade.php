@@ -2,7 +2,7 @@
 @props(['title', 'user', 'nav', 'label' => null])
 @php($arabic = app()->getLocale() === 'ar')
 <!doctype html>
-<html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}">
+<html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}" data-theme="{{ \App\Support\Theme::current() }}">
 <x-head :title="$title">
     <link rel="stylesheet" href="{{ asset('css/shell.css') }}">
     <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
@@ -21,6 +21,7 @@
             <button class="tool side-open" type="button" popovertarget="side" aria-label="{{ __('portal.side.open') }}"><x-icon name="menu" /></button>
             <h1 id="page-title"><bdi>{{ $title }}</bdi></h1>
             <div class="tools">
+                <x-theme />
                 <x-bell :user="$user" />
                 <x-account :user="$user" />
             </div>
