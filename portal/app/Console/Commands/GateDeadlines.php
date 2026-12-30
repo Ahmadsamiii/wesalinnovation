@@ -14,9 +14,12 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Defer\DeferredCallbackCollection;
 
 #[Signature('portal:gates')]
-#[Description('ينبّه قبل انتهاء مهلة الرد بيوم عمل، ويعتمد ضمنًا ما انقضت مهلته')]
+#[Description('يذكّر بمهلة الرد قبل آخر يوم بيوم عمل وفي صباح آخر يوم، ويعتمد ضمنًا ما انقضت مهلته')]
 class GateDeadlines extends Command
 {
+    /** لا يصل تذكير قبل هذه الساعة بتوقيت الرياض. */
+    private const MORNING = 9;
+
     public function handle(): int
     {
         foreach (ProjectGate::where('status', 'open')->get() as $gate) {
@@ -50,8 +53,24 @@ class GateDeadlines extends Command
             if (Gates::decide($gate, 'implicit', null)) {
                 Notify::decided($project, $gate->refresh(), 'implicit');
             }
-        } elseif ($gate->reminded_at === null && $this->lastDayBefore($today, $due) && Notify::now($project, 'gate_reminder', $gate)) {
-            $gate->update(['reminded_at' => now()]);
+        } elseif (now('Asia/Riyadh')->hour >= self::MORNING) {
+            $this->remind($project, $gate);
+        }
+    }
+
+    /** كل تذكير مرة واحدة: في يوم العمل الذي قبل آخر يوم، ثم في آخر يوم. وما لم يصل يُعاد بعد ساعة. */
+    private function remind(Project $project, ProjectGate $gate): void
+    {
+        $today = WorkingDays::today();
+        $due = $gate->due_on->toDateString();
+        [$key, $column] = match (true) {
+            $today->toDateString() === $due => ['gate_last', 'last_reminded_at'],
+            $this->lastDayBefore($today, $due) => ['gate_reminder', 'reminded_at'],
+            default => [null, null],
+        };
+
+        if ($key !== null && $gate->{$column} === null && Notify::now($project, $key, $gate)) {
+            $gate->update([$column => now()]);
         }
     }
 

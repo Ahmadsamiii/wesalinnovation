@@ -1,5 +1,12 @@
+@push('head')
+    <link rel="stylesheet" href="{{ asset('css/countdown.css') }}">
+    <script src="{{ asset('js/countdown.js') }}" defer></script>
+@endpush
 <x-project :project="$project" :user="$user" :role="$role" tab="approvals">
-    <p class="muted">{{ __('projects.approvals.rule') }}</p>
+    {{-- المهلة المفتوحة تذكر قاعدتها بنفسها للمالك. --}}
+    @unless ($role === 'owner' && $gates->contains('status', 'open'))
+        <p class="muted">{{ __('projects.approvals.rule') }}</p>
+    @endunless
     @foreach ($gates as $gate)
         <section class="panel" aria-labelledby="gate-{{ $gate->id }}">
             <div class="panel-head">
@@ -11,9 +18,7 @@
                 <p><a class="link" href="{{ route('projects.deliverables', $project) }}">{{ $item->text('name') }}</a></p>
             @endforeach
             @if ($gate->status === 'open')
-                {{-- أيام العمل بعد اليوم. --}}
-                @php($left = App\Support\Projects\WorkingDays::count(App\Support\Projects\WorkingDays::today()->addDay(), $gate->due_on))
-                <p><strong>{{ $left > 0 ? __('projects.approvals.left', ['days' => $left]) : __('projects.approvals.last_day') }}</strong> {{ __('projects.approvals.due') }} @include('projects._date', ['date' => $gate->due_on])</p>
+                <x-countdown :window="App\Support\Projects\ReplyWindow::of($project, $gate)" :small="$role !== 'owner'" />
                 @if ($role === 'owner')
                     <form class="inline-form" method="post" action="{{ route('projects.gates.decide', [$project, $gate->id]) }}">
                         @csrf

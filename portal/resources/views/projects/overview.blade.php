@@ -1,3 +1,7 @@
+@push('head')
+    <link rel="stylesheet" href="{{ asset('css/countdown.css') }}">
+    <script src="{{ asset('js/countdown.js') }}" defer></script>
+@endpush
 <x-project :project="$project" :user="$user" :role="$role" tab="show">
     <section class="panel" aria-labelledby="summary-title">
         <h2 id="summary-title">{{ __('projects.show.summary') }}</h2>
@@ -15,22 +19,22 @@
     <section class="panel" aria-labelledby="waiting-title">
         <h2 id="waiting-title">{{ __('projects.show.waiting') }}</h2>
         @php($contract = App\Support\Contracts\Tasks::for($user)->firstWhere('contract_id', $project->contract?->id))
-        <ul class="list">
-            @if ($contract)
+        @if ($contract)
+            <ul class="list">
                 <li>
                     <div><strong>{{ __('contracts.ui.overview.row') }}</strong><p class="muted">{{ $contract['title'] }}</p></div>
                     <a class="button primary" href="{{ $contract['url'] }}"><x-icon name="doc" /><span>{{ $contract['action'] }}</span></a>
                 </li>
-            @endif
-            @forelse ($waiting as $gate)
-                <li>
-                    <div><strong>{{ $gate->text('name') }}</strong><p class="muted">{{ __('projects.approvals.due') }} @include('projects._date', ['date' => $gate->due_on])</p></div>
-                    <a class="button {{ $contract ? 'secondary' : 'primary' }}" href="{{ route('projects.approvals', $project) }}">{{ __($role === 'owner' ? 'projects.show.decide' : 'projects.show.view') }}</a>
-                </li>
-            @empty
-                @if (! $contract)<li>{{ __('projects.show.nothing_waiting') }}</li>@endif
-            @endforelse
-        </ul>
+            </ul>
+        @endif
+        @foreach ($waiting as $gate)
+            <x-countdown :window="App\Support\Projects\ReplyWindow::of($project, $gate)" :small="$role !== 'owner'" :name="$gate->text('name')">
+                <a class="button" href="{{ route('projects.approvals', $project) }}"><x-icon :name="$role === 'owner' ? 'app' : 'eye'" /><span>{{ __($role === 'owner' ? 'projects.window.open_page' : 'projects.show.view') }}</span></a>
+            </x-countdown>
+        @endforeach
+        @if (! $contract && $waiting->isEmpty())
+            <p>{{ __('projects.show.nothing_waiting') }}</p>
+        @endif
     </section>
     @if ($manages)
         @include('projects._manage')

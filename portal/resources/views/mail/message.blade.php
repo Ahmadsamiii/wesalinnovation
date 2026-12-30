@@ -15,6 +15,8 @@
         '.accent' => 'color:#c6acf2!important',
         '.panel' => 'background:#261d55!important',
         '.button-cell' => 'background:#6a4fc4!important',
+        '.count' => 'background:#4a35a0!important;background-image:linear-gradient(90deg,#6b41a8,#4a35a0,#282692)!important',
+        '.count-last' => 'background:#2c2062!important',
         '.light-only' => 'display:none!important',
         '.dark-only' => 'display:block!important;max-height:none!important;overflow:visible!important',
     ];
@@ -57,6 +59,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .label,.value{display:block!important;width:auto!important}
 .label{padding-bottom:0!important}
 .value{padding-top:0!important}
+.count-pad{padding-left:16px!important;padding-right:16px!important}
 }
 .dark-only{display:none;max-height:0;overflow:hidden;mso-hide:all}
 {{-- يتبع وضع الجهاز: ألوان وصال الداكنة، وصور بيضاء بدل الملونة. --}}
@@ -100,6 +103,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 {{-- العنوان في موضوع الرسالة وحده، فلا يُعاد بعد التحية. --}}
 <p class="ink" style="margin:0 0 12px;{{ $text }}">{{ $line }}</p>
 @endforeach
+@includeWhen($window !== null, 'mail._window')
 @if ($facts)
 <table role="presentation" class="panel" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="margin:6px 0 16px;background:#f7f5fd;border-radius:12px">
 <tr><td colspan="2" height="8" style="height:8px;font-size:8px;line-height:8px">&nbsp;</td></tr>

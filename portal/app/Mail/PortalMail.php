@@ -70,7 +70,7 @@ abstract class PortalMail extends Mailable
             'signer' => __('portal.mail.signer'),
             // السنة من يوم الإرسال بتوقيت الرياض.
             'rights' => __('portal.mail.rights', ['year' => now('Asia/Riyadh')->year]),
-            'lines' => [], 'facts' => [], 'after' => [], 'code' => null, 'actionUrl' => null,
+            'lines' => [], 'facts' => [], 'after' => [], 'code' => null, 'window' => null, 'actionUrl' => null,
             'actionLabel' => null, 'note' => null, 'secondUrl' => null, 'secondLabel' => null, 'footer' => null,
         ]);
     }

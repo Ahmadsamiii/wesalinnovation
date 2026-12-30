@@ -64,7 +64,7 @@ class Gates
             }
 
             $gate->update([
-                'status' => 'open', 'opened_at' => now(), 'decided_at' => null, 'reminded_at' => null,
+                'status' => 'open', 'opened_at' => now(), 'decided_at' => null, 'reminded_at' => null, 'last_reminded_at' => null,
                 'notified_at' => null, 'notified_to' => null, 'notice_pending' => false,
                 'due_on' => self::window(),
             ]);
@@ -122,7 +122,7 @@ class Gates
             return;
         }
 
-        $gate->update(['notified_at' => now(), 'notified_to' => $reached, 'due_on' => self::window(), 'reminded_at' => null]);
+        $gate->update(['notified_at' => now(), 'notified_to' => $reached, 'due_on' => self::window(), 'reminded_at' => null, 'last_reminded_at' => null]);
     }
 
     /** هل بين المالكين القادرين على الرد الآن من وصله تنبيه الفتح؟ */
@@ -135,7 +135,7 @@ class Gates
     /** لا مالك يرد أو لم يصل التنبيه: تبدأ المهلة من جديد حين يصل. */
     public static function hold(ProjectGate $gate): void
     {
-        $gate->update(['due_on' => self::window(), 'notified_at' => null, 'notified_to' => null, 'reminded_at' => null]);
+        $gate->update(['due_on' => self::window(), 'notified_at' => null, 'notified_to' => null, 'reminded_at' => null, 'last_reminded_at' => null]);
     }
 
     /** بعد تسجيل إجازة أو حذفها تُعاد مهل النقاط المفتوحة. */
@@ -143,7 +143,12 @@ class Gates
     {
         foreach (ProjectGate::where('status', 'open')->whereNotNull('notified_at')->get() as $gate) {
             $sent = CarbonImmutable::parse($gate->notified_at->timezone('Asia/Riyadh')->toDateString());
-            $gate->update(['due_on' => WorkingDays::add($sent, self::REPLY_DAYS)->toDateString()]);
+            $due = WorkingDays::add($sent, self::REPLY_DAYS)->toDateString();
+
+            // الموعد الجديد له تذكيراه، ومن غير تغيير لا يُعاد تذكير.
+            if ($due !== $gate->due_on->toDateString()) {
+                $gate->update(['due_on' => $due, 'reminded_at' => null, 'last_reminded_at' => null]);
+            }
         }
     }
 

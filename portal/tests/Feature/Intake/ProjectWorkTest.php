@@ -195,9 +195,9 @@ class ProjectWorkTest extends IntakeTestCase
         $this->open('G1');
         $page = route('projects.approvals', $this->project);
 
-        $this->asOwner()->get($page)->assertSee(__('projects.approvals.left', ['days' => 3]));
+        $this->asOwner()->get($page)->assertSee(trans_choice('projects.window.left', 3, ['days' => 3]));
         $this->travelTo(Carbon::parse('2027-01-06 09:00', 'Asia/Riyadh'));
-        $this->asOwner()->get($page)->assertSee(__('projects.approvals.last_day'));
+        $this->asOwner()->get($page)->assertSee(__('projects.window.last'));
         $this->asManager()->post(route('projects.kickoff', $this->project), ['date' => '2027-01-07'])->assertConflict();
     }
 
@@ -419,7 +419,7 @@ class ProjectWorkTest extends IntakeTestCase
         $items = [$this->gate('G1'), $this->project->phases()->first(), ProjectTask::first(), null];
         foreach (['ar', 'en'] as $locale) {
             app()->setLocale($locale);
-            foreach (['deliverable', 'gate_opened', 'gate_reminder', 'gate_approved', 'gate_changes', 'gate_implicit', 'phase_started', 'invoice', 'need_done', 'comment', 'added'] as $key) {
+            foreach (['deliverable', 'gate_opened', 'gate_reminder', 'gate_last', 'gate_approved', 'gate_changes', 'gate_implicit', 'phase_started', 'invoice', 'need_done', 'comment', 'added'] as $key) {
                 $html = (new ProjectNoticeMail($this->project, $key, $items[0]))->render();
                 $this->assertStringNotContainsString('projects.notify', $html);
             }
