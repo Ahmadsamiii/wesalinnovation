@@ -48,6 +48,9 @@ class OfferApprovalTest extends IntakeTestCase
         $this->assertNull(User::where('email', 'owner@example.org')->sole()->password);
         Mail::assertSent(OwnerApprovedMail::class, function (OwnerApprovedMail $mail): bool {
             $html = $mail->locale('ar')->render();
+            $this->assertStringContainsString('images/mail/riyal.png', $html);
+            $this->assertStringNotContainsString("\u{20C1}", $html);
+            $mail->assertSeeInText('ريال سعودي');
 
             return $mail->hasTo('owner@example.org') && str_contains($html, 'owner@example.org')
                 && str_contains($html, '/activate/') && str_contains($html, 'https://bina.wesalinnovation.sa/doc/1')

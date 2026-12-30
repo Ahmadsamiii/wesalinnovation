@@ -18,7 +18,7 @@
                         <div>
                             <strong>{{ $item['title'] }}</strong>
                             <p class="muted">{{ implode(__('contracts.ui.details.comma'), array_filter([$item['person'] ?? null, $item['role'] ?? null])) }}</p>
-                            @if (! empty($item['note']))<p class="q">{{ $item['note'] }}</p>@endif
+                            @if (! empty($item['note']))<p class="q">{{ \App\Support\Riyal::typed($item['note']) }}</p>@endif
                             @if (! empty($item['self']))<span class="tag soft">{{ $t('self') }}</span>@endif
                         </div>
                         <span class="muted">{{ $item['date'] }}</span>

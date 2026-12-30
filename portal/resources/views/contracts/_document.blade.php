@@ -16,7 +16,7 @@
     <h3><i class="sl" aria-hidden="true"></i><i class="bx" aria-hidden="true"></i><span class="ti">{{ $say('data') }}</span></h3>
     <div class="tw"><table><tbody>
         @foreach ($document['summary'] as [$label, $value])
-            <tr><td class="k">{{ $label }}</td><td>{{ \App\Support\Riyal::html($value) }}</td></tr>
+            <tr><td class="k">{{ $label }}</td><td>{{ \App\Support\Riyal::html($value, $lang) }}</td></tr>
         @endforeach
     </tbody></table></div>
     @foreach ($document['parts'] as $part)
@@ -38,13 +38,13 @@
                 @php($unit = $part['key'].'.'.$block['key'])
                 @switch($block['type'])
                     @case('text')
-                        <p class="p" data-u="{{ $unit }}">{{ $block['text'] }}</p>
+                        <p class="p" data-u="{{ $unit }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</p>
                         @break
                     @case('heading')
-                        <h4 data-u="{{ $unit }}">{{ $block['text'] }}</h4>
+                        <h4 data-u="{{ $unit }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</h4>
                         @break
                     @case('clause')
-                        <div class="c"><bdi>{{ $block['number'] }}</bdi><span data-u="{{ $unit }}" data-clause="{{ $block['number'] }}">{{ $block['text'] }}</span></div>
+                        <div class="c"><bdi>{{ $block['number'] }}</bdi><span data-u="{{ $unit }}" data-clause="{{ $block['number'] }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</span></div>
                         @break
                     @case('table')
                         @include('contracts._table')

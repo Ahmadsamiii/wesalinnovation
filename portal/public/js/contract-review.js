@@ -22,6 +22,9 @@
     let saving = false;
     let covered = [];
 
+    /* علامة الاتجاه بعد شعار الريال تبقيه يسار الرقم، وتسقط أحيانًا مما كتبه المستخدم أو حدده. */
+    function shown(value) { return value.replace(/(\d\s)\u20C1(?!\u200F)/g, '$1\u20C1\u200F'); }
+
     function quote(segments) { return segments.map(function (part) { return part.q; }).join('\n'); }
 
     function count(n) {
@@ -103,9 +106,9 @@
         field('kind').textContent = say[note.kind];
         field('kind').classList.toggle('soft', note.kind === 'edit');
         field('place').textContent = text.place(note.segments, say);
-        field('quote').textContent = quote(note.segments);
+        field('quote').textContent = shown(quote(note.segments));
         field('quote').classList.toggle('edit', note.kind === 'edit');
-        field('body').textContent = note.body;
+        field('body').textContent = shown(note.body);
         field('inside').hidden = !note.internal;
         field('settled').hidden = !settledText(note);
         one('span', field('settled')).textContent = settledText(note);
@@ -126,7 +129,7 @@
         const edit = draft.kind === 'edit';
         one('[data-editor-title]').textContent = draft.id ? say.change_title : say.new;
         one('[data-place-of]').textContent = text.place(draft.segments, say);
-        one('[data-quote]').textContent = quote(draft.segments);
+        one('[data-quote]').textContent = shown(quote(draft.segments));
         one('[data-quote]').classList.toggle('edit', edit);
         one('[data-body-label]').textContent = edit ? say.new_text : say.write;
         one('[name=kind][value=' + draft.kind + ']', editor).checked = true;

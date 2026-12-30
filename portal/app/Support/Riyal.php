@@ -12,9 +12,10 @@ class Riyal
 {
     public const SIGN = "\u{20C1}";
 
-    public static function html(?string $text): HtmlString
+    /** $locale لغة النص إن خالفت لغة الواجهة، كعقد بالإنجليزية في واجهة عربية. */
+    public static function html(?string $text, ?string $locale = null): HtmlString
     {
-        return self::replace($text, '<span role="img" aria-label="'.e(__('portal.riyal')).'">'.self::SIGN.'</span>');
+        return self::replace($text, '<span role="img" aria-label="'.e(__('portal.riyal', [], $locale)).'">'.self::SIGN.'</span>');
     }
 
     /** برامج البريد لا تحمّل الخطوط، فالشعار فيها صورة بلون يظهر على الفاتح والداكن. */
@@ -28,6 +29,15 @@ class Riyal
     public static function words(?string $text): string
     {
         return str_replace(self::SIGN, __('portal.riyal'), (string) $text);
+    }
+
+    /**
+     * ما كتبه المستخدم أو حدده قد يفقد علامة الاتجاه بعد الشعار، فينتقل الشعار إلى يمين الرقم.
+     * ولا يُستعمل في نص العقد، فمواضع الملاحظات فيه بعدد الأحرف.
+     */
+    public static function typed(?string $text): HtmlString
+    {
+        return self::html(preg_replace('/(\d\s)'.self::SIGN.'(?!\x{200F})/u', '$1'.self::SIGN."\u{200F}", (string) $text));
     }
 
     private static function replace(?string $text, string $sign): HtmlString

@@ -26,6 +26,16 @@ class RiyalTest extends TestCase
         $this->assertFileExists(public_path('fonts/riyal.woff2'));
     }
 
+    public function test_a_typed_amount_keeps_the_sign_left_and_contract_text_keeps_its_length(): void
+    {
+        $this->assertStringEndsWith("</span>\u{200F}", (string) Riyal::typed("25,000 \u{20C1}"));
+        $this->assertStringNotContainsString("\u{200F}", (string) Riyal::typed("\u{20C1}\u{A0}25,000"));
+
+        $text = "قيمة العقد 25,000 \u{20C1} & أكثر";
+        $this->assertSame($text, html_entity_decode(strip_tags((string) Riyal::html($text))));
+        $this->assertStringContainsString('aria-label="SAR"', (string) Riyal::html($text, 'en'));
+    }
+
     public function test_contracts_draw_the_sign_left_of_the_number_in_both_languages(): void
     {
         $this->assertSame([], Shaper::missing([Riyal::SIGN]));

@@ -23,8 +23,8 @@
                     @foreach ($here as $note)
                         <div class="note">
                             <p class="muted">{{ $note['author']['name'] }}{{ __('contracts.ui.details.comma') }}{{ $note['place'] }}</p>
-                            <blockquote @class(['q', 'edit' => $note['kind'] === 'edit'])>{{ collect($note['segments'])->pluck('q')->implode("\n") }}</blockquote>
-                            <p class="t">{{ $note['body'] }}</p>
+                            <blockquote @class(['q', 'edit' => $note['kind'] === 'edit'])>{{ \App\Support\Riyal::typed(collect($note['segments'])->pluck('q')->implode("\n")) }}</blockquote>
+                            <p class="t">{{ \App\Support\Riyal::typed($note['body']) }}</p>
                         </div>
                     @endforeach
                 </div>
