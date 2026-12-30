@@ -1,5 +1,5 @@
 <section class="panel" aria-labelledby="track-title">
-    <h2 id="track-title">{{ __('contracts.ui.track') }}</h2>
+    <x-panel-head icon="route" id="track-title" :title="__('contracts.ui.track')" />
     <ol class="track">
         @foreach ($track['steps'] as $step)
             <li class="{{ $step['state'] }}" @if ($step['state'] === 'now') aria-current="step" @endif>

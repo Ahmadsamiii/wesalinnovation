@@ -25,7 +25,7 @@
         @include('contracts._document', ['annotate' => $write])
         <aside class="sidecol" aria-label="{{ $t('notes') }}">
             <section class="panel decision" aria-labelledby="decision-title">
-                <h2 id="decision-title">{{ __('contracts.ui.next') }}</h2>
+                <x-panel-head icon="flag" id="decision-title" :title="__('contracts.ui.next')" />
                 <p data-help>{{ $help }}</p>
                 @if ($canAct)
                     <form id="decision" method="post" action="{{ $legal ? route('contract.draft.send', $project) : route('contract.review', $project) }}">
@@ -48,7 +48,7 @@
                 @include('contracts._editor')
             @endif
             <section class="panel" id="notes" aria-labelledby="notes-title" tabindex="-1">
-                <h2 id="notes-title">{{ $t('notes') }}</h2>
+                <x-panel-head icon="note" id="notes-title" :title="$t('notes')" />
                 <p class="empty" data-empty>{{ $t($legal ? 'none_legal' : 'none') }}</p>
                 <div class="notes" data-notes></div>
                 <p class="vh" role="status" data-status></p>

@@ -14,7 +14,7 @@
     <div class="seal-side">
         <p class="muted" id="seal-about">{{ $t('about') }}</p>
         <label class="drop @error('seal') bad @enderror" data-seal="{{ $t('invalid') }}">
-            <x-icon name="plus" />
+            <x-icon name="up" />
             <span data-seal-name>{{ $sealed ? $t('replace') : $t('choose') }}</span>
             <input type="file" name="seal" accept="image/png,.png" aria-label="{{ $t('label') }}" aria-describedby="seal-about seal-help seal-hint" @required(! $inForm)>
         </label>
@@ -23,7 +23,7 @@
         @if (! $inForm || $sealed)
             <div class="act">
                 @unless ($inForm)
-                    <button class="button primary auto"><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+                    <button class="button save auto"><x-icon name="save" /><span>{{ $t('save') }}</span></button>
                 @endunless
                 @if ($sealed)
                     <button class="lk" @if ($inForm) name="intent" value="unseal" @else formaction="{{ route('contract.seal.remove', $project) }}" @endif formnovalidate><x-icon name="trash" /><span>{{ $t('remove') }}</span></button>

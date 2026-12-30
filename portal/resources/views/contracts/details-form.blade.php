@@ -17,7 +17,7 @@
         @csrf
         <input type="hidden" name="step" value="{{ $contract->step }}">
         <section class="panel" aria-labelledby="entity-title">
-            <h2 id="entity-title">{{ $t('entity') }}</h2>
+            <x-panel-head icon="system-management" id="entity-title" :title="$t('entity')" />
             <div class="grid2">
                 @include('contracts._field', ['name' => 'entity_name', 'label' => $t('entity_name'), 'value' => $details->entity_name, 'autocomplete' => 'organization'])
                 @include('contracts._field', ['name' => 'license', 'label' => $t('license'), 'value' => $details->license, 'max' => 60])
@@ -25,7 +25,7 @@
             @include('contracts._field', ['name' => 'address', 'label' => $t('address'), 'value' => $details->address, 'hint' => $t('address_hint'), 'autocomplete' => 'street-address'])
         </section>
         <section class="panel" aria-labelledby="signatory-title">
-            <h2 id="signatory-title">{{ $t('signatory') }}</h2>
+            <x-panel-head icon="pen" id="signatory-title" :title="$t('signatory')" />
             <label class="check"><input class="ok" type="checkbox" name="same_person" value="1" data-same @checked($same)>{{ $t('same') }}</label>
             <p class="muted small" data-same-hint @if (! $same) hidden @endif>{{ $t('same_hint') }}</p>
             <div class="grid2">
@@ -53,7 +53,7 @@
                 <span id="auth-label">{{ $t('auth_file') }}</span>
                 <label class="drop @error('authorization') bad @enderror" data-drop
                        data-too-big="{{ $t('too_big') }}" data-bad-type="{{ $t('bad_type') }}">
-                    <x-icon name="plus" />
+                    <x-icon name="up" />
                     <span data-drop-name>{{ $details->auth_path ? $t('replace') : $t('choose') }}</span>
                     <input type="file" name="authorization" accept=".pdf,.png,.jpg,.jpeg" aria-labelledby="auth-label" aria-describedby="auth-help"
                            @if (! $details->auth_path) required @endif>
@@ -68,7 +68,7 @@
             </div>
         </section>
         <section class="panel" aria-labelledby="rep-title">
-            <h2 id="rep-title">{{ $t('rep') }}</h2>
+            <x-panel-head icon="user" id="rep-title" :title="$t('rep')" />
             <div class="grid2">
                 @include('contracts._field', ['name' => 'rep_name', 'label' => $t('full_name'), 'value' => $details->rep_name, 'max' => 100])
                 @include('contracts._field', ['name' => 'rep_email', 'label' => $t('email'), 'value' => $details->rep_email, 'type' => 'email', 'ltr' => true])
@@ -76,11 +76,11 @@
             </div>
         </section>
         <section class="panel" aria-labelledby="seal-title">
-            <h2 id="seal-title">{{ __('contracts.ui.seal.step') }}</h2>
+            <x-panel-head icon="approve" id="seal-title" :title="__('contracts.ui.seal.step')" />
             @include('contracts._seal', ['inForm' => true])
         </section>
         <section class="panel" aria-labelledby="submit-title">
-            <h2 id="submit-title">{{ $t('submit_title') }}</h2>
+            <x-panel-head icon="send" id="submit-title" :title="$t('submit_title')" />
             <p class="muted">{{ $t('submit_about') }}</p>
             <div class="act">
                 <button class="button primary" name="intent" value="send"><x-icon name="send" /><span>{{ $t('send') }}</span></button>

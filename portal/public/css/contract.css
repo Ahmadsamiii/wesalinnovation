@@ -186,6 +186,7 @@ mark.tmp{background:#ffe08a}
 }
 @media (max-width:900px){
   .two,.rv{grid-template-columns:minmax(0,1fr)}
+  .flip>.col{order:-1}
   .stick{position:static}
   .stick .panel{max-height:none}
   .stick .parts{max-height:min(52vh,420px);overscroll-behavior:contain}
@@ -248,7 +249,7 @@ mark.tmp{background:#ffe08a}
 .seal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
 .seal-side{display:flex;flex-direction:column;gap:10px;min-width:0}
 .seal-box{width:148px;height:148px;padding:12px;display:grid;place-items:center;border:1px solid #cbbfe9;border-radius:14px;background:#fff;color:#5b5680;font-size:13px;font-weight:500;text-align:center}
-.seal-box:has(span){border-style:dashed}
+.seal-box:has(span){border-style:dashed;border-color:var(--field);background:var(--soft2);color:var(--muted)}
 .seal-box img{display:block;max-width:122px;max-height:122px}
 .seal-seen{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .seal-seen .seal-box{width:112px;height:112px;padding:8px}

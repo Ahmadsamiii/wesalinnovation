@@ -4,7 +4,7 @@
     $written = ['lang' => $locale, 'dir' => $locale === 'ar' ? 'rtl' : 'ltr'];
 @endphp
 <section class="panel" aria-labelledby="party-title">
-    <h2 id="party-title">{{ $t('title') }}</h2>
+    <x-panel-head icon="system-management" id="party-title" :title="$t('title')" />
     <form class="col" method="post" action="{{ route('contract.draft.party', $project) }}" data-party>
         @csrf
         <input type="hidden" name="step" value="{{ $contract->step }}">

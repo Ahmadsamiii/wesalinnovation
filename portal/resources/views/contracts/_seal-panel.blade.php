@@ -4,7 +4,7 @@
         <script src="{{ asset('js/contract-seal.js') }}" defer></script>
     @endpush
     <section class="panel" aria-labelledby="seal-title">
-        <h2 id="seal-title">{{ __('contracts.ui.seal.title') }}</h2>
+        <x-panel-head icon="approve" id="seal-title" :title="__('contracts.ui.seal.title')" />
         <form method="post" action="{{ route('contract.seal', $project) }}" enctype="multipart/form-data">
             @csrf
             @include('contracts._seal', ['inForm' => false])

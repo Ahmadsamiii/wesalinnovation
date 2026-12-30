@@ -47,7 +47,7 @@
                 </fieldset>
             @endforeach
         </div>
-        <button class="button primary"><x-icon name="save" /><span>{{ __('admin.roles.save') }}</span></button>
+        <button class="button save"><x-icon name="save" /><span>{{ __('admin.roles.save') }}</span></button>
     </form>
     <section class="panel" aria-labelledby="account-title">
         @if ($person->status === UserStatus::Suspended)

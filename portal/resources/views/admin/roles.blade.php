@@ -46,6 +46,6 @@
             </section>
         @endforeach
         </div>
-        <button class="button primary"><x-icon name="save" /><span>{{ __('admin.backups.save') }}</span></button>
+        <button class="button save"><x-icon name="save" /><span>{{ __('admin.backups.save') }}</span></button>
     </form>
 </x-admin>

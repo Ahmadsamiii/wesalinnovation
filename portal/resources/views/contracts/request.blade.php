@@ -5,14 +5,14 @@
         <div class="alert alert-info" role="status"><x-icon name="note" /><p><strong>{{ __('contracts.ui.details.change_asked') }}</strong> {{ $changeNote }}</p></div>
     @endif
     <section class="panel" aria-labelledby="details-title">
-        <h2 id="details-title">{{ __('contracts.ui.details.title') }}</h2>
+        <x-panel-head icon="system-management" id="details-title" :title="__('contracts.ui.details.title')" />
         @if (! $changeNote)
             <p class="alert alert-success">{{ __('contracts.ui.details.arrived') }}</p>
         @endif
         @include('contracts._details')
     </section>
     <section class="panel" aria-labelledby="request-title">
-        <h2 id="request-title">{{ __($own ? 'contracts.ui.request.title_self' : 'contracts.ui.request.title') }}</h2>
+        <x-panel-head icon="inbox" id="request-title" :title="__($own ? 'contracts.ui.request.title_self' : 'contracts.ui.request.title')" />
         @include('contracts._summary', ['rows' => $summary])
         <form class="col" method="post" action="{{ route('contract.request', $project) }}">
             @csrf

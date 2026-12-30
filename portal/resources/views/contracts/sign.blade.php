@@ -10,7 +10,7 @@
     @include('contracts._track')
     <div class="two">
         <section class="panel" aria-labelledby="pad-title">
-            <h2 id="pad-title">{{ $t($party) }}</h2>
+            <x-panel-head icon="pen" id="pad-title" :title="$t($party)" />
             <noscript><p class="alert alert-error">{{ $t('scripts') }}</p></noscript>
             <form class="col" id="sign-form" method="post" action="{{ route('contract.sign.store', $project) }}" data-key="sign.{{ $contract->id }}.{{ $user->id }}.{{ $version['id'] }}">
                 @csrf
@@ -35,7 +35,7 @@
         <div class="col">
             @if ($other)
                 <section class="panel" aria-labelledby="other-title">
-                    <h2 id="other-title">{{ $t($party === 'company' ? 'client' : 'company') }}</h2>
+                    <x-panel-head icon="check" id="other-title" :title="$t($party === 'company' ? 'client' : 'company')" />
                     @include('contracts._strokes', ['strokes' => $other['strokes'], 'name' => $other['name']])
                     <p class="muted">{{ $other['name'] }}{{ __('contracts.ui.details.comma') }}{{ $other['date'] }}</p>
                     @include('contracts._seal-seen')
@@ -43,11 +43,11 @@
             @endif
             @include('contracts._seal-panel')
             <section class="panel" aria-labelledby="signer-title">
-                <h2 id="signer-title">{{ $t('signer') }}</h2>
+                <x-panel-head icon="user" id="signer-title" :title="$t('signer')" />
                 @include('contracts._summary', ['rows' => [[$t('name'), $signer['name']], [$t('position'), $signer['title']], [$t('entity'), $signer['entity']]]])
             </section>
             <section class="panel" aria-labelledby="contract-title">
-                <h2 id="contract-title">{{ $t('contract') }}</h2>
+                <x-panel-head icon="contract" id="contract-title" :title="$t('contract')" />
                 @include('contracts._summary', ['rows' => $summary])
                 <a class="lk mid" href="{{ route('contract.read', $project) }}"><x-icon name="doc" /><span>{{ __('contracts.ui.read') }}</span></a>
             </section>

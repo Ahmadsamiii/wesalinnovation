@@ -9,9 +9,9 @@
     {{-- من وقّع لا يبقى رسم توقيعه في المتصفح. --}}
     @if (! $canAct)<span data-signed="{{ $contract->id }}" hidden></span>@endif
     @include('contracts._track')
-    <div class="two">
+    <div class="two flip">
         <section class="panel" aria-labelledby="log-title">
-            <h2 id="log-title">{{ $t('log') }}</h2>
+            <x-panel-head icon="history" id="log-title" :title="$t('log')" />
             <ul class="list">
                 @forelse ($log as $item)
                     <li>
@@ -31,7 +31,7 @@
         <div class="col">
             @if ($next)
                 <section class="panel" aria-labelledby="next-title">
-                    <h2 id="next-title">{{ __('contracts.ui.next') }}</h2>
+                    <x-panel-head icon="flag" id="next-title" :title="__('contracts.ui.next')" />
                     <p>{{ $next['text'] }}</p>
                     @if (! empty($next['url']))
                         <a class="button primary" href="{{ $next['url'] }}"><x-icon :name="$next['icon'] ?? 'doc'" /><span>{{ $next['label'] }}</span></a>
@@ -47,20 +47,20 @@
             @include('contracts._seal-panel')
             @if ($outside)
                 <section class="panel" aria-labelledby="signed-title">
-                    <h2 id="signed-title">{{ $t('signed') }}</h2>
+                    <x-panel-head icon="approve" id="signed-title" :title="$t('signed')" />
                     <p>{{ $t('outside') }}</p>
                 </section>
             @endif
             @if ($download)
                 <section class="panel" aria-labelledby="signed-title">
-                    <h2 id="signed-title">{{ $t('signed') }}</h2>
+                    <x-panel-head icon="approve" id="signed-title" :title="$t('signed')" />
                     <p>{{ $t('signed_about') }}</p>
                     <a class="pill" href="{{ route('contract.pdf', $project) }}"><x-icon name="down" /><span>{{ __('contracts.ui.pdf') }}</span></a>
                 </section>
             @endif
             @if (! empty($summary))
                 <section class="panel" aria-labelledby="summary-title">
-                    <h2 id="summary-title">{{ __('contracts.ui.summary') }}</h2>
+                    <x-panel-head icon="list" id="summary-title" :title="__('contracts.ui.summary')" />
                     @include('contracts._summary', ['rows' => $summary])
                 </section>
             @endif
@@ -68,7 +68,7 @@
     </div>
     @if (! empty($details))
         <section class="panel" aria-labelledby="details-title">
-            <h2 id="details-title">{{ __('contracts.ui.details.title') }}</h2>
+            <x-panel-head icon="system-management" id="details-title" :title="__('contracts.ui.details.title')" />
             @include('contracts._details')
             @if ($canReturn ?? false)
                 @include('contracts._ask', [

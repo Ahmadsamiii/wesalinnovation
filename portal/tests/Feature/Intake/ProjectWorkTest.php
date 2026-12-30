@@ -249,7 +249,7 @@ class ProjectWorkTest extends IntakeTestCase
         $colleague->forceFill(['status' => UserStatus::Active])->save();
         Mail::assertSent(InvitationMail::class, 1);
 
-        $this->signedIn($colleague)->get(route('projects.approvals', $this->project))->assertOk()->assertDontSee(__('projects.approvals.approve').'</button>', false);
+        $this->signedIn($colleague)->get(route('projects.approvals', $this->project))->assertOk()->assertDontSee('value="approved"', false);
         $this->get(route('projects.people', $this->project))->assertForbidden();
         $this->post(route('projects.gates.decide', [$this->project, $this->gate('G1')->id]), ['decision' => 'approved'])->assertForbidden();
         $this->post(route('projects.people.invite', $this->project), ['name' => 'x', 'email' => 'y@example.org'])->assertForbidden();
