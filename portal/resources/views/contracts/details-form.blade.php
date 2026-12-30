@@ -1,5 +1,6 @@
 @push('head')
     <script src="{{ asset('js/contract-details.js') }}" defer></script>
+    <script src="{{ asset('js/contract-seal.js') }}" defer></script>
 @endpush
 @php
     $t = fn (string $key): string => __('contracts.ui.details.'.$key);
@@ -73,6 +74,10 @@
                 @include('contracts._field', ['name' => 'rep_email', 'label' => $t('email'), 'value' => $details->rep_email, 'type' => 'email', 'ltr' => true])
                 @include('contracts._field', ['name' => 'rep_phone', 'label' => $t('phone'), 'value' => $details->rep_phone] + $phone)
             </div>
+        </section>
+        <section class="panel" aria-labelledby="seal-title">
+            <h2 id="seal-title">{{ __('contracts.ui.seal.step') }}</h2>
+            @include('contracts._seal', ['inForm' => true])
         </section>
         <section class="panel" aria-labelledby="submit-title">
             <h2 id="submit-title">{{ $t('submit_title') }}</h2>

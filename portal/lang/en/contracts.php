@@ -24,6 +24,21 @@ return [
         'reason' => 'Reason for skipping the CEO approval',
         'reason_about' => 'No one holds the CEO role and there is no backup, so a written reason is needed for the contract to move on.',
 
+        'seal' => [
+            'title' => 'Entity seal',
+            'step' => '4. Entity seal (optional)',
+            'about' => 'The seal appears in its own box next to the entity signature in the signed contract. It can be uploaded or replaced until the CEO of Wesal Innovation signs.',
+            'hint' => 'PNG image with a transparent background, up to 5 MB.',
+            'label' => 'Digital seal image',
+            'choose' => 'Choose the seal image',
+            'replace' => 'Replace the seal',
+            'none' => 'No seal yet',
+            'ready' => 'Saved seal',
+            'save' => 'Save the seal',
+            'remove' => 'Delete the seal',
+            'invalid' => 'This file could not be accepted. A PNG image up to 5 MB is needed.',
+        ],
+
         'details' => [
             'about' => 'These details are used only to prepare the contract. What came with the offer approval is already filled in for review.',
             'returned' => 'The details were returned for changes. Note:',

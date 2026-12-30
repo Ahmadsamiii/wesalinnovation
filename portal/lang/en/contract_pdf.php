@@ -17,6 +17,7 @@ return [
         'name' => 'Signatory',
         'title' => 'Position',
         'date' => 'Signed on',
-        'caption' => 'Signature and stamp',
+        'signature' => 'Signature',
+        'seal' => 'Seal',
     ],
 ];

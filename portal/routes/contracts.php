@@ -6,6 +6,7 @@ use App\Http\Controllers\Contracts\DetailsController;
 use App\Http\Controllers\Contracts\DraftController;
 use App\Http\Controllers\Contracts\NoteController;
 use App\Http\Controllers\Contracts\ReviewController;
+use App\Http\Controllers\Contracts\SealController;
 use App\Http\Controllers\Contracts\SignController;
 use App\Http\Controllers\Contracts\TemplateController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,8 @@ Route::prefix('/projects/{project}/contract')->name('contract.')->group(function
         Route::post('/details', [DetailsController::class, 'store'])->name('details');
         Route::post('/details/return', [DetailsController::class, 'giveBack'])->name('details.return');
         Route::post('/details/change', [DetailsController::class, 'change'])->name('details.change');
+        Route::post('/seal', [SealController::class, 'store'])->name('seal');
+        Route::post('/seal/remove', [SealController::class, 'destroy'])->name('seal.remove');
         Route::post('/request', [ContractController::class, 'request'])->name('request');
         Route::post('/draft', [DraftController::class, 'store'])->name('create');
         Route::post('/draft/party', [DraftController::class, 'party'])->name('draft.party');

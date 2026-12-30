@@ -120,6 +120,7 @@ return [
     ],
 
     'log' => [
+        'seal_added' => 'Entity seal uploaded', 'seal_replaced' => 'Entity seal replaced', 'seal_removed' => 'Entity seal deleted',
         'details_sent' => 'Entity details sent', 'details_returned' => 'Entity details returned for changes',
         'signing_returned' => 'Contract returned from signing to correct the signatory details', 'draft_created' => 'Draft created, version :version',
         'draft_replaced' => 'Draft created again from the template, version :version', 'party_refreshed' => 'Entity details updated in the draft, version :version',
@@ -133,6 +134,7 @@ return [
     ],
 
     'notice' => [
+        'seal_saved' => 'The entity seal was saved.', 'seal_removed' => 'The entity seal was deleted.',
         'saved' => 'Saved. The details can be completed later.', 'details_sent' => 'The details were sent to the project manager.',
         'returned' => 'The details were returned to the client.', 'change' => 'The change request was sent to the project manager.', 'requested' => 'The contract request was sent.',
         'created' => 'The draft was created. Review the articles before sending it.', 'part' => 'The article was saved.', 'sent' => 'The draft was sent.',
@@ -169,6 +171,7 @@ return [
     'code' => ['wrong' => 'The code is wrong or has expired.', 'locked' => 'Too many attempts. Confirmation is paused for 15 minutes.'],
 
     'invalid' => [
+        'seal' => 'The seal image could not be accepted. A PNG image is needed, up to 5 MB and no larger than 1400 × 1400 pixels.',
         'email' => 'Enter a valid email address.', 'signer' => 'This email cannot sign for the entity. Use another email.',
         'phone' => 'Enter a valid mobile number.', 'file' => 'Attach a PDF or an image, up to 20 MB.',
         'characters' => 'Some symbols cannot be written in the contract file. Remove them.',

@@ -38,8 +38,10 @@
                     <h2 id="other-title">{{ $t($party === 'company' ? 'client' : 'company') }}</h2>
                     @include('contracts._strokes', ['strokes' => $other['strokes'], 'name' => $other['name']])
                     <p class="muted">{{ $other['name'] }}{{ __('contracts.ui.details.comma') }}{{ $other['date'] }}</p>
+                    @include('contracts._seal-seen')
                 </section>
             @endif
+            @include('contracts._seal-panel')
             <section class="panel" aria-labelledby="signer-title">
                 <h2 id="signer-title">{{ $t('signer') }}</h2>
                 @include('contracts._summary', ['rows' => [[$t('name'), $signer['name']], [$t('position'), $signer['title']], [$t('entity'), $signer['entity']]]])

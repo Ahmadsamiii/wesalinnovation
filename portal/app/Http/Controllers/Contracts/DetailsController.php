@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Contracts;
 
 use App\Models\Project;
+use App\Support\Contracts\ClientSeal;
 use App\Support\Contracts\ContractAccess;
 use App\Support\Contracts\Details;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -17,18 +19,27 @@ class DetailsController extends ContractBaseController
     public function store(Request $request, Project $project): RedirectResponse
     {
         $contract = $this->contract($request, $project, 'client');
-        $send = $request->validate(['intent' => ['required', 'in:save,send']])['intent'] === 'send';
+        $intent = $request->validate(['intent' => ['required', 'in:save,send,unseal']])['intent'];
+        $send = $intent === 'send';
         $same = $request->boolean('same_person');
-        $data = $request->validate(Details::rules($send, $same, $contract->details?->auth_path !== null), $this->messages());
+        $rules = Details::rules($send, $same, $contract->details?->auth_path !== null) + ['seal' => ClientSeal::rules('nullable')];
+        $data = $request->validate($rules, $this->messages());
         $email = $same ? 'rep_email' : 'signatory_email';
 
         if (isset($data[$email]) && ! Details::canSign($data[$email])) {
             throw ValidationException::withMessages([$email => __('contracts.server.invalid.signer')]);
         }
 
+        $seal = Arr::pull($data, 'seal');
         $contract = Details::save($contract, $request->user(), $this->seen($request), ['intent' => $send ? 'send' : 'save'] + $data);
 
-        return $this->toContract($contract, $send ? 'details_sent' : 'saved');
+        if ($intent === 'unseal') {
+            ClientSeal::remove($contract, $request->user());
+        } elseif ($seal !== null) {
+            ClientSeal::store($contract, $request->user(), $seal);
+        }
+
+        return $this->toContract($contract, ['save' => 'saved', 'send' => 'details_sent', 'unseal' => 'seal_removed'][$intent]);
     }
 
     public function giveBack(Request $request, Project $project): RedirectResponse
@@ -84,7 +95,7 @@ class DetailsController extends ContractBaseController
         return [
             'auth_date.before' => __('contracts.server.invalid.future'), 'auth_date.*' => __('contracts.server.invalid.date'),
             'signatory_email.regex' => $email, 'rep_email.regex' => $email,
-            'signatory_phone.regex' => $phone, 'rep_phone.regex' => $phone, 'authorization.*' => __('contracts.server.invalid.file'),
+            'signatory_phone.regex' => $phone, 'rep_phone.regex' => $phone, 'authorization.*' => __('contracts.server.invalid.file'), 'seal.*' => __('contracts.server.invalid.seal'),
         ];
     }
 }

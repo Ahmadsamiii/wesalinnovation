@@ -31,6 +31,14 @@ class PictureTest extends TestCase
         $this->assertStringNotContainsString('SMask', $output['raw']);
     }
 
+    public function test_the_ratio_keeps_the_shape_of_the_picture(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'seal');
+        file_put_contents($path, self::png([4, 2, 8, 0], str_repeat("\0abcd", 2)));
+        $this->assertSame(2.0, Picture::ratio($path));
+        unlink($path);
+    }
+
     #[DataProvider('unusable')]
     public function test_an_unusable_file_is_refused(string $data): void
     {
@@ -46,6 +54,10 @@ class PictureTest extends TestCase
             'not png' => ['GIF89a'],
             'interlaced' => [self::png([1, 1, 8, 2], "\0rgb", 1)],
             'too large' => [self::png([5000, 5000, 8, 2], "\0rgb")],
+            'no palette' => [self::png([1, 1, 8, 3], "\0a")],
+            'odd depth' => [self::png([1, 1, 4, self::RGBA], "\0ab")],
+            'opaque and cut short' => [self::png([2, 2, 8, 2], "\0rgb")],
+            'far more data than its size' => [self::png([1, 1, 8, 2], str_repeat("\0", 100000))],
             'cut short' => [self::png([2, 2, 8, self::RGBA], "\0abcd")],
         ];
     }

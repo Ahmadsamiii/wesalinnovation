@@ -20,6 +20,9 @@
     <div><dt>{{ __('contracts.ui.details.rep_short') }}</dt>
         <dd>{{ $details->rep_name }}<br><bdi dir="ltr">{{ $details->rep_email }}</bdi><br><bdi dir="ltr">{{ $details->rep_phone }}</bdi></dd></div>
 </dl>
+@if ($role !== 'owner')
+    @include('contracts._seal-seen')
+@endif
 @if ($details->auth_path)
     <a class="pill" href="{{ route('contract.authorization', $project) }}"><x-icon name="down" /><span>{{ __('contracts.ui.details.download') }}</span></a>
 @endif

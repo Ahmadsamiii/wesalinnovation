@@ -39,7 +39,7 @@ class ContractFiles
 
         return $this->render($document, [
             'number' => $document['number'], 'date' => $document['date'], 'signatures' => $signatures,
-            'seal' => $sealed ? $seal : null,
+            'seal' => $sealed ? $seal : null, 'client_seal' => ClientSeal::file($contract),
         ]);
     }
 

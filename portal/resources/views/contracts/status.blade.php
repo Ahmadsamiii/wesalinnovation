@@ -44,6 +44,7 @@
                     @endif
                 </section>
             @endif
+            @include('contracts._seal-panel')
             @if ($outside)
                 <section class="panel" aria-labelledby="signed-title">
                     <h2 id="signed-title">{{ $t('signed') }}</h2>

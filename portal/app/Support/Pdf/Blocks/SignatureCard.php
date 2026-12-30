@@ -11,11 +11,11 @@ use App\Support\Pdf\ShapedText;
 use App\Support\Pdf\TextStyle;
 use App\Support\Pdf\Theme;
 
-/** بطاقة طرف: اسم الجهة، ثم بيانات الموقّع، ثم توقيعه وختمه. */
+/** بطاقة طرف: اسم الجهة، ثم بيانات الموقّع، ثم خانة للتوقيع وخانة للختم. */
 class SignatureCard
 {
-    /** مساحة التوقيع: خط التوقيع على بعد 33 مم، ثم «التوقيع والختم». */
-    public const SIGNING_HEIGHT = 46.92;
+    /** مساحة الخانتين مع الفراغ فوقهما وتحتهما. */
+    public const SIGNING_HEIGHT = 5 + self::BOX_HEIGHT + self::PADDING;
 
     private const RADIUS = 3;
 
@@ -37,11 +37,17 @@ class SignatureCard
 
     private const LABEL_WIDTH = 24;
 
-    private const SEAL = 31;
+    private const BOX_HEIGHT = 41;
 
-    private const LINE_OFFSET = 36;
+    private const BOX_GAP = 3;
 
-    private const DRAWING_HEIGHT = 22;
+    private const BOX_RADIUS = 2;
+
+    /** شريط اسم الخانة في أعلاها. */
+    private const BOX_LABEL = 7;
+
+    /** الفراغ بين حد الخانة وما يُرسم فيها. */
+    private const BOX_MARGIN = 1.6;
 
     private const EMPTY = '........................';
 
@@ -53,11 +59,15 @@ class SignatureCard
     /** @var list<array{list<Line>, list<Line>}> */
     private array $rows;
 
-    private ShapedText $caption;
+    /** @var array{signature: ShapedText, seal: ShapedText} */
+    private array $captions;
 
     private ?array $strokes;
 
-    private mixed $seal;
+    /** @var array{image: callable, ratio: float}|null */
+    private ?array $seal;
+
+    private string $sealName;
 
     /** @param array<string, string> $labels */
     public function __construct(array $labels, array $party, Layout $layout)
@@ -68,9 +78,10 @@ class SignatureCard
 
         $this->party = $type->text($party['party'], self::partyStyle());
         $this->entity = $type->text($party['entity'] ?? self::EMPTY, self::entityStyle())->balanced($width);
-        $this->caption = $type->text($labels['caption'], self::captionStyle());
+        $this->captions = array_map(fn (string $key) => $type->text($labels[$key], self::captionStyle()), ['signature' => 'signature', 'seal' => 'seal']);
         $this->strokes = $party['strokes'] ?? null;
         $this->seal = $party['seal'] ?? null;
+        $this->sealName = 'seal '.$party['party'];
 
         foreach (['name', 'title', 'date'] as $key) {
             $value = filled($party[$key] ?? null) ? $party[$key] : self::EMPTY;
@@ -128,18 +139,47 @@ class SignatureCard
 
     private function drawSigning(Canvas $canvas, Column $inner, float $top): void
     {
-        $canvas->fill([$inner->left, $top + self::LINE_OFFSET - 0.35, $inner->width, 0.35], Theme::INK);
-        $inner->writeCentered($canvas, $this->caption->lines($inner->width), self::captionStyle(), $top + self::LINE_OFFSET + 1.8);
-        $area = $inner->width - self::SEAL - 2;
+        $width = ($inner->width - self::BOX_GAP) / 2;
+        $signature = $this->drawBox($canvas, $inner->inner(0, $width), $top + 5, 'signature');
+        $seal = $this->drawBox($canvas, $inner->inner($width + self::BOX_GAP, $width), $top + 5, 'seal');
 
         if ($this->strokes !== null) {
-            $height = self::DRAWING_HEIGHT;
-            $this->drawStrokes($canvas, [$inner->x(0, $area), $top + 3 + (33 - $height) / 2, $area, $height]);
+            $this->drawStrokes($canvas, $signature);
         }
 
         if ($this->seal !== null) {
-            $canvas->image('seal', $this->seal, [$inner->x($area + 2, self::SEAL), $top + 3 + (33 - self::SEAL) / 2, self::SEAL, self::SEAL]);
+            $canvas->image($this->sealName, $this->seal['image'], self::fitted($seal, $this->seal['ratio']));
         }
+    }
+
+    /**
+     * خانة بإطارها واسمها، فارغة أو مملوءة.
+     *
+     * @return array{float, float, float, float} المساحة المتاحة داخلها
+     */
+    private function drawBox(Canvas $canvas, Column $column, float $top, string $key): array
+    {
+        $box = [$column->left, $top, $column->width, self::BOX_HEIGHT];
+        $canvas->isolated(function (Canvas $canvas) use ($box) {
+            $canvas->clipRounded($box, self::BOX_RADIUS);
+            $canvas->fill([$box[0], $box[1], $box[2], self::BOX_LABEL], Theme::TINT);
+            $canvas->fill([$box[0], $box[1] + self::BOX_LABEL, $box[2], 0.2], Theme::RULE);
+        });
+        $canvas->strokeRounded($box, self::BOX_RADIUS, self::BORDER_COLOR, 0.25);
+        $style = self::captionStyle();
+        $column->writeCentered($canvas, $this->captions[$key]->lines($column->width), $style, $top + (self::BOX_LABEL - $style->lineHeight()) / 2);
+        $margin = self::BOX_MARGIN;
+
+        return [$box[0] + $margin, $top + self::BOX_LABEL + $margin, $box[2] - 2 * $margin, self::BOX_HEIGHT - self::BOX_LABEL - 2 * $margin];
+    }
+
+    /** أكبر مقاس يسع الخانة بنسبة الصورة نفسها، في وسطها. */
+    private static function fitted(array $box, float $ratio): array
+    {
+        $width = min($box[2], $box[3] * $ratio);
+        $height = $width / $ratio;
+
+        return [$box[0] + ($box[2] - $width) / 2, $box[1] + ($box[3] - $height) / 2, $width, $height];
     }
 
     /** التوقيع كما رُسم، مصغرًا ليسع مكانه دون تغيير نسبته. */
@@ -203,6 +243,6 @@ class SignatureCard
 
     private static function captionStyle(): TextStyle
     {
-        return new TextStyle(500, 9, 1.8, Theme::MUTED);
+        return new TextStyle(700, 8.8, 1.6, Theme::VIOLET);
     }
 }

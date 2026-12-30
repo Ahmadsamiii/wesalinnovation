@@ -22,7 +22,7 @@ class Signatures extends Block
 
     /**
      * @param  array<string, string>  $labels
-     * @param  list<array{party: string, entity: ?string, name: ?string, title: ?string, date: ?string, strokes: ?array, seal: ?callable}>  $parties
+     * @param  list<array{party: string, entity: ?string, name: ?string, title: ?string, date: ?string, strokes: ?array, seal: array{image: callable, ratio: float}|null}>  $parties
      */
     public function __construct(array $labels, array $parties, Layout $layout)
     {
