@@ -323,6 +323,8 @@ needs_closing() {
 switch_release() {
     say "٤/٥ الترحيل والتبديل"
     previous="$(readlink "$CURRENT" 2>/dev/null || true)"
+    # بوابة بقيت مغلقة من نشر سابق فشل تُفتح مع هذا النشر.
+    [ ! -e "$SHARED/storage/framework/down" ] || IN_MAINTENANCE=1
     if [ -n "$previous" ] && needs_closing; then
         "$PHP" "$CURRENT/artisan" down --retry=15 >/dev/null || die "تعذر إغلاق البوابة قبل الترحيل، والإصدار الحالي لم يُمس."
         IN_MAINTENANCE=1

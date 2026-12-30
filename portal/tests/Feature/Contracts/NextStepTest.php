@@ -4,6 +4,7 @@ namespace Tests\Feature\Contracts;
 
 use App\Enums\UserStatus;
 use App\Models\Project;
+use App\Models\RoleAssignment;
 use App\Support\Contracts\Flow;
 use App\Support\Projects\NextStep;
 use Illuminate\Support\Facades\Lang;
@@ -64,6 +65,22 @@ class NextStepTest extends ContractTestCase
         $this->project->update(['status' => 'awaiting_approval']);
         $this->assertSame([true, false], [$this->step($this->owner, 'owner')['mine'], $this->step($this->pm, 'manager')['mine']]);
         $this->on($this->owner)->get(route('projects.show', $this->project))->assertOk()->assertSee($gate->text('name'));
+    }
+
+    public function test_a_step_nobody_can_do_is_shown_to_the_manager(): void
+    {
+        $this->reach('client_review');
+        $this->project->members()->update(['stopped_at' => now()]);
+        $this->assertStep($this->step($this->pm, 'manager'), true, 'guide.mine.nobody.title', $this->to('show'));
+    }
+
+    public function test_a_vacant_ceo_role_goes_to_the_admin(): void
+    {
+        $this->reach('ceo_sign');
+        RoleAssignment::where('user_id', $this->ceo->id)->delete();
+        $this->assertStep($this->step($this->admin(), 'manager'), true, 'guide.mine.vacant.title', route('admin.roles'));
+        $this->assertStep($this->step($this->pm, 'manager'), false, 'guide.wait.vacant.title', $this->to('show'));
+        $this->assertStep($this->step($this->owner, 'owner'), false, 'guide.wait.contract.client.ceo_sign.title', $this->to('show'));
     }
 
     public function test_a_closed_project_has_no_next_step(): void

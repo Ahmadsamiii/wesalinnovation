@@ -83,11 +83,16 @@ class WorkController extends ProjectBaseController
             }
         };
         $date = $request->validate(['date' => ['bail', 'required', 'date_format:Y-m-d', $working]])['date'];
-        // بعد فتح أول نقطة اعتماد تُحسب المهل من الموعد، فلا يُغيَّر.
-        abort_if($project->gates()->whereNotNull('opened_at')->exists(), 409);
 
-        $project->update(['kickoff_date' => $date, 'status' => 'in_progress']);
-        $project->events()->create(['user_id' => $request->user()->id, 'type' => 'kickoff_set', 'meta' => ['date' => $date]]);
+        DB::transaction(function () use ($project, $date, $request): void {
+            // تُقرأ الحالة من جديد: قد يُتراجع عن تسجيل العقد في اللحظة نفسها.
+            $locked = Project::whereKey($project->id)->lockForUpdate()->sole();
+            abort_unless(in_array($locked->status, ['contract_signed', 'in_progress'], true), 409);
+            // بعد فتح أول نقطة اعتماد تُحسب المهل من الموعد، فلا يُغيَّر.
+            abort_if($locked->gates()->whereNotNull('opened_at')->exists(), 409);
+            $locked->update(['kickoff_date' => $date, 'status' => 'in_progress']);
+            $locked->events()->create(['user_id' => $request->user()->id, 'type' => 'kickoff_set', 'meta' => ['date' => $date]]);
+        });
 
         return $this->done('projects.show', $project);
     }

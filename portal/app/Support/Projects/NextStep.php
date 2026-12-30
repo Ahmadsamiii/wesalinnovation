@@ -5,6 +5,8 @@ namespace App\Support\Projects;
 use App\Models\Contract;
 use App\Models\Project;
 use App\Models\User;
+use App\Support\Access;
+use App\Support\Contracts\ContractMails;
 use App\Support\Contracts\Tasks;
 
 /**
@@ -28,7 +30,7 @@ class NextStep
                 ? self::mine('kickoff', '#manage-title')
                 : self::wait('kickoff', route('contract.show', $project), $project),
             'in_progress', 'awaiting_approval' => self::work($project, $role),
-            'delivered' => $role === 'manager' ? self::mine('support', '#manage-title') : self::wait('delivered', route('projects.files', $project), $project),
+            'delivered' => $role === 'manager' ? self::mine('support', '#manage-title') : self::wait('delivered', route('projects.deliverables', $project), $project),
             default => null,
         };
     }
@@ -54,6 +56,15 @@ class NextStep
     {
         $contract = Contract::of($project);
         $url = route('contract.show', $project);
+
+        // خطوة لا يستطيع أحد تنفيذها الآن: يُعرض ما يحلها، لا اسم من ينتظره العقد.
+        if ($role === 'manager' && ($stopped = ContractMails::stopped($contract)) !== null && $contract->step !== 'details') {
+            return match (true) {
+                $stopped === 'nobody' => self::mine('nobody', $url),
+                Access::isAdmin($user) => self::mine('vacant', route('admin.roles')),
+                default => self::wait('vacant', $url, $project),
+            };
+        }
 
         if (Tasks::awaits($contract, $user)) {
             return self::step(true, 'mine.contract.'.$contract->step, $url, __('contracts.server.task_action.'.$contract->step));

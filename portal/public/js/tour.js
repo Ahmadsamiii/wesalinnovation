@@ -12,6 +12,7 @@
     var narrow = window.matchMedia('(max-width: 1023px)');
     var cards = [];
     var at = 0;
+    var back = null;
 
     function target(card) {
         return card.dataset.target ? document.querySelector('[data-tour="' + card.dataset.target + '"]') : null;
@@ -133,10 +134,12 @@
         side.classList.remove('shown');
         window.scrollTo(0, 0);
         save();
+        // القائمة التي طُلبت منها الجولة أُغلقت، فيعود التركيز إلى زرها.
+        if (back) { back.focus(); back = null; }
     });
     window.addEventListener('resize', measure);
     document.querySelectorAll('[data-tour-replay]').forEach(function (link) {
-        link.addEventListener('click', function (event) { event.preventDefault(); start(); });
+        link.addEventListener('click', function (event) { event.preventDefault(); back = document.querySelector('details.me summary'); start(); });
     });
 
     if (dialog.hasAttribute('data-start')) {
