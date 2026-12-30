@@ -80,7 +80,7 @@ class DocumentBlocks
         $signatures = $options['signatures'] ?? [];
         $company = $signatures['company'] ?? [];
         $client = $signatures['client'] ?? [];
-        $sealed = isset($company['strokes'], $client['strokes'], $options['seal']);
+        $signed = isset($company['strokes'], $client['strokes']);
         $ceo = config("company.{$this->locale}.ceo");
 
         return array_filter([
@@ -90,17 +90,25 @@ class DocumentBlocks
                 [...$company, 'party' => $this->label('first_party'),
                     'entity' => $company['entity'] ?? config("company.{$this->locale}.name"),
                     'name' => $company['name'] ?? $ceo['name'], 'title' => $company['title'] ?? $ceo['title'],
-                    'seal' => $sealed ? $this->seal($options['seal']) : null],
-                [...$client, 'party' => $this->label('second_party')],
+                    'seal' => $signed ? $this->seal($options['seal'] ?? null) : null],
+                [...$client, 'party' => $this->label('second_party'), 'seal' => $signed ? $this->seal($options['client_seal'] ?? null) : null],
             ], $this->layout),
         ]);
     }
 
-    /** ملف ختم تالف أو ناقص لا يوقف إصدار عقد وقّعه الطرفان: يصدر دونه، ويُسجَّل السبب. */
-    private function seal(string $path): ?callable
+    /**
+     * ملف ختم تالف أو ناقص لا يوقف إصدار عقد وقّعه الطرفان: يصدر دونه، ويُسجَّل السبب.
+     *
+     * @return array{image: callable, ratio: float}|null
+     */
+    private function seal(?string $path): ?array
     {
+        if ($path === null) {
+            return null;
+        }
+
         try {
-            return Picture::png($path);
+            return ['image' => Picture::png($path), 'ratio' => Picture::ratio($path)];
         } catch (InvalidArgumentException $error) {
             report($error);
 

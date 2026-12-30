@@ -106,6 +106,35 @@ class ContractPdfTest extends TestCase
         $this->assertStringContainsString('WI-C-2027-0001', PdfReader::pages($both)[0]);
     }
 
+    public function test_each_party_has_a_named_place_for_the_signature_and_the_seal(): void
+    {
+        $seals = array_map(fn (array $size): string => $this->sealFile($size), [[1, 1], [2, 1]]);
+        $signatures = ContractFixture::signatures('en');
+        $options = ['signatures' => $signatures, 'seal' => $seals[0], 'client_seal' => $seals[1]];
+        $both = ContractPdf::make(ContractFixture::document('en', 1), $options);
+        unset($options['signatures']['company']['strokes']);
+        $one = ContractPdf::make(ContractFixture::document('en', 1), $options);
+        array_map(unlink(...), $seals);
+
+        foreach ([$both, $one] as $pdf) {
+            $text = implode("\n", PdfReader::pages($pdf));
+            $this->assertSame([2, 2], [preg_match_all('/^Signature$/m', $text), preg_match_all('/^Seal$/m', $text)]);
+        }
+
+        $this->assertStringContainsString('/Width 1 /Height 1 /ColorSpace /DeviceRGB', $both);
+        $this->assertStringContainsString('/Width 2 /Height 1 /ColorSpace /DeviceRGB', $both);
+        $this->assertStringNotContainsString('/Height 1 /ColorSpace', $one);
+    }
+
+    /** @param array{int, int} $size */
+    private function sealFile(array $size): string
+    {
+        $path = tempnam(sys_get_temp_dir(), 'seal');
+        file_put_contents($path, PictureTest::png([...$size, 8, 6], str_repeat("\0".str_repeat('abcd', $size[0]), $size[1])));
+
+        return $path;
+    }
+
     public function test_a_broken_seal_does_not_stop_a_signed_contract(): void
     {
         Exceptions::fake();

@@ -13,6 +13,7 @@ class ContractLog
         'contract_details_sent' => true, 'contract_details_returned' => false, 'contract_signing_returned' => false, 'contract_change_requested' => true,
         'contract_shared' => false, 'contract_client_notes' => true, 'contract_client_approved' => true,
         'contract_client_signed' => true, 'contract_company_signed' => true,
+        'contract_seal_added' => true, 'contract_seal_replaced' => true, 'contract_seal_removed' => true,
     ];
 
     /** خطوات يراها العميل ولا تلزم الشركة: لها ما يقابلها في السجل نفسه. */

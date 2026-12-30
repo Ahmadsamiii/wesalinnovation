@@ -15,6 +15,9 @@ class Picture
     /** الألوان في البكسل، والشفافية منها، لكل نوع في ترويسة PNG. */
     private const CHANNELS = [0 => [1, false], 2 => [3, false], 3 => [1, false], 4 => [1, true], 6 => [3, true]];
 
+    /** عمق اللون المسموح لكل نوع. */
+    private const DEPTHS = [0 => [1, 2, 4, 8, 16], 2 => [8, 16], 3 => [1, 2, 4, 8], 4 => [8, 16], 6 => [8, 16]];
+
     /** حد يكفي ختمًا بدقة الطباعة، ويمنع صورة تستهلك ذاكرة الخادم. */
     private const MAX_PIXELS = 2_000_000;
 
@@ -40,17 +43,53 @@ class Picture
     public static function png(string $path): callable
     {
         $chunks = self::chunks(is_file($path) ? file_get_contents($path) : '');
-        $header = unpack('Nwidth/Nheight/Cdepth/Ctype/Ccompression/Cfilter/Cinterlace', $chunks['IHDR']);
+        $header = self::header($chunks);
+        [$colors, $alpha] = self::CHANNELS[$header['type']];
+        // الفك والفصل هنا لا عند التضمين، فتظهر الصورة التالفة قبل بدء الرسم.
+        $rows = self::rows($chunks['IDAT'], $header);
+        $layers = $alpha ? self::separate($rows, $colors, $header) : null;
 
-        if (! isset(self::CHANNELS[$header['type']]) || $header['interlace'] !== 0 || $header['width'] * $header['height'] > self::MAX_PIXELS) {
+        return fn (PdfFile $file) => self::embed($file, $chunks, $header, $layers);
+    }
+
+    /** نسبة العرض إلى الارتفاع، فتُرسم الصورة بشكلها. */
+    public static function ratio(string $path): float
+    {
+        $header = self::header(self::chunks(is_file($path) ? file_get_contents($path) : ''));
+
+        return $header['width'] / $header['height'];
+    }
+
+    /**
+     * @param  array<string, string>  $chunks
+     * @return array<string, int>
+     */
+    private static function header(array $chunks): array
+    {
+        $header = unpack('Nwidth/Nheight/Cdepth/Ctype/Ccompression/Cfilter/Cinterlace', $chunks['IHDR']);
+        $pixels = $header['width'] * $header['height'];
+        $painted = $header['type'] !== 3 || strlen($chunks['PLTE'] ?? '') >= 3;
+
+        if (! in_array($header['depth'], self::DEPTHS[$header['type']] ?? [], true) || $header['interlace'] !== 0
+            || $pixels === 0 || $pixels > self::MAX_PIXELS || ! $painted) {
             throw new InvalidArgumentException('صورة PNG بنوع غير مدعوم أو أكبر من الحد.');
         }
 
-        [$colors, $alpha] = self::CHANNELS[$header['type']];
-        // الفصل هنا لا عند التضمين، فتظهر الصورة التالفة قبل بدء الرسم.
-        $layers = $alpha ? self::separate($chunks['IDAT'], $colors, $header) : null;
+        return $header;
+    }
 
-        return fn (PdfFile $file) => self::embed($file, $chunks, $header, $layers);
+    /** بيانات الصورة بعد فكها، بحد أعلى لا يتجاوز ما تحتاجه أبعادها. */
+    private static function rows(string $data, array $header): string
+    {
+        [$colors, $alpha] = self::CHANNELS[$header['type']];
+        $size = (intdiv($header['width'] * ($colors + (int) $alpha) * $header['depth'] + 7, 8) + 1) * $header['height'];
+        $rows = @gzuncompress($data, $size + 1024);
+
+        if ($rows === false || strlen($rows) < $size) {
+            throw new InvalidArgumentException('صورة PNG ناقصة.');
+        }
+
+        return $rows;
     }
 
     /** @return array<string, string> */
@@ -127,13 +166,8 @@ class Picture
     /** @return array{string, string} سطور الألوان وسطور الشفافية، ولكل سطر بايت ترشيحه. */
     private static function separate(string $data, int $colors, array $header): array
     {
-        $data = @gzuncompress($data);
         $sample = intdiv($header['depth'], 8);
         $row = $header['width'] * ($colors + 1) * $sample;
-
-        if ($data === false || strlen($data) < ($row + 1) * $header['height']) {
-            throw new InvalidArgumentException('صورة PNG ناقصة.');
-        }
 
         $pixel = '/(.{'.$colors * $sample.'})(.{'.$sample.'})/s';
         $pixels = $opacity = '';

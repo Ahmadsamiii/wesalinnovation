@@ -243,3 +243,19 @@ mark.tmp{background:#ffe08a}
 .note .t,.q,.fill td:nth-child(2),.changes dd,.rows dd,.msg p{unicode-bidi:plaintext}
 [dir=rtl] :is(.fill td:nth-child(2),.rows dd){text-align:right}
 [dir=ltr] :is(.fill td:nth-child(2),.rows dd){text-align:left}
+
+/* ختم الجهة: خانة بيضاء كورق العقد في الوضعين، وبجانبها الاختيار والحفظ. */
+.seal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
+.seal-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.seal-box{width:148px;height:148px;padding:12px;display:grid;place-items:center;border:1px solid #cbbfe9;border-radius:14px;background:#fff;color:#5b5680;font-size:13px;font-weight:500;text-align:center}
+.seal-box:has(span){border-style:dashed}
+.seal-box img{display:block;max-width:122px;max-height:122px}
+.seal-seen{margin:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.seal-seen .seal-box{width:112px;height:112px;padding:8px}
+.seal-seen .seal-box img{max-width:94px;max-height:94px}
+.two>.col .seal{grid-template-columns:minmax(0,1fr);justify-items:center}
+.two>.col .seal-side{width:100%}
+.two>.col .seal .act{flex-direction:column;align-items:stretch}
+.two>.col .seal .button.auto{width:100%}
+.two>.col .seal .lk{justify-content:center}
+@media (max-width:760px){.seal{grid-template-columns:minmax(0,1fr);justify-items:center}.seal-side{width:100%}.seal .act{flex-direction:column;align-items:stretch}.panel .seal .button.auto{width:100%}.seal .lk{justify-content:center}}

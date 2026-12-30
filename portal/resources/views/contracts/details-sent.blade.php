@@ -14,4 +14,5 @@
             ])
         @endif
     </section>
+    @include('contracts._seal-panel')
 </x-contract>
