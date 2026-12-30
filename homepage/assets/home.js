@@ -80,12 +80,35 @@
     if (menuMQ.addEventListener) menuMQ.addEventListener('change', onMQ); else menuMQ.addListener(onMQ);
   }
 
+  /* ---- motion: text is always in the page; the movement starts only when an element comes into view ---- */
+  var still = win.matchMedia('(prefers-reduced-motion:reduce)'), EASE = 'cubic-bezier(.2,.7,.2,1)';
+  function calm() { return still.matches || !Element.prototype.animate || win.innerHeight > 2200; }
+  function rise(el, i) {
+    el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 480, delay: Math.min(i, 5) * 50, easing: EASE, fill: 'backwards' });
+  }
+  if (win.IntersectionObserver) {
+    var io = new IntersectionObserver(function (list) {
+      var seen = list.filter(function (e) { return e.isIntersecting; });
+      seen.forEach(function (e, i) { io.unobserve(e.target); if (!calm()) rise(e.target, i); });
+    });
+    $$('.rv,.svc .row,.faqi').forEach(function (el) { if (el.getBoundingClientRect().top > win.innerHeight) io.observe(el); });
+  }
+  function unfold(pane) {
+    if (calm()) return;
+    var h = pane.offsetHeight, s = win.getComputedStyle(pane);
+    pane.animate([{ height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, overflow: 'clip' },
+      { height: h + 'px', paddingTop: s.paddingTop, paddingBottom: s.paddingBottom, opacity: 1, overflow: 'clip' }], { duration: 240, easing: EASE });
+  }
+
   /* ---- accordions ---- */
   function setRow(btn, open) {
     var box = btn.closest('.row, .faqi'), pane = d.getElementById(btn.getAttribute('aria-controls'));
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     box.classList.toggle('is-open', open);
-    if (pane) pane.hidden = !open;
+    if (!pane || pane.hidden === !open) return;
+    pane.hidden = !open;
+    if (open) unfold(pane);
   }
   /* services: exactly one row stays open, so the open header is aria-disabled (WAI-ARIA APG) */
   var svcBtns = $$('.rowbtn');
