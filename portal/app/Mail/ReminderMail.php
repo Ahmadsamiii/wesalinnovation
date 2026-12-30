@@ -54,11 +54,7 @@ class ReminderMail extends PortalMail
     {
         return [
             'title' => $this->title(),
-            'lines' => array_values(array_filter([
-                $this->title(),
-                $this->contracts->isEmpty() ? null : __('contract_mail.grouped.about'),
-                $this->late->isEmpty() ? null : __('contract_mail.grouped.about_late'),
-            ])),
+            'lines' => [__('contract_mail.grouped.about.'.$this->key)],
             'facts' => [
                 ...$this->contracts->map(fn (Contract $contract): array => [
                     $contract->project->displayName(), __('contracts.server.waiting.'.$contract->step),

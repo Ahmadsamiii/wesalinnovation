@@ -518,7 +518,7 @@ case 'survey_send_invitations': {
         $token = bin2hex(random_bytes(20));
         $ins->execute([$surveyId, $email, $token, $campaign, $STAFF['id']]);
         $mailed = sendMail($email, 'دعوتك لاستبيان: ' . $survey['title'],
-            surveyInviteEmailHtml($survey['title'], CHAT_URL . '/invite/' . $token, (bool)$survey['grants_trial']));
+            surveyInviteEmailHtml(CHAT_URL . '/invite/' . $token, (bool)$survey['grants_trial']));
         $mailed ? $sent++ : $failedMail++;
     }
     audit($STAFF, 'survey_invite', $survey['title'], "الحملة $campaign: أُرسلت $sent، وتعذّر بريد $failedMail، ومكررة $skipped");

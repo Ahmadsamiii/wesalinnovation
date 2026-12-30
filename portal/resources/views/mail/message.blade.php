@@ -97,8 +97,8 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 </td></tr>
 <tr><td class="pad ink" dir="{{ $dir }}" align="{{ $side }}" style="padding:22px 40px 0;{{ $text }}">
 @foreach ($lines as $line)
-{{-- لا عنوان فوق المتن: الجملة الأولى هي الأبرز. --}}
-<p class="ink" style="margin:0 0 12px;{{ $text }}{{ $loop->first ? ';font-size:17px;font-weight:700' : '' }}">{{ $line }}</p>
+{{-- العنوان في موضوع الرسالة وحده، فلا يُعاد بعد التحية. --}}
+<p class="ink" style="margin:0 0 12px;{{ $text }}">{{ $line }}</p>
 @endforeach
 @if ($facts)
 <table role="presentation" class="panel" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="margin:6px 0 16px;background:#f7f5fd;border-radius:12px">

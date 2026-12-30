@@ -22,7 +22,7 @@ class SignCodeMail extends LoginCodeMail
     {
         return [
             'title' => $this->say('subject'),
-            'lines' => [$this->say('line'), $this->say('life')],
+            'lines' => [$this->say('line')],
             'code' => $this->code,
             'footer' => $this->say('ignore'),
         ];

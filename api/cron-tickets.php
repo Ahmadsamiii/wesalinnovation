@@ -271,7 +271,6 @@ function taskWeeklyReport(): int
     $avgTxt    = $avgRow['a'] !== null ? round((float)$avgRow['a'], 1) . ' ساعة' : 'لا توجد تذاكر حُلّت هذا الأسبوع';
 
     $html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9">'
-        . '<p>التقرير الأسبوعي لتذاكر الدعم في وصال</p>'
         . '<ul>'
         . '<li>التذاكر المفتوحة حالياً: <b>' . $open . '</b></li>'
         . '<li>المتجاوزة لموعد حلّها: <b>' . $overdue . '</b></li>'

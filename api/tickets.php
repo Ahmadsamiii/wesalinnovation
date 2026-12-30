@@ -212,7 +212,7 @@ function notifyNewTicket(string $ref, string $token, string $name, string $email
     $prLabel = ['critical' => 'حرجة', 'high' => 'عالية', 'normal' => 'عادية', 'low' => 'منخفضة'][$priority] ?? 'عادية';
     $html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.8">'
         . '<p>مرحباً ' . htmlspecialchars($name) . '،</p>'
-        . '<p>وصلنا طلبك وأُعطي الرقم المرجعي <b>' . htmlspecialchars($ref) . '</b> (أولوية: ' . $prLabel . ').</p>'
+        . '<p>يراجع فريق الدعم تذكرتك، وأولويتها: ' . $prLabel . '.</p>'
         . '<p><a href="' . htmlspecialchars($link) . '">اضغط هنا لمتابعة تذكرتك في أي وقت</a></p>'
         . '<p style="color:#666;font-size:13px">احتفظ بهذا الرابط، فهو وسيلتك الوحيدة لمتابعة الطلب إن لم يكن لديك حساب.</p>'
         . '</div>';

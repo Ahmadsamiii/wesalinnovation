@@ -4,8 +4,15 @@ namespace Tests\Feature\Contracts;
 
 use App\Http\Middleware\SetLocale;
 use App\Mail\ContractMail;
+use App\Mail\InvitationMail;
+use App\Mail\LoginCodeMail;
+use App\Mail\ManagerNoticeMail;
 use App\Mail\OwnerApprovedMail;
+use App\Mail\PasswordResetMail;
+use App\Mail\PortalMail;
+use App\Mail\ProjectNoticeMail;
 use App\Mail\ReminderMail;
+use App\Mail\SignCodeMail;
 use App\Support\Contracts\AmountWords;
 use App\Support\Contracts\ContractMails;
 use App\Support\Projects\Members;
@@ -36,6 +43,55 @@ class MailsTest extends ContractTestCase
                 $locale === 'ar' || $this->assertNoArabic($html, $key);
             }
         }
+    }
+
+    public function test_no_mail_repeats_its_subject_after_the_greeting(): void
+    {
+        foreach (['ar', 'en'] as $locale) {
+            app()->setLocale($locale);
+
+            foreach ($this->everyMail() as $name => $mail) {
+                $data = $mail->content()->with;
+                $body = implode(' ', $data['lines']);
+                $this->assertNotSame([], $data['lines'], $name);
+                $this->assertStringNotContainsString(rtrim($data['title'], '.'), $body, $name);
+                $this->assertDoesNotMatchRegularExpression('/:[a-z]+|\w+\.\w+\.\w+/', $body, $name);
+                $locale === 'ar' || $this->assertNoArabic($data['title'].$body, $name);
+            }
+        }
+    }
+
+    /**
+     * @return array<string, PortalMail>
+     */
+    private function everyMail(): array
+    {
+        $contract = $this->project->contract;
+        $approval = $this->project->approvals()->sole()->load('user');
+        $gate = $this->project->gates()->firstOrFail();
+        $mails = [
+            'owner' => new OwnerApprovedMail($approval, null), 'invite' => new InvitationMail($this->owner, 'https://example.sa'),
+            'staff' => new InvitationMail($this->pm, 'https://example.sa'), 'code' => new LoginCodeMail('123456'),
+            'sign_code' => new SignCodeMail('123456', $contract), 'reset' => new PasswordResetMail('https://example.sa'),
+        ];
+
+        foreach (array_keys(__('contract_mail.lines')) as $key) {
+            $mails['contract.'.$key] = new ContractMail($contract, $key, 'https://example.sa');
+        }
+
+        foreach (array_keys(__('projects.notify_body')) as $key) {
+            $mails['project.'.$key] = new ProjectNoticeMail($this->project, $key, $gate);
+        }
+
+        foreach (array_keys(__('contract_mail.grouped.about')) as $key) {
+            $mails['grouped.'.$key] = new ReminderMail(collect([$contract]), $key, null, collect([$contract]));
+        }
+
+        foreach (['approved', 'second', 'mail_failed', 'company_email', 'suspended_account'] as $event) {
+            $mails['manager.'.$event] = new ManagerNoticeMail($approval, $event);
+        }
+
+        return $mails;
     }
 
     public function test_the_owner_is_asked_for_the_details_after_activation(): void

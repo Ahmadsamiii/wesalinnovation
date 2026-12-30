@@ -142,7 +142,7 @@ function companyBuildTeamMail(array $row, array $data, ?array $slot, array $file
         $pairs[] = ['المرفقات', implode('<br>', array_map(fn($f) => companyEsc($f['orig_name'] . ' (' . max(1, (int)round($f['size'] / 1024)) . ' KB)'), $files))];
     }
     $url = companyStaffUrl($row['ref']);
-    $html = '<p>ورد طلب جديد عبر صفحة الشركة.</p>' . companyMailTable($pairs)
+    $html = companyMailTable($pairs)
           . '<p><a href="' . companyEsc($url) . '" style="display:inline-block;padding:10px 18px;background:#282692;color:#fff;text-decoration:none;border-radius:6px">فتح الطلب في شاشة الفريق</a></p>';
     $subject = companyLabel('kind', $row['kind'], $ar) . ' جديد ' . $row['ref'];
     return [companyHeaderSafe($subject), companyMailWrap($ar, $html)];

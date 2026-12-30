@@ -65,7 +65,7 @@ class OwnerApprovedMail extends PortalMail
 
         return [
             'title' => __('projects.mail.subject', ['project' => $project->displayName()]),
-            'lines' => [__('projects.mail.approved', ['project' => $project->displayName()]), __('projects.mail.details')],
+            'lines' => [__('projects.mail.approved', ['project' => $project->displayName()])],
             'facts' => $this->facts(),
             'after' => [__('projects.mail.abilities'), ...__('contract_mail.steps')],
             'actionUrl' => $this->activationUrl ?? route('login'),

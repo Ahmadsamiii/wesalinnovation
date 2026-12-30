@@ -29,7 +29,7 @@ class ProjectNoticeMail extends PortalMail
     {
         return [
             'title' => $this->title(),
-            'lines' => [$this->title(), __('projects.notify.source', ['project' => $this->project->displayName()])],
+            'lines' => [$this->say('notify_body')],
             'actionUrl' => $this->page(),
             'actionLabel' => __('projects.notify.open'),
         ];
@@ -63,8 +63,13 @@ class ProjectNoticeMail extends PortalMail
 
     private function title(): string
     {
+        return $this->say('notify');
+    }
+
+    private function say(string $part): string
+    {
         $item = $this->item !== null && method_exists($this->item, 'text') ? $this->item->text('name') : '';
 
-        return __('projects.notify.'.$this->key, ['item' => $item, 'project' => $this->project->displayName()]);
+        return __('projects.'.$part.'.'.$this->key, ['item' => $item, 'project' => $this->project->displayName()]);
     }
 }

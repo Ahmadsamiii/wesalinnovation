@@ -201,8 +201,21 @@ return [
         'name_invalid' => 'Write the name without links or symbols.',
         'limit' => 'You have reached the number of people you can invite.',
     ],
+    // متن بريد التنبيه: ما يلي العنوان، ولا يكرره.
+    'notify_body' => [
+        'deliverable' => 'You can view and download “:item” on the deliverables page of :project.',
+        'gate_opened' => '“:item” in :project needs your approval or a request for changes.',
+        'gate_reminder' => '“:item” in :project is still waiting for approval or a request for changes.',
+        'gate_approved' => 'The decision on “:item” is on the approvals page of :project.',
+        'gate_changes' => 'The client notes on “:item” are on the approvals page of :project.',
+        'gate_implicit' => 'The decision on “:item” is on the approvals page of :project.',
+        'phase_started' => 'You can follow “:item” on the roadmap page of :project.',
+        'invoice' => 'You can download the invoice from the files and reports page of :project.',
+        'need_done' => '“:item” is on the page of items needed from the organisation in :project.',
+        'comment' => 'You can read the comment on “:item” and reply to it in :project.',
+        'added' => 'You can follow the work and view the deliverables on the project page.',
+    ],
     'notify' => [
-        'source' => 'Source: Project Management System, :project',
         'open' => 'Open the project',
         'deliverable' => 'A new deliverable is ready for review: :item',
         'gate_opened' => 'An approval point is open, with three working days to reply: :item',
@@ -218,8 +231,7 @@ return [
     ],
     'mail' => [
         'subject' => ':project has been approved',
-        'approved' => 'The technical and financial offer for :project has been approved, and an account has been created to follow the work.',
-        'details' => 'The approval details are below.',
+        'approved' => 'An account has been created to follow the work on :project. The approval details of the technical and financial offer are below.',
         'ref' => 'Approval number',
         'date' => 'Approval date',
         'total' => 'Project value',
@@ -251,7 +263,7 @@ return [
         'approver' => 'Approver',
         'email' => 'Email',
         'phone' => 'Mobile',
-        'check' => 'If this person is not from the organisation, stop the account from the project page.',
+        'check' => 'The details of the person who approved the offer for :project are below. If this person is not from the organisation, stop the account from the project page.',
         'action' => 'Open organisation accounts',
     ],
 ];

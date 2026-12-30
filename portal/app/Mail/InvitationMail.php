@@ -27,10 +27,7 @@ class InvitationMail extends PortalMail
     {
         return [
             'title' => __('portal.mail.invite_subject'),
-            'lines' => [
-                __($this->user->isClient() ? 'portal.mail.client_invited' : 'portal.mail.staff_invited'),
-                __('portal.mail.invited_next'),
-            ],
+            'lines' => [__($this->user->isClient() ? 'portal.mail.client_invited' : 'portal.mail.staff_invited')],
             'facts' => [[__('portal.mail.username'), $this->user->email]],
             'after' => [__('portal.mail.invite_line', ['hours' => config('portal.invite_hours')])],
             'actionUrl' => $this->url,

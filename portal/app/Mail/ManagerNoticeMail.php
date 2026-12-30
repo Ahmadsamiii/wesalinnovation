@@ -38,14 +38,13 @@ class ManagerNoticeMail extends PortalMail
 
         return [
             'title' => $this->title(),
-            'lines' => [$this->title()],
+            'lines' => [$check ? __('projects.notice.check', ['project' => $this->approval->project->displayName()]) : __('projects.notice.why.'.$this->event)],
             'facts' => [
                 [__('projects.notice.approver'), $this->approval->approver_name],
                 [__('projects.notice.email'), $this->approval->approver_email],
                 [__('projects.notice.phone'), $this->approval->approver_phone],
                 [__('projects.mail.ref'), $this->approval->ref],
             ],
-            'after' => [__($check ? 'projects.notice.check' : 'projects.notice.why.'.$this->event)],
             'actionUrl' => route('projects.people', $this->approval->project_id),
             'actionLabel' => __('projects.notice.action'),
         ];

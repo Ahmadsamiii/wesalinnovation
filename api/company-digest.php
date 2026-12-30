@@ -69,8 +69,7 @@ function companyBuildDigest(int $nowTs): ?array
     if (!$new && !$pending && !$upcoming) { return null; }
     $by = ['request' => 0, 'consult' => 0, 'contact' => 0];
     foreach ($new as $r) { $by[$r['kind']]++; }
-    $html = '<p>ملخص صفحة الشركة حتى الآن.</p>'
-          . '<p>الجديد خلال آخر 24 ساعة: ' . $by['request'] . ' طلب خدمة، و' . $by['consult'] . ' حجز استشارة، و' . $by['contact'] . ' رسالة.</p>';
+    $html = '<p>الجديد خلال آخر 24 ساعة: ' . $by['request'] . ' طلب خدمة، و' . $by['consult'] . ' حجز استشارة، و' . $by['contact'] . ' رسالة.</p>';
     if ($new) { $html .= '<h3>الجديد خلال آخر 24 ساعة</h3>' . companyDigestTable($new); }
     if ($upcoming) { $html .= '<h3>استشارات خلال 48 ساعة</h3>' . companyDigestTable($upcoming, true); }
     if ($pending) { $html .= '<h3>معلّق بلا معالجة منذ أكثر من يومي عمل</h3>' . companyDigestTable($pending); }

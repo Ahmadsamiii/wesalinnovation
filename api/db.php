@@ -1304,8 +1304,7 @@ function inviteSubject(string $eff): string {
 function inviteEmailHtml(string $inviter, string $roleTarget, string $link, string $name = '', int $expiresTs = 0): string {
     $isTeam  = $roleTarget !== 'user';
     $isClient = $roleTarget === 'client';
-    $roleTxt = $isClient ? 'إلى مساحة عمل وصال لمتابعة مشروعك معنا'
-             : ($isTeam ? 'للانضمام لفريق وصال بصفة ' . roleName($roleTarget) : 'لتجربة منصة وصال');
+    $roleTxt = $isClient ? ' لمتابعة مشروعك معنا' : ($isTeam ? ' بصفة ' . roleName($roleTarget) : '');
     $btnTxt  = $isTeam ? 'قبول الدعوة وإنشاء حسابي' : 'تجربة وصال الآن';
     $i = htmlspecialchars($inviter, ENT_QUOTES, 'UTF-8');
     $hi = $name !== '' ? 'السلام عليكم ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '،' : 'السلام عليكم،';
@@ -1316,7 +1315,7 @@ function inviteEmailHtml(string $inviter, string $roleTarget, string $link, stri
         . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
         . '<div style="background:linear-gradient(135deg,#814fc3,#282692);padding:26px;text-align:center;color:#fff;font-size:22px;font-weight:bold">وصــال</div>'
         . '<div style="padding:28px 26px;color:#3d3558;line-height:1.9;font-size:15px">'
-        . $hi . '<br><b>' . $i . '</b> يدعوك ' . $roleTxt . '.<br>وصال منصة سعودية تعمل بالذكاء الاصطناعي، وتجيب الأشخاص ذوي الإعاقة عن حقوقهم والخدمات المتاحة لهم.'
+        . $hi . '<br>الدعوة من <b>' . $i . '</b>' . $roleTxt . '.<br>وصال منصة سعودية تعمل بالذكاء الاصطناعي، وتجيب الأشخاص ذوي الإعاقة عن حقوقهم والخدمات المتاحة لهم.'
         . '<div style="text-align:center;margin:26px 0"><a href="' . $link . '" style="background:linear-gradient(135deg,#814fc3,#5039a8);color:#fff;text-decoration:none;padding:14px 34px;border-radius:99px;font-weight:bold;display:inline-block">' . $btnTxt . '</a></div>'
         . $until
         . '<div style="font-size:12px;color:#8a7fa3">إذا لم يعمل الزر فانسخ الرابط التالي:<br><span dir="ltr" style="word-break:break-all">' . $link . '</span></div>'
@@ -1348,12 +1347,11 @@ function markInvitationTried(): void {
 
 /** قالب بريد دعوة الاستبيان — عام لأي استبيان، وتُضاف فقرة التجربة الموسّعة
  *  فقط للاستبيان الذي يمنحها (grants_trial=1) بنفس نص الدعوة الأصلي. */
-function surveyInviteEmailHtml(string $surveyTitle, string $link, bool $grantsTrial): string {
-    $title = htmlspecialchars($surveyTitle, ENT_QUOTES, 'UTF-8');
+function surveyInviteEmailHtml(string $link, bool $grantsTrial): string {
     $lead = $grantsTrial
-        ? 'تمت دعوتك لتجربة <b>وصال</b>، وهي منصة سعودية تعمل بالذكاء الاصطناعي لخدمة الأشخاص ذوي الإعاقة.'
-          . '<br>يفتح لك الرابط تجربة موسّعة لمدة <b>' . (int)BETA_TRIAL_HOURS . ' ساعة</b> دون الحاجة إلى حساب. اسأل المساعد عن حقوقك والخدمات والتقنيات المساعدة بالطريقة التي تناسبك، ثم شاركنا رأيك في استبانة «' . $title . '»، ولن تستغرق أكثر من دقيقة.'
-        : 'ندعوك لمشاركة رأيك في استبانة «<b>' . $title . '</b>». دقائق قليلة من وقتك تساعدنا على تطوير وصال.';
+        ? '<b>وصال</b> منصة سعودية تعمل بالذكاء الاصطناعي لخدمة الأشخاص ذوي الإعاقة.'
+          . '<br>يفتح لك الرابط تجربة موسّعة لمدة <b>' . (int)BETA_TRIAL_HOURS . ' ساعة</b> دون الحاجة إلى حساب. اسأل المساعد عن حقوقك والخدمات والتقنيات المساعدة بالطريقة التي تناسبك، ثم شاركنا رأيك في الاستبانة، ولن تستغرق أكثر من دقيقة.'
+        : 'دقائق قليلة من وقتك ورأيك تساعدنا على تطوير وصال.';
     $btnTxt = $grantsTrial ? 'ابدأ التجربة الآن' : 'فتح الاستبانة';
     return '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#f4f2fb;padding:32px 16px">'
         . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
@@ -1369,8 +1367,8 @@ function surveyInviteEmailHtml(string $surveyTitle, string $link, bool $grantsTr
 function resetEmailHtml(string $name, string $link, bool $byAdmin, int $hours): string {
     $n = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
     $lead = $byAdmin
-        ? 'أعاد مدير النظام في وصال تعيين كلمة مرورك. اضغط الزر لاختيار كلمة مرور جديدة.'
-        : 'وصلنا طلب لإعادة تعيين كلمة مرور حسابك في وصال. اضغط الزر لاختيار كلمة مرور جديدة.';
+        ? 'هذا الطلب من مدير النظام في وصال. اضغط الزر لاختيار كلمة مرور جديدة.'
+        : 'اضغط الزر لاختيار كلمة مرور جديدة.';
     return '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#f4f2fb;padding:32px 16px">'
         . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
         . '<div style="background:linear-gradient(135deg,#814fc3,#282692);padding:26px;text-align:center;color:#fff;font-size:22px;font-weight:bold">وصــال</div>'

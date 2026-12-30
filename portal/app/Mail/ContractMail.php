@@ -56,7 +56,9 @@ class ContractMail extends PortalMail
     }
 
     /**
-     * @return list<string>
+     * العنوان أولًا، ثم المتن. لا يُعاد العنوان في المتن.
+     *
+     * @return non-empty-list<string>
      */
     protected function lines(): array
     {
@@ -91,7 +93,7 @@ class ContractMail extends PortalMail
 
         return [
             'title' => $lines[0],
-            'lines' => $lines,
+            'lines' => array_slice($lines, 1),
             'facts' => ContractFacts::of($this->contract, $this->key, $this->recipient),
             'actionUrl' => $this->activation ?? $this->url,
             'actionLabel' => __($this->activation === null ? 'contract_mail.action.'.$this->key : 'contract_mail.action.activate'),
