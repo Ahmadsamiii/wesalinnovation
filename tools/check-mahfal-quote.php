@@ -11,6 +11,7 @@
  *    - الإجمالي هو مجموع الأسعار المعروضة فقط، بلا أي حقل أو نص ضريبي
  *    - حدود الكميات والأيام وأدنى الضيافة، والإضافات فوق الباقات
  *    - تكلفة الجهات الخارجية لا تظهر في عرض العميل
+ *    - النسخة الثابتة في الصفحة الرئيسية تطابق القالب، وأرقام نسخ الملفات المشتركة صحيحة
  *  لا يحتاج قاعدة بيانات ولا إعدادات.
  * ========================================================================== */
 
@@ -291,6 +292,39 @@ function checkMailWording(): void
     }
 }
 
+/**
+ * النسخة الثابتة داخل #app في الصفحة الرئيسية (تظهر قبل السكربت ومن دونه) تطابق نصوص القالب وأسعاره،
+ * وأرقام نسخ الملفات المشتركة (?v=) تطابق محتواها، فلا يبقى في المتصفح ملف قديم.
+ */
+function checkStaticPages(): void
+{
+    $dir = __DIR__ . '/../mahfal';
+    $flat = fn(string $h): string => trim(preg_replace('/\s+/u', ' ', html_entity_decode($h, ENT_QUOTES | ENT_HTML5)));
+    foreach (['index.html', 'en/index.html'] as $f) {
+        $html = (string)file_get_contents("$dir/$f");
+        $ok = preg_match('~<div id="app">(.*?)<noscript>~s', $html, $app) && preg_match('~id="dc-tpl">(.*?)</script>~s', $html, $tpl);
+        expect("$f فيها نسخة ثابتة", (bool)$ok);
+        if (!$ok) { continue; }
+        $live = $flat(preg_replace('/<[^>]*>/', "\n", $app[1]));
+        /* ما يخفيه القالب أول فتح الصفحة لا يدخل في النسخة الثابتة */
+        $src = strstr($tpl[1], '<sc-if value="{{ pkOpen }}"', true) ?: $tpl[1];
+        $src = preg_replace(['/<!--.*?-->/s', '~<sc-if [^>]*hint-placeholder-val="\{\{ false \}\}"[^>]*>.*?</sc-if>~s'], '', $src);
+        foreach (preg_split('/<[^>]*>/', $src) as $t) {
+            $t = $flat($t);
+            if ($t === '' || str_contains($t, '{{')) { continue; }
+            expect("$f النسخة الثابتة تنقصها عبارة من القالب:", str_contains($live, $t), $t);
+        }
+    }
+    foreach (['', 'request/', 'customize/', 'q/', 'r/'] as $page) {
+        foreach (['', 'en/'] as $l) {
+            $html = (string)file_get_contents("$dir/$l{$page}index.html");
+            foreach (['js/dc-runtime.js', 'js/motion.js', 'css/motion.css'] as $a) {
+                expect("$l$page نسخة $a", str_contains($html, "/assets/$a?v=" . substr((string)md5_file("$dir/assets/$a"), 0, 10)));
+            }
+        }
+    }
+}
+
 echo "فحص محرّك عروض محفل:\n";
 checkPricingFile();
 checkKnownLines();
@@ -301,5 +335,6 @@ checkNoTax();
 checkSignature();
 checkWording();
 checkMailWording();
+checkStaticPages();
 echo $failures ? "\n✗ $failures فحصاً فشل\n" : "\n✓ كل فحوص التسعير نجحت\n";
 exit($failures ? 1 : 0);

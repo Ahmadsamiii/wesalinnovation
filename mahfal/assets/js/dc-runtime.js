@@ -103,6 +103,7 @@
   }
 
   function syncEl(live, fresh) {
+    if (live.__hold) return; /* رقم يعد الآن في motion.js */
     var i, a, n, keep = ' ' + (live.getAttribute('data-keep') || '') + ' ';
     /* سمات يغيّرها المستخدم (مثل open في details وaria-expanded) تُسمّى في data-keep فلا تُعاد عند كل رسم */
     for (i = live.attributes.length - 1; i >= 0; i--) {

@@ -1,0 +1,73 @@
+/* محفل: لغة حركة واحدة لكل الصفحات، مع assets/js/motion.js.
+   المحتوى ظاهر دائمًا من دون هذا الملف ومن دون السكربت، والحركة إضافة فوقه.
+   الحركة على transform وopacity، ولا تتكرر إلا أشكال أول الصفحة، ولها زر إيقاف. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms;--rd:1}
+[dir=rtl]{--rd:-1}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:var(--ease)}
+@keyframes mFade{from{opacity:0}}
+@keyframes mPop{from{opacity:0;transform:scale(.97)}}
+@keyframes mDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes mSpin{to{transform:rotate(1turn)}}
+@keyframes mCheck{from{transform:scale(0)}60%{transform:scale(1.15)}}
+
+.btn,.tool,button.chip,.opt,.sb,.chp,.hg,.hl,.nbg,.nbn a,.pkc,.ev,.pc,.ad,.rw,.lnk,.adx,.nfi,.nfx,.xb{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1) var(--ease),border-color var(--t1) var(--ease),color var(--t1) var(--ease),opacity var(--t1) var(--ease)}
+.fld,.in,.qin,.qi{transition:border-color var(--t1) var(--ease),box-shadow var(--t1) var(--ease),background-color var(--t1) var(--ease)}
+.pop,.nx,.nba,.nfwd{display:inline-flex;transition:translate var(--t2) var(--ease)}
+
+@media (hover:hover){
+.btn:hover,.tool:hover,.pkc:hover,.ev:hover,.pc:hover,.ad:hover{transform:translateY(-2px)}
+.btn:hover{box-shadow:0 14px 24px -12px rgba(32,19,79,.55)}
+.bp:hover,.pri:hover{box-shadow:0 16px 26px -12px rgba(80,57,168,.85)}
+.tool:hover{box-shadow:inset 0 0 0 1px #cfc7ea,0 10px 18px -14px rgba(32,19,79,.5)}
+.ev:hover,.pc.dk:hover{box-shadow:0 26px 42px -24px rgba(32,19,79,.9)}
+.pc.card:hover{box-shadow:0 0 0 1px #cfc7ea,0 24px 38px -24px rgba(32,19,79,.5)}
+.btn[aria-disabled=true]:hover,.btn[aria-busy=true]:hover{transform:none}
+.btn:hover .pop,.btn:hover .nba{translate:3px -3px}
+.btn:hover .nx{translate:calc(var(--rd)*3px) 0}
+}
+.btn:active,.tool:active,button.chip:active,.opt:active,.sb:active,.chp:active,.hg:active,.nbg:active,.pkc:active,.xb:active{transform:scale(.98);transition-duration:var(--t1)}
+
+/* تركيز لوحة المفاتيح: حد داكن وحلقة 3px حوله، وعلى الخلفيات الداكنة حلقة فاتحة */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #5039a8;outline-offset:2px;box-shadow:0 0 0 5px rgba(80,57,168,.35)}
+.in:focus-visible,.fld:focus-visible,.qin:focus-visible,.qi:focus-visible,select:focus-visible,textarea:focus-visible{outline:0!important;border-color:#5039a8!important;box-shadow:0 0 0 3px rgba(80,57,168,.35)}
+.dk a:focus-visible,.dk button:focus-visible,.dk summary:focus-visible,.ftr a:focus-visible,.ftr button:focus-visible,.nb:not(.nbs) a:focus-visible,.mbar a:focus-visible,.onk a:focus-visible,.onk button:focus-visible{outline:3px solid #52bdf9;box-shadow:none}
+
+/* اختيار واحد من عدة: مؤشر ينزلق إلى الخيار الجديد */
+.sg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#f0ecfb;box-shadow:inset 0 0 0 1px #d9d2f1;max-width:100%;box-sizing:border-box}
+.sg>button{position:relative;isolation:isolate;flex:0 1 auto;background:transparent!important;color:#4a4570;border-radius:9px!important;box-shadow:none!important}
+.sg>button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#20134f;opacity:0}
+.sg>button[aria-pressed=true]{color:#fff}
+.sg>button[aria-pressed=true]::before{opacity:1}
+@media (hover:hover){.sg>button:hover{transform:none}.sg>button[aria-pressed=false]:hover{color:#20134f;background:rgba(80,57,168,.1)!important}}
+
+/* الأقسام القابلة للطي: الارتفاع عبر صف الشبكة */
+.adw{display:grid;grid-template-rows:1fr}
+.adw>*{min-height:0;overflow:hidden}
+.adx{transition-duration:var(--t2)}
+/* رحلة الزائر: خط يمتد وعلامات تظهر بالترتيب، مرة واحدة */
+@keyframes mGrowX{from{transform:scaleX(0)}}
+@keyframes mGrowY{from{transform:scaleY(0)}}
+.jr[data-on] .jf{animation:var(--jg,mGrowX) 2.4s cubic-bezier(.45,.1,.55,.9) both}
+.jr[data-on] .jk{animation:mCheck var(--t3) var(--ease) calc(var(--i)*600ms) backwards}
+.jr[data-on] .jn>svg{animation:mCheck var(--t3) var(--ease) calc(var(--i)*600ms) backwards}
+
+/* نوافذ وقوائم */
+.pkm,.mdl{animation:mFade var(--t1) var(--ease)}
+.pkd,.dlg,.nfp{animation:mPop var(--t2) var(--ease)}
+/* علامة النجاح تُرسم مرة */
+.tick path{stroke-dasharray:24;animation:mDraw var(--t3) var(--ease) 120ms backwards}
+/* زر يرسل الآن */
+[aria-busy=true].btn::after{content:"";width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;box-sizing:border-box;animation:mSpin .8s linear infinite}
+
+/* الإيقاف يعيد الأشكال إلى وضعها الثابت الظاهر */
+.mo-paused .hm,.mo-paused .hm *,.mo-paused .hm ::before,.mo-paused .hm ::after,.mo-off .hm,.mo-off .hm *,.mo-off .hm ::before,.mo-off .hm ::after{animation:none!important}
+
+@media (prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.btn:hover,.tool:hover,.pkc:hover,.ev:hover,.pc:hover,.ad:hover,.btn:active,.tool:active,button.chip:active,.opt:active,.sb:active,.chp:active,.pkc:active{transform:none!important}
+.btn:hover .pop,.btn:hover .nba,.btn:hover .nx{translate:none!important}
+.mo-btn{display:none!important}
+}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}}
