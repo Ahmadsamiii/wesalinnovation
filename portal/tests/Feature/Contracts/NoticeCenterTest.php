@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Contracts;
 
+use App\Enums\MemberRole;
+use App\Enums\PortalSystem;
 use App\Http\Middleware\SetLocale;
 use App\Mail\ContractMail;
 use App\Mail\InvitationMail;
@@ -9,8 +11,10 @@ use App\Mail\ProjectNoticeMail;
 use App\Mail\ReminderMail;
 use App\Models\Notice;
 use App\Models\User;
+use App\Support\Contracts\NextStep;
 use App\Support\Notices\Notices;
 use App\Support\Projects\Members;
+use App\Support\Roles\RoleChanges;
 use App\Support\SafeMail;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
@@ -166,5 +170,80 @@ class NoticeCenterTest extends ContractTestCase
             $notice->created_at = $at;
             $this->assertSame([$period, $stamp], [$notice->period(), $notice->stamp()], $at);
         }
+    }
+
+    public function test_losing_a_role_removes_the_notices_of_projects_left_behind(): void
+    {
+        $next = $this->staff('next@wesalinnovation.sa', PortalSystem::Projects, 'project_manager');
+        $this->tell($this->pm);
+        $this->tell($next);
+        RoleChanges::save($this->pm, [], $this->admin());
+        $this->assertSame([0, 1], [Notices::of($this->pm)->count(), Notices::of($next)->where('kind', 'project')->count()]);
+    }
+
+    public function test_the_daily_cleanup_keeps_only_what_each_person_still_reaches(): void
+    {
+        Notice::query()->delete();
+        $stranger = User::factory()->create();
+        array_map($this->tell(...), [$this->owner, $this->pm, $stranger]);
+        Notices::prune();
+        $this->assertSame([1, 1, 0], array_map(fn (User $user): int => Notices::of($user)->count(), [$this->owner, $this->pm, $stranger]));
+    }
+
+    public function test_marking_returns_to_the_page_of_the_button_and_never_outside(): void
+    {
+        $notice = $this->tell($this->owner);
+        $page = '/projects/'.$this->project->id.'?tab=1';
+        $this->signedIn($this->owner)->get($page)->assertSee('name="back" value="'.$page.'"', false);
+        $this->get(route('notices.bell', ['from' => $page]))->assertSee('name="back" value="'.$page.'"', false);
+        $this->post(route('notices.read', $notice->id), ['back' => $page])->assertRedirect($page);
+
+        foreach (['', '//evil.example', '/\\evil.example', 'https://evil.example'] as $outside) {
+            $this->post(route('notices.read-all'), ['until' => 1, 'back' => $outside])->assertRedirect(route('notices.index'));
+        }
+    }
+
+    public function test_the_bell_refresh_leaves_a_waiting_message_for_the_next_page(): void
+    {
+        $this->signedIn($this->owner)->withSession(['notice' => 'رسالة تنتظر', '_flash' => ['old' => ['notice'], 'new' => []]]);
+        $this->get(route('notices.bell'))->assertOk();
+        $this->get(route('projects.show', $this->project))->assertSee('رسالة تنتظر');
+        $this->get(route('projects.show', $this->project))->assertDontSee('رسالة تنتظر');
+    }
+
+    public function test_a_late_step_is_one_notice_until_the_step_changes(): void
+    {
+        Notice::query()->delete();
+        $contract = $this->project->contract;
+        $late = fn (): bool => SafeMail::send('a@example.sa', (new ContractMail($contract, 'late', 'https://example.sa'))->greet($this->pm), 'ar', $this->pm->id);
+        $grouped = fn (): bool => SafeMail::send('a@example.sa', (new ReminderMail(collect(), 'late', null, collect([$contract])))->greet($this->pm), 'ar', $this->pm->id);
+        array_map(fn (callable $send): bool => $send(), [$late, $late, $grouped, $grouped]);
+        $this->assertSame(2, Notice::count());
+        $contract->step_since = now()->addDay();
+        $late();
+        $this->assertSame(3, Notice::count());
+    }
+
+    public function test_a_notice_that_cannot_be_written_does_not_stop_the_mail(): void
+    {
+        $broken = new class($this->project, 'invoice') extends ProjectNoticeMail
+        {
+            public function notice(): array
+            {
+                throw new RuntimeException('broken');
+            }
+        };
+        $this->assertTrue(SafeMail::send($this->owner->inbox(), $broken->greet($this->owner), 'ar', $this->owner->id));
+        Mail::assertSentCount(1);
+    }
+
+    public function test_only_the_owner_is_told_that_the_draft_comes_by_mail(): void
+    {
+        $contract = $this->project->contract;
+        $contract->update(['step' => 'drafting']);
+        $viewer = $this->client('viewer@example.sa');
+        $this->project->members()->create(['user_id' => $viewer->id, 'role' => MemberRole::Viewer]);
+        $this->assertStringContainsString('سيصلك بريد', NextStep::of($contract, $this->owner, false)['text']);
+        $this->assertStringNotContainsString('سيصلك', NextStep::of($contract, $viewer, false)['text']);
     }
 }

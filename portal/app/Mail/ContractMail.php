@@ -75,8 +75,14 @@ class ContractMail extends PortalMail
         return [
             'kind' => 'contract', 'project' => $this->contract->project_id, 'title' => $this->lines()[0],
             'place' => $this->contract->project->displayName(), 'action' => __('contract_mail.action.'.$this->key),
-            'path' => self::page($this->contract, $this->key, false), 'once' => null,
+            'path' => self::page($this->contract, $this->key, false), 'once' => $this->once(),
         ];
+    }
+
+    /** خبر التأخر يُعاد حتى يصل بريده، وهو حدث واحد لكل خطوة. */
+    private function once(): ?string
+    {
+        return $this->key === 'late' ? 'late-'.$this->contract->id.'-'.$this->contract->step.'-'.$this->contract->step_since?->timestamp : null;
     }
 
     protected function body(): array

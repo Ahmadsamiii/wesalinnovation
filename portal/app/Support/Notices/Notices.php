@@ -2,9 +2,13 @@
 
 namespace App\Support\Notices;
 
+use App\Enums\UserStatus;
 use App\Mail\PortalMail;
 use App\Models\Notice;
+use App\Models\Project;
 use App\Models\User;
+use App\Support\Contracts\ContractAccess;
+use App\Support\ProjectAccess;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Mail\Mailable;
@@ -59,6 +63,30 @@ class Notices
     public static function forget(int $userId, int $projectId): void
     {
         Notice::where('user_id', $userId)->where('project_id', $projectId)->delete();
+    }
+
+    /** من تغيّر دوره لا يبقى عنده إشعار عن مشروع لم يعد يصل إليه ولا إلى عقده. */
+    public static function trim(User $user): void
+    {
+        $projects = Project::with('contract')->whereIn('id', self::of($user)->whereNotNull('project_id')->distinct()->pluck('project_id'))->get();
+
+        foreach ($projects as $project) {
+            $contract = $project->contract;
+            $open = ProjectAccess::views($user, $project)
+                || ($contract !== null && ContractAccess::capacities($user, $contract) !== []);
+
+            if (! $open) {
+                self::forget($user->id, $project->id);
+            }
+        }
+    }
+
+    /** مرة كل يوم: ما مضت مدته، وما بقي عند من انتهى وصوله من طريق آخر، كبديل تغيّر. */
+    public static function prune(): void
+    {
+        Notice::where('created_at', '<', now()->subDays(config('portal.notice_days')))->delete();
+        User::whereIn('id', Notice::whereNotNull('project_id')->distinct()->pluck('user_id'))->where('status', UserStatus::Active)
+            ->get()->each(self::trim(...));
     }
 
     private function write(PortalMail $mail, int $userId): void

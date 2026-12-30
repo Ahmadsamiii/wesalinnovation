@@ -9,7 +9,7 @@
                 <a href="{{ route('notices.index') }}" @if (! $only) aria-current="page" @endif>{{ __('notices.show_all') }}</a>
                 <a href="{{ route('notices.index', ['show' => 'unread']) }}" @if ($only) aria-current="page" @endif>{{ __('notices.show_unread') }}@if ($count) <span class="nt-count">{{ $count }}</span>@endif</a>
             </nav>
-            @includeWhen($count, 'notices._read-all', ['until' => $latest])
+            @includeWhen($count, 'notices._read-all', ['until' => $latest, 'back' => request()->getRequestUri()])
         </div>
         @forelse ($notices->getCollection()->groupBy(fn ($notice) => $notice->period()) as $period => $group)
             <section class="panel" aria-labelledby="period-{{ $period }}">
@@ -19,7 +19,7 @@
                         <li @class(['nt', 'new' => $notice->isUnread()])>
                             @include('notices._item', ['grouped' => true])
                             @if ($notice->isUnread())
-                                <form method="post" action="{{ route('notices.read', $notice->id) }}">@csrf<button class="nt-link" title="{{ __('notices.read') }}"><x-icon name="check" /><span class="nt-label">{{ __('notices.read') }}</span><span class="vh">: {{ $notice->text('title') }}</span></button></form>
+                                <form method="post" action="{{ route('notices.read', $notice->id) }}">@csrf<input type="hidden" name="back" value="{{ request()->getRequestUri() }}"><button class="nt-link" title="{{ __('notices.read') }}"><x-icon name="check" /><span class="nt-label">{{ __('notices.read') }}</span><span class="vh">: {{ $notice->text('title') }}</span></button></form>
                             @endif
                         </li>
                     @endforeach

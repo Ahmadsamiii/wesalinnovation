@@ -28,6 +28,9 @@ class NextStep
         if (! $internal) {
             $step = in_array($contract->step, ContractAccess::INTERNAL, true) ? 'preparation' : $contract->step;
 
+            // البريد عن المسودة يصل مالك المشروع، فلا يُقال لغيره إنه سيصله.
+            $step = $step === 'preparation' && ProjectAccess::role($user, $contract->project) !== 'owner' ? 'preparation_member' : $step;
+
             return ['text' => __('contracts.server.next.client.'.$step)];
         }
 

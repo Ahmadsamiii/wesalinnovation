@@ -9,6 +9,7 @@ use App\Events\RolesChanged;
 use App\Models\RoleAssignment;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\Notices\Notices;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -177,6 +178,10 @@ class RoleChanges
         foreach ($revoked as $pair) {
             RoleAssignment::where(['user_id' => $target->id, 'system' => $pair[0], 'role' => $pair[1]])->delete();
             self::log(AuditAction::RoleRevoked, $target, $pair, $by, $pair === self::MANAGER ? $projectsTo : null);
+        }
+
+        if ($revoked !== []) {
+            Notices::trim($target);
         }
 
         if ($granted !== [] || $revoked !== []) {

@@ -11,7 +11,7 @@
 <div class="bell-menu" data-unread="{{ $unread }}">
     <div class="bell-head">
         <strong>{{ __('notices.title') }}</strong>
-        @includeWhen($unread, 'notices._read-all', ['until' => $latest->first()?->id])
+        @includeWhen($unread, 'notices._read-all', ['until' => $latest->first()?->id, 'back' => $back])
     </div>
     @if ($latest->isEmpty())
         <p class="muted">{{ __('notices.empty') }}</p>

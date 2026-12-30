@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\AuditLog;
-use App\Models\Notice;
+use App\Support\Notices\Notices;
 use Illuminate\Support\Facades\Schedule;
 
 // الحذف من الاستعلام لا من النموذج: السجل لا يُعدَّل ولا يُحذف قيد منه منفردًا.
@@ -12,7 +12,7 @@ Schedule::call(fn () => AuditLog::where('created_at', '<', now()->subDays(config
     ->name('prune-audit')
     ->daily();
 
-Schedule::call(fn () => Notice::where('created_at', '<', now()->subDays(config('portal.notice_days')))->delete())
+Schedule::call(fn () => Notices::prune())
     ->name('prune-notices')
     ->daily();
 

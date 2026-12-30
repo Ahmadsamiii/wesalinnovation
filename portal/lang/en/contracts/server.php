@@ -98,6 +98,7 @@ return [
         'client' => [
             'details' => 'Next, the project owner completes the entity details.',
             'preparation' => 'Wesal Innovation is preparing the contract draft. You will receive an email when the contract is ready for review.',
+            'preparation_member' => 'Wesal Innovation is preparing the contract draft. It will then go to the project owner for review.',
             'client_review' => 'The draft is with the project owner for review.',
             'client_sign' => 'The contract is waiting for the client\'s authorized signatory.',
             'ceo_sign' => 'The client has signed. The contract is waiting for the CEO of Wesal Innovation.',

@@ -196,6 +196,7 @@
         var status = document.querySelector('[data-bell-status]');
         var last = Date.now();
         var stopped = false;
+        var request;
 
         function unread() { return Number(details.querySelector('[data-unread]').dataset.unread); }
 
@@ -204,38 +205,58 @@
             // قائمة مفتوحة لا تتبدل تحت يد القارئ، والمؤشر يبقى مكانه.
             if (details.open || details.contains(document.activeElement)) { return; }
             details.innerHTML = html;
+            // الاهتزاز للجديد وحده، لا مع كل تحديث.
+            details.classList.toggle('rang', unread() > before);
             if (unread() <= before) { return; }
-            details.classList.add('rang');
             status.textContent = details.querySelector('summary').getAttribute('aria-label');
         }
 
         function refresh() {
             if (stopped || document.hidden || !navigator.onLine || Date.now() - last < EVERY) { return; }
             last = Date.now();
-            fetch(details.dataset.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (response) {
-                // انتهت الجلسة أو تعذّر الرد: مؤقت الخمول والطلب التالي يتوليان الباقي.
-                if (!response.ok || response.redirected) { stopped = true; return; }
+            request = new AbortController();
+            fetch(details.dataset.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, signal: request.signal }).then(function (response) {
+                // انتهت الجلسة: مؤقت الخمول يتولى الباقي. وما عداها عارض، يُعاد الطلب بعد دقيقة.
+                if (response.status === 401 || response.redirected) { stopped = true; return; }
+                if (!response.ok) { return; }
                 return response.text().then(show);
             }).catch(function () {});
         }
 
         // لا طلب مع نموذج يُرسل، حتى لا تضيع رسالة الحفظ بينهما.
-        document.addEventListener('submit', function () { last = Date.now(); });
+        document.addEventListener('submit', function () {
+            last = Date.now();
+            if (request) { request.abort(); }
+        });
         document.addEventListener('visibilitychange', refresh);
         setInterval(refresh, 5000);
     }
 
-    /* رسالة «تم» تختفي بعد ثماني ثوانٍ، ولا تختفي والمؤشر أو التركيز عليها. */
+    /* رسالة «تم» تختفي بعد ثماني ثوانٍ، والطويلة بعد وقت أطول، ولا تختفي والمؤشر أو التركيز عليها. */
     function toast(box) {
         var close = box.querySelector('[data-close]');
+        var life = 8000 + Math.max(0, box.textContent.trim().length - 60) * 80;
         var timer;
 
         function hide() {
+            // من أغلقها بلوحة المفاتيح يكمل من محتوى الصفحة، لا من أولها.
+            if (box.contains(document.activeElement)) {
+                var main = document.getElementById('main');
+                main.tabIndex = -1;
+                main.focus({ preventScroll: true });
+            }
             box.classList.add('gone');
             setTimeout(function () { box.remove(); }, 260);
         }
 
-        function wait() { clearTimeout(timer); timer = setTimeout(hide, 8000); }
+        // بعد انتهاء الحدث، فيكون التركيز قد استقر في مكانه الجديد.
+        function wait() {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                if (box.matches(':hover') || box.contains(document.activeElement)) { wait(); return; }
+                hide();
+            }, life);
+        }
 
         function hold() { clearTimeout(timer); }
 

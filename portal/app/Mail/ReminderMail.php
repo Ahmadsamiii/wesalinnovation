@@ -38,8 +38,16 @@ class ReminderMail extends PortalMail
     {
         return [
             'kind' => 'contract', 'project' => null, 'title' => $this->title(), 'place' => null,
-            'action' => __('notices.contracts'), 'path' => route('home', [], false), 'once' => null,
+            'action' => __('notices.contracts'), 'path' => route('home', [], false), 'once' => $this->once(),
         ];
+    }
+
+    /** خبر التأخر وحده يُعاد حتى يصل بريده، وهو حدث واحد. التذكير بما ينتظره حدث جديد كل مرة. */
+    private function once(): ?string
+    {
+        return $this->key !== 'late' ? null : 'late-'.md5($this->late->map(
+            fn (Contract $contract): string => $contract->id.'-'.$contract->step.'-'.$contract->step_since?->timestamp
+        )->sort()->implode(','));
     }
 
     protected function body(): array
