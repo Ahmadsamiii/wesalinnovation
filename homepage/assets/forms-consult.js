@@ -59,7 +59,7 @@
       if (++c % 7 === 0) { h += row + '</tr>'; row = d < n ? '<tr>' : ''; }
     }
     if (row) { while (c % 7) { row += '<td></td>'; c++; } h += row + '</tr>'; }
-    calBox.innerHTML = h + '</tbody></table><p class="wf-hint" style="margin-top:8px">' + esc(t('calHint')) + '</p>';
+    calBox.innerHTML = h + '</tbody></table><p class="wf-hint wf-kb" style="margin-top:8px">' + esc(t('calHint')) + '</p>';
     if (!$('.wf-day[tabindex="0"]', calBox)) { var b = $('.wf-day', calBox); if (b) b.tabIndex = 0; }
   }
   function firstAvail(o) { var days = daysOf(o), k = Object.keys(days).sort().filter(function (x) { return days[x] && days[x].length; })[0]; return k || iso(o, today.m === o.m ? today.d : 1); }

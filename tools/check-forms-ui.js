@@ -302,6 +302,8 @@ async function consultFlow(br, tag, lang) {
   const first = await pg.$eval('.wf-day.ok', e => e.getAttribute('data-d')); await pg.focus(`[data-d="${first}"]`);
   await pg.keyboard.press(lang === 'ar' ? 'ArrowLeft' : 'ArrowRight'); const nx = await pg.evaluate(() => document.activeElement.getAttribute('data-d'));
   ok('لوحة المفاتيح: سهم اليوم التالي (يراعي اتجاه RTL)', nx > first, `${first} → ${nx}`);
+  // آخر يوم في الشهر: السهم ينقل التقويم إلى الشهر التالي، فنرجع قبل اختيار اليوم
+  if (!(await pg.$(`[data-d="${first}"]`))) await pg.click('[data-m="-1"]');
   await pg.focus(`[data-d="${first}"]`); await pg.keyboard.press('Enter');
   ok('Enter يختار اليوم وتظهر الأوقات', (await pg.$$('input[name=time]')).length > 0 && (await pg.getAttribute(`[data-d="${first}"]`, 'aria-pressed')) === 'true');
   await chk(pg, 'input[name=time] >> nth=0');
