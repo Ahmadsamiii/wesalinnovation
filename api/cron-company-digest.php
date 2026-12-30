@@ -26,6 +26,14 @@ if (PHP_SAPI !== 'cli') {
 }
 
 define('COMPANY_API', 1);
+/** التقرير نصًا للطرفية: بلا رأس الصفحة ولا سطر المعاينة */
+function digestText(string $html): string
+{
+    $body = preg_replace('#^.*?<body.*?</div>#s', '', $html);
+    $text = html_entity_decode(strip_tags(str_replace(['</tr>', '</p>', '<br>'], "\n", $body)), ENT_QUOTES, 'UTF-8');
+    return trim(preg_replace('/(\s*\n)[\s\x{A0}]*/u', "\n", $text));
+}
+
 foreach (['lib', 'slots', 'files', 'mail', 'actions', 'digest'] as $lib) { require_once __DIR__ . '/company-' . $lib . '.php'; }
 companyEnsureSchema();
 
@@ -39,7 +47,7 @@ try {
 }
 $line = match ($res['status']) {
     'sent'    => 'sent new=' . $res['counts']['new'] . ' pending=' . $res['counts']['pending'] . ' upcoming=' . $res['counts']['upcoming'],
-    'dry'     => $res['subject'] . "\n" . strip_tags(str_replace(['</tr>', '</p>', '</h3>'], "\n", $res['html'])),
+    'dry'     => $res['subject'] . "\n" . digestText($res['html']),
     'empty'   => 'no news',
     'already' => 'already sent today',
     default   => $res['status'],

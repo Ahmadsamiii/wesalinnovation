@@ -3,6 +3,7 @@
    كل ما يدخله المستخدم يُرمَّز بـ htmlspecialchars، وما يدخل الترويسة يُنزع منه السطر الجديد.
    فشل البريد لا يُفشل الطلب: يُسجَّل العطل بلا بيانات شخصية. */
 if (!defined('COMPANY_API')) { http_response_code(404); exit; }
+require_once __DIR__ . '/mail-template.php';
 
 function companySiteUrl(): string { return rtrim(defined('SITE_URL') ? SITE_URL : 'https://wesalinnovation.sa', '/'); }
 
@@ -75,21 +76,12 @@ function companySlotText(array $slot, string $lang): string
          . ' (' . companyText('mail.minutes', ['n' => $slot['dur']], $lang) . ')';
 }
 
-function companyMailTable(array $pairs): string
+/** زر التتبع وتنبيهه، لرسائل مقدّم الطلب */
+function companyMailTrack(array $row): string
 {
-    $rows = '';
-    foreach ($pairs as [$label, $valueHtml]) {
-        $rows .= '<tr><td style="padding:6px 12px;color:#555;vertical-align:top;white-space:nowrap">' . companyEsc($label)
-              . '</td><td style="padding:6px 12px">' . $valueHtml . '</td></tr>';
-    }
-    return '<table style="border-collapse:collapse;border:1px solid #ddd;margin:12px 0">' . $rows . '</table>';
-}
-
-function companyMailWrap(string $lang, string $inner): string
-{
-    return '<div dir="' . ($lang === 'en' ? 'ltr' : 'rtl') . '" lang="' . $lang . '" style="font-family:Tahoma,Arial,sans-serif;line-height:1.8;color:#1a1a1a;max-width:600px">'
-         . '<p style="font-size:18px;font-weight:bold;margin:0 0 12px">' . companyEsc(companyText('mail.brand', [], $lang)) . '</p>'
-         . $inner . '</div>';
+    $lang = $row['lang'];
+    return mailButton(companyTrackUrl($row['ref'], $row['token'], $lang), companyText('mail.track', [], $lang), $lang)
+         . mailNote(companyEsc(companyText('mail.track_note', [], $lang)), $lang);
 }
 
 /** رسالة تأكيد مقدّم الطلب: [الموضوع, HTML] */
@@ -99,14 +91,10 @@ function companyBuildUserMail(array $row, array $slot = null): array
     $kind = $row['kind'];
     $pairs = [[companyText('mail.ref', [], $lang), '<b dir="ltr">' . companyEsc($row['ref']) . '</b>']];
     if ($kind === 'consult' && $slot) { $pairs[] = [companyText('mail.when', [], $lang), companyEsc(companySlotText($slot, $lang))]; }
-    $url = companyTrackUrl($row['ref'], $row['token'], $lang);
-    $html = '<p>' . companyEsc(companyText('mail.hello', ['name' => $row['name']], $lang)) . '</p>'
-          . '<p>' . companyEsc(companyText('mail.body.' . $kind, [], $lang)) . '</p>'
-          . companyMailTable($pairs)
-          . '<p><a href="' . companyEsc($url) . '" style="display:inline-block;padding:10px 18px;background:#282692;color:#fff;text-decoration:none;border-radius:6px">'
-          . companyEsc(companyText('mail.track', [], $lang)) . '</a></p>'
-          . '<p style="color:#555">' . companyEsc(companyText('mail.track_note', [], $lang)) . '</p>';
-    return [companyHeaderSafe(companyText('mail.subject.' . $kind, ['ref' => $row['ref']], $lang)), companyMailWrap($lang, $html)];
+    $hello = companyText('mail.hello', ['name' => $row['name']], $lang);
+    $html = mailLine(companyEsc(companyText('mail.body.' . $kind, [], $lang)), $lang) . mailFacts($pairs, $lang) . companyMailTrack($row);
+    $subject = companyText('mail.subject.' . $kind, ['ref' => $row['ref']], $lang);
+    return [companyHeaderSafe($subject), mailPage($lang, $subject, $hello, $html)];
 }
 
 /** رسالة الفريق بالعربية: كل التفاصيل ورابط الشاشة الداخلية، بلا رمز التتبع */
@@ -141,11 +129,9 @@ function companyBuildTeamMail(array $row, array $data, ?array $slot, array $file
     if ($files) {
         $pairs[] = ['المرفقات', implode('<br>', array_map(fn($f) => companyEsc($f['orig_name'] . ' (' . max(1, (int)round($f['size'] / 1024)) . ' KB)'), $files))];
     }
-    $url = companyStaffUrl($row['ref']);
-    $html = companyMailTable($pairs)
-          . '<p><a href="' . companyEsc($url) . '" style="display:inline-block;padding:10px 18px;background:#282692;color:#fff;text-decoration:none;border-radius:6px">فتح الطلب في شاشة الفريق</a></p>';
     $subject = companyLabel('kind', $row['kind'], $ar) . ' جديد ' . $row['ref'];
-    return [companyHeaderSafe($subject), companyMailWrap($ar, $html)];
+    $html = mailLine('هذه بيانات الطلب كما كتبها مقدّمه.') . mailFacts($pairs) . mailButton(companyStaffUrl($row['ref']), 'فتح الطلب في شاشة الفريق');
+    return [companyHeaderSafe($subject), mailPage($ar, $subject, mailDaypart(), $html)];
 }
 
 /** يرسل الرسالتين بعد حفظ الطلب. أي عطل يُسجَّل بلا بيانات شخصية ولا يوقف الطلب */
@@ -170,14 +156,10 @@ function companyBuildEventMail(array $row, string $event, ?array $slot = null, ?
     if ($event === 'update' || $showStatus) { $pairs[] = [companyText('mail.status', [], $lang), companyEsc(companyLabel('status', $row['status'], $lang))]; }
     if ($old) { $pairs[] = [companyText('mail.old_when', [], $lang), companyEsc(companySlotText($old, $lang))]; }
     if ($slot) { $pairs[] = [companyText('mail.when', [], $lang), companyEsc(companySlotText($slot, $lang))]; }
-    $url = companyTrackUrl($row['ref'], $row['token'], $lang);
-    $html = '<p>' . companyEsc(companyText('mail.hello', ['name' => $row['name']], $lang)) . '</p>'
-          . '<p>' . companyEsc(companyText('mail.body.' . $event, ['status' => companyLabel('status', $row['status'], $lang)], $lang)) . '</p>'
-          . companyMailTable($pairs)
-          . '<p><a href="' . companyEsc($url) . '" style="display:inline-block;padding:10px 18px;background:#282692;color:#fff;text-decoration:none;border-radius:6px">'
-          . companyEsc(companyText('mail.track', [], $lang)) . '</a></p>'
-          . '<p style="color:#555">' . companyEsc(companyText('mail.track_note', [], $lang)) . '</p>';
-    return [companyHeaderSafe(companyText('mail.subject.' . $event, ['ref' => $row['ref']], $lang)), companyMailWrap($lang, $html)];
+    $hello = companyText('mail.hello', ['name' => $row['name']], $lang);
+    $html = mailLine(companyEsc(companyText('mail.body.' . $event, ['status' => companyLabel('status', $row['status'], $lang)], $lang)), $lang) . mailFacts($pairs, $lang) . companyMailTrack($row);
+    $subject = companyText('mail.subject.' . $event, ['ref' => $row['ref']], $lang);
+    return [companyHeaderSafe($subject), mailPage($lang, $subject, $hello, $html)];
 }
 
 /** يرسل بريد حدث لمقدّم الطلب. فشله لا يفشل المعاملة ويُسجَّل بلا بيانات شخصية */

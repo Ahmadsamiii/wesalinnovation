@@ -6,7 +6,7 @@ if (!defined('COMPANY_API')) { http_response_code(404); exit; }
 
 const COMPANY_DIGEST_PENDING_WORKDAYS = 2;   // يومان من أيام الدوام بلا معالجة
 const COMPANY_DIGEST_UPCOMING_HOURS = 48;
-const COMPANY_DIGEST_MAX_ROWS = 50;          // أقصى صفوف في كل قائمة، والباقي «و N أخرى»
+const COMPANY_DIGEST_MAX_ROWS = 30;   // Gmail يقص ما زاد على 102 كيلوبايت
 
 /** حدّ زمني: اللحظة بعد الرجوع $days من أيام الدوام (الأحد إلى الخميس) فعلاً. يُتخطى الجمعة والسبت، ولا يُعدّ اليوم الجاري.
  *  الطلب المعلّق هو ما أُنشئ قبل هذا الحد */
@@ -42,24 +42,20 @@ function companyDigestRows(int $nowTs): array
     return [$new, $pending, $upcoming];
 }
 
-function companyDigestTable(array $rows, bool $withSlot = false): string
+/** كل طلب صف: رقمه، ثم اسم صاحبه برابطه، ونوعه وحالته، ووقته */
+function companyDigestFacts(array $rows, bool $withSlot = false): string
 {
-    $html = '<table style="border-collapse:collapse;border:1px solid #ddd;margin:8px 0 18px;width:100%"><tr style="background:#f3f0fa">';
-    foreach (['الرقم', 'الاسم', 'النوع', 'الحالة', $withSlot ? 'الموعد' : 'وقت الإرسال', 'الرابط'] as $h) { $html .= '<th style="padding:6px 10px;text-align:right">' . companyEsc($h) . '</th>'; }
-    $html .= '</tr>';
-    $extra = max(0, count($rows) - COMPANY_DIGEST_MAX_ROWS);
+    $pairs = [];
     foreach (array_slice($rows, 0, COMPANY_DIGEST_MAX_ROWS) as $r) {
         $when = $withSlot
-            ? companySlotText(['date' => $r['slot_date'], 'start' => (int)$r['slot_start'], 'dur' => (int)$r['slot_dur']], 'ar')
-            : (new DateTimeImmutable($r['created_at'], new DateTimeZone('UTC')))->setTimezone(companyTz())->format('Y-m-d H:i') . ' (الرياض)';
-        $html .= '<tr><td style="padding:6px 10px" dir="ltr">' . companyEsc($r['ref']) . '</td><td style="padding:6px 10px">' . companyEsc($r['name']) . '</td>'
-              . '<td style="padding:6px 10px">' . companyEsc(companyLabel('kind', $r['kind'], 'ar')) . '</td>'
-              . '<td style="padding:6px 10px">' . companyEsc(companyLabel('status', $r['status'], 'ar')) . '</td>'
-              . '<td style="padding:6px 10px">' . companyEsc($when) . '</td>'
-              . '<td style="padding:6px 10px"><a href="' . companyEsc(companySiteUrl() . '/staff-requests.html?id=' . (int)$r['id']) . '">فتح</a></td></tr>';
+            ? companyEsc(companySlotText(['date' => $r['slot_date'], 'start' => (int)$r['slot_start'], 'dur' => (int)$r['slot_dur']], 'ar'))
+            : mailLtr((new DateTimeImmutable($r['created_at'], new DateTimeZone('UTC')))->setTimezone(companyTz())->format('Y-m-d H:i')) . ' (الرياض)';
+        $pairs[] = [$r['ref'], mailLink(companySiteUrl() . '/staff-requests.html?id=' . (int)$r['id'], $r['name'])
+            . '<br><span class="muted" style="font-size:13px;font-weight:400;color:#5b5680">' . companyEsc(companyLabel('kind', $r['kind'], 'ar') . '، '
+            . companyLabel('status', $r['status'], 'ar')) . '<br>' . $when . '</span>'];
     }
-    if ($extra > 0) { $html .= '<tr><td colspan="6" style="padding:6px 10px">و ' . $extra . ' أخرى</td></tr>'; }
-    return $html . '</table>';
+    $extra = count($rows) - count($pairs);
+    return mailFacts($pairs) . ($extra > 0 ? mailNote('و ' . $extra . ' أخرى') : '');
 }
 
 /** التقرير جاهزاً: ['subject', 'html', 'counts'] أو null إن لم يوجد جديد ولا معلّق ولا استشارة قريبة */
@@ -69,12 +65,13 @@ function companyBuildDigest(int $nowTs): ?array
     if (!$new && !$pending && !$upcoming) { return null; }
     $by = ['request' => 0, 'consult' => 0, 'contact' => 0];
     foreach ($new as $r) { $by[$r['kind']]++; }
-    $html = '<p>الجديد خلال آخر 24 ساعة: ' . $by['request'] . ' طلب خدمة، و' . $by['consult'] . ' حجز استشارة، و' . $by['contact'] . ' رسالة.</p>';
-    if ($new) { $html .= '<h3>الجديد خلال آخر 24 ساعة</h3>' . companyDigestTable($new); }
-    if ($upcoming) { $html .= '<h3>استشارات خلال 48 ساعة</h3>' . companyDigestTable($upcoming, true); }
-    if ($pending) { $html .= '<h3>معلّق بلا معالجة منذ أكثر من يومي عمل</h3>' . companyDigestTable($pending); }
+    $html = mailLine('الجديد خلال آخر 24 ساعة: ' . $by['request'] . ' طلب خدمة، و' . $by['consult'] . ' حجز استشارة، و' . $by['contact'] . ' رسالة.');
+    if ($new) { $html .= mailHeading('الجديد خلال آخر 24 ساعة') . companyDigestFacts($new); }
+    if ($upcoming) { $html .= mailHeading('استشارات خلال 48 ساعة') . companyDigestFacts($upcoming, true); }
+    if ($pending) { $html .= mailHeading('معلّق بلا معالجة منذ أكثر من يومي عمل') . companyDigestFacts($pending); }
     $day = (new DateTimeImmutable('@' . $nowTs))->setTimezone(companyTz())->format('Y-m-d');
-    return ['subject' => 'تقرير صفحة الشركة اليومي ' . $day, 'html' => companyMailWrap('ar', $html),
+    $subject = 'تقرير صفحة الشركة اليومي ' . $day;
+    return ['subject' => $subject, 'html' => mailPage('ar', $subject, mailDaypart(), $html),
             'counts' => ['new' => count($new), 'pending' => count($pending), 'upcoming' => count($upcoming)], 'day' => $day];
 }
 
