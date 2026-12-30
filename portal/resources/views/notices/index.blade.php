@@ -1,9 +1,6 @@
-<x-shell :title="__('notices.title')" :user="$user">
-    <section class="hero">
-        <h1>{{ __('notices.title') }}</h1>
-        <p>{{ $count ? __('notices.unread', ['count' => $count]) : __($notices->isEmpty() ? 'notices.about' : 'notices.none_unread') }}</p>
-    </section>
+<x-shell :title="__('notices.title')" :user="$user" :nav="\App\Support\SideNav::home($user, true)">
     <div class="page">
+        <p class="about"><span>{{ $count ? __('notices.unread', ['count' => $count]) : __($notices->isEmpty() ? 'notices.about' : 'notices.none_unread') }}</span></p>
         <div class="nt-bar">
             <nav class="nt-tabs" aria-label="{{ __('notices.show') }}">
                 <a href="{{ route('notices.index') }}" @if (! $only) aria-current="page" @endif>{{ __('notices.show_all') }}</a>

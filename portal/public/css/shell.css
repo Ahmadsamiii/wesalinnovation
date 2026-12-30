@@ -1,25 +1,5 @@
-/* شاشات البوابة بعد الدخول: شريط علوي، وقائمة النظام، واللوحات والقوائم. */
-body.shell{--gut:28px;--wide:max(var(--gut),calc((100% - 1160px)/2 + var(--gut)));display:block;background:var(--bg);color:var(--ink)}
-.top{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px;padding-inline:var(--gut);background:var(--card);border-bottom:1px solid var(--line)}
-/* بلا قائمة جانبية يحاذي الشريط محتوى الصفحة. */
-body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--accent);border-radius:10px;white-space:nowrap}
-/* 160 بكسل أدنى عرض للشعار الأفقي (المادة 34). */
-.brand img{flex:none;width:160px;max-width:none;height:auto;display:block}
-.tools{display:flex;align-items:center;gap:4px;min-width:0}
-.tool{flex:none;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
-.tool .icon{width:20px;height:20px}
-.tool:hover,.me summary:hover{background:var(--soft)}
-.me{position:relative;min-width:0}
-.me summary{list-style:none;cursor:pointer;padding:3px 6px;border-radius:12px}
-.me summary::-webkit-details-marker{display:none}
-.me .who{font-size:14px}
-.me .who .muted{font-size:13px}
-.menu{position:absolute;z-index:20;inset-inline-end:0;top:calc(100% + 6px);min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 22px 40px -22px rgba(20,10,52,.6)}
-.menu p{display:none;padding:6px 12px 8px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
-.menu p strong,.menu p span{display:block}
-.menu button{width:100%;min-height:44px;border:0;background:none;border-radius:10px;text-align:start;padding:0 12px;font-size:14.5px;font-weight:500}
-.menu button:hover{background:var(--soft)}
+/* شاشات البوابة بعد الدخول: اللوحات والقوائم. القائمة الجانبية والشريط العلوي في nav.css. */
+body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
 .shell .offline{margin:12px var(--gut) 0}
 .shell .alert{margin-block:0}
 /* رسالة «تم»: صغيرة في أسفل يسار الشاشة في اللغتين، وفوق شريط الأزرار الثابت على الجوال. */
@@ -29,17 +9,16 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
 .toast button:hover{background:rgba(128,128,128,.18)}
 .toast .icon[data-icon=close]{width:16px;height:16px}
 
-/* رأس الصفحة. */
-.hero{padding:22px var(--wide);color:#fff;background:var(--night)}
-.hero h1{font-size:26px;font-weight:900;line-height:1.45;text-wrap:balance}
-.hero p{color:#d9d1f2}
+/* لوحة الترحيب في الرئيسية، وسطر المشروع وحالته في غيرها. */
+.hero{position:relative;overflow:hidden;margin:24px var(--wide) 6px;padding:22px 28px;border-radius:18px;color:#fff;background:var(--grad)}
+.hero h2{font-size:22px;font-weight:900;line-height:1.45;text-wrap:balance}
+.hero p{color:#efeaff}
 .hero:has(.clock){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}
-.hero:has(.clock) h1{grid-row:1/3}
+.hero:has(.clock) h2{grid-row:1/3}
 .hero:has(.clock) p{font-size:14px;line-height:1.65}
 .clock bdi{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
-.content .hero{background:none;color:var(--ink);padding-block:20px 0}
-.content .hero p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted)}
-.page{padding:18px var(--wide) 40px;display:flex;flex-direction:column;gap:14px}
+.about{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted);font-weight:500}
+.page{padding:22px var(--wide) 48px;display:flex;flex-direction:column;gap:14px}
 .page:has(+.page){padding-bottom:6px}
 .page h2{font-size:18px;font-weight:900;line-height:1.5}
 
@@ -91,36 +70,16 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
 .inline-form .field{flex:1;min-width:min(100%,200px)}
 .inline-form .button{min-height:46px}
 .panel>.inline-form{margin-top:0}
-.list .task-form{flex:0 1 auto;flex-wrap:nowrap;margin-top:0}
-.list .task-form .field{flex:0 1 150px;min-width:0}
-.list .task-form .input,.list .task-form .button{min-height:40px}
 .input.area{padding:9px 14px;min-height:70px;line-height:1.7;resize:vertical}
 .input.file{padding:7px 8px;font-size:14px;line-height:30px}
 .input.file::file-selector-button{height:30px;margin:0;margin-inline-end:10px;padding:0 12px;border:0;border-radius:8px;background:var(--soft);color:var(--link);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.talk summary{cursor:pointer;display:list-item;width:fit-content;min-height:32px;padding:4px 0;font-weight:700;font-size:13.5px;color:var(--link);border-radius:8px}
-.talk .list{padding-inline-start:14px;border-inline-start:2px solid var(--line)}
 .milestone{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px;padding:11px 14px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
 .milestone>div{flex:1;min-width:min(100%,220px)}
 .decide{display:flex;flex-wrap:wrap;gap:10px}
-.file-line{display:inline-flex;flex-wrap:wrap;gap:2px 8px}
 
-/* قائمة النظام في جهة البداية: يمين الصفحة العربية. */
-.with-side{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:calc(100vh - 70px)}
-.side{background:linear-gradient(180deg,var(--navy),#190e42);color:#fff;padding:18px 12px}
-.side p{font-weight:900;font-size:14.5px;margin:0 10px 10px;line-height:1.6}
-.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;position:sticky;top:14px}
-.side a{position:relative;display:flex;align-items:center;min-height:42px;padding:0 12px;border-radius:11px;color:#e7e2f8;font-size:14.5px;font-weight:500}
-.side a:hover{background:rgba(255,255,255,.08)}
-.side a[aria-current]{color:#fff;font-weight:700}
-.side a[aria-current]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.16)}
-.side li{position:relative;z-index:0}
-.side a:focus-visible{outline-color:#fff;outline-offset:-2px;box-shadow:none}
-
-@media (max-width:1100px){body.shell{--gut:20px}.with-side{grid-template-columns:196px minmax(0,1fr)}}
+@media (max-width:1100px){body.shell{--gut:24px}}
 @media (max-width:900px),(pointer:coarse){
-  .list .button,.confirm .button,.panel>form>.button.secondary,.list .task-form .input,.list .task-form .button,.talk summary{min-height:44px}
-  .talk summary{padding-block:10px}
-  .side a{min-height:44px}
+  .list .button,.confirm .button,.panel>form>.button.secondary{min-height:44px}
   .toast{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   .toast{padding-block:0}
   .toast button{width:44px;height:44px;margin-inline-end:-14px}
@@ -130,32 +89,15 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
   body:has(.tool-add) .toast{bottom:calc(144px + env(safe-area-inset-bottom,0px))}
 }
 @media print{.toast{display:none}}
-/* الجوال: القائمة تبويبات تُمرَّر أفقيًا، والبطاقات قائمة واحدة، والبيانات سطر لكل بيان. */
+/* الجوال: البطاقات قائمة واحدة، والبيانات سطر لكل بيان. */
 @media (max-width:760px){
   body.shell{--gut:16px}
-  .top{height:66px}
-  .brand span{display:none}
-  .brand{gap:0}
-  .me .who div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .menu p{display:block}
-  .hero h1{font-size:21px}
-  .hero{padding-block:16px}
+  .hero{margin-top:14px;padding:16px 18px;border-radius:16px}
+  .hero h2{font-size:19px}
   .hero:has(.clock){display:block}
-  .content .hero{padding-block:14px 0}
   .page{padding-block:14px 32px;gap:12px}
   .page h2{font-size:17px}
   .panel{padding:14px 16px;border-radius:14px;gap:10px}
-  .with-side{display:block;min-height:0}
-  .side{position:sticky;top:0;z-index:15;padding:0;background:var(--card);border-bottom:1px solid var(--line);color:var(--ink)}
-  .side p{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-  .side ul{position:relative;top:0;flex-direction:row;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-inline:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
-  .side ul::-webkit-scrollbar{display:none}
-  .side li{flex:none}
-  .side a{min-height:46px;padding:0 11px;border-radius:0;color:var(--muted);font-size:14px;white-space:nowrap}
-  .side a:hover{background:none;color:var(--ink)}
-  .side a[aria-current]{color:var(--accent)}
-  .side a[aria-current]::before{inset:auto 9px 0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
-  .side a:focus-visible{outline-color:var(--accent)}
   .systems{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .systems li{gap:1px 12px;grid-template-rows:none;padding:12px 14px;border:0;border-radius:0;box-shadow:none}
   .systems li+li{border-top:1px solid var(--line)}
@@ -169,12 +111,12 @@ body:not(:has(.with-side)) .top{padding-inline:var(--wide)}
   .rows>div:last-child{padding-bottom:0}
   .rows dt{flex:none;max-width:45%}
   .rows dd{text-align:end;overflow-wrap:anywhere}
+  .list li>.button{flex:1 1 100%}
   .inline-form>.button,.decide,.decide .button{flex:1 1 auto}
-  .list .task-form,.list .task-form .field{flex:1 1 auto}
   .talk .inline-form .field{flex:1 1 100%}
   .talk .inline-form .check{flex:1}
   .milestone{flex-wrap:nowrap}
   .milestone>div{min-width:0}
   .list li>div{min-width:min(100%,155px)}
-  .list li>div:has(form),.list li>div:has(+.task-form){flex-basis:100%}
+  .list li>div:has(form){flex-basis:100%}
 }

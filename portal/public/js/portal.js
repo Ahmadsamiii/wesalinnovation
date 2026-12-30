@@ -310,7 +310,7 @@
     all('.me, .bell').forEach(menu);
     all('.bell').forEach(bell);
     all('.toast').forEach(toast);
-    all('.side ul, .track').forEach(showCurrent);
+    all('.track').forEach(showCurrent);
     all('.meter progress').forEach(growMeter);
 
     all('[data-clock]').forEach(clock);

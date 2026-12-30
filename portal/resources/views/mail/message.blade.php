@@ -8,12 +8,12 @@
     $text = $sans.';font-size:15px;line-height:1.9;color:#20134f;text-align:'.$side;
     $salam = __('portal.mail.salam');
     $darkRules = [
-        '.bg' => 'background:#0e0a22!important',
-        '.card' => 'background:#19133a!important',
-        '.ink' => 'color:#f4f2fd!important',
-        '.muted' => 'color:#bbb4dd!important',
+        '.bg' => 'background:#191919!important',
+        '.card' => 'background:#212121!important',
+        '.ink' => 'color:#f3f3f3!important',
+        '.muted' => 'color:#b8b8b8!important',
         '.accent' => 'color:#c6acf2!important',
-        '.panel' => 'background:#261d55!important',
+        '.panel' => 'background:#2c2c2c!important',
         '.button-cell' => 'background:#6a4fc4!important',
         '.light-only' => 'display:none!important',
         '.dark-only' => 'display:block!important;max-height:none!important;overflow:visible!important',
@@ -59,7 +59,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .value{padding-top:0!important}
 }
 .dark-only{display:none;max-height:0;overflow:hidden;mso-hide:all}
-{{-- يتبع وضع الجهاز: ألوان وصال الداكنة، وصور بيضاء بدل الملونة. --}}
+{{-- يتبع وضع الجهاز: درجات المنصة الفحمية، وصور بيضاء بدل الملونة. --}}
 @@media (prefers-color-scheme:dark){
 @foreach ($darkRules as $selector => $rule)
 {{ $selector }}{{ '{'.$rule.'}' }}
@@ -83,13 +83,13 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:28px 40px 0;text-align:{{ $side }}">
 <img class="light-only" src="{{ asset('images/mail/logo.png') }}" width="200" height="73" alt="{{ __('portal.company') }}" style="display:inline-block;width:200px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#20134f">
 <!--[if !mso]><!-->
-<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/logo-dark.png') }}" width="200" height="73" alt="{{ __('portal.company') }}" style="display:inline-block;width:200px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f4f2fd"></div>
+<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/logo-dark.png') }}" width="200" height="73" alt="{{ __('portal.company') }}" style="display:inline-block;width:200px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
 <!--<![endif]-->
 </td></tr>
 <tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:28px 40px 0;text-align:{{ $side }}">
 <img class="light-only" src="{{ asset('images/mail/salam-'.$lang.'.png') }}" width="{{ $salamWidth }}" height="{{ $salamHeight }}" alt="{{ $salam }}" style="display:inline-block;width:{{ $salamWidth }}px;max-width:100%;height:auto;{{ $serif }};font-size:19px;color:#814fc3">
 <!--[if !mso]><!-->
-<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/salam-'.$lang.'-dark.png') }}" width="{{ $salamWidth }}" height="{{ $salamHeight }}" alt="{{ $salam }}" style="display:inline-block;width:{{ $salamWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f4f2fd"></div>
+<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/salam-'.$lang.'-dark.png') }}" width="{{ $salamWidth }}" height="{{ $salamHeight }}" alt="{{ $salam }}" style="display:inline-block;width:{{ $salamWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
 <!--<![endif]-->
 @if ($greeting)
 <p class="ink" style="margin:6px 0 0;{{ $serif }};font-size:21px;font-weight:700;line-height:1.7;color:#20134f;text-align:{{ $side }}">{{ $greeting }}</p>
@@ -144,7 +144,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:22px 40px 0;text-align:{{ $side }}">
 <img class="light-only" src="{{ asset('images/mail/'.$signImage.'.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $serif }};font-size:16px;color:#814fc3">
 <!--[if !mso]><!-->
-<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/'.$signImage.'-dark.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f4f2fd"></div>
+<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/'.$signImage.'-dark.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
 <!--<![endif]-->
 <p class="ink" style="margin:0;{{ $sans }};font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }}">{{ $signer }}</p>
 </td></tr>

@@ -1,16 +1,16 @@
 {{-- $items تعليقات عنصر واحد، و$field اسمه في النموذج، و$id رقمه. --}}
-<details class="talk">
-    <summary>{{ __('projects.comments.title', ['count' => $items->count()]) }}</summary>
-    <ul class="list">
-        @foreach ($items as $comment)
-            <li>
-                <div><strong><bdi>{{ $comment->user->displayName() }}</bdi></strong><p>{{ $comment->body }}</p></div>
-                @if ($comment->internal)
-                    <span class="tag">{{ __('projects.comments.internal') }}</span>
-                @endif
-            </li>
-        @endforeach
-    </ul>
+<details class="fold talk">
+    <summary><x-icon name="note" /><span>{{ __('projects.comments.title', ['count' => $items->count()]) }}</span></summary>
+    @if ($items->isNotEmpty())
+        <ul class="talks">
+            @foreach ($items as $comment)
+                <li>
+                    <span class="avatar" aria-hidden="true">{{ mb_substr($comment->user->displayName(), 0, 1) }}</span>
+                    <div><strong><bdi>{{ $comment->user->displayName() }}</bdi></strong> @if ($comment->internal)<span class="tag">{{ __('projects.comments.internal') }}</span>@endif<p>{{ $comment->body }}</p></div>
+                </li>
+            @endforeach
+        </ul>
+    @endif
     @if ($role !== 'viewer')
         <form class="inline-form" method="post" action="{{ route('projects.comments.store', $project) }}">
             @csrf
@@ -21,7 +21,7 @@
             @if ($manages)
                 <label class="check"><input type="checkbox" name="visible" value="1"> {{ __('projects.comments.visible') }}</label>
             @endif
-            <button class="button secondary">{{ __('projects.comments.send') }}</button>
+            <button class="button secondary"><x-icon name="send" /><span>{{ __('projects.comments.send') }}</span></button>
         </form>
     @endif
 </details>

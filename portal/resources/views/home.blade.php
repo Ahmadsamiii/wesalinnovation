@@ -1,7 +1,7 @@
-<x-shell :title="__('portal.home.title')" :user="$user">
+<x-shell :title="__('portal.home.title')" :user="$user" :nav="\App\Support\SideNav::home($user)">
     @php($locale = app()->getLocale())
     <section class="hero">
-        <h1>{{ __('portal.home.welcome', ['name' => \Illuminate\Support\Str::before($user->displayName(), ' ')]) }}</h1>
+        <h2>{{ __('portal.home.welcome', ['name' => \Illuminate\Support\Str::before($user->displayName(), ' ')]) }}</h2>
         <p data-day="{{ $now->format('Y-m-d') }}">{{ $now->locale($locale)->isoFormat('dddd D MMMM YYYY') }}</p>
         <p class="clock">{{ __('portal.home.riyadh') }} <bdi data-clock="{{ $locale }}">{{ $now->locale($locale)->isoFormat($locale === 'ar' ? 'h:mm:ss a' : 'h:mm:ss A') }}</bdi></p>
     </section>

@@ -46,12 +46,16 @@ return [
         'changes' => 'Changes requested',
     ],
     'payment' => [
+        'sum' => ':paid of SAR :total paid',
         'not_due' => 'Not due',
         'due' => 'Due',
         'paid' => 'Paid',
         'mark' => 'Record payment',
     ],
     'need' => [
+        'left' => 'Still needed',
+        'all_done' => 'Everything needed is complete',
+        'sum' => ':done of :total complete',
         'open' => 'Needed',
         'done' => 'Done',
         'mark' => 'Mark as complete',
@@ -108,9 +112,15 @@ return [
         ],
     ],
     'deliverables' => [
+        'filter' => 'Filter deliverables',
+        'all' => 'All',
+        'sum' => ':done of :total approved',
         'locked' => 'This deliverable is awaiting approval or already approved, so it takes no new version.',
     ],
     'roadmap' => [
+        'sum' => ':done of :total done',
+        'open_all' => 'Open all phases',
+        'close_all' => 'Close all phases',
         'not_started' => 'Work cannot start before the kickoff date.',
         'status' => 'Task status',
         'gate' => 'Approval point: :name',
@@ -147,6 +157,9 @@ return [
         ],
     ],
     'upload' => [
+        'hint' => 'Drag the file here or click to choose it, up to 20 MB.',
+        'too_big' => 'The file is larger than 20 MB.',
+        'bad_type' => 'This file type is not accepted. PDF, Office files, images and ZIP are allowed.',
         'submit' => 'Upload',
         'new_version' => 'Upload a version',
         'attach' => 'Attach a file',
@@ -156,6 +169,8 @@ return [
         'invalid' => 'This file is not accepted. PDF, Office files, images and ZIP are allowed, up to 20 MB.',
     ],
     'files' => [
+        'pick' => 'Choose a file',
+        'size' => ['b' => ':n bytes', 'kb' => ':n KB', 'mb' => ':n MB'],
         'approval' => 'Approval document',
         'contract' => 'Contract',
         'offer' => 'Offers',

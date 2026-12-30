@@ -1,0 +1,138 @@
+/* القائمة الجانبية والشريط العلوي. القائمة في جهة البداية: يمين الصفحة العربية ويسار الإنجليزية. */
+body.shell{--side:288px;--top:64px;display:grid;grid-template-columns:var(--side) minmax(0,1fr);background:var(--bg);color:var(--ink)}
+html:has(.shell){scroll-padding-top:80px}
+.folded body.shell{--side:80px}
+.frame{min-width:0;display:flex;flex-direction:column}
+
+.side{position:sticky;top:0;z-index:25;inset-inline:auto;margin:0;padding:0;width:auto;height:100vh;height:100dvh;max-height:none;display:flex;flex-direction:column;overflow:visible;border:0;border-inline-end:1px solid var(--line);background:var(--card);color:var(--ink)}
+.side-head{position:relative;flex:none;display:flex;align-items:center;min-height:88px;padding:16px 20px}
+.brand{display:block;border-radius:8px}
+/* 160 بكسل أدنى عرض للشعار الأفقي (المادة 34)، والرمز وحده في القائمة المطوية. */
+.brand img{display:block;width:172px;max-width:none;height:auto}
+.side-fold{position:absolute;top:50%;inset-inline-end:-16px;width:32px;height:32px;margin-top:-16px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--card);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -8px rgba(32,19,79,.5)}
+.side-fold:hover{background:var(--solid);border-color:var(--solid);color:#fff}
+.side-fold .icon{width:16px;height:16px;transform:scaleX(-1)}
+[dir=rtl] .side-fold .icon,.folded .side-fold .icon{transform:none}
+[dir=rtl].folded .side-fold .icon{transform:scaleX(-1)}
+.side-me{display:none}
+.side-close,.side-open{display:none}
+
+.side nav{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.side ul+.side-title{margin-top:16px}
+.side-title{padding:8px 12px 6px;font-size:12.5px;font-weight:700;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.side li{position:relative;z-index:0}
+.side :is(li a,.side-exit){position:relative;width:100%;min-height:42px;display:flex;align-items:center;gap:12px;padding:4px 12px;border:0;border-radius:9px;background:none;color:var(--body);font-size:14.5px;font-weight:700;line-height:1.45;text-align:start}
+.side li .icon{flex:none;width:20px;height:20px;color:var(--accent)}
+.side li span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.side li a:hover{background:var(--soft);color:var(--ink)}
+.side li a[aria-current]{background:none;color:#fff}
+.side li a[aria-current] .icon{color:#fff}
+.side li a[aria-current]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--grad);box-shadow:0 10px 20px -14px rgba(40,38,146,.9)}
+.side .side-end{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.side .side-exit,.side .side-exit .icon{color:var(--err)}
+.side .side-exit:hover{background:var(--errbg)}
+.side :is(a,button):focus-visible{outline-offset:-2px;box-shadow:none}
+.side .side-fold:focus-visible{outline-offset:2px}
+
+/* المطوية: أيقونات، واسم البند يظهر بجانبها عند المرور أو الوصول بلوحة المفاتيح. */
+@media (min-width:1024px){
+  .folded .side-head{justify-content:center;padding-inline:8px}
+  .folded .brand img{width:44px;height:32px;object-fit:cover;object-position:100% 50%}
+  .folded .side-me{display:inline-flex;margin:0 auto 12px}
+  .folded .side nav{overflow:visible}
+  .folded .side li :is(a,.side-exit){justify-content:center;padding-inline:0}
+  .folded .side li :is(a,.side-exit) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .folded .side-title{height:1px;margin:10px 12px;padding:0;background:var(--line);overflow:hidden;color:transparent}
+  .folded .side-title:first-child{display:none}
+  .folded .side li [data-tip]::after{content:attr(data-tip);position:absolute;z-index:3;top:50%;inset-inline-start:calc(100% + 14px);width:max-content;max-width:260px;padding:6px 12px;border-radius:9px;background:var(--tip);color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;box-shadow:0 14px 28px -14px rgba(20,10,52,.7);opacity:0;visibility:hidden;transform:translate(0,-50%);pointer-events:none}
+  .folded .side li [data-tip]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
+}
+
+/* الشريط: عنوان الصفحة، ثم الإشعارات والحساب. */
+.top{position:sticky;top:0;z-index:20;flex:none;display:flex;align-items:center;gap:12px;height:var(--top);padding-inline:24px;background:var(--card);border-bottom:1px solid var(--line)}
+.top h1{flex:1;min-width:0;font-size:18px;font-weight:900;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.tools{flex:none;display:flex;align-items:center;gap:6px}
+.tool{flex:none;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:inherit;align-items:center;justify-content:center}
+.tool:not(.side-close,.side-open){display:inline-flex}
+.tool .icon{width:22px;height:22px}
+.tool:hover{background:var(--soft)}
+
+.me{position:relative}
+.me summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:4px;padding-inline-end:12px;border-radius:99px}
+.me summary::-webkit-details-marker{display:none}
+.me summary:hover,.me[open] summary{background:var(--soft)}
+.me .avatar{width:40px;height:40px}
+.me-text{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.35}
+.me-text strong{max-width:220px;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.role{align-self:flex-start;max-width:min(240px,100%);padding:1px 9px;border-radius:99px;background:var(--chip);color:var(--chipfg);font-size:12px;font-weight:700;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me>summary>.icon{flex:none;width:16px;height:16px;color:var(--muted)}
+.me[open]>summary>.icon{transform:rotate(180deg)}
+.menu{position:absolute;z-index:20;inset-inline-end:0;top:calc(100% + 6px);width:min(260px,calc(100vw - 24px));padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 22px 40px -22px rgba(20,10,52,.6)}
+.menu-me{display:flex;flex-direction:column;gap:3px;padding:8px 12px 10px;border-bottom:1px solid var(--line);line-height:1.5}
+.menu-me bdi{font-size:13px;color:var(--muted);text-align:start;overflow-wrap:anywhere}
+[dir=rtl] .menu-me bdi{text-align:right}
+.menu-title{display:flex;align-items:center;gap:8px;padding:10px 12px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.menu-title .icon{width:16px;height:16px}
+.menu ul{list-style:none;margin:0;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.menu :is(a,button){width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:4px 12px;border:0;border-radius:10px;background:none;font-size:14.5px;font-weight:500;text-align:start}
+.menu :is(a,button) .icon{flex:none;width:18px;height:18px}
+.menu a:not([aria-current]) .icon{visibility:hidden}
+.menu a[aria-current]{font-weight:700;color:var(--link)}
+.menu a:hover{background:var(--soft)}
+.menu form{padding-top:6px}
+.menu button{color:var(--err);font-weight:700}
+.menu button:hover{background:var(--errbg)}
+/* رسالة «تم» بجوار القائمة لا فوقها حين تكون القائمة يسارًا. */
+@media (min-width:1024px){[dir=ltr] .shell .toast{left:calc(var(--side) + 20px)}}
+@media (pointer:coarse){.side :is(li a,.side-exit){min-height:46px}.side-fold{width:36px;height:36px;margin-top:-18px;inset-inline-end:-18px}}
+
+/* دون 1024 بكسل: القائمة تُفتح فوق الصفحة من زر الشريط. */
+@media (max-width:1023px){
+  body.shell,.folded body.shell{display:block}
+  .side{position:fixed;inset-block:0;inset-inline:0 auto;width:min(304px,86vw);display:none;box-shadow:0 0 60px rgba(20,10,52,.35)}
+  .side:popover-open{display:flex}
+  .side.shown{display:flex;z-index:60}
+  .side::backdrop{background:rgba(20,10,52,.5)}
+  .side-head{justify-content:space-between;min-height:76px;padding:12px 16px}
+  .side-head .side-fold{display:none}
+  .side-close,.side-open{display:inline-flex}
+  .side-open{margin-inline-start:-10px}
+  .drawer{overflow:hidden}
+  .top{padding-inline:16px;gap:6px}
+}
+@media (max-width:760px){
+  body.shell{--top:60px}
+  .top h1{font-size:16.5px}
+  .me-text,.me>summary>.icon{display:none}
+  .me summary{min-height:44px;padding:3px}
+  .me .avatar{width:38px;height:38px}
+  .tools{gap:2px}
+}
+@media print{.side,.top{display:none!important}body.shell{display:block}}
+@media (prefers-reduced-motion:no-preference){
+  .side{view-transition-name:side}
+  .side nav{view-transition-name:none}
+  .side li a[aria-current]::before{view-transition-name:here}
+  .top{view-transition-name:top}
+  .folding body.shell{transition:grid-template-columns 300ms var(--ease)}
+  .folding .side li span,.folding .side-title{animation:fade 300ms var(--ease)}
+  .side-fold .icon,.me>summary>.icon{transition:transform var(--t2) var(--ease)}
+  .side-fold,.side .side-exit,.menu a{transition:color var(--t1),background-color var(--t1),border-color var(--t1),transform var(--t2) var(--ease)}
+  .side li .icon{transition:transform var(--t2) var(--ease),color var(--t1)}
+  .folded .side li [data-tip]::after{transition:opacity var(--t1),transform var(--t2) var(--ease),visibility var(--t1)}
+  .side li :is(a,button):active,.side-fold:active{transform:scale(.97)}
+  @keyframes come{from{transform:translateX(var(--from));opacity:.4}}
+  .side:is(:popover-open,.shown){--from:-100%;animation:come var(--t2) var(--ease)}
+  [dir=rtl] .side:is(:popover-open,.shown){--from:100%}
+  .side:popover-open::backdrop{animation:fade var(--t2) linear}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .side li :is(a,button):hover .icon{transform:scale(1.14)}
+  .bell summary:hover .icon{transform:rotate(-10deg)}
+  .me summary:hover .avatar{box-shadow:0 0 0 3px var(--ring)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (min-width:1024px){
+  .folded .side li [data-tip]:not(:hover)::after{transform:translate(8px,-50%)}
+  [dir=ltr].folded .side li [data-tip]:not(:hover)::after{transform:translate(-8px,-50%)}
+}

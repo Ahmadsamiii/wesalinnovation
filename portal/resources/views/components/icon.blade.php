@@ -3,6 +3,32 @@
 @switch($name)
     @case('globe')<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>@break
     @case('bell')<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15z"/><path d="M10 21.500h4M12 5V3"/>@break
+    @case('clock')<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>@break
+    @case('dash')<path d="M7 12h10"/>@break
+    @case('flag')<path d="M6 21V4M6 5h12l-2.500 4L18 13H6"/>@break
+    @case('phone')<path d="M5 4h4l1.500 4.500L8 10a12 12 0 0 0 6 6l1.500-2.500L20 15v4a1.500 1.500 0 0 1-1.600 1.500A15.500 15.500 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/>@break
+    @case('menu')<path d="M4 7h16M4 12h16M4 17h16"/>@break
+    @case('home')<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>@break
+    @case('user')<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>@break
+    @case('exit')<path d="M14 4H5v16h9"/><path d="M10 12h11M17.500 8l4 4-4 4"/>@break
+    @case('language')<path d="M3 6h11M8.500 3.500V6M12 6c-1 4.500-4 7.500-8 9M6 9c1.200 2.500 3 4 5.500 5"/><path d="M12 21l4.500-11L21 21M13.500 17.500h6"/>@break
+    @case('chevron')<path d="M6 9.500l6 6 6-6"/>@break
+    @case('fold')<path d="M9.500 6l6 6-6 6"/>@break
+    @case('overview')<rect x="3.500" y="3.500" width="7" height="8" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="5" rx="1.500"/><rect x="3.500" y="14.500" width="7" height="6" rx="1.500"/><rect x="13.500" y="11.500" width="7" height="9" rx="1.500"/>@break
+    @case('contract')<path d="M13 21H6V3h8l4 4v4"/><path d="M14 3v4h4M9 11h4M9 15h2"/><path d="M14 20.500l.600-2.600 5-5 2 2-5 5z"/>@break
+    @case('route')<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/>@break
+    @case('box')<path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9z"/><path d="M3.500 7.500L12 12l8.500-4.500M12 12v9"/>@break
+    @case('approve')<circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/>@break
+    @case('list')<path d="M4 6.500l1.300 1.300L7.800 5M4 13l1.300 1.300 2.500-2.800M4 19.500l1.300 1.300L7.800 18M11 6.500h9M11 13h9M11 19.500h9"/>@break
+    @case('folder')<path d="M3 6h6.500l2 2.500H21V19H3z"/>@break
+    @case('people')<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300a6.500 6.500 0 0 1 3.500 5.700"/>@break
+    @case('key')<circle cx="8" cy="16" r="4.500"/><path d="M11.300 12.700L20 4M16.500 7.500l2.700 2.700"/>@break
+    @case('history')<path d="M4 5v4.500h4.500"/><path d="M4.500 9.500A8.500 8.500 0 1 1 3.600 13"/><path d="M12 7.500V12l3 2"/>@break
+    @case('invite')<circle cx="10" cy="8" r="3.500"/><path d="M3.500 20a6.500 6.500 0 0 1 11-4.700M18 14.500v6M15 17.500h6"/>@break
+    @case('inbox')<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.500 3h5L16 13h5"/>@break
+    @case('template')<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7.500h8M8 12h3.500v5H8zM15 12h1M15 17h1"/>@break
+    @case('up')<path d="M12 16V5M7.500 9.500L12 5l4.500 4.500"/><path d="M4 15v5h16v-5"/>@break
+    @case('pay')<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18"/><path d="M13.500 14.700l1.500 1.500 2.800-3"/>@break
     @case('mail')<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.500l8 6 8-6"/>@break
     @case('app')<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>@break
     @case('eye')<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>@break

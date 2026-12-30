@@ -1,0 +1,27 @@
+{{-- زر الحساب: الصورة والاسم والصفة، وفي قائمته اللغة والخروج. --}}
+@props(['user'])
+@php($title = $user->displayTitle())
+<details class="me">
+    <summary title="{{ __('portal.side.account') }}">
+        <span class="avatar" aria-hidden="true">{{ mb_substr($user->displayName(), 0, 1) }}</span>
+        <span class="me-text">
+            <strong>{{ $user->displayName() }}</strong>
+            @if ($title)<span class="role">{{ $title }}</span>@endif
+        </span>
+        <x-icon name="chevron" />
+    </summary>
+    <div class="menu">
+        <div class="menu-me">
+            <strong>{{ $user->displayName() }}</strong>
+            <bdi dir="ltr">{{ $user->email }}</bdi>
+            @if ($title)<span class="role">{{ $title }}</span>@endif
+        </div>
+        <p class="menu-title" id="menu-language"><x-icon name="language" />{{ __('portal.side.language') }}</p>
+        <ul aria-labelledby="menu-language">
+            @foreach (__('portal.side.languages') as $code => $name)
+                <li><a href="{{ route('language', $code) }}" @if ($code === app()->getLocale()) aria-current="true" @endif><x-icon name="check" /><span>{{ $name }}</span></a></li>
+            @endforeach
+        </ul>
+        <form method="post" action="{{ route('logout') }}">@csrf<button><x-icon name="exit" /><span>{{ __('portal.sign_out') }}</span></button></form>
+    </div>
+</details>

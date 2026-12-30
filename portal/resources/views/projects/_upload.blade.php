@@ -1,8 +1,6 @@
 {{-- $action مسار الرفع، و$label وصفه للقارئ. --}}
-<form class="inline-form" method="post" action="{{ $action }}" enctype="multipart/form-data">
+<form class="upload" method="post" action="{{ $action }}" enctype="multipart/form-data">
     @csrf
-    <label class="field">{{ $label }}
-        <input class="input file" type="file" name="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.zip">
-    </label>
-    <button class="button secondary">{{ __('projects.upload.submit') }}</button>
+    @include('projects._drop', ['label' => $label])
+    <button class="button upload-go"><x-icon name="up" /><span>{{ __('projects.upload.submit') }}</span></button>
 </form>

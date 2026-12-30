@@ -1,33 +1,33 @@
-@props(['title', 'user'])
+{{-- هيكل صفحات البوابة: قائمة جانبية بطول الشاشة، وفوق المحتوى شريط فيه عنوان الصفحة والإشعارات والحساب. --}}
+@props(['title', 'user', 'nav', 'label' => null])
 @php($arabic = app()->getLocale() === 'ar')
 <!doctype html>
 <html lang="{{ app()->getLocale() }}" dir="{{ $arabic ? 'rtl' : 'ltr' }}">
-<x-head :title="$title"><link rel="stylesheet" href="{{ asset('css/shell.css') }}"><link rel="stylesheet" href="{{ asset('css/notices.css') }}">@stack('head')</x-head>
+<x-head :title="$title">
+    <link rel="stylesheet" href="{{ asset('css/shell.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/nav.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/cards.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/notices.css') }}">
+    {{-- بلا defer: القائمة المطوية تُرسم مطوية من أول ظهور للصفحة. --}}
+    <script src="{{ asset('js/nav.js') }}"></script>
+    <script src="{{ asset('js/cards.js') }}" defer></script>
+    @stack('head')
+</x-head>
 <body class="shell">
     <a class="skip" href="#main">{{ __('portal.skip') }}</a>
-    <header class="top">
-        <a class="brand" href="{{ route('home') }}">
-            <picture>
-                <source srcset="{{ asset('images/logo-white.png') }}" media="(prefers-color-scheme: dark)">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ __('portal.company') }}" width="160" height="53">
-            </picture>
-            <span>{{ __('portal.brand') }}</span>
-        </a>
-        <div class="tools">
-            <a class="tool" href="{{ route('language', $arabic ? 'en' : 'ar') }}" aria-label="{{ __('portal.switch_language') }}"><x-icon name="globe" /></a>
-            <x-bell :user="$user" />
-            <details class="me">
-                <summary><x-who :user="$user" /></summary>
-                <div class="menu">
-                    {{-- على الجوال لا يتسع الشريط للاسم، فيظهر هنا. --}}
-                    <p aria-hidden="true"><strong>{{ $user->displayName() }}</strong><span class="muted">{{ $user->displayTitle() }}</span></p>
-                    <form method="post" action="{{ route('logout') }}">@csrf<button>{{ __('portal.sign_out') }}</button></form>
-                </div>
-            </details>
-        </div>
-    </header>
-    <p class="alert alert-error offline" role="alert" hidden>{{ __('portal.offline') }}</p>
-    <main id="main">{{ $slot }}</main>
+    <x-side :user="$user" :groups="$nav" :label="$label ?? __('portal.side.main')" />
+    <div class="frame">
+        <header class="top">
+            <button class="tool side-open" type="button" popovertarget="side" aria-label="{{ __('portal.side.open') }}"><x-icon name="menu" /></button>
+            <h1 id="page-title"><bdi>{{ $title }}</bdi></h1>
+            <div class="tools">
+                <x-bell :user="$user" />
+                <x-account :user="$user" />
+            </div>
+        </header>
+        <p class="alert alert-error offline" role="alert" hidden>{{ __('portal.offline') }}</p>
+        <main id="main" aria-labelledby="page-title">{{ $slot }}</main>
+    </div>
     <x-toast />
     <x-idle />
 </body>

@@ -56,10 +56,11 @@ class ScreensTest extends AdminTestCase
     public function test_the_list_finds_a_person_by_name_or_email_and_treats_signs_as_text(): void
     {
         User::factory()->create(['name' => 'سلمى التجريبية', 'email' => 'salma@wesalinnovation.sa']);
+        $other = User::factory()->create(['name' => 'موظف آخر']);
         $this->client();
         $this->signedIn($this->admin);
 
-        $this->get(route('admin.users', ['q' => 'سلمى']))->assertSee('salma@wesalinnovation.sa')->assertDontSee($this->admin->email);
+        $this->get(route('admin.users', ['q' => 'سلمى']))->assertSee('salma@wesalinnovation.sa')->assertDontSee($other->email);
         $this->get(route('admin.users', ['q' => 'SALMA@']))->assertSee('سلمى التجريبية');
         $this->get(route('admin.users', ['q' => '%']))->assertSee(__('admin.users.none'));
         $this->get(route('admin.users'))->assertDontSee('client@example.sa');

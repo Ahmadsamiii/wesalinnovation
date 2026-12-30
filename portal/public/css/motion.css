@@ -9,9 +9,6 @@
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:180ms;animation-timing-function:var(--ease)}
-  .top{view-transition-name:top}
-  .side{view-transition-name:side}
-  .side a[aria-current]::before{view-transition-name:here}
 
   @keyframes rise{from{opacity:0;transform:translateY(14px)}}
   @keyframes pop{from{opacity:0;transform:scale(.97)}}

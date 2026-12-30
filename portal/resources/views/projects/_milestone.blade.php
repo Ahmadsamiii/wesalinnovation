@@ -1,4 +1,5 @@
-<div class="milestone">
+<div @class(['milestone', 'milestone-'.$gate->status])>
+    <span class="item-mark"><x-icon name="flag" /></span>
     <div>
         <strong>{{ __('projects.roadmap.gate', ['name' => $gate->text('name')]) }}</strong>
         <p class="muted">{{ $gate->text('criteria') }}</p>
@@ -12,5 +13,5 @@
             @endif
         </p>
     </div>
-    <span class="tag">{{ __('projects.gate.'.$gate->status) }}</span>
+    <x-state :of="$gate->status" :text="__('projects.gate.'.$gate->status)" />
 </div>

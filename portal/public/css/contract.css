@@ -78,8 +78,8 @@
 .parts a:hover{background:var(--soft2)}
 .parts a[aria-current]{background:var(--soft);font-weight:900}
 .parts .icon{width:16px;height:16px;flex:none;color:var(--accent)}
-.stick{position:sticky;top:14px}
-.stick .panel{max-height:calc(100vh - 28px)}
+.stick{position:sticky;top:78px}
+.stick .panel{max-height:calc(100vh - 92px)}
 .stick .panel>*{flex:none}
 .stick .parts{flex:0 1 auto;min-height:160px;overflow-y:auto}
 .list li>.lk,.list li>.tag,.list li>.muted{align-self:center}
@@ -112,7 +112,7 @@
 .bx b{display:block;transform:skewX(20deg);color:#fff;font-size:13.5px;font-weight:900;line-height:1;white-space:nowrap}
 .doc-head .sl{background:#a98be0}
 .doc-head .bx{background:#fff}
-.doc h3{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;line-height:1.6;margin:28px 0 8px;scroll-margin-top:20px}
+.doc h3{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;line-height:1.6;margin:28px 0 8px;scroll-margin-top:0}
 .doc h3>.ti{flex:1;min-width:0}
 .doc .annex h3{font-size:24px;margin-top:40px}
 .doc h4{font-size:16px;font-weight:700;margin:18px 0 6px}
@@ -138,13 +138,13 @@ mark.tmp{background:#ffe08a}
 .tool-add{position:absolute;z-index:30;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--solid);color:#fff;font-weight:700;font-size:14.5px;box-shadow:0 14px 26px -12px rgba(20,10,52,.75);white-space:nowrap}
 .tool-add .icon{width:18px;height:18px}
 .rv{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);gap:14px;align-items:start}
-.sidecol{position:sticky;top:14px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 28px);overflow-y:auto;padding:2px}
+.sidecol{position:sticky;top:78px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 92px);overflow-y:auto;padding:2px}
 .sidecol .panel{padding:16px 18px;flex:none}
 .sidecol form{display:flex;flex-direction:column;gap:12px}
 .q{margin:0;padding:7px 12px;border-inline-start:3px solid #e0a800;background:var(--warnbg);border-radius:8px;font-size:13.5px;line-height:1.75;max-height:130px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}
 .q.edit{border-color:#814fc3;background:var(--soft)}
 .notes{display:flex;flex-direction:column;gap:10px}
-.note{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;background:var(--card);font-size:14px;scroll-margin:70px 16px 16px}
+.note{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;background:var(--card);font-size:14px;scroll-margin:8px 16px 16px}
 .note.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
 .note header{display:flex;align-items:center;gap:9px;font-size:13.5px;line-height:1.45}
 .note header b,.note header .muted{display:block}
@@ -192,7 +192,7 @@ mark.tmp{background:#ffe08a}
   .doc{padding:16px}
   .doc-head{padding:18px}
   .doc-head h2{font-size:23px}
-  .doc h3{font-size:18px;scroll-margin-top:62px}
+  .doc h3{font-size:18px;scroll-margin-top:0}
   .doc .annex h3{font-size:20px}
   .sidecol{position:static;max-height:none;overflow:visible}
   .with-bar{padding-bottom:76px}

@@ -5,21 +5,23 @@
 @font-face{font-family:'Thmanyah Sans';font-weight:900;font-display:swap;src:url('../fonts/thmanyahsans-Black.woff2') format('woff2')}
 
 :root{
-  --navy:#20134f;--deep:#1d1047;--grad:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);--night:linear-gradient(170deg,#20134f,#190e42);
+  --navy:#20134f;--deep:#1d1047;--shade:29,16,71;--tip:#20134f;--grad:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);--night:linear-gradient(170deg,#20134f,#190e42);
   --ink:#20134f;--body:#3d3862;--muted:#5b5878;--bg:#fafafa;--card:#fff;--soft:#f1ecfb;--soft2:#fcfbff;--line:#e6e3f2;--line2:#cfc4ee;--field:#8a7db3;
   --accent:#5039a8;--link:#4a2f98;--solid:#5039a8;--ring:rgba(80,57,168,.35);
   --ok:#0b6140;--okbg:#e4f0eb;--err:#8f1b14;--errbg:#f9e9e8;--errline:#a1211a;--warn:#7a4f00;--warnbg:#fdf1d6;--infobg:#efecf7;--info:#3d2a86;--chip:#efecf6;--chipfg:#4a4570;
   --shadow:0 18px 34px -30px rgba(32,19,79,.55);--lift:0 20px 34px -24px rgba(32,19,79,.6);
   color-scheme:light;
 }
+/* الداكن فحمي محايد في المنصة كلها، والبنفسجي للأزرار والروابط والعنصر المحدد. */
 @media (prefers-color-scheme:dark){:root{
-  --ink:#f4f1ff;--body:#cfc9ea;--muted:#b6afd6;--bg:#0b0716;--card:#150f2d;--soft:#241b4d;--soft2:#110b26;--line:#2c2552;--line2:#4a4180;--field:#7a6cc4;
+  --night:#191919;--deep:#141414;--shade:20,20,20;--tip:#3d3d3d;
+  --ink:#f3f3f3;--body:#d6d6d6;--muted:#b0b0b0;--bg:#191919;--card:#212121;--soft:#303030;--soft2:#282828;--line:#363636;--line2:#4f4f4f;--field:#8a8a8a;
   --accent:#b9a2ff;--link:#c9b8ff;--solid:#6a4fc4;--ring:rgba(185,162,255,.4);
-  --ok:#86dcb4;--okbg:#12302a;--err:#ffb8b2;--errbg:#371a26;--errline:#ff9b94;--warn:#f3cf85;--warnbg:#35290f;--infobg:#241c4a;--info:#ddd3ff;--chip:#2c2552;--chipfg:#e0dbf5;
+  --ok:#86dcb4;--okbg:#1b3128;--err:#ffb8b2;--errbg:#3d2322;--errline:#ff9b94;--warn:#f3cf85;--warnbg:#382d15;--infobg:#2e2b36;--info:#ddd3ff;--chip:#363636;--chipfg:#e2e2e2;
   --shadow:0 18px 34px -30px rgba(0,0,0,.9);--lift:0 20px 34px -22px rgba(0,0,0,.95);
   color-scheme:dark}}
 @media (prefers-contrast:more){:root{--line2:#6d6498;--muted:#3d3862}}
-@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--muted:#dcd6f2}}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--muted:#dedede}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -43,10 +45,10 @@ picture{display:contents}
 .picture{position:fixed;inset:0}
 .picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
 .picture-f img{object-position:100% 50%}
-.picture span{position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(29,16,71,.94) 26%,rgba(29,16,71,.72) 42%,rgba(29,16,71,.28) 58%,rgba(29,16,71,.08) 100%),linear-gradient(180deg,rgba(29,16,71,.4),rgba(29,16,71,0) 22%)}
+.picture span{position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(var(--shade),.94) 26%,rgba(var(--shade),.72) 42%,rgba(var(--shade),.28) 58%,rgba(var(--shade),.08) 100%),linear-gradient(180deg,rgba(var(--shade),.4),rgba(var(--shade),0) 22%)}
 .actions{position:absolute;z-index:3;top:20px;left:24px;right:24px;display:flex;justify-content:flex-end;pointer-events:none}
-.round{pointer-events:auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(29,16,71,.55)}
-.round:hover{background:rgba(29,16,71,.85)}
+.round{pointer-events:auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(var(--shade),.55)}
+.round:hover{background:rgba(var(--shade),.85)}
 .round:focus-visible{outline-color:#52bdf9}
 .round .icon{width:20px;height:20px}
 /* البطاقة في يسار الشاشة في اللغتين حتى لا تغطي صاحب الصورة. */

@@ -130,6 +130,17 @@ return [
         'again' => 'Request a new link',
     ],
 
+    'side' => [
+        'main' => 'Main menu',
+        'open' => 'Open the menu',
+        'close' => 'Close the menu',
+        'fold' => 'Collapse the menu',
+        'unfold' => 'Expand the menu',
+        'account' => 'Account menu',
+        'language' => 'Language',
+        'languages' => ['ar' => 'Arabic', 'en' => 'English'],
+    ],
+
     'home' => [
         'title' => 'Home',
         'welcome' => 'Welcome :name,',

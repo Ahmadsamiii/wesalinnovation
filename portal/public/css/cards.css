@@ -1,0 +1,194 @@
+/* بطاقات تبويبات المشروع: رأس بأيقونة، وعناصر مرتبة، وملفات تُحمَّل بضغطة على السطر كله. */
+:root{--save:#7540b8;--save2:#61329d;--up:#282692;--up2:#1d1b74;--pay:#0b6140;--pay2:#084a31;--wait:#7a4f00;--waitbg:#fdf1d6}
+@media (prefers-color-scheme:dark){:root{--save:#8a5ad0;--save2:#7746bd;--up:#5553cf;--up2:#4543b5;--pay:#187a53;--pay2:#126343;--wait:#f3cf85;--waitbg:#382d15}}
+
+/* الأزرار: لون وأيقونة لكل فعل. */
+.button.save{background:var(--save);color:#fff}
+.button.save:hover{background:var(--save2)}
+.button.upload-go{background:var(--up);color:#fff}
+.button.upload-go:hover{background:var(--up2)}
+.button.pay{background:var(--pay);color:#fff}
+.button.pay:hover{background:var(--pay2)}
+.button:is(.save,.upload-go,.pay){min-height:44px;padding:5px 18px;font-size:14px;border-radius:11px}
+
+/* رأس البطاقة. */
+.ph{display:flex;align-items:center;gap:12px}
+.ph-icon,.item-mark,.zone-icon{flex:none;display:inline-flex;align-items:center;justify-content:center}
+.ph-icon{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent)}
+.ph-icon .icon{width:21px;height:21px}
+.ph-text{flex:1;min-width:0}
+.ph-text h2{overflow-wrap:anywhere}
+.ph-text p{font-size:14px;line-height:1.65;color:var(--muted)}
+.ph-count{display:inline-block;min-width:24px;padding:0 7px;border-radius:99px;background:var(--chip);color:var(--chipfg);font-size:12.5px;font-weight:700;line-height:24px;text-align:center;vertical-align:2px;font-variant-numeric:tabular-nums}
+.ph-end{flex:none}
+
+/* الحالة: لون وأيقونة ونص. */
+.state{flex:none;display:inline-flex;align-items:center;gap:5px;padding:2px 11px 2px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.75;white-space:nowrap;background:var(--chip);color:var(--chipfg)}
+[dir=rtl] .state{padding:2px 9px 2px 11px}
+.state .icon{width:14px;height:14px}
+.state-ok{background:var(--okbg);color:var(--ok)}
+.state-wait{background:var(--waitbg);color:var(--wait)}
+.state-now{background:var(--soft);color:var(--link)}
+.state-fix{background:var(--errbg);color:var(--err)}
+
+/* شبكة بطاقات متساوية الارتفاع في الصف الواحد. */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.tiles .file{margin-top:auto}
+.tiles .file+.file{margin-top:0}
+.tiles .panel>p:not(.muted){font-size:14.5px}
+.bare{background:var(--soft2);border-style:dashed;border-color:var(--line2);box-shadow:none}
+.bare .ph-icon{background:var(--chip);color:var(--muted)}
+.bare>.muted{font-size:14px}
+
+/* سطر الملف. */
+.file{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2);color:var(--ink)}
+.file-kind{flex:none;min-width:42px;height:32px;padding:0 5px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--link);font-size:11.5px;font-weight:900;direction:ltr}
+.file-text{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14.5px;font-weight:700;line-height:1.5}
+.file-text>bdi{align-self:flex-start;overflow-wrap:anywhere}
+.file-text .muted{font-size:13px;font-weight:400;line-height:1.6}
+.file-text i{font-style:normal;margin-inline:2px}
+.file>.icon{flex:none;width:20px;height:20px;color:var(--accent)}
+.file:hover{border-color:var(--accent);background:var(--soft)}
+
+/* قائمة العناصر. */
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--soft2)}
+.panel-item{background:var(--card);border-radius:16px;padding:18px 20px}
+.item.hot{border-color:var(--line2);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.item-mark{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);font-weight:900;font-size:14.5px;font-variant-numeric:tabular-nums}
+.item-mark .icon{width:18px;height:18px}
+.item-mark.ok,.task-done>.item-mark,.milestone-approved>.item-mark{background:var(--okbg);color:var(--ok)}
+.task-doing>.item-mark,.milestone-open>.item-mark{background:var(--waitbg);color:var(--wait)}
+.task-todo>.item-mark{background:var(--chip);color:var(--muted)}
+.item-body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.item-body>strong,.item-top strong{font-size:15.5px;line-height:1.6;overflow-wrap:anywhere}
+.item-body>p{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.item-body>.tag{align-self:flex-start}
+.item-body>strong+p{margin-top:-6px}
+.item-body>.file{max-width:560px}
+.item-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.item-end{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
+.amount{font-variant-numeric:tabular-nums}
+.two-up{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
+
+/* شريط نسبة رفيع. */
+.bar-line{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;background:var(--soft)}
+.bar-line::-webkit-progress-bar{background:var(--soft)}
+.bar-line::-webkit-progress-value{background:var(--accent);border-radius:99px}
+.bar-line::-moz-progress-bar{background:var(--accent);border-radius:99px}
+
+/* الأقسام التي تُفتح داخل العنصر: رفع نسخة، وتعليقات. */
+.folds{display:flex;flex-wrap:wrap;gap:8px 10px}
+.fold{min-width:0}
+.fold[open]{flex:1 1 100%}
+.fold summary{list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--link);font-size:13.5px;font-weight:700;cursor:pointer}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover,.fold[open]>summary{background:var(--soft);border-color:var(--accent)}
+.fold summary .icon{width:17px;height:17px}
+.fold>:not(summary){margin-top:10px}
+.talks{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.talks li{display:flex;gap:10px;font-size:14px;line-height:1.7}
+.talks li>div{flex:1;min-width:0;padding:8px 14px;border-radius:12px;background:var(--soft)}
+.talks p{overflow-wrap:anywhere;white-space:pre-line}
+.talks .avatar{width:34px;height:34px;font-size:14.5px}
+
+/* رفع الملف: سحب وإفلات، أو ضغط للاختيار. */
+.upload{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;max-width:720px}
+.upload .button{align-self:center}
+.zone{position:relative;flex:1 1 300px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:64px;padding:10px 14px;border:1.5px dashed var(--field);border-radius:13px;background:var(--card);cursor:pointer}
+.zone input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.zone:hover,.zone.over{border-color:var(--accent);background:var(--soft)}
+.zone.over{border-style:solid}
+.zone.full{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.zone:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.zone-icon{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--accent)}
+.zone.over .zone-icon,.zone:hover .zone-icon{background:var(--card)}
+.zone.full .zone-icon{background:var(--card);color:var(--ok)}
+.zone-icon .icon{width:19px;height:19px}
+.zone-text{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14.5px;line-height:1.55}
+.zone-text strong{overflow-wrap:anywhere}
+.zone-text .muted{font-size:13px}
+.zone.full .muted{color:var(--ok)}
+.zone-error{flex:1 1 100%;color:var(--err);font-size:13.5px;font-weight:700}
+.kinds{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+.kinds legend{padding:0 0 6px;font-size:14px;font-weight:700}
+.kind{position:relative}
+.kind input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kind span,.chip-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 15px;border:1px solid var(--line2);border-radius:99px;background:var(--card);color:var(--body);font-size:14px;font-weight:700}
+.kind .icon,.chip-button .icon{width:17px;height:17px;color:var(--accent)}
+.kind:hover span,.chip-button:hover{background:var(--soft);border-color:var(--accent)}
+.kind :checked+span,.chip-button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:#fff}
+.kind :checked+span .icon{color:#fff}
+.kind :focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.filter,.road-top{display:flex;flex-wrap:wrap;gap:8px}
+.chip-button span{font-variant-numeric:tabular-nums;opacity:.85}
+
+/* مسار المشروع: مراحل على خط واحد، والحالية مفتوحة. */
+.road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.road>li{position:relative;padding-inline-start:52px}
+.road>li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:17px;top:54px;bottom:-32px;width:2px;background:var(--line2)}
+.road>.road-done:not(:last-child)::before{background:var(--ok)}
+.road-mark{position:absolute;inset-inline-start:0;top:18px;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line2);background:var(--card);color:var(--muted);font-weight:900;font-size:14.5px}
+.road-mark .icon{width:18px;height:18px}
+.road-done>.road-mark{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.road-now>.road-mark{background:var(--grad) border-box;border-color:transparent;color:#fff;box-shadow:0 0 0 5px var(--soft)}
+.phase{display:block;padding:0}
+.phase>summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 20px;border-radius:inherit;cursor:pointer}
+.phase>summary::-webkit-details-marker{display:none}
+.phase>summary:hover{background:var(--soft2)}
+.phase-text{flex:1;min-width:0}
+.phase-text .muted{font-size:14px;line-height:1.6}
+.phase-sum{flex:0 0 170px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+.phase>summary>.icon{flex:none;width:20px;height:20px;color:var(--accent)}
+.phase[open]>summary>.icon,[data-all=close] .icon{transform:rotate(180deg)}
+.phase>:not(summary){margin:0 20px 12px}
+.phase>.milestone:last-child,.phase>.cards:last-child{margin-bottom:18px}
+.milestone{gap:12px}
+.task-form{display:flex;align-items:center;gap:8px}
+.task-form .input{min-height:44px;width:auto;min-width:128px}
+
+@media (max-width:760px){
+  .ph-icon{width:38px;height:38px}
+  .tiles{gap:12px}
+  .item,.panel-item{flex-wrap:wrap;padding:13px 14px}
+  .item-body{flex:1 1 calc(100% - 52px)}
+  .item-end{flex:1 1 100%;justify-content:space-between}
+  .item-end>form{flex:1}
+  .item-end>.state{margin-inline-start:46px}
+  .item-end>form>.button{width:100%}
+  .task-form .field,.task-form .input{flex:1;width:100%}
+  .item-end>.task-form>.button{flex:1;width:auto}
+  .upload .button{flex:1 1 100%}
+  .fold summary{min-height:44px}
+  .road>li{padding-inline-start:0}
+  .road>li:not(:last-child)::before{display:none}
+  .road-mark{position:absolute;top:18px;inset-inline-start:14px;width:32px;height:32px;z-index:1}
+  .phase>summary{flex-wrap:wrap;gap:8px 10px;padding:14px;padding-inline-start:58px}
+  .phase-sum{order:3;flex:1 1 100%}
+  .phase>:not(summary){margin-inline:12px}
+  .milestone{flex-wrap:wrap}
+  .milestone>div{flex:1 1 calc(100% - 52px)}
+  .milestone>.state{margin-inline-start:46px}
+  .filter,.road-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:3px var(--gut)}
+  .chip-button{flex:none}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .panel,.item,.file,.zone,.kind span,.chip-button,.fold summary,.ph-icon,.zone-icon{transition:color var(--t1),background-color var(--t1),border-color var(--t1),box-shadow var(--t2) var(--ease),transform var(--t2) var(--ease)}
+  .chip-button:active,.file:active{transform:scale(.99)}
+  .bar-line.grow::-webkit-progress-value{transition:inline-size var(--t3) var(--ease)}
+  .tiles>*{animation:rise var(--t3) var(--ease) backwards}
+  .tiles>:nth-child(2){animation-delay:50ms}.tiles>:nth-child(3){animation-delay:.1s}.tiles>:nth-child(n+4){animation-delay:.15s}
+  .page>:is(.tiles,.road){animation:none}
+  .road>li{animation:rise var(--t3) var(--ease) backwards}
+}
+@media (hover:hover){
+  .panel:has(.ph):hover{border-color:var(--line2);box-shadow:var(--lift)}
+  .panel:not(.bare):hover>.ph .ph-icon{background:var(--grad);color:#fff}
+  .item:hover{border-color:var(--line2)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .tiles>.panel:hover{transform:translateY(-3px)}
+  .file:hover>.icon{transform:translateY(3px)}
+}
+@media print{.upload,.filter,.road-top,.fold summary{display:none}}
