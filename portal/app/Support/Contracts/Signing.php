@@ -28,11 +28,11 @@ class Signing
     /** يُحفظ الرسم في الجلسة حتى يُدخل صاحبه الرمز، ولا يُعد توقيعًا قبله. */
     public static function hold(Contract $contract, int $versionId, array $strokes): void
     {
-        session()->put(self::KEY, ['contract' => $contract->id, 'step' => $contract->step, 'version' => $versionId, 'strokes' => $strokes]);
+        session()->put(self::KEY, ['contract' => $contract->id, 'step' => $contract->step, 'version' => $versionId, 'seal' => ClientSeal::mark($contract), 'strokes' => $strokes]);
     }
 
     /**
-     * @return array{contract: int, step: string, version: int, strokes: array<string, mixed>}|null
+     * @return array{contract: int, step: string, version: int, seal: string, strokes: array<string, mixed>}|null
      */
     public static function held(Contract $contract): ?array
     {
@@ -65,7 +65,7 @@ class Signing
     }
 
     /**
-     * @param  array{step: string, version: int, strokes: array<string, mixed>}  $held
+     * @param  array{step: string, version: int, seal: string, strokes: array<string, mixed>}  $held
      */
     public static function sign(Contract $contract, User $by, array $held, Request $request): Contract
     {
@@ -81,6 +81,7 @@ class Signing
                 }
 
                 $party = self::party($locked);
+                self::sameSeal($locked, $held['seal'] ?? '');
                 self::record($locked, $by, $held['strokes'], $request);
                 $party === 'client' ? self::first($locked, $by) : self::complete($locked, $by, $version, $path);
             });
@@ -93,6 +94,14 @@ class Signing
         ContractMails::entered($moved, $by);
 
         return $moved;
+    }
+
+    /** المدير التنفيذي يوقّع على الختم الذي رآه. فإن غيّره العميل بعدها يُفتح العقد من جديد. */
+    public static function sameSeal(Contract $contract, string $seen): void
+    {
+        if (self::party($contract) === 'company' && ClientSeal::mark($contract) !== $seen) {
+            throw new StepMoved;
+        }
     }
 
     /** لا أحد مُنح دور المدير التنفيذي باسمه: التوقيع متوقف حتى يُمنح. */

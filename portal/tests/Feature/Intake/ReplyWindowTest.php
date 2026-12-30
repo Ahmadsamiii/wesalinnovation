@@ -156,6 +156,18 @@ class ReplyWindowTest extends IntakeTestCase
         $this->assertSame('open', $this->gate()->status);
     }
 
+    public function test_a_late_opening_mail_shows_the_window_that_starts_with_it(): void
+    {
+        $this->at('2027-01-11 10:00');
+        $gate = $this->gate();
+        $this->assertSame('2027-01-11', $gate->due_on->toDateString());
+        Mail::fake();
+        Gates::announce($this->project->fresh(), $gate);
+
+        $this->assertSame('2027-01-14', $this->gate()->due_on->toDateString());
+        Mail::assertSent(ProjectNoticeMail::class, fn (ProjectNoticeMail $mail): bool => $mail->key === 'gate_opened' && $mail->item->due_on->toDateString() === '2027-01-14');
+    }
+
     public function test_a_decided_gate_gets_no_reminder(): void
     {
         $this->signedIn($this->owner)->post(route('projects.gates.decide', [$this->project, $this->gate()->id]), ['decision' => 'approved']);

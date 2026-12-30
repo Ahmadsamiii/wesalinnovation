@@ -10,6 +10,7 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Models\RoleAssignment;
 use App\Models\User;
+use App\Support\Contracts\ClientSeal;
 use App\Support\Contracts\Document;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -256,7 +257,7 @@ abstract class ContractTestCase extends TestCase
     {
         $contract = $this->contract();
 
-        return $this->on($by)->post($this->to('sign.store'), ['step' => $contract->step, 'version' => $contract->shared_version_id, 'consent' => '1', 'strokes' => $this->strokes()]);
+        return $this->on($by)->post($this->to('sign.store'), ['step' => $contract->step, 'version' => $contract->shared_version_id, 'seal' => ClientSeal::mark($contract), 'consent' => '1', 'strokes' => $this->strokes()]);
     }
 
     protected function sign(User $by): TestResponse

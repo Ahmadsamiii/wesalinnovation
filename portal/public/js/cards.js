@@ -6,24 +6,44 @@
         return Array.prototype.slice.call((root || document).querySelectorAll(selector));
     }
 
+    /* السحب فوق الحقل وإفلات الملف فيه. take يتسلّم الملفات. */
+    function dropping(box, take) {
+        var depth = 0;
+
+        function over(on) {
+            depth = Math.max(0, depth + (on ? 1 : -1));
+            box.classList.toggle('over', depth > 0);
+        }
+
+        box.addEventListener('dragenter', function () { over(true); });
+        box.addEventListener('dragleave', function () { over(false); });
+        box.addEventListener('dragover', function (event) { event.preventDefault(); });
+        box.addEventListener('drop', function (event) {
+            event.preventDefault();
+            depth = 0;
+            box.classList.remove('over');
+            if (event.dataTransfer.files.length) { take(event.dataTransfer.files); }
+        });
+    }
+
+    /* سبب رفض الملف قبل رفعه، أو نص فارغ. والخادم يتحقق بعده. */
+    function problem(box, input, file) {
+        var dot = file.name.lastIndexOf('.');
+        var ending = dot < 0 ? '' : file.name.slice(dot).toLowerCase();
+        if (input.accept.split(',').indexOf(ending) < 0) { return box.dataset.type; }
+        return file.size > Number(box.dataset.max) ? box.dataset.big : '';
+    }
+
     function zone(box) {
         var input = box.querySelector('input');
         var name = box.querySelector('[data-zone-name]');
         var hint = box.querySelector('[data-zone-hint]');
         var error = box.querySelector('[data-zone-error]');
         var label = name.textContent;
-        var allowed = input.accept.split(',');
-        var depth = 0;
 
-        function problem(file) {
-            var dot = file.name.lastIndexOf('.');
-            if (allowed.indexOf(file.name.slice(dot < 0 ? file.name.length : dot).toLowerCase()) < 0) { return box.dataset.type; }
-            return file.size > Number(box.dataset.max) ? box.dataset.big : '';
-        }
-
-        function show() {
+        function show(reason) {
             var file = input.files[0];
-            var wrong = file ? problem(file) : '';
+            var wrong = reason || (file ? problem(box, input, file) : '');
             if (wrong) { input.value = ''; file = null; }
             error.textContent = wrong;
             error.hidden = !wrong;
@@ -32,25 +52,13 @@
             name.textContent = file ? file.name : label;
         }
 
-        function over(on) {
-            depth = Math.max(0, depth + (on ? 1 : -1));
-            box.classList.toggle('over', depth > 0);
-        }
-
-        input.addEventListener('change', show);
-        box.addEventListener('dragenter', function () { over(true); });
-        box.addEventListener('dragleave', function () { over(false); });
-        box.addEventListener('dragover', function (event) { event.preventDefault(); });
-        box.addEventListener('drop', function (event) {
-            event.preventDefault();
-            depth = 0;
-            box.classList.remove('over');
-            if (event.dataTransfer.files.length) {
-                input.files = event.dataTransfer.files;
-                show();
-            }
+        input.addEventListener('change', function () { show(''); });
+        // الحقل لملف واحد، والمتصفح يقبل إفلات أكثر من ملف فيه.
+        dropping(box, function (files) {
+            if (files.length === 1) { input.files = files; }
+            show(files.length === 1 ? '' : box.dataset.one);
         });
-        show();
+        show('');
     }
 
     function filter(bar) {

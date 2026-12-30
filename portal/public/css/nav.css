@@ -41,6 +41,8 @@ html:has(.shell){scroll-padding-top:80px}
   .folded .brand img{width:44px;height:32px;object-fit:cover;object-position:100% 50%}
   .folded .side-me{display:inline-flex;margin:0 auto 12px}
   .folded .side nav{overflow:visible}
+  .folded .side.long nav{overflow:hidden auto}
+  .folded .side.long li [data-tip]::after{display:none}
   .folded .side li :is(a,.side-exit){justify-content:center;padding-inline:0}
   .folded .side li :is(a,.side-exit) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .folded .side-title{height:1px;margin:10px 12px;padding:0;background:var(--line);overflow:hidden;color:transparent}

@@ -114,6 +114,8 @@ class Gates
     /** يرسل تنبيه الفتح، ومن وصوله تبدأ المهلة. وما لم يصل تبقى المهلة كاملة. */
     public static function announce(Project $project, ProjectGate $gate): void
     {
+        // الموعد في الرسالة هو الموعد الذي يُحفظ بعد وصولها.
+        $gate->due_on = self::window();
         $reached = Notify::now($project, 'gate_opened', $gate);
 
         if ($reached === []) {

@@ -16,6 +16,7 @@
                 @csrf
                 <input type="hidden" name="step" value="{{ $contract->step }}">
                 <input type="hidden" name="version" value="{{ $version['id'] }}">
+                @if ($party === 'company')<input type="hidden" name="seal" value="{{ App\Support\Contracts\ClientSeal::mark($contract) }}">@endif
                 <input type="hidden" name="strokes" value="{{ old('strokes') }}">
                 <div class="pad">
                     <svg viewBox="0 0 420 170" role="img" aria-label="{{ $t('pad') }}" data-pad><g class="ink"></g></svg>

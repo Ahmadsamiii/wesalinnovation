@@ -76,6 +76,14 @@ class ClientSeal
         return Storage::disk('local')->path($path);
     }
 
+    /** علامة الختم القائم، ليُعرف تغيّره بين فتح صفحة التوقيع وتأكيده. */
+    public static function mark(Contract $contract): string
+    {
+        $path = $contract->details?->seal_path;
+
+        return $path === null ? '' : hash('sha256', $path);
+    }
+
     /** صورة الختم داخل الصفحة نفسها، فلا يكون له رابط يُفتح من خارجها. */
     public static function preview(?string $path): ?string
     {

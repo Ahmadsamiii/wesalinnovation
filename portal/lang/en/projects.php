@@ -129,7 +129,6 @@ return [
     ],
     'approvals' => [
         'rule' => 'You have three working days to reply. Deliverables count as approved if no notes arrive in that time.',
-        'due' => 'Last day to reply',
         'note' => 'Your notes (needed when you request changes)',
         'approve' => 'Approve',
         'request' => 'Request changes',
@@ -156,6 +155,7 @@ return [
     'upload' => [
         'hint' => 'Drag the file here or click to choose it, up to 20 MB.',
         'too_big' => 'The file is larger than 20 MB.',
+        'one' => 'One file can be uploaded at a time.',
         'bad_type' => 'This file type is not accepted. PDF, Office files, images and ZIP are allowed.',
         'submit' => 'Upload',
         'new_version' => 'Upload a version',
@@ -177,7 +177,6 @@ return [
         'none' => 'No files yet.',
         'add' => 'Add a file',
         'category' => 'Type',
-        'file' => 'File',
     ],
     'comments' => [
         'title' => 'Comments (:count)',

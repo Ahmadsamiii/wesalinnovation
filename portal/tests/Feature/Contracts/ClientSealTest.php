@@ -4,6 +4,7 @@ namespace Tests\Feature\Contracts;
 
 use App\Enums\MemberRole;
 use App\Models\ProjectFile;
+use App\Support\Contracts\ClientSeal;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -92,6 +93,29 @@ class ClientSealTest extends ContractTestCase
         $this->on($this->owner)->withUnencryptedCookie('portal_locale', 'en')->get($this->to('sign'))->assertOk()->assertSee('Save the seal')->assertSee('Entity seal');
         $this->post($this->to('seal'), ['seal' => $this->seal()])->assertSessionHasNoErrors();
         $this->get($this->to('sign'))->assertOk()->assertSee('data:image/png', false)->assertSee('Delete the seal');
+    }
+
+    public function test_saving_after_a_download_returns_to_the_page_and_not_to_the_file(): void
+    {
+        $this->reach('client_sign');
+        $this->on($this->owner)->get($this->to('show'))->assertOk();
+        $this->get($this->to('pdf'))->assertDownload();
+        $this->post($this->to('seal'), ['seal' => $this->seal()])->assertRedirect($this->to('show'))->assertSessionHas('notice');
+    }
+
+    public function test_the_ceo_does_not_sign_over_a_seal_changed_after_the_page_opened(): void
+    {
+        $this->reach('ceo_sign');
+        $this->on($this->ceo)->get($this->to('sign'))->assertOk()->assertSee('name="seal"', false);
+        $this->travel(2)->minutes();
+        $this->drawn($this->ceo)->assertRedirect($this->to('code'));
+        $code = $this->sentCode();
+        ClientSeal::store($this->contract(), $this->owner, $this->seal());
+
+        $this->post($this->to('code.confirm'), $this->boxes($code))->assertSessionHas('error', __('contracts.server.stale'));
+        $this->assertSame('ceo_sign', $this->contract()->step);
+        $data = ['step' => 'ceo_sign', 'version' => $this->contract()->shared_version_id, 'seal' => '', 'consent' => '1', 'strokes' => $this->strokes()];
+        $this->post($this->to('sign.store'), $data)->assertSessionHas('error', __('contracts.server.stale'));
     }
 
     #[DataProvider('refused')]

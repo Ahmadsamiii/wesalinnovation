@@ -68,10 +68,28 @@
         nav.scrollTop = item.offsetTop - nav.clientHeight / 2;
     }
 
+    /* المطوية على شاشة قصيرة: تُمرَّر، وأسماء البنود من المتصفح لأن التمرير يقص ما يخرج عنها. */
+    function fit(side, nav) {
+        function measure() {
+            side.classList.remove('long');
+            side.classList.toggle('long', root.classList.contains('folded') && nav.scrollHeight > nav.clientHeight + 1);
+        }
+
+        nav.querySelectorAll('[data-tip]').forEach(function (item) {
+            item.addEventListener('mouseenter', function () {
+                if (side.classList.contains('long')) { item.title = item.dataset.tip; } else { item.removeAttribute('title'); }
+            });
+        });
+        window.addEventListener('resize', measure);
+        new MutationObserver(measure).observe(root, { attributes: true, attributeFilter: ['class'] });
+        measure();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         var side = document.getElementById('side');
         folding(side.querySelector('.side-fold'));
         drawer(side);
+        fit(side, document.getElementById('side-nav'));
         reveal(document.getElementById('side-nav'));
     });
 })();

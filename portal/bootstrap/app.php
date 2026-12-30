@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\DownloadIsNotAPage;
 use App\Http\Middleware\EnforceSessionTimeouts;
 use App\Http\Middleware\RequireTwoFactorSetup;
 use App\Http\Middleware\ScrubUserAgent;
@@ -21,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // عامة لا ضمن web: تشمل 404 و405 و429 وصفحة الصيانة أيضًا.
         $middleware->prepend([ScrubUserAgent::class, SetLocale::class, SecurityHeaders::class]);
-        $middleware->web(append: [EnforceSessionTimeouts::class]);
+        $middleware->web(append: [EnforceSessionTimeouts::class, DownloadIsNotAPage::class]);
         $middleware->encryptCookies(except: [SetLocale::COOKIE]);
         $middleware->trustHosts(at: fn (): array => [
             '^'.preg_quote((string) parse_url((string) config('app.url'), PHP_URL_HOST)).'$',

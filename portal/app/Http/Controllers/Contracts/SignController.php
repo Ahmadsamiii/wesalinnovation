@@ -46,13 +46,14 @@ class SignController extends ContractBaseController
     {
         $contract = $this->signing($request, $project);
         $data = $request->validate([
-            'version' => ['required', 'integer'], 'consent' => ['accepted'], 'strokes' => ['required', 'string'],
+            'version' => ['required', 'integer'], 'seal' => ['nullable', 'string'], 'consent' => ['accepted'], 'strokes' => ['required', 'string'],
         ], ['consent.*' => __('contracts.server.invalid.consent'), 'strokes.*' => __('contracts.server.invalid.strokes')]);
 
         if ((int) $data['version'] !== $contract->shared_version_id) {
             throw new StepMoved;
         }
 
+        Signing::sameSeal($contract, (string) ($data['seal'] ?? ''));
         $strokes = Strokes::read($data['strokes']) ?? throw ValidationException::withMessages(['strokes' => __('contracts.server.invalid.strokes')]);
         Signing::hold($contract, $contract->shared_version_id, $strokes);
 

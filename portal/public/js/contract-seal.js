@@ -33,6 +33,19 @@
         input.files = files.files;
     }
 
+    /* إفلات صورة واحدة فوق الحقل. */
+    function dropping(area, take) {
+        ['dragenter', 'dragover'].forEach(function (type) {
+            area.addEventListener(type, function (event) { event.preventDefault(); area.classList.add('over'); });
+        });
+        area.addEventListener('dragleave', function () { area.classList.remove('over'); });
+        area.addEventListener('drop', function (event) {
+            event.preventDefault();
+            area.classList.remove('over');
+            if (event.dataTransfer.files.length === 1) { take(event.dataTransfer.files); }
+        });
+    }
+
     function sealArea(area) {
         const input = area.querySelector('input');
         const name = area.querySelector('[data-seal-name]');
@@ -72,17 +85,7 @@
         }
 
         input.addEventListener('change', check);
-        ['dragenter', 'dragover'].forEach(function (type) {
-            area.addEventListener(type, function (event) { event.preventDefault(); area.classList.add('over'); });
-        });
-        area.addEventListener('dragleave', function () { area.classList.remove('over'); });
-        area.addEventListener('drop', function (event) {
-            event.preventDefault();
-            area.classList.remove('over');
-            if (event.dataTransfer.files.length !== 1) { return; }
-            input.files = event.dataTransfer.files;
-            check();
-        });
+        dropping(area, function (files) { input.files = files; check(); });
     }
 
     document.querySelectorAll('[data-seal]').forEach(sealArea);
