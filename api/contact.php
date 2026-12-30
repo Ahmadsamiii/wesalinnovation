@@ -23,6 +23,7 @@ try {
 // يُرد على الزائر أولًا، ثم يُرسل الإشعار. الرد على الإشعار يصل إلى صاحب الرسالة
 respondThenContinue(['ok' => true, 'message' => 'وصلتنا رسالتك. نرد عليك خلال يوم عمل واحد.']);
 $e = fn(string $v): string => nl2br(htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
-$html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.8;color:#20134f">'
-      . "<p>الاسم: {$e($name)}<br>البريد: {$e($email)}<br>الموضوع: {$e($subject)}</p><p>{$e($message)}</p></div>";
+$html = mailPage('ar', $subject, mailDaypart(), mailLine($e($message))
+      . mailFacts([['الاسم', $e($name)], ['البريد الإلكتروني', $e($email)]])
+      . mailNote('الرد على هذه الرسالة يصل إلى صاحبها مباشرة.'));
 sendMail(CONTACT_TO, 'رسالة جديدة من ' . SITE_NAME . ': ' . $subject, $html, ['copy' => true, 'reply_to' => $email]);

@@ -270,13 +270,9 @@ function taskWeeklyReport(): int
     $resolvedN = (int)$avgRow['c'];
     $avgTxt    = $avgRow['a'] !== null ? round((float)$avgRow['a'], 1) . ' ساعة' : 'لا توجد تذاكر حُلّت هذا الأسبوع';
 
-    $html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9">'
-        . '<p>التقرير الأسبوعي لتذاكر الدعم في وصال</p>'
-        . '<ul>'
-        . '<li>التذاكر المفتوحة حالياً: <b>' . $open . '</b></li>'
-        . '<li>المتجاوزة لموعد حلّها: <b>' . $overdue . '</b></li>'
-        . '<li>متوسط زمن الحل هذا الأسبوع (' . $resolvedN . ' تذكرة): <b>' . $avgTxt . '</b></li>'
-        . '</ul></div>';
+    $html = mailPage('ar', 'التقرير الأسبوعي لتذاكر الدعم', mailDaypart(), mailLine('أرقام التذاكر حتى اليوم:')
+        . mailFacts([['التذاكر المفتوحة', (string)$open], ['المتجاوزة لموعد حلّها', (string)$overdue],
+                     ['المحلولة هذا الأسبوع', (string)$resolvedN], ['متوسط زمن الحل', $avgTxt]]));
 
     $sent = 0;
     foreach (db()->query("SELECT email FROM users WHERE support_level IN ('lead','exec')")->fetchAll() as $u) {

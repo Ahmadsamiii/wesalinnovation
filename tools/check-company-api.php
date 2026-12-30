@@ -694,13 +694,13 @@ do { curl_multi_exec($mh, $active); curl_multi_select($mh, 0.2); } while ($activ
 $oks = 0; foreach ($hs as $ch) { $j = json_decode((string)curl_multi_getcontent($ch), true); if (($j['ok'] ?? false) === true) { $oks++; } }
 usleep(300000);
 check('4 إلغاءات متزامنة: بريد إلغاء واحد فقط', $oks === 4 && count(mailsTo('race@example.com', 'إلغاء موعد استشارتك')) === 1, "ok=$oks mails=" . count(mailsTo('race@example.com', 'إلغاء موعد استشارتك')));
-/* 13) سقف 50 سطرًا في التقرير */
+/* 13) سقف 30 سطرًا في التقرير */
 $ins = $pdo->prepare("INSERT INTO company_submissions (kind,ref,token,status,lang,name,phone,email,body,consent,created_at,updated_at) VALUES ('contact',?,?, 'received','ar','اسم تجريبي','+966500009999','bulk@example.com','نص تجريبي طويل كفاية',1,NOW(),NOW())");
 for ($i = 0; $i < 60; $i++) { $ins->execute([sprintf('WSL-C-2026-9%03d', $i), md5("bulk$i")]); }
 $out = $digest(['--print']);
 $newCount = (int)$pdo->query("SELECT COUNT(*) FROM company_submissions WHERE created_at >= UTC_TIMESTAMP() - INTERVAL 24 HOUR AND status <> 'cancelled'")->fetchColumn();
 $firstList = explode('استشارات خلال 48 ساعة', explode('معلّق بلا معالجة', $out)[0])[0];
-check('التقرير: 50 سطرًا كحد أعلى لكل قائمة مع «و N أخرى»', $newCount > 50 && str_contains($out, 'و ' . ($newCount - 50) . ' أخرى') && substr_count($firstList, 'فتح') === 50, "$newCount " . substr_count($firstList, 'فتح'));
+check('التقرير: 30 سطرًا كحد أعلى لكل قائمة مع «و N أخرى»', $newCount > 30 && str_contains($out, 'و ' . ($newCount - 30) . ' أخرى') && substr_count($firstList, 'WSL-') === 30, "$newCount " . substr_count($firstList, 'WSL-'));
 $pdo->exec("DELETE FROM company_submissions WHERE email='bulk@example.com'");
 
 /* ---------- حد المعدّل ---------- */
@@ -728,7 +728,7 @@ $evil = ['kind' => 'request', 'ref' => 'WSL-R-2026-0001', 'token' => str_repeat(
          'phone' => '+966501234567', 'email' => 'a@b.com', 'gender' => null, 'body' => "<img src=x onerror=alert(1)>\nسطر"];
 $data = ['capacity' => 'company', 'company_en' => '<b>Co</b>', 'company_ar' => null, 'country' => 'sa', 'city' => '"><svg>', 'service' => 'dev'];
 [$sub, $html] = companyBuildTeamMail($evil, $data, null, [['orig_name' => '<x>.pdf', 'size' => 2048]]);
-check('بريد الفريق: لا وسوم خام من إدخال المستخدم', !preg_match('/<script|<img|<svg|<b>Co/i', $html) && str_contains($html, '&lt;script&gt;'));
+check('بريد الفريق: لا وسوم خام من إدخال المستخدم', !preg_match('/<script|<img src=x|<svg|<b>Co/i', $html) && str_contains($html, '&lt;script&gt;'));
 check('بريد الفريق: الموضوع بلا سطر جديد ويحوي المرجع', !preg_match('/[\r\n]/', $sub) && str_contains($sub, 'WSL-R-2026-0001'));
 check('بريد الفريق بلا رمز التتبع ويحوي رابط شاشة الفريق', !str_contains($html, str_repeat('a', 32)) && str_contains($html, 'staff-requests.html?ref=WSL-R-2026-0001'));
 [$sub, $html] = companyBuildUserMail($evil);
@@ -865,7 +865,7 @@ echo "\nشاشة الفريق: الأعطال والدخول والاتجاه\n"
 $sh = (string)file_get_contents("$ROOT/staff-requests.html");
 check('شاشة الفريق: صندوق خطأ ظاهر مع زر إعادة المحاولة، خارج #app المخفي', preg_match('/<\/section>\s*<section class="box" id="fatalBox" hidden>.*?id="retryBtn"/s', $sh) === 1
     && str_contains($sh, "function showFatal") && substr_count($sh, 'showFatal(') >= 3 && str_contains($sh, "retry: 'إعادة المحاولة'") && str_contains($sh, "retry: 'Try again'"));
-check('شاشة الفريق: لا تُكتب أخطاء التحميل في #err المخفي', !str_contains($sh, "loading = false; note('err'") && str_contains($sh, ".catch(function () { loading = false; showFatal(t('net')); })"));
+check('شاشة الفريق: لا تُكتب أخطاء التحميل في #err المخفي', !str_contains($sh, "if (mine === seq) note('err'") && str_contains($sh, ".catch(function () { if (mine === seq) showFatal(t('net')); })"));
 check('شاشة الفريق: رسائل الدخول محلية بحسب الحالة 401/429/5xx بلا استعمال j.error من auth.php',
     str_contains($sh, "r.status === 401 ? t('loginBad')") && str_contains($sh, "r.status === 429 ? t('loginMany')") && str_contains($sh, "r.status >= 500 ? t('srvErr')") && !str_contains($sh, "j.error || t('badLogin')")
     && str_contains($sh, "loginBad: 'The email or password is incorrect.'") && str_contains($sh, "loginBad: 'البريد أو كلمة المرور غير صحيحة.'"));

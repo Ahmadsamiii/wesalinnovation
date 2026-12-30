@@ -33,14 +33,19 @@ foreach (['SMTP_HOST' => '127.0.0.1', 'SMTP_PORT' => $port, 'SMTP_ENCRYPTION' =>
           'MAIL_FROM' => 'no-reply@example.sa', 'MAIL_FROM_NAME' => 'x', 'MAIL_COPY_TO' => 'copy@example.sa'] as $k => $v) { define($k, $v); }
 ini_set('error_log', '/dev/null');
 
+require __DIR__ . '/../api/mail-template.php';
 $source = file_get_contents(__DIR__ . '/../api/db.php');
 $from = strpos($source, '/** إرسال بريد HTML');
 eval(substr($source, $from, strpos($source, '/** «20 أكتوبر 2026»') - $from));
 
-$sent = [sendMail('a@example.sa', 's', '<p>one</p>'), sendMail('a@example.sa', 's', '<p>two</p>', ['copy' => true, 'reply_to' => 'visitor@example.sa']),
-         sendMail('a@example.sa', 's', '<p>three</p>', ['copy' => true, 'reply_to' => "x@example.sa\r\nBcc: y@example.sa"]), sendMail('Copy@example.sa', 's', '<p>four</p>', ['copy' => true]),
-         sendMail('a@example.sa', 's', str_repeat('ن', 4000), ['reply_to' => "\"a\\\nbcc:v@evil.sa,b\"@x.sa"])];
-$mail = array_map(fn() => base64_decode((string)fgets($pipes[1])), $sent);
+// تُقرأ كل رسالة بعد إرسالها، فلا يمتلئ أنبوب الخادم الوهمي وينتظر كلٌّ منهما الآخر
+$sent = $mail = [];
+foreach ([['a@example.sa', '<p>one</p>', []], ['a@example.sa', '<p>two</p>', ['copy' => true, 'reply_to' => 'visitor@example.sa']],
+          ['a@example.sa', '<p>three</p>', ['copy' => true, 'reply_to' => "x@example.sa\r\nBcc: y@example.sa"]], ['Copy@example.sa', '<p>four</p>', ['copy' => true]],
+          ['a@example.sa', str_repeat('ن', 4000), ['reply_to' => "\"a\\\nbcc:v@evil.sa,b\"@x.sa"]]] as [$to, $html, $options]) {
+    $sent[] = sendMail($to, 's', $html, $options);
+    $mail[] = base64_decode((string)fgets($pipes[1]));
+}
 $body = fn(string $m): string => base64_decode(substr($m, strpos($m, "\r\n\r\n") + 4));
 proc_close($proc);
 
@@ -56,6 +61,10 @@ $checks = [
     'النص الطويل بلا مسافات يصل كاملًا في أسطر قصيرة' => str_contains($body($mail[4]), str_repeat('ن', 4000)) && max(array_map('strlen', explode("\r\n", $mail[4]))) < 200,
     'رسالة المتابع نفسه بلا نسخة ثانية' => $rcpt($mail[3]) === 1,
     'رأس الصفحة يمنع قلب الألوان' => str_contains($body($mail[0]), '<meta name="color-scheme" content="light only">'),
+    'كل رسالة تخرج بالقالب الموحد' => str_contains($body($mail[0]), '/images/mail/logo.png') && str_contains($body($mail[0]), '/images/mail/wave.png'),
+    'اسم المخاطَب يُرمَّز' => str_contains(mailPage('ar', 't', '<b>س</b>', ''), '&lt;b&gt;س&lt;/b&gt;'),
+    'النسخة الإنجليزية بلا حرف عربي' => !preg_match('/\p{Arabic}/u', mailPage('en', 'Title', 'Hello Sara,',
+        mailLine('Text', 'en') . mailFacts([['Total', mailMoney('10', 'en')]], 'en') . mailButton('https://example.sa', 'Open', 'en') . mailNote('Note', 'en'))),
     'الصفحة الكاملة لا تُغلَّف مرتين' => mailDocument('<!DOCTYPE html><html></html>') === '<!DOCTYPE html><html></html>',
 ];
 foreach ($checks as $name => $ok) { echo $ok ? '✓ ' : '✗ ', $name, "\n"; }

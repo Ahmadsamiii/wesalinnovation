@@ -120,6 +120,7 @@ session_set_cookie_params([
     'samesite' => 'Lax',
     'secure'   => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
 ]);
+require_once __DIR__ . '/mail-template.php';
 require_once __DIR__ . '/session-lib.php';   // الجلسة الموحدة مع مساحة العمل (مطفأة افتراضياً)
 session_start();
 
@@ -1157,12 +1158,9 @@ function sendMail(string $to, string $subject, string $html, array $options = []
 /** base64 يبقي كل سطر قصيرًا مهما كان نص الزائر */
 const MAIL_BODY_HEADERS = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
 
-/** صفحة كاملة حول نص الرسالة. تطبيق Gmail يقلب الألوان في الوضع الداكن ما لم يجد light only في رأسها */
+/** كل رسالة تخرج بالقالب الموحد: ما لم يُبنَ منه يُوضع داخله */
 function mailDocument(string $html): string {
-    if (stripos($html, '<html') !== false) return $html;
-    return "<!doctype html>\r\n<html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\r\n"
-         . "<meta name=\"color-scheme\" content=\"light only\"><meta name=\"supported-color-schemes\" content=\"light only\"></head>\r\n"
-         . "<body style=\"margin:0;padding:16px;background:#ffffff\">\r\n" . $html . "\r\n</body></html>";
+    return stripos($html, '<html') !== false ? $html : mailPage('ar', MAIL_FROM_NAME, '', $html);
 }
 
 /** عنوان متابع الرسائل، أو فارغ إن لم يُضبط أو كانت الرسالة له */
@@ -1300,27 +1298,17 @@ function inviteSubject(string $eff): string {
     return $eff === 'user' ? 'دعوة لتجربة منصة وصال' : ($eff === 'client' ? 'دعوة إلى مساحة عمل وصال' : 'دعوة للانضمام لفريق وصال');
 }
 
-/** قالب بريد الدعوة: باسم المدعو إن وُجد، وتاريخ نهاية صلاحيتها */
+/** بريد الدعوة: باسم المدعو إن وُجد، وتاريخ نهاية صلاحيتها */
 function inviteEmailHtml(string $inviter, string $roleTarget, string $link, string $name = '', int $expiresTs = 0): string {
     $isTeam  = $roleTarget !== 'user';
-    $isClient = $roleTarget === 'client';
-    $roleTxt = $isClient ? 'إلى مساحة عمل وصال لمتابعة مشروعك معنا'
-             : ($isTeam ? 'للانضمام لفريق وصال بصفة ' . roleName($roleTarget) : 'لتجربة منصة وصال');
-    $btnTxt  = $isTeam ? 'قبول الدعوة وإنشاء حسابي' : 'تجربة وصال الآن';
-    $i = htmlspecialchars($inviter, ENT_QUOTES, 'UTF-8');
-    $hi = $name !== '' ? 'السلام عليكم ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '،' : 'السلام عليكم،';
-    $until = $expiresTs > 0
-        ? '<div style="font-size:13px;color:#5b4f78;margin-bottom:14px">الدعوة صالحة حتى <b>' . arDateLong($expiresTs) . '</b>. بعد هذا التاريخ يلزم طلب دعوة جديدة.</div>'
-        : '';
-    return '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#f4f2fb;padding:32px 16px">'
-        . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
-        . '<div style="background:linear-gradient(135deg,#814fc3,#282692);padding:26px;text-align:center;color:#fff;font-size:22px;font-weight:bold">وصــال</div>'
-        . '<div style="padding:28px 26px;color:#3d3558;line-height:1.9;font-size:15px">'
-        . $hi . '<br><b>' . $i . '</b> يدعوك ' . $roleTxt . '.<br>وصال منصة سعودية تعمل بالذكاء الاصطناعي، وتجيب الأشخاص ذوي الإعاقة عن حقوقهم والخدمات المتاحة لهم.'
-        . '<div style="text-align:center;margin:26px 0"><a href="' . $link . '" style="background:linear-gradient(135deg,#814fc3,#5039a8);color:#fff;text-decoration:none;padding:14px 34px;border-radius:99px;font-weight:bold;display:inline-block">' . $btnTxt . '</a></div>'
-        . $until
-        . '<div style="font-size:12px;color:#8a7fa3">إذا لم يعمل الزر فانسخ الرابط التالي:<br><span dir="ltr" style="word-break:break-all">' . $link . '</span></div>'
-        . '</div></div></div>';
+    $roleTxt = $roleTarget === 'client' ? ' لمتابعة مشروعك معنا' : ($isTeam ? ' بصفة ' . roleName($roleTarget) : '');
+    $inner = mailLine('الدعوة من <b>' . mailEsc($inviter) . '</b>' . mailEsc($roleTxt) . '.')
+        . mailLine('وصال منصة سعودية تعمل بالذكاء الاصطناعي، وتجيب الأشخاص ذوي الإعاقة عن حقوقهم والخدمات المتاحة لهم.')
+        . mailButton($link, $isTeam ? 'قبول الدعوة وإنشاء حسابي' : 'تجربة وصال الآن');
+    if ($expiresTs > 0) {
+        $inner .= mailNote('الدعوة صالحة حتى <b>' . arDateLong($expiresTs) . '</b>. بعد هذا التاريخ يلزم طلب دعوة جديدة.');
+    }
+    return mailPage('ar', inviteSubject($roleTarget), $name !== '' ? $name . '،' : mailDaypart(), $inner);
 }
 
 /* ---------- التجربة الموسّعة — دعوات النسخة التجريبية ----------
@@ -1346,41 +1334,22 @@ function markInvitationTried(): void {
     } catch (Throwable $e) { /* التتبع لا يوقف الرد */ }
 }
 
-/** قالب بريد دعوة الاستبيان — عام لأي استبيان، وتُضاف فقرة التجربة الموسّعة
- *  فقط للاستبيان الذي يمنحها (grants_trial=1) بنفس نص الدعوة الأصلي. */
-function surveyInviteEmailHtml(string $surveyTitle, string $link, bool $grantsTrial): string {
-    $title = htmlspecialchars($surveyTitle, ENT_QUOTES, 'UTF-8');
-    $lead = $grantsTrial
-        ? 'تمت دعوتك لتجربة <b>وصال</b>، وهي منصة سعودية تعمل بالذكاء الاصطناعي لخدمة الأشخاص ذوي الإعاقة.'
-          . '<br>يفتح لك الرابط تجربة موسّعة لمدة <b>' . (int)BETA_TRIAL_HOURS . ' ساعة</b> دون الحاجة إلى حساب. اسأل المساعد عن حقوقك والخدمات والتقنيات المساعدة بالطريقة التي تناسبك، ثم شاركنا رأيك في استبانة «' . $title . '»، ولن تستغرق أكثر من دقيقة.'
-        : 'ندعوك لمشاركة رأيك في استبانة «<b>' . $title . '</b>». دقائق قليلة من وقتك تساعدنا على تطوير وصال.';
-    $btnTxt = $grantsTrial ? 'ابدأ التجربة الآن' : 'فتح الاستبانة';
-    return '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#f4f2fb;padding:32px 16px">'
-        . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
-        . '<div style="background:linear-gradient(135deg,#814fc3,#282692);padding:26px;text-align:center;color:#fff;font-size:22px;font-weight:bold">وصــال</div>'
-        . '<div style="padding:28px 26px;color:#3d3558;line-height:1.9;font-size:15px">'
-        . 'السلام عليكم،<br>' . $lead
-        . '<div style="text-align:center;margin:26px 0"><a href="' . $link . '" style="background:linear-gradient(135deg,#814fc3,#5039a8);color:#fff;text-decoration:none;padding:14px 34px;border-radius:99px;font-weight:bold;display:inline-block">' . $btnTxt . '</a></div>'
-        . '<div style="font-size:12px;color:#8a7fa3">إذا لم يعمل الزر فانسخ الرابط التالي:<br><span dir="ltr" style="word-break:break-all">' . $link . '</span></div>'
-        . '</div></div></div>';
+/** بريد دعوة الاستبيان، عام لأي استبيان. فقرة التجربة الموسّعة
+ *  للاستبيان الذي يمنحها وحده (grants_trial=1). */
+function surveyInviteEmailHtml(string $link, bool $grantsTrial): string {
+    $inner = $grantsTrial
+        ? mailLine('<b>وصال</b> منصة سعودية تعمل بالذكاء الاصطناعي لخدمة الأشخاص ذوي الإعاقة.')
+          . mailLine('يفتح لك الرابط تجربة موسّعة لمدة <b>' . (int)BETA_TRIAL_HOURS . ' ساعة</b> دون الحاجة إلى حساب. اسأل المساعد عن حقوقك والخدمات والتقنيات المساعدة بالطريقة التي تناسبك، ثم شاركنا رأيك في الاستبانة، ولن تستغرق أكثر من دقيقة.')
+        : mailLine('دقائق قليلة من وقتك ورأيك تساعدنا على تطوير وصال.');
+    return mailPage('ar', 'دعوتك لاستبيان', mailDaypart(), $inner . mailButton($link, $grantsTrial ? 'ابدأ التجربة الآن' : 'فتح الاستبانة'));
 }
 
-/** قالب بريد إعادة تعيين كلمة المرور */
+/** بريد إعادة تعيين كلمة المرور */
 function resetEmailHtml(string $name, string $link, bool $byAdmin, int $hours): string {
-    $n = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-    $lead = $byAdmin
-        ? 'أعاد مدير النظام في وصال تعيين كلمة مرورك. اضغط الزر لاختيار كلمة مرور جديدة.'
-        : 'وصلنا طلب لإعادة تعيين كلمة مرور حسابك في وصال. اضغط الزر لاختيار كلمة مرور جديدة.';
-    return '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#f4f2fb;padding:32px 16px">'
-        . '<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e4ddf0">'
-        . '<div style="background:linear-gradient(135deg,#814fc3,#282692);padding:26px;text-align:center;color:#fff;font-size:22px;font-weight:bold">وصــال</div>'
-        . '<div style="padding:28px 26px;color:#3d3558;line-height:1.9;font-size:15px">'
-        . 'أهلاً <b>' . $n . '</b>،<br>' . $lead
-        . '<div style="text-align:center;margin:26px 0"><a href="' . $link . '" style="background:linear-gradient(135deg,#814fc3,#5039a8);color:#fff;text-decoration:none;padding:14px 34px;border-radius:99px;font-weight:bold;display:inline-block">تعيين كلمة مرور جديدة</a></div>'
-        . '<div style="font-size:13px;color:#8a7fa3">الرابط صالح لمدة ' . $hours . ' ساعة، ويُستخدم مرة واحدة فقط.<br>'
-        . 'إذا لم تطلب ذلك فتجاهل هذه الرسالة، ولن تتغير كلمة مرورك.</div>'
-        . '<div style="font-size:12px;color:#8a7fa3;margin-top:14px">إذا لم يعمل الزر فانسخ الرابط التالي:<br><span dir="ltr" style="word-break:break-all">' . $link . '</span></div>'
-        . '</div></div></div>';
+    $inner = mailLine(($byAdmin ? 'هذا الطلب من مدير النظام في وصال. ' : '') . 'يفتح الزر التالي صفحة اختيار كلمة مرور جديدة.')
+        . mailButton($link, 'تعيين كلمة مرور جديدة')
+        . mailNote('الرابط صالح لمدة ' . $hours . ' ساعة، ويُستخدم مرة واحدة فقط.<br>إذا لم تطلب ذلك فتجاهل هذه الرسالة، ولن تتغير كلمة مرورك.');
+    return mailPage('ar', 'إعادة تعيين كلمة المرور في وصال', $name . '،', $inner);
 }
 
 /** إنشاء رمز إعادة تعيين — يعيد الرمز الخام (يُرسل) ويخزّن هاشه فقط */
