@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\OfferApproval;
+use App\Models\Project;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** تنبيه مدير المشروع: اعتماد جديد، أو اعتماد ثانٍ، أو تعذّر بريد المالك. */
@@ -20,7 +21,7 @@ class ManagerNoticeMail extends PortalMail
     {
         $key = in_array($this->event, ['second', 'mail_failed'], true) ? $this->event : 'approved';
 
-        return __('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]);
+        return Project::tidy(__('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]));
     }
 
     public function notice(): array
@@ -38,7 +39,7 @@ class ManagerNoticeMail extends PortalMail
 
         return [
             'title' => $this->title(),
-            'lines' => [$check ? __('projects.notice.check', ['project' => $this->approval->project->displayName()]) : __('projects.notice.why.'.$this->event)],
+            'lines' => [$check ? Project::tidy(__('projects.notice.check', ['project' => $this->approval->project->displayName()])) : __('projects.notice.why.'.$this->event)],
             'facts' => [
                 [__('projects.notice.approver'), $this->approval->approver_name],
                 [__('projects.notice.email'), $this->approval->approver_email],

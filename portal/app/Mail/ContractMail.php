@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Contract;
+use App\Models\Project;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
 use Illuminate\Mail\Attachment;
@@ -64,7 +65,7 @@ class ContractMail extends PortalMail
     {
         $project = $this->contract->project->displayName();
 
-        return str_replace(':project', $project, __('contract_mail.lines.'.$this->key));
+        return array_map(Project::tidy(...), str_replace(':project', $project, __('contract_mail.lines.'.$this->key)));
     }
 
     public function copied(): bool

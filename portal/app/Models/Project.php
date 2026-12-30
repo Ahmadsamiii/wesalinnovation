@@ -135,4 +135,10 @@ class Project extends Model
     {
         return $this->text('name');
     }
+
+    /** قد يبدأ اسم المشروع بكلمة «مشروع»، فلا تتكرر حين يُذكر داخل جملة. */
+    public static function tidy(string $text): string
+    {
+        return str_replace('مشروع مشروع', 'مشروع', $text);
+    }
 }

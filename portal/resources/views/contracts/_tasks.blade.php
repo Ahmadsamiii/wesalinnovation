@@ -5,17 +5,18 @@
         <link rel="stylesheet" href="{{ asset('css/contract.css') }}">
     @endpush
     <section class="page" aria-labelledby="tasks-title">
-        <h2 id="tasks-title">{{ __('contracts.ui.tasks.title') }}</h2>
         <div class="panel">
-            <ul class="list">
+            <x-panel-head icon="contract" id="tasks-title" :title="__('contracts.ui.tasks.title')" :count="$waiting->count()" />
+            <ul class="cards">
                 @foreach ($waiting as $task)
-                    <li>
-                        <div>
+                    <li class="item hot">
+                        <span class="item-mark"><x-icon name="flag" /></span>
+                        <div class="item-body">
                             <strong>{{ $task['title'] }}</strong>
                             <p class="muted">{{ $task['project'] }}</p>
                             <p class="muted small">{{ __('contracts.ui.tasks.since', ['date' => $task['since']]) }}</p>
                         </div>
-                        <a class="button {{ $waiting->count() > 1 ? 'secondary' : 'primary' }} auto" href="{{ $task['url'] }}"><x-icon name="doc" /><span>{{ $task['action'] }}</span></a>
+                        <div class="item-end"><a class="button {{ $waiting->count() > 1 ? 'secondary' : 'primary' }} auto" href="{{ $task['url'] }}"><x-icon name="doc" /><span>{{ $task['action'] }}</span></a></div>
                     </li>
                 @endforeach
             </ul>

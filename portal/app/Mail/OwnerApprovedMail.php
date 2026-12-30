@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\OfferApproval;
+use App\Models\Project;
 use App\Support\Intake\ApprovalDocument;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Address;
@@ -22,7 +23,7 @@ class OwnerApprovedMail extends PortalMail
     {
         return new Envelope(
             replyTo: [new Address(config('intake.reply_to'))],
-            subject: __('projects.mail.subject', ['project' => $this->approval->project->displayName()]),
+            subject: Project::tidy(__('projects.mail.subject', ['project' => $this->approval->project->displayName()])),
         );
     }
 
@@ -53,7 +54,7 @@ class OwnerApprovedMail extends PortalMail
         $project = $this->approval->project;
 
         return [
-            'kind' => 'project', 'project' => $project->id, 'title' => __('projects.mail.subject', ['project' => $project->displayName()]),
+            'kind' => 'project', 'project' => $project->id, 'title' => Project::tidy(__('projects.mail.subject', ['project' => $project->displayName()])),
             'place' => $project->displayName(), 'action' => __('projects.notify.open'),
             'path' => route('projects.show', $project, false), 'once' => 'approval:'.$this->approval->id.':owner',
         ];
@@ -64,8 +65,8 @@ class OwnerApprovedMail extends PortalMail
         $project = $this->approval->project;
 
         return [
-            'title' => __('projects.mail.subject', ['project' => $project->displayName()]),
-            'lines' => [__('projects.mail.approved', ['project' => $project->displayName()])],
+            'title' => Project::tidy(__('projects.mail.subject', ['project' => $project->displayName()])),
+            'lines' => [Project::tidy(__('projects.mail.approved', ['project' => $project->displayName()]))],
             'facts' => $this->facts(),
             'after' => [__('projects.mail.abilities'), ...__('contract_mail.steps')],
             'actionUrl' => $this->activationUrl ?? route('login'),

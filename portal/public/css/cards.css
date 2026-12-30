@@ -33,8 +33,6 @@
 
 /* شبكة بطاقات متساوية الارتفاع في الصف الواحد. */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
-.tiles .file{margin-top:auto}
-.tiles .file+.file{margin-top:0}
 .tiles .panel>p:not(.muted){font-size:14.5px}
 .bare{background:var(--soft2);border-style:dashed;border-color:var(--line2);box-shadow:none}
 .bare .ph-icon{background:var(--chip);color:var(--muted)}
@@ -124,7 +122,7 @@
 .chip-button span{font-variant-numeric:tabular-nums;opacity:.85}
 
 /* حقائق المشروع بأيقوناتها، وما له صفحة رابط إليها. */
-.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
+.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
 .facts>div{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-content:start;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft2)}
 .facts .item-mark{grid-row:1/3}
 .facts dt{font-size:13px;line-height:1.5;color:var(--muted)}
