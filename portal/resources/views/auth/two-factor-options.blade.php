@@ -1,5 +1,5 @@
 <x-layout :title="__('portal.two_factor.title')" :look="$user->look()">
-    <form class="stack" method="post" action="{{ route('two-factor.method') }}">
+    <form class="stack tall" method="post" action="{{ route('two-factor.method') }}">
         @csrf
         <x-heading :title="__('portal.two_factor.title')" />
         @foreach ($methods as $method)
@@ -11,9 +11,9 @@
             @endif
         @endforeach
         <div class="row between">
-            <a class="link" href="{{ route('two-factor') }}">{{ __('portal.back') }}</a>
+            <a class="link" href="{{ route('two-factor') }}"><x-icon name="previous" /><span>{{ __('portal.back') }}</span></a>
             @if (count($methods) > 1)
-                <button class="link" name="method" value="backup">{{ __('portal.method.backup') }}</button>
+                <button class="link" name="method" value="backup"><x-icon name="key" /><span>{{ __('portal.method.backup') }}</span></button>
             @endif
         </div>
     </form>

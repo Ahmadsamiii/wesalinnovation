@@ -23,7 +23,7 @@
         </div>
         @foreach ($waiting as $gate)
             <x-countdown :window="App\Support\Projects\ReplyWindow::of($project, $gate)" :small="$role !== 'owner'" :name="$gate->text('name')">
-                <a class="button {{ $step['mine'] ? 'primary' : '' }}" href="{{ route('projects.approvals', $project) }}"><x-icon :name="$role === 'owner' ? 'app' : 'eye'" /><span>{{ __($role === 'owner' ? 'projects.window.open_page' : 'projects.show.view') }}</span></a>
+                <a class="button {{ $step['mine'] ? 'primary' : '' }}" href="{{ route('projects.approvals', $project) }}"><x-icon :name="$role === 'owner' ? 'approve' : 'eye'" /><span>{{ __($role === 'owner' ? 'projects.window.open_page' : 'projects.show.view') }}</span></a>
             </x-countdown>
         @endforeach
     </section>

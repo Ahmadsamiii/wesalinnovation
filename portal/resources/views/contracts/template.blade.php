@@ -54,7 +54,7 @@
                                     {{ \App\Support\Riyal::html($item['value']) }}
                                 @endif
                             </td>
-                            <td class="{{ blank($item['value']) && $item['required'] ? 'miss' : 'muted' }}">
+                            <td class="{{ blank($item['value']) && $item['required'] ? 'miss' : 'muted' }}" @if (blank($item['value']) && $item['required']) data-gap="{{ $t('missing') }}" data-full="{{ $t('filled') }}" @endif>
                                 @if (blank($item['value']))
                                     {{ $item['required'] ? $t('missing') : '' }}
                                 @elseif ($item['source'])

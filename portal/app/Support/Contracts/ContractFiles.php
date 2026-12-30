@@ -14,7 +14,7 @@ class ContractFiles
 {
     public function draft(ContractVersion $version): string
     {
-        $document = $version->document;
+        $document = Blanks::shown($version->document);
 
         return $this->render($document, [
             'watermark' => __('contracts.server.text.draft', [], $document['locale']),

@@ -10,7 +10,7 @@
     <p id="idle-body">{{ __('portal.session.warning_body') }}</p>
     <p class="alert alert-error offline" role="alert" hidden>{{ __('portal.offline') }}</p>
     <div class="idle-end">
-        <button type="button" class="button primary" data-stay>{{ __('portal.session.stay') }}</button>
+        <button type="button" class="button primary" data-stay><x-icon name="check" /><span>{{ __('portal.session.stay') }}</span></button>
         <button class="button secondary" form="idle-exit"><x-icon name="exit" /><span>{{ __('portal.sign_out') }}</span></button>
     </div>
     <p class="vh" role="status" data-soon="{{ __('portal.session.soon') }}"></p>

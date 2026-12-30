@@ -45,6 +45,8 @@ class ChangeLog
             isset($meta['role'], $meta['system']) => RoleName::full($meta['role'], $meta['system'])
                 .($receiver === null ? '' : '. '.__('admin.roles.moved', ['name' => $receiver])),
             isset($meta['personal_changed']) => __('admin.log.personal_changed'),
+            // دعوة أرسلتها البوابة بلا أمر من أحد.
+            isset($meta['with']) => __('admin.log.with.'.$meta['with']),
             default => $meta['code'] ?? null,
         };
     }

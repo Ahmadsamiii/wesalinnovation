@@ -11,7 +11,7 @@
 
 :root{
   --navy:#20134f;--deep:#1d1047;--shade:29,16,71;--tip:#20134f;--grad:linear-gradient(135deg,#814fc3 0%,#5039a8 55%,#282692 100%);--night:linear-gradient(170deg,#20134f,#190e42);
-  --ink:#20134f;--body:#3d3862;--muted:#5b5878;--bg:#fafafa;--card:#fff;--soft:#f1ecfb;--soft2:#fcfbff;--line:#e6e3f2;--line2:#cfc4ee;--field:#8a7db3;
+  --ink:#20134f;--body:#3d3862;--muted:#5b5878;--bg:#fafafa;--card:#fff;--soft:#f1ecfb;--soft2:#f8f6fd;--soft3:#e6ddf8;--line:#e6e3f2;--line2:#cfc4ee;--field:#8a7db3;
   --accent:#5039a8;--link:#4a2f98;--solid:#5039a8;--ring:rgba(80,57,168,.35);
   --ok:#0b6140;--okbg:#e4f0eb;--err:#8f1b14;--errbg:#f9e9e8;--errline:#a1211a;--warn:#7a4f00;--warnbg:#fdf1d6;--infobg:#efecf7;--info:#3d2a86;--chip:#efecf6;--chipfg:#4a4570;
   --shadow:0 18px 34px -30px rgba(32,19,79,.55);--lift:0 20px 34px -24px rgba(32,19,79,.6);
@@ -20,7 +20,7 @@
 /* النهاري هو الأساس مهما كان إعداد الجهاز، والليلي لمن اختاره. وهو فحمي محايد في المنصة كلها، والبنفسجي للأزرار والروابط والعنصر المحدد. */
 @media not print{:root[data-theme=dark]{
   --night:#191919;--deep:#141414;--shade:20,20,20;--tip:#3d3d3d;
-  --ink:#f3f3f3;--body:#d6d6d6;--muted:#b0b0b0;--bg:#191919;--card:#212121;--soft:#303030;--soft2:#282828;--line:#363636;--line2:#4f4f4f;--field:#8a8a8a;
+  --ink:#f3f3f3;--body:#d6d6d6;--muted:#b0b0b0;--bg:#191919;--card:#212121;--soft:#303030;--soft2:#282828;--soft3:#3d3d3d;--line:#363636;--line2:#4f4f4f;--field:#8a8a8a;
   --accent:#b9a2ff;--link:#c9b8ff;--solid:#6a4fc4;--ring:rgba(185,162,255,.4);
   --ok:#86dcb4;--okbg:#1b3128;--err:#ffb8b2;--errbg:#3d2322;--errline:#ff9b94;--warn:#f3cf85;--warnbg:#382d15;--infobg:#2e2b36;--info:#ddd3ff;--chip:#363636;--chipfg:#e2e2e2;
   --shadow:0 18px 34px -30px rgba(0,0,0,.9);--lift:0 20px 34px -22px rgba(0,0,0,.95);
@@ -41,7 +41,7 @@ button{cursor:pointer}
 img,svg{max-width:100%}
 picture{display:contents}
 /* سهم الرجوع يشير إلى بداية السطر: يمينًا في العربية. */
-[dir=rtl] :is([data-icon=back],[data-icon=next],[data-icon=enter]){transform:scaleX(-1)}
+[dir=rtl] :is([data-icon=back],[data-icon=previous],[data-icon=next],[data-icon=enter]){transform:scaleX(-1)}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 5px var(--ring)}
 [tabindex="-1"]:focus-visible{outline:0;box-shadow:none}
@@ -51,16 +51,23 @@ picture{display:contents}
 
 /* صفحات الدخول والإعداد. */
 .picture{position:fixed;inset:0}
+/* صاحب الصورة يمينها في الملف. في العربية تُعكس فيصير يسارًا والبطاقة يمينًا. */
+[dir=rtl] .picture{transform:scaleX(-1)}
 .picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
-.picture-f img{object-position:100% 50%}
-.picture span{position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(var(--shade),.94) 26%,rgba(var(--shade),.72) 42%,rgba(var(--shade),.28) 58%,rgba(var(--shade),.08) 100%),linear-gradient(180deg,rgba(var(--shade),.4),rgba(var(--shade),0) 22%)}
+.picture-f img{object-position:25% 20%}
+.picture-m img{object-position:72% 20%}
+/* النافذة الطولية تقص الصورة من الجانب، فيُزاح صاحبها عن البطاقة. */
+@media (max-aspect-ratio:6/5){.picture img{object-position:70% 100%}.picture-f img{object-position:70% 40%}.picture-m img{object-position:80% 20%}}
+/* الظلمة خلف البطاقة وحدها، وتخف قبل البرج حتى يظهر. */
+.picture span{position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(var(--shade),.9) 20%,rgba(var(--shade),.66) 32%,rgba(var(--shade),.3) 43%,rgba(var(--shade),.1) 55%,rgba(var(--shade),.04) 100%),linear-gradient(180deg,rgba(var(--shade),.36),rgba(var(--shade),.15) 12%,rgba(var(--shade),.04) 22%,rgba(var(--shade),0) 32%)}
+.picture canvas{position:absolute;inset:0;width:100%;height:100%}
 .actions{position:absolute;z-index:3;top:20px;left:24px;right:24px;display:flex;justify-content:flex-end;pointer-events:none}
 .round{pointer-events:auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(var(--shade),.55)}
 .round:hover{background:rgba(var(--shade),.85)}
 .round:focus-visible{outline-color:#52bdf9}
 .round .icon{width:20px;height:20px}
-/* البطاقة في يسار الشاشة في اللغتين حتى لا تغطي صاحب الصورة. */
-.column{position:relative;width:min(100%,560px);margin-right:auto;display:flex;align-items:center;justify-content:center;padding:20px}
+/* البطاقة في بداية السطر وصاحب الصورة في نهايته. وتضيق المساحة حولها مع الشاشة حتى لا تغطي وجهه. */
+.column{position:relative;width:clamp(440px,39vw,560px);margin-inline-end:auto;display:flex;align-items:center;justify-content:center;padding:20px}
 .card{width:100%;max-width:400px;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 22px 50px -10px rgba(10,4,34,.45);padding:26px 28px;display:flex;flex-direction:column;gap:14px}
 .lockup{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-bottom:4px}
 /* 160 بكسل أدنى عرض للشعار الأفقي (المادة 34). */
@@ -110,12 +117,13 @@ select.input{appearance:none;-webkit-appearance:none;padding-inline-end:36px;bac
 /* الأزرار. */
 .button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 22px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:15px;line-height:1.4;text-align:center}
 .button.primary{background:var(--grad) border-box;color:#fff;box-shadow:0 12px 24px -16px rgba(40,38,146,.8)}
-.button.secondary{background:var(--card);color:var(--link);border-color:var(--line2)}
-.button.secondary:hover{background:var(--soft);border-color:var(--accent)}
+.button.secondary{background:var(--soft);color:var(--link)}
+.button.secondary:hover{background:var(--soft3)}
 .button.danger{background:#a1211a;color:#fff}
 .button.wide{width:100%}
 .button .icon{width:18px;height:18px;flex:none}
-.link{color:var(--link);font-weight:700;font-size:14px;display:inline-flex;align-items:center;min-height:40px;border:0;background:none;padding:0;border-radius:8px}
+.link{color:var(--link);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px;min-height:40px;border:0;background:none;padding:0;border-radius:8px}
+.link .icon{width:17px;height:17px;flex:none}
 .link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* التنبيهات: خلفية بلون الحالة وبلا إطار. */
@@ -144,6 +152,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-inline-end:36px;bac
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-flex;align-items:center;min-height:40px;padding:3px 15px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font-size:14px;font-weight:500;line-height:1.5}
 .chip b{font-weight:500}
+.chip .icon{width:17px;height:17px;margin-inline-end:7px}
 .chip:hover span{border-color:var(--accent)}
 .chip input:checked+span,.chip[aria-current] span{background:var(--solid);border-color:var(--solid);color:#fff}
 .chip input:focus-visible+span,.chip:focus-visible span{outline:2px solid var(--accent);outline-offset:2px}
@@ -194,6 +203,34 @@ form:has(#use-mail:not(:checked)) .primary-choice,form:has(#use-app:not(:checked
 .idle-end .button{white-space:nowrap}
 .idle::backdrop,.leave::backdrop{background:rgba(20,10,52,.62)}
 
+/* بطاقة الدخول والإعداد زجاج فاتح تظهر الصورة من خلفه. والنص والحدود أغمق مما في غيرها ليبقى التباين كافيًا فوق أغمق ما وراءها. */
+.column>.card{--muted:#453f66;--field:#675a96;--ok:#084a2c;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.6)}
+.column>.card .input{background:rgba(255,255,255,.78)}
+/* اسم البوابة أصغر من أن يُعد نصًا كبيرًا، فلونه فوق الزجاج لون الروابط الأوضح. */
+.column>.card .lockup-en{fill:var(--link)}
+@media not print{:root[data-theme=dark] .column>.card{--muted:#c9c9c9;--field:#a3a3a3;--ok:#86dcb4;background:rgba(33,33,33,.8);border-color:rgba(255,255,255,.16)}
+:root[data-theme=dark] .column>.card .input{background:rgba(25,25,25,.7)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.column>.card,:root[data-theme=dark] .column>.card{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.column>.card,:root[data-theme=dark] .column>.card{background:var(--card)}}
+
+/* بطاقات الدخول طويلة، والمسافات داخلها موزعة. pad أعلاها وأسفلها، وgap بين عناصرها، وtall ارتفاع الحقل والزر. */
+.card:has(.tall){padding-block:var(--pad,26px);gap:var(--gap,14px)}
+.card:has(.tall) .stack{gap:var(--gap,14px)}
+.tall :is(.input,.button){min-height:var(--tall,46px)}
+.tall .reveal button{top:calc(50% - 22px)}
+@media (max-width:599.98px){.card{--pad:26px;--gap:16px}}
+@media (max-width:599.98px) and (min-height:800px){.card{--pad:34px;--gap:23px;--tall:50px}}
+@media (min-width:821px) and (min-height:680px){.card{--pad:44px;--gap:22px;--tall:50px}}
+@media (min-width:600px) and (min-height:800px){
+  .card{--pad:60px;--gap:32px;--tall:54px}
+  .tall .field{gap:10px}
+  /* الشعار أكبر بنسبة واحدة لكل أجزائه. */
+  .card:has(.tall) .lockup{gap:9px 14px;margin-bottom:8px}
+  .card:has(.tall) .lockup img{width:184px}
+  .card:has(.tall) .lockup>span{height:44px}
+  .card:has(.tall) .lockup svg{width:126.5px;height:64.4px}
+}
+
 /* اللمس والجوال: مساحة ضغط 44 بكسل، وخط الحقول 16 حتى لا يكبّر المتصفح الصفحة. */
 @media (max-width:900px),(pointer:coarse){
   .input{font-size:16px}
@@ -205,6 +242,18 @@ form:has(#use-mail:not(:checked)) .primary-choice,form:has(#use-app:not(:checked
   .column{width:100%;max-width:440px;margin:0 auto;padding:76px 16px 28px}
   .actions{top:16px;left:16px;right:16px}
 }
+/* الجوال والجهاز اللوحي طوليين: صورة واحدة تملأ الشاشة، والبطاقة في منتصفها. */
+@media (max-width:820px) and (orientation:portrait){
+  .picture{bottom:auto;height:100vh;height:100lvh}
+  .picture img{display:block;object-position:100% 0}
+  .picture span{background:linear-gradient(rgba(var(--shade),.34),rgba(var(--shade),.1) 14%,rgba(var(--shade),0) 32%)}
+  /* البطاقة في المنتصف، والطويلة تبدأ تحت الوجه وتُمرَّر فوق الصورة الثابتة، فلا تغطيه. */
+  .column{--face:76px;max-width:492px;padding-block:0;display:grid;grid-template:minmax(var(--face),1fr) auto minmax(24px,1fr)/minmax(0,1fr);justify-items:center}
+  .card{grid-row:2;max-width:460px}
+}
+@media (max-width:599.98px) and (min-height:600px) and (orientation:portrait){.column{--face:23.5vh;--face:23.5lvh}}
+/* الجهاز اللوحي أوسع، فتنزل البطاقة إلى أسفل الشاشة ولا تغطي الوجه. */
+@media (min-width:600px) and (max-width:820px) and (orientation:portrait){.column{grid-template-rows:minmax(76px,1fr) auto 24px}}
 @media (max-width:480px){
   body{font-size:14.5px}
   .card{padding:22px 20px;border-radius:18px}
@@ -212,7 +261,8 @@ form:has(#use-mail:not(:checked)) .primary-choice,form:has(#use-app:not(:checked
   .six{gap:6px}
 }
 /* لا يتسع السطر للشعار بعرضه الأدنى مع اسم البوابة، فيوضع الاسم تحته. */
-@media (max-width:365px){.lockup{flex-direction:column}.lockup>span{display:none}}
+@media (max-width:365px){.card{padding-inline:18px}}
+@media (max-width:355px){.lockup{flex-direction:column}.lockup>span{display:none}}
 @media print{.skip,.actions,.tools,.side,.idle{display:none!important}}
 
 /* كروم العربي يعكس حروف خانة التاريخ الفارغة */

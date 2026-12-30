@@ -2,6 +2,7 @@
 
 namespace App\Support\Meetings;
 
+use App\Support\DayFormat;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
@@ -27,12 +28,12 @@ class MeetingTime
 
     public static function day(CarbonInterface $day): string
     {
-        return self::format($day, 'dddd D MMMM YYYY');
+        return self::format($day, DayFormat::full());
     }
 
     public static function hour(CarbonInterface $time): string
     {
-        return self::format($time, app()->getLocale() === 'ar' ? 'h:mm a' : 'h:mm A');
+        return self::format($time, DayFormat::time());
     }
 
     public static function range(CarbonInterface $start): string

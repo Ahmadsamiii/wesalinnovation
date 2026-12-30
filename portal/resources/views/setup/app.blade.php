@@ -8,13 +8,13 @@
         <div class="key">
             <span class="muted">{{ __('portal.setup.key') }}</span>
             <code dir="ltr" id="key">{{ $key }}</code>
-            <button type="button" class="link" hidden data-copy="key" data-done="{{ __('portal.setup.copied') }}" data-failed="{{ __('portal.setup.copy_failed') }}">{{ __('portal.setup.copy_key') }}</button>
+            <button type="button" class="link" hidden data-copy="key" data-done="{{ __('portal.setup.copied') }}" data-failed="{{ __('portal.setup.copy_failed') }}"><x-icon name="copy" /><span>{{ __('portal.setup.copy_key') }}</span></button>
         </div>
         <form class="stack" method="post" action="{{ route('setup.app.verify') }}">
             @csrf
             <x-code-boxes />
             <button class="button primary wide"><span>{{ __('portal.confirm') }}</span><x-icon name="next" /></button>
         </form>
-        <div class="row"><a class="link" href="{{ route('setup.methods') }}">{{ __('portal.back') }}</a></div>
+        <div class="row"><a class="link" href="{{ route('setup.methods') }}"><x-icon name="previous" /><span>{{ __('portal.back') }}</span></a></div>
     </div>
 </x-layout>

@@ -5,6 +5,7 @@ namespace App\Support\Contracts;
 use App\Models\Contract;
 use App\Models\User;
 use App\Support\ProjectAccess;
+use App\Support\Roles\RoleTitles;
 
 /** «الخطوة التالية» في صفحة المسار: من ينتظره العقد، أو زر لمن ينتظره هو. */
 class NextStep
@@ -20,7 +21,7 @@ class NextStep
 
         if (ContractAccess::canAct($user, $contract)) {
             return [
-                'text' => __('contracts.server.task.'.$contract->step), 'url' => route('contract.show', $contract->project_id),
+                'text' => RoleTitles::fit(__('contracts.server.task.'.$contract->step), $contract->project->manager), 'url' => route('contract.show', $contract->project_id),
                 'label' => __('contracts.server.task_action.'.$contract->step), 'icon' => 'doc',
             ];
         }
@@ -31,7 +32,7 @@ class NextStep
             // البريد عن المسودة يصل مالك المشروع، فلا يُقال لغيره إنه سيصله.
             $step = $step === 'preparation' && ProjectAccess::role($user, $contract->project) !== 'owner' ? 'preparation_member' : $step;
 
-            return ['text' => __('contracts.server.next.client.'.$step)];
+            return ['text' => RoleTitles::fit(__('contracts.server.next.client.'.$step), $contract->project->manager)];
         }
 
         if (Signing::blocked($contract)) {
@@ -41,7 +42,7 @@ class NextStep
         $people = ContractAccess::waiting($contract)->map(fn (User $person): string => $person->displayName())->implode(__('contracts.server.place.separator'));
 
         return ['text' => __('contracts.server.next.'.($people === '' ? 'nobody' : 'staff'), [
-            'step' => __('contracts.server.waiting.'.$contract->step), 'people' => $people, 'date' => ContractFacts::date($contract->step_since),
+            'step' => ContractFacts::waiting($contract), 'people' => $people, 'date' => ContractFacts::date($contract->step_since),
         ])];
     }
 

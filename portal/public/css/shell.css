@@ -15,7 +15,21 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
 .hero p{color:#efeaff}
 .hero:has(.clock){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}
 .hero:has(.clock) h2{grid-row:1/3}
-.hero:has(.clock) p{font-size:14px;line-height:1.65}
+.hero:has(.clock) p{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.85}
+.hero p .icon{flex:none;width:17px;height:17px}
+/* مع الصورة: تغطي البطاقة كلها، وفوقها طبقتان على كامل البطاقة: لون الهوية يوحّد الصورة، والتدرج يغمق خلف النص ويخف عند الشخص. */
+.hero.with-photo{isolation:isolate;grid-template-columns:none;align-content:center;min-height:236px;padding-inline-end:44%;background:var(--navy)}
+.hero.with-photo h2{grid-row:auto;margin-block:10px 20px;font-size:38px;line-height:1.35}
+.hero img{position:absolute;z-index:-4;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
+/* الصورة العريضة: الرأس كله وفوقه جزء من السماء مهما اتسعت البطاقة. */
+.hero img[src*="/welcome-"]{object-position:100% 14%}
+.hero.with-photo::before,.hero.with-photo::after{content:"";position:absolute;inset:0}
+.hero.with-photo::before{z-index:-3;background:var(--grad);mix-blend-mode:color;opacity:.42}
+.hero.with-photo::after{z-index:-2;background:linear-gradient(to right,rgba(32,19,79,.93),rgba(50,34,132,.86) 28%,rgba(80,57,168,.62) 54%,rgba(100,66,180,.34) 76%,rgba(129,79,195,.24))}
+/* الشخص في الملف جهة اليمين، فتُعكس الصورة وتدرجها في العربية. */
+[dir=rtl] :is(.hero img,.hero canvas),[dir=rtl] .hero.with-photo::after{scale:-1 1}
+/* الضوء والنقاط فوق التدرج وتحت النص. */
+.hero canvas{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
 .clock bdi{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
 .about{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--muted);font-weight:500}
 .page{padding:22px var(--wide) 48px;display:flex;flex-direction:column;gap:14px}
@@ -34,7 +48,8 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
 .systems li:has(a:hover){border-color:var(--line2)}
 .systems li:has(a:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .systems a:focus-visible{outline:0;box-shadow:none}
-.systems a.open{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.systems a.open{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.systems a.open .icon{width:18px;height:18px;flex:none}
 .tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12.5px;font-weight:500;line-height:1.7;white-space:nowrap;background:var(--chip);color:var(--chipfg)}
 .tag.soft{background:var(--soft);color:var(--link)}
 .tag .icon{width:14px;height:14px;vertical-align:-2px}
@@ -45,8 +60,11 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
 /* لوحات قصيرة متجاورة حين يتسع العرض. */
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
 @media (min-width:1000px){.board.lead{grid-template-columns:repeat(2,minmax(0,1fr))}.board.lead>:last-child{grid-column:2;grid-row:1/span 9}}
-.rows{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 20px}
-.rows dt{font-size:13px;color:var(--muted)}
+/* البيانات: عمود ثابت للبيان وعمود للقيمة، وخط رفيع بين السطور. وفي البطاقة العريضة تتجاور الأعمدة. */
+.rows{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 36px;overflow:hidden}
+.rows>div{display:grid;grid-template-columns:minmax(0,108px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 0;margin-top:-1px;border-top:1px solid var(--line)}
+.rows.even{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.rows dt{font-size:13px;line-height:1.6;color:var(--muted)}
 .rows dd{margin:0;font-weight:700;line-height:1.65}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px;padding:11px 0;border-top:1px solid var(--line)}
@@ -73,7 +91,7 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
 .input.area{padding:9px 14px;min-height:70px;line-height:1.7;resize:vertical}
 .input.file{padding:7px 8px;font-size:14px;line-height:30px}
 .input.file::file-selector-button{height:30px;margin:0;margin-inline-end:10px;padding:0 12px;border:0;border-radius:8px;background:var(--soft);color:var(--link);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.milestone{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px;padding:11px 14px;border-radius:12px;background:var(--soft2);border:1px solid var(--line)}
+.milestone{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 14px;padding:11px 14px;border-radius:12px;background:var(--soft2)}
 .milestone>div{flex:1;min-width:min(100%,220px)}
 .decide{display:flex;flex-wrap:wrap;gap:10px}
 
@@ -95,6 +113,12 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
   .hero{margin-top:14px;padding:16px 18px;border-radius:16px}
   .hero h2{font-size:19px}
   .hero:has(.clock){display:block}
+  .hero.with-photo{display:grid;min-height:176px;padding-inline-end:clamp(120px,100vw - 208px,182px)}
+  .hero.with-photo h2{margin-block:8px 12px;font-size:26px}
+  .hero:has(.clock) p{gap:6px;font-size:12px;line-height:1.8}
+  .hero p .icon{width:14px;height:14px}
+  /* الساعة بجانب أيقونتها تكفي هنا، والعبارة تبقى لقارئ الشاشة. */
+  .hero .clock span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .page{padding-block:14px 32px;gap:12px}
   .page h2{font-size:17px}
   .panel{padding:14px 16px;border-radius:14px;gap:10px}
@@ -105,12 +129,6 @@ body.shell{--gut:32px;--wide:max(var(--gut),calc((100% - 1280px)/2))}
   .systems p,.tags{grid-column:2}
   .systems p{font-size:13px;line-height:1.6}
   .tags{margin-top:4px}
-  .rows{display:block}
-  .rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line)}
-  .rows>div:first-child{border-top:0;padding-top:0}
-  .rows>div:last-child{padding-bottom:0}
-  .rows dt{flex:none;max-width:45%}
-  .rows dd{text-align:end;overflow-wrap:anywhere}
   .list li>.button{flex:1 1 100%}
   .inline-form>.button,.decide,.decide .button{flex:1 1 auto}
   .talk .inline-form .field{flex:1 1 100%}

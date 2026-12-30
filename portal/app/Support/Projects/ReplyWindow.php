@@ -4,6 +4,7 @@ namespace App\Support\Projects;
 
 use App\Models\Project;
 use App\Models\ProjectGate;
+use App\Support\DayFormat;
 use Carbon\CarbonImmutable;
 
 /** مهلة الرد على نقطة مفتوحة كما تُعرض: حالتها، وأيام العمل الباقية بعد اليوم، والوقت حتى نهاية آخر يوم. */
@@ -91,8 +92,8 @@ class ReplyWindow
     }
 
     /** اليوم بلغة الصفحة: «الأحد 3 يناير 2027». */
-    public function date(string $format = 'dddd D MMMM YYYY', ?CarbonImmutable $day = null): string
+    public function date(?string $format = null, ?CarbonImmutable $day = null): string
     {
-        return ($day ?? $this->due)->locale(app()->getLocale())->isoFormat($format);
+        return ($day ?? $this->due)->locale(app()->getLocale())->isoFormat($format ?? DayFormat::full());
     }
 }

@@ -1,5 +1,5 @@
 <x-layout :title="__('portal.login.title')">
-    <form class="stack" method="post" action="{{ route('login.store') }}" novalidate>
+    <form class="stack tall" method="post" action="{{ route('login.store') }}" novalidate>
         @csrf
         <div class="field">
             <label for="email">{{ __('portal.login.email') }}</label>

@@ -49,7 +49,7 @@ class PageFrame
         $this->column = new Column(self::SIDE, Canvas::WIDTH - 2 * self::SIDE, $locale === 'ar');
         $this->watermarkStyle = new TextStyle(900, 150, 1, Theme::WATERMARK);
         $this->meta = array_map(
-            fn (string $key) => $type->spans([[$this->label($key).': ', 700], [preg_replace('/\s+/u', ' ', $details[$key] ?? '................'), 400]], self::metaStyle())->lines(PHP_INT_MAX)[0],
+            fn (string $key) => $type->spans([[$this->label($key).': ', 700], [preg_replace('/\s+/u', ' ', $details[$key] ?? $this->label('auto')), 400]], self::metaStyle())->lines(PHP_INT_MAX)[0],
             ['number', 'date'],
         );
 

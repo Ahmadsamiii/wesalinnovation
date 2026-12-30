@@ -42,6 +42,6 @@
 </td></tr>
 <tr><td class="count-pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:14px 22px 18px;text-align:{{ $side }}">
 <p style="margin:0;{{ $say('13px', '#ffffff', 'font-weight:700;line-height:1.8;text-align:'.$side) }}">{{ __('projects.window.rule') }}</p>
-<p style="margin:0;{{ $say('12px', $soft, 'line-height:1.8;text-align:'.$side) }}">{{ __('projects.window.mail_sent', ['date' => $window->date('dddd D MMMM YYYY', \App\Support\Projects\WorkingDays::today())]) }}</p>
+<p style="margin:0;{{ $say('12px', $soft, 'line-height:1.8;text-align:'.$side) }}">{{ __('projects.window.mail_sent', ['date' => $window->date(null, \App\Support\Projects\WorkingDays::today())]) }}</p>
 </td></tr>
 </table>

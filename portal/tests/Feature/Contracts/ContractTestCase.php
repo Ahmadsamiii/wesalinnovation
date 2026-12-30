@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Contracts;
 
+use App\Enums\AuditAction;
 use App\Enums\MemberRole;
 use App\Enums\PortalSystem;
 use App\Enums\UserStatus;
@@ -10,6 +11,7 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Models\RoleAssignment;
 use App\Models\User;
+use App\Support\Audit;
 use App\Support\Contracts\ClientSeal;
 use App\Support\Contracts\Document;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -45,6 +47,13 @@ abstract class ContractTestCase extends TestCase
         $this->ceo = $this->staff('ceo@wesalinnovation.sa', PortalSystem::Management, 'ceo');
         $this->owner = $this->client('owner@example.sa');
         $this->project = $this->newProject();
+    }
+
+    /** حساب دُعي الآن ولم يفعّله صاحبه بعد. */
+    protected function invited(User $user): void
+    {
+        $user->forceFill(['status' => UserStatus::Invited, 'password' => null])->save();
+        Audit::record(AuditAction::Invited, $user, meta: ['by' => $this->pm->id]);
     }
 
     protected function staff(string $email, ?PortalSystem $system = null, ?string $role = null): User

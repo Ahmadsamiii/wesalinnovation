@@ -13,7 +13,8 @@ html:has(.open-page){scroll-padding-top:16px}
 .open-page h2{font-size:18px;font-weight:900;line-height:1.5}
 .open-page .panel{box-shadow:var(--shadow);gap:16px}
 .mt-head{padding-bottom:4px}
-.mt-keep{display:inline-block;margin-inline-start:4px;padding-block:4px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.mt-keep{display:inline-flex;align-items:center;gap:5px;margin-inline-start:4px;padding-block:4px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.mt-keep .icon{width:18px;height:18px;flex:none}
 
 .mt-step{display:flex;align-items:center;gap:12px}
 .mt-step .muted{font-size:14px;line-height:1.65}
@@ -24,11 +25,11 @@ html:has(.open-page){scroll-padding-top:16px}
 /* الأيام والأوقات: أزرار كبيرة، والمختار بلون المنصة. */
 .mt-days,.mt-times,.mt-slots{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .mt-days{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mt-days a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:8px 4px;border:1px solid var(--line2);border-radius:14px;background:var(--card);font-size:14px;line-height:1.5;color:var(--body)}
+.mt-days a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:8px 4px;border:1px solid transparent;border-radius:14px;background:var(--soft2);font-size:14px;line-height:1.5;color:var(--body)}
 .mt-days strong{font-size:26px;font-weight:900;line-height:1.35;color:var(--ink)}
 .mt-times{grid-template-columns:repeat(4,minmax(0,1fr))}
-.mt-times a{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid var(--line2);border-radius:13px;background:var(--card);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-.mt-days a:hover,.mt-times a:hover{border-color:var(--accent);background:var(--soft)}
+.mt-times a{display:flex;align-items:center;justify-content:center;min-height:56px;border:1px solid transparent;border-radius:13px;background:var(--soft2);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.mt-days a:hover,.mt-times a:hover{background:var(--soft)}
 .mt-days a[aria-current],.mt-times a[aria-current]{background:var(--solid);border-color:var(--solid);color:#fff}
 .mt-days a[aria-current] strong{color:#fff}
 .mt-part{display:flex;flex-direction:column;gap:8px}
@@ -60,18 +61,18 @@ html:has(.open-page){scroll-padding-top:16px}
 .item .link{min-height:32px;font-size:14px}
 .chip-button[aria-current]{background:var(--solid);border-color:var(--solid);color:#fff}
 .mt-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-.mt-strip a{flex:none;min-width:112px;min-height:82px;padding:8px 12px;border:1px solid var(--line2);border-radius:13px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;line-height:1.5;color:var(--body)}
+.mt-strip a{flex:none;min-width:112px;min-height:82px;padding:8px 12px;border:1px solid transparent;border-radius:13px;background:var(--soft2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;line-height:1.5;color:var(--body)}
 .mt-strip strong{font-size:14.5px;color:var(--ink)}
 .mt-strip small{font-size:12.5px;color:var(--ok);font-weight:700}
 .mt-strip .shut small{color:var(--err)}
-.mt-strip a:hover{border-color:var(--accent);background:var(--soft)}
+.mt-strip a:hover{background:var(--soft)}
 .mt-strip a[aria-current]{background:var(--solid);border-color:var(--solid)}
 .mt-strip a[aria-current] :is(span,strong,small){color:#fff}
 .mt-hours{display:flex;flex-direction:column;gap:14px}
 .mt-hours h3{font-size:17px;font-weight:900}
 .mt-hours .muted{font-size:14px}
 .mt-slots{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-.mt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px;border:1px solid var(--line2);border-radius:13px;background:var(--soft2);color:var(--muted);cursor:pointer}
+.mt-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px;border:1px solid transparent;border-radius:13px;background:var(--soft2);color:var(--muted);cursor:pointer}
 .mt-slot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .mt-slot strong{white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
 .mt-slot small{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700}

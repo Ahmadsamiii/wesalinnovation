@@ -10,6 +10,7 @@ use App\Support\Contracts\ContractAccess;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\Track;
 use App\Support\ProjectAccess;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -62,7 +63,7 @@ abstract class ContractBaseController extends Controller
             'capacities' => ContractAccess::capacities($user, $contract),
             'track' => Track::of($contract, $internal), 'canAct' => ContractAccess::canAct($user, $contract),
             'title' => __('contracts.server.title.'.$title),
-            'tag' => __('contracts.server.tag.'.($hidden ? 'preparation' : $contract->step)),
+            'tag' => RoleTitles::fit(__('contracts.server.tag.'.($hidden ? 'preparation' : $contract->step)), $contract->project->manager),
             'summary' => ContractFacts::summary($contract),
         ]);
     }

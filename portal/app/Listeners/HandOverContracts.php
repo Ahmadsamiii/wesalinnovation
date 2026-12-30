@@ -8,6 +8,7 @@ use App\Mail\ReminderMail;
 use App\Models\Contract;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Contracts\ContractMails;
 use App\Support\Contracts\Roster;
 use App\Support\Projects\Notify;
 use App\Support\Roles\RoleHolders;
@@ -66,7 +67,7 @@ class HandOverContracts
             ->filter(fn (Contract $contract): bool => ContractAccess::waiting($contract, $roster)->contains('id', $user->id));
 
         if ($contracts->isNotEmpty()) {
-            Notify::send($user, new ReminderMail($contracts->values(), 'assigned'));
+            Notify::send($user, new ReminderMail($contracts->values(), 'assigned', ContractMails::activation($user)));
         }
     }
 }

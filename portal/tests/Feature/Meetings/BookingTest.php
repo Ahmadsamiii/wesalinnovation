@@ -42,7 +42,7 @@ class BookingTest extends MeetingTestCase
         $this->assertArrayNotHasKey('2027-01-09', $open);
         $this->assertCount(20, $open);
 
-        $page = $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('9:00 ص')->assertSee('8:00 م')->assertDontSee('9:00 م');
+        $page = $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('9:00ص')->assertSee('8:00م')->assertDontSee('9:00م');
         $page->assertSee('الاثنين')->assertDontSee('الجمعة')->assertDontSee('السبت');
         $this->get($this->link(['page' => 1]))->assertOk()->assertSee('الأيام السابقة')->assertDontSee('الأيام التالية');
     }
@@ -50,7 +50,7 @@ class BookingTest extends MeetingTestCase
     public function test_the_chosen_time_is_shown_before_it_is_confirmed(): void
     {
         $this->get($this->link(['day' => self::MONDAY, 'time' => 10]))->assertOk()
-            ->assertSee('الاثنين 4 يناير 2027')->assertSee('من 10:00 ص إلى 11:00 ص')->assertSee('ساعة واحدة')->assertSee('تأكيد الموعد');
+            ->assertSee('الاثنين، 4 يناير 2027م')->assertSee('من 10:00ص إلى 11:00ص')->assertSee('ساعة واحدة')->assertSee('تأكيد الموعد');
         // وقت خارج الدوام لا يُختار من العنوان.
         $this->get($this->link(['day' => self::MONDAY, 'time' => 21]))->assertOk()->assertDontSee('الموعد المختار');
     }
@@ -68,7 +68,7 @@ class BookingTest extends MeetingTestCase
             $html = $mail->render();
 
             return $mail->hasTo('owner@example.org') && $mail->hasSubject('تأكيد موعد الاجتماع: جهة تجريبية')
-                && str_contains($html, 'الاثنين 4 يناير 2027') && str_contains($html, 'من 10:00 ص إلى 11:00 ص')
+                && str_contains($html, 'الاثنين، 4 يناير 2027م') && str_contains($html, 'من 10:00ص إلى 11:00ص')
                 && str_contains($html, 'ساعة واحدة') && str_contains($html, 'سلمى التجريبية') && str_contains($html, '/meet/TESTOFFR')
                 && count($mail->attachments()) === 1;
         });
@@ -77,13 +77,14 @@ class BookingTest extends MeetingTestCase
 
         $notice = Notice::sole();
         $this->assertSame([$this->manager->id, 'meeting', '/meetings?manager='.$this->manager->id], [$notice->user_id, $notice->kind, $notice->path]);
-        $this->get($this->link())->assertOk()->assertSee('تم تأكيد موعد الاجتماع')->assertSee('من 10:00 ص إلى 11:00 ص')->assertDontSee('owner@example.org');
+        $this->get($this->link())->assertOk()->assertSee('تم تأكيد موعد الاجتماع')->assertSee('من 10:00ص إلى 11:00ص')->assertDontSee('owner@example.org');
     }
 
     public function test_a_second_choice_moves_the_same_meeting(): void
     {
         $first = $this->booked();
-        $this->get($this->link(['change' => 1]))->assertSee('الموعد الحالي')->assertSee('إبقاء الموعد الحالي');
+        $this->get($this->link(['change' => 1]))->assertSee('الموعد الحالي')
+            ->assertSeeInOrder(['class="mt-keep"', '<svg class="icon"', 'إبقاء الموعد الحالي'], false);
         $this->book(self::MONDAY, 18)->assertRedirect();
 
         $this->assertSame($first->id, Meeting::sole()->id);
@@ -143,7 +144,7 @@ class BookingTest extends MeetingTestCase
     {
         $this->booked();
         $this->offer(code: 'SECONDOF');
-        $this->get($this->link(['day' => self::MONDAY], 'SECONDOF'))->assertDontSee('10:00 ص');
+        $this->get($this->link(['day' => self::MONDAY], 'SECONDOF'))->assertDontSee('10:00ص');
         $this->book(offer: 'SECONDOF')->assertSessionHas('error', __('meetings.taken'));
         $this->assertSame(1, Meeting::count());
 
@@ -164,7 +165,7 @@ class BookingTest extends MeetingTestCase
 
     public function test_wrong_details_return_to_the_same_choice(): void
     {
-        $this->followingRedirects()->book(changes: ['name' => '', 'email' => 'x', 'phone' => '12'])->assertSee('الاثنين 4 يناير 2027')->assertSee('يلزم رقم صحيح')->assertSee('value="x"', false);
+        $this->followingRedirects()->book(changes: ['name' => '', 'email' => 'x', 'phone' => '12'])->assertSee('الاثنين، 4 يناير 2027م')->assertSee('يلزم رقم صحيح')->assertSee('value="x"', false);
         $this->assertSame(0, Meeting::count());
         $this->book('2027-01-08')->assertSessionHas('error');
         $this->book('nonsense')->assertSessionHas('error');
@@ -185,6 +186,11 @@ class BookingTest extends MeetingTestCase
         app()->setLocale('en');
         $mail = Mail::sent(MeetingMail::class, fn (MeetingMail $mail): bool => ! $mail->forManager)->first();
         $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', $clean($mail->render()));
+
+        // ما لا اسم إنجليزي له يُحذف سطره من الرسالة الإنجليزية، ويبقى في العربية.
+        $mail->meeting->forceFill(['project' => 'منصة بلا ترجمة', 'project_en' => null]);
+        $this->assertStringNotContainsString('منصة بلا ترجمة', $mail->render());
+        $this->assertStringContainsString('منصة بلا ترجمة', $mail->locale('ar')->render());
     }
 
     public function test_the_calendar_file_is_valid_for_arabic_names(): void

@@ -8,7 +8,10 @@
         @if (! $changeNote)
             <p class="alert alert-success">{{ __('contracts.ui.details.arrived') }}</p>
         @endif
-        @include('contracts._details')
+        @include('contracts._details', ['action' => [
+            'action' => route('contract.details.return', $project), 'icon' => 'back',
+            'label' => __('contracts.ui.request.return'), 'noteLabel' => __('contracts.ui.request.return_note'), 'send' => __('contracts.ui.request.return_send'),
+        ]])
     </section>
     <section class="panel" aria-labelledby="request-title">
         <x-panel-head icon="inbox" id="request-title" :title="__($own ? 'contracts.ui.request.title_self' : 'contracts.ui.request.title')" />
@@ -27,9 +30,5 @@
             </label>
             <button class="button primary"><x-icon :name="$own ? 'doc' : 'send'" /><span>{{ __($own ? 'contracts.ui.request.self' : 'contracts.ui.request.send') }}</span></button>
         </form>
-        @include('contracts._ask', [
-            'action' => route('contract.details.return', $project), 'icon' => 'back', 'class' => 'mid',
-            'label' => __('contracts.ui.request.return'), 'noteLabel' => __('contracts.ui.request.return_note'), 'send' => __('contracts.ui.request.return_send'),
-        ])
     </section>
 </x-contract>

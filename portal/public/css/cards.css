@@ -12,9 +12,9 @@
 .button:is(.save,.upload-go,.pay){min-height:44px;padding:5px 18px;font-size:14px;border-radius:11px}
 
 /* مراحل العقد والمشروع: تُمرَّر أفقيًا حين يضيق العرض، والمرحلة الحالية ظاهرة. */
-.track{list-style:none;margin:0 -8px;padding:6px 8px 2px;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.track{list-style:none;margin:0 -8px;padding:6px 8px 2px;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:8px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track li{flex:1 0 92px;min-width:0;position:relative;text-align:center;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted);padding:0 5px}
+.track li{flex:1 0 92px;scroll-snap-align:start;min-width:0;position:relative;text-align:center;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted);padding:0 5px}
 .track li::before{content:"";position:absolute;top:13px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line2)}
 .track li:first-child::before{display:none}
 .track i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--line2);font-style:normal;font-size:13px;font-weight:700}
@@ -28,7 +28,6 @@
 
 /* بطاقة الخطوة الحالية أعلى المشروع. */
 .next-card{gap:18px}
-.next-card.mine{border-color:var(--accent)}
 .next-now{display:flex;align-items:center;gap:14px}
 .next-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .next-text h2{font-size:20px;line-height:1.5}
@@ -58,25 +57,29 @@
 /* شبكة بطاقات متساوية الارتفاع في الصف الواحد. */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .tiles .panel>p:not(.muted){font-size:14.5px}
-.bare{background:var(--soft2);border-style:dashed;border-color:var(--line2);box-shadow:none}
+.bare{background:var(--soft2);border-color:transparent;box-shadow:none}
 .bare .ph-icon{background:var(--chip);color:var(--muted)}
 .bare>.muted{font-size:14px}
 
 /* سطر الملف. */
-.file{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft2);color:var(--ink)}
+.file{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;background:var(--soft2);color:var(--ink)}
 .file-kind{flex:none;min-width:42px;height:32px;padding:0 5px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--link);font-size:11.5px;font-weight:900;direction:ltr}
 .file-text{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14.5px;font-weight:700;line-height:1.5}
 .file-text>bdi{align-self:flex-start;overflow-wrap:anywhere}
 .file-text .muted{font-size:13px;font-weight:400;line-height:1.6}
 .file-text i{font-style:normal;margin-inline:2px}
 .file>.icon{flex:none;width:20px;height:20px;color:var(--accent)}
-.file:hover{border-color:var(--accent);background:var(--soft)}
+.file:hover{background:var(--soft)}
 
-/* قائمة العناصر. */
-.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--soft2)}
-.panel-item{background:var(--card);border-radius:16px;padding:18px 20px}
-.item.hot{border-color:var(--line2);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+/* قائمة العناصر: البطاقة وحدها لها إطار، والعناصر داخلها يفصلها خط رفيع. */
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.item{display:flex;align-items:flex-start;gap:12px}
+.panel .cards{gap:0}
+.panel .item{padding:14px 0}
+.panel .item+.item{border-top:1px solid var(--line)}
+.panel .item:first-child{padding-top:4px}
+.panel .item:last-child{padding-bottom:0}
+.panel-item{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px}
 .item-mark{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);font-weight:900;font-size:14.5px;font-variant-numeric:tabular-nums}
 .item-mark .icon{width:18px;height:18px}
 .item-mark.ok,.task-done>.item-mark,.milestone-approved>.item-mark{background:var(--okbg);color:var(--ok)}
@@ -92,6 +95,8 @@
 .item-end{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
 .amount{font-variant-numeric:tabular-nums}
 .two-up{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
+.panel .cards.two-up{column-gap:36px}
+@media (min-width:1000px){.panel .two-up>.item:nth-child(2){border-top:0;padding-top:4px}}
 
 /* شريط نسبة رفيع. */
 .bar-line{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;background:var(--soft)}
@@ -103,9 +108,9 @@
 .folds{display:flex;flex-wrap:wrap;gap:8px 10px}
 .fold{min-width:0}
 .fold[open]{flex:1 1 100%}
-.fold summary{list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 13px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--link);font-size:13.5px;font-weight:700;cursor:pointer}
+.fold summary{list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 13px;border-radius:10px;background:var(--soft);color:var(--link);font-size:13.5px;font-weight:700;cursor:pointer}
 .fold summary::-webkit-details-marker{display:none}
-.fold summary:hover,.fold[open]>summary{background:var(--soft);border-color:var(--accent)}
+.fold summary:hover,.fold[open]>summary{background:var(--soft3)}
 .fold summary .icon{width:17px;height:17px}
 .fold>:not(summary){margin-top:10px}
 .talks{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -136,9 +141,9 @@
 .kinds legend{padding:0 0 6px;font-size:14px;font-weight:700}
 .kind{position:relative}
 .kind input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.kind span,.chip-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 15px;border:1px solid var(--line2);border-radius:99px;background:var(--card);color:var(--body);font-size:14px;font-weight:700}
+.kind span,.chip-button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 15px;border:1px solid transparent;border-radius:99px;background:var(--soft);color:var(--body);font-size:14px;font-weight:700}
 .kind .icon,.chip-button .icon{width:17px;height:17px;color:var(--accent)}
-.kind:hover span,.chip-button:hover{background:var(--soft);border-color:var(--accent)}
+.kind:hover span,.chip-button:hover{background:var(--soft3)}
 .kind :checked+span,.chip-button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:#fff}
 .kind :checked+span .icon{color:#fff}
 .kind :focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
@@ -146,14 +151,14 @@
 .chip-button span{font-variant-numeric:tabular-nums;opacity:.85}
 
 /* حقائق المشروع بأيقوناتها، وما له صفحة رابط إليها. */
-.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
-.facts>div{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-content:start;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--soft2)}
+.facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 20px}
+.facts>div{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;align-content:start;padding:8px;margin-inline:-8px;border-radius:13px}
 .facts .item-mark{grid-row:1/3}
 .facts dt{font-size:13px;line-height:1.5;color:var(--muted)}
 .facts dd{grid-column:2;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
 .facts bdi{display:inline-block}
 .facts a::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.facts>div:has(a):hover{border-color:var(--accent);background:var(--soft)}
+.facts>div:has(a):hover{background:var(--soft2)}
 .facts>div:has(a:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .facts a:focus-visible{outline:0;box-shadow:none}
 .after{order:1}
@@ -242,7 +247,6 @@
 @media (hover:hover){
   .panel:has(.ph):hover{border-color:var(--line2);box-shadow:var(--lift)}
   .panel:not(.bare):hover>.ph .ph-icon{background:var(--grad);color:#fff}
-  .item:hover{border-color:var(--line2)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .tiles>.panel:hover{transform:translateY(-3px)}

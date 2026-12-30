@@ -5,10 +5,10 @@
     <a class="lk back" href="{{ route('admin.users') }}"><x-icon name="back" /><span>{{ __('admin.user.back') }}</span></a>
     <section class="panel" aria-labelledby="details-title">
         <h2 id="details-title">{{ __('admin.user.details') }}</h2>
-        <dl class="rows">
-            <div><dt>{{ __('admin.user.email') }}</dt><dd><bdi dir="ltr">{{ $person->email }}</bdi></dd></div>
+        <dl class="rows even">
+            <div><dt>{{ __('admin.user.email') }}</dt><dd><x-email :value="$person->email" /></dd></div>
             @if ($person->status === UserStatus::Invited)
-                <div><dt>{{ __('admin.invite.personal') }}</dt><dd><bdi dir="ltr">{{ $person->personal_email }}</bdi></dd></div>
+                <div><dt>{{ __('admin.invite.personal') }}</dt><dd><x-email :value="$person->personal_email" /></dd></div>
             @endif
             <div><dt>{{ __('admin.user.status') }}</dt><dd>@include('admin._status')</dd></div>
             @if ($department)

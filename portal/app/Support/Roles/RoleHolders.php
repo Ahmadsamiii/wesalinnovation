@@ -53,6 +53,18 @@ class RoleHolders
     }
 
     /**
+     * من مُنح الدور ولم يفعّل حسابه بعد. المنصب ليس شاغرًا، وصاحبه في الطريق.
+     *
+     * @return Collection<int, User>
+     */
+    public static function invited(PortalSystem $system, string $role): Collection
+    {
+        $ids = RoleAssignment::where(['system' => $system, 'role' => $role])->select('user_id');
+
+        return User::query()->where(['kind' => AccountKind::Staff, 'status' => UserStatus::Invited])->whereIn('id', $ids)->orderBy('id')->get();
+    }
+
+    /**
      * @return Builder<User>
      */
     public static function activeStaff(): Builder

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\Localized;
+use App\Support\Readable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -136,9 +137,25 @@ class Project extends Model
         return $this->text('name');
     }
 
-    /** قد يبدأ اسم المشروع بكلمة «مشروع»، فلا تتكرر حين يُذكر داخل جملة. */
+    /** اسم المشروع في الرسائل: ما ليس له اسم إنجليزي يُذكر في الإنجليزية بلا اسم. */
+    public function mailName(): string
+    {
+        return Readable::text($this->displayName()) ?? __('projects.mail.unnamed');
+    }
+
+    /**
+     * الجملة بعد وضع اسم المشروع فيها: قد يبدأ الاسم بكلمة «مشروع» فلا تتكرر، وما لا اسم له
+     * لا تتكرر أداة تعريفه، ويبدأ بحرف كبير في أول الجملة.
+     */
     public static function tidy(string $text): string
     {
-        return str_replace('مشروع مشروع', 'مشروع', $text);
+        $unnamed = __('projects.mail.unnamed', [], 'en');
+
+        // الاسم في متن الرسائل قد تسبقه علامة الخط العريض.
+        return preg_replace(
+            ['/مشروع (<b>)?(?=مشروع)/u', '/\bthe (<b>)?(?='.$unnamed.')/', '/^(<b>)?'.$unnamed.'/'],
+            ['$1', '$1', '$1'.ucfirst($unnamed)],
+            $text,
+        );
     }
 }

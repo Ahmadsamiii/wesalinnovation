@@ -4,6 +4,7 @@ namespace App\Support\Contracts;
 
 use App\Models\Contract;
 use App\Models\User;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Support\Collection;
 
 /** العقود التي تنتظر هذا المستخدم بعينه، لصفحة البوابة وصفحة المشروع. */
@@ -23,9 +24,9 @@ class Tasks
             ->with(ContractAccess::PEOPLE)->get()->filter(fn (Contract $contract): bool => self::awaits($contract, $user, $roster))->map(fn (Contract $contract): array => [
                 'contract_id' => $contract->id,
                 'project_id' => $contract->project_id,
-                'title' => __('contracts.server.task.'.$contract->step),
+                'title' => RoleTitles::fit(__('contracts.server.task.'.$contract->step), $contract->project->manager),
                 'project' => $contract->project->displayName(),
-                'step' => __('contracts.server.waiting.'.$contract->step),
+                'step' => ContractFacts::waiting($contract),
                 'since' => ContractFacts::date($contract->step_since),
                 'url' => route('contract.show', $contract->project_id),
                 'action' => __('contracts.server.task_action.'.$contract->step),

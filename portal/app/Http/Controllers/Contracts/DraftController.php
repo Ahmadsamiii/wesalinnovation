@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\ContractVersion;
 use App\Models\Project;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\Document;
 use App\Support\Contracts\Drafts;
 use App\Support\Contracts\Flow;
@@ -78,9 +79,10 @@ class DraftController extends ContractBaseController
 
         return $this->page('draft', 'draft', $contract, [
             'document' => $version->document, 'part' => $part, 'loaded' => Document::fingerprint($part),
+            'headBlank' => Document::isHeadBlank($version->document),
             'party' => Readiness::party($contract, $version), 'parts' => $parts, 'notes' => $notes,
             'version' => ['id' => $version->id, 'number' => $version->number],
-            'landing' => __('contracts.server.waiting.'.Flow::landing($contract, $user)),
+            'landing' => ContractFacts::waiting($contract, Flow::landing($contract, $user)),
             'sendLabel' => Flow::label($contract, $user), 'ceoVacant' => Flow::needsReason($contract, $user),
         ]);
     }

@@ -14,6 +14,6 @@
         </label>
         <p class="alert alert-error" id="editor-error" role="alert" data-editor-error hidden></p>
         <button class="button primary"><x-icon name="check" /><span>{{ $t('save') }}</span></button>
-        <button type="button" class="lk mid" data-cancel>{{ __('contracts.ui.cancel') }}</button>
+        <button type="button" class="lk mid" data-cancel><x-icon name="close" /><span>{{ __('contracts.ui.cancel') }}</span></button>
     </form>
 </section>

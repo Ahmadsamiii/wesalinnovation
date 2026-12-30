@@ -4,6 +4,7 @@ namespace App\Support\Contracts;
 
 use App\Models\Contract;
 use App\Models\ProjectEvent;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -40,7 +41,7 @@ class Track
                 default => 'next',
             };
             $steps[] = [
-                'label' => __('contracts.server.track.'.($internal ? 'staff.' : 'client.').$key), 'state' => $state,
+                'label' => RoleTitles::fit(__('contracts.server.track.'.($internal ? 'staff.' : 'client.').$key), $contract->project->manager), 'state' => $state,
                 'date' => $state === 'done' ? self::date($contract, $events, $covers) : null,
             ];
         }

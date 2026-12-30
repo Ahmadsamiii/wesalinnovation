@@ -7,7 +7,6 @@ use App\Models\Contract;
 use App\Models\ContractVersion;
 use App\Models\Project;
 use App\Models\User;
-use App\Support\Roles\RoleHolders;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -65,6 +64,20 @@ class Signing
     }
 
     /**
+     * الموقّع كما يظهر في الشاشة: بلغة الواجهة. وما يُحفظ مع التوقيع بلغة العقد من signer().
+     *
+     * @return array{name: string, title: string, entity: string}
+     */
+    public static function shown(Contract $contract): array
+    {
+        $company = config('company.'.app()->getLocale());
+
+        return self::party($contract) === 'client'
+            ? self::signer($contract)
+            : ['name' => $company['ceo']['name'], 'title' => $company['ceo']['title'], 'entity' => $company['name']];
+    }
+
+    /**
      * @param  array{step: string, version: int, seal: string, strokes: array<string, mixed>}  $held
      */
     public static function sign(Contract $contract, User $by, array $held, Request $request): Contract
@@ -107,7 +120,7 @@ class Signing
     /** لا أحد مُنح دور المدير التنفيذي باسمه: التوقيع متوقف حتى يُمنح. */
     public static function blocked(Contract $contract): bool
     {
-        return $contract->step === 'ceo_sign' && RoleHolders::isVacant(PortalSystem::Management, 'ceo');
+        return $contract->step === 'ceo_sign' && (new Roster)->expected(PortalSystem::Management, 'ceo', 'granted')->isEmpty();
     }
 
     /**

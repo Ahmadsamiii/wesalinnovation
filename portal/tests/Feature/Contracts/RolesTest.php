@@ -114,6 +114,26 @@ class RolesTest extends ContractTestCase
         $this->assertSame('ceo_sign', $this->contract()->step);
     }
 
+    public function test_an_invited_ceo_is_waited_for_and_opens_the_draft_after_activation(): void
+    {
+        $this->invited($this->ceo);
+        $this->reach('pm_review');
+        $this->on($this->pm)->get($this->to('show'))->assertViewHas('ceoVacant', false);
+        $this->approve($this->pm)->assertSessionMissing('error');
+        $this->assertSame('ceo_approval', $this->contract()->step);
+
+        // الرسالة تحمل رابط التفعيل، فلا تُنسخ إلى أحد.
+        $mail = Mail::sent(ContractMail::class)->last();
+        $this->assertSame([$this->ceo->email, false], [$mail->recipient->email, $mail->copied()]);
+        $this->assertStringContainsString('/activate/', (string) $mail->activation);
+        $this->on($this->pm)->get($this->to('show', ['view' => 'status']))->assertSee($this->ceo->displayName());
+
+        $this->ceo->forceFill(['status' => UserStatus::Active])->save();
+        $this->on($this->ceo)->get('/')->assertOk()->assertSee($this->project->displayName());
+        $this->approve($this->ceo);
+        $this->assertSame('client_review', $this->contract()->step);
+    }
+
     public function test_the_admin_acts_in_every_company_step_but_never_signs(): void
     {
         $admin = $this->admin();
@@ -187,6 +207,50 @@ class RolesTest extends ContractTestCase
         $this->get(route('home'));
         $this->assertSame([$new->email, $this->ceo->email], $this->assigned());
         $this->on($this->ceo)->get($this->to('template'))->assertOk();
+    }
+
+    public function test_a_new_ceo_who_has_not_activated_gets_the_link_with_the_waiting_contract(): void
+    {
+        $this->reach('ceo_approval');
+        $this->vacate(PortalSystem::Management);
+        $new = $this->staff('new@wesalinnovation.sa', PortalSystem::Management, 'ceo');
+        $this->invited($new);
+        RolesChanged::dispatch($new, [['management', 'ceo']], []);
+        $this->get(route('home'));
+
+        $mail = Mail::sent(ReminderMail::class)->last();
+        $this->assertSame($new->email, $mail->recipient->email);
+        $this->assertSame(1, preg_match('~https?://[^"]+/activate/[^"]+~', $mail->render(), $link));
+        $this->post(route('logout'));
+        $this->get(html_entity_decode($link[0]))->assertOk()->assertSee($new->displayName());
+    }
+
+    public function test_a_woman_in_the_ceo_role_is_named_so_on_every_page(): void
+    {
+        $this->ceo->forceFill(['gender' => 'female'])->save();
+        $this->reach('ceo_sign');
+
+        foreach ([route('home'), $this->to('show'), $this->to('show', ['view' => 'status']), route('projects.show', $this->project)] as $page) {
+            $this->on($this->pm)->get($page)->assertOk()->assertDontSee('المدير التنفيذي');
+        }
+
+        $this->get($this->to('show', ['view' => 'status']))->assertSee('توقيع المديرة التنفيذية');
+        $this->on($this->ceo)->get(route('home'))->assertOk()->assertDontSee('المدير التنفيذي');
+        $this->on($this->owner)->get($this->to('show'))->assertOk()->assertDontSee('المدير التنفيذي');
+    }
+
+    public function test_the_button_and_the_log_follow_the_person_in_the_role(): void
+    {
+        $this->ceo->forceFill(['gender' => 'female'])->save();
+        $this->reach('pm_review');
+        $this->on($this->pm)->get($this->to('show'))->assertSee('اعتماد وإرسال إلى المديرة التنفيذية');
+        $this->reach('client_review');
+
+        // السجل باسم من نفّذ، ولو انتقل الدور بعده إلى رجل.
+        $this->vacate(PortalSystem::Management);
+        $this->staff('new@wesalinnovation.sa', PortalSystem::Management, 'ceo')->forceFill(['gender' => 'male'])->save();
+        $this->on($this->pm)->get($this->to('show', ['view' => 'status']))
+            ->assertSee('تم اعتماد المسودة من المديرة التنفيذية')->assertSee('توقيع المدير التنفيذي');
     }
 
     public function test_only_the_admin_records_a_contract_signed_outside(): void

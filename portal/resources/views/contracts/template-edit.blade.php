@@ -22,7 +22,7 @@
                 @include('contracts._part-editor', ['locale' => $template['locale'], 'live' => false])
                 <p class="muted small">{{ $t('slots') }}</p>
                 @include('contracts._unsaved')
-                <button class="button save"><x-icon name="save" /><span>{{ $t('save') }}</span></button>
+                <button class="button save auto"><x-icon name="save" /><span>{{ $t('save') }}</span></button>
             </form>
         </section>
         <div class="col stick">

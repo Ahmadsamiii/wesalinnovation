@@ -31,6 +31,20 @@ class Roster
         return $this->found['granted.'.$system->value.'.'.$role] ??= RoleHolders::granted($system, $role)->toBase();
     }
 
+    /**
+     * من يقوم بالدور، فإن لم يوجد فمن دُعي إليه ولم يفعّل حسابه.
+     *
+     * @param  'acting'|'granted'  $how
+     * @return Collection<int, User>
+     */
+    public function expected(PortalSystem $system, string $role, string $how): Collection
+    {
+        $people = $this->{$how}($system, $role);
+
+        return $people->isNotEmpty() ? $people
+            : $this->found['invited.'.$system->value.'.'.$role] ??= RoleHolders::invited($system, $role)->toBase();
+    }
+
     public function backup(PortalSystem $system, string $role): ?User
     {
         $this->found['backup.'.$system->value.'.'.$role] ??= collect([RoleHolders::backup($system, $role)]);

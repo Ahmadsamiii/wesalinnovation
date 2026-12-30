@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Facades\Log;
@@ -63,9 +64,9 @@ class ContractMail extends PortalMail
      */
     protected function lines(): array
     {
-        $project = $this->contract->project->displayName();
+        $words = [':project' => $this->contract->project->mailName()] + ContractFacts::signing($this->contract, $this->recipient);
 
-        return array_map(Project::tidy(...), str_replace(':project', $project, __('contract_mail.lines.'.$this->key)));
+        return array_map(fn (string $line): string => Project::tidy(strtr(RoleTitles::fit($line, $this->contract->project->manager), $words)), __('contract_mail.lines.'.$this->key));
     }
 
     public function copied(): bool
@@ -104,7 +105,7 @@ class ContractMail extends PortalMail
             'facts' => ContractFacts::of($this->contract, $this->key, $this->recipient),
             'actionUrl' => $this->activation ?? $this->url,
             'actionLabel' => __($this->activation === null ? 'contract_mail.action.'.$this->key : 'contract_mail.action.activate'),
-            'note' => $this->activation === null ? null : __($this->isActivation() ? 'contract_mail.fresh_link' : 'projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
+            'note' => $this->activation === null ? null : __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
         ];
     }
 

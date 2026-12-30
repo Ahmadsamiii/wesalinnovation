@@ -8,14 +8,15 @@
 .lk .icon{width:18px;height:18px;flex:none}
 .lk:disabled{opacity:.5;cursor:default}
 .lk.mid{align-self:flex-start}
-.two>.col .lk.mid,.sidecol .lk.mid,.leave .lk.mid{align-self:center}
-.pill{min-height:40px;align-self:flex-start;border:1px solid var(--line2);background:var(--card);color:var(--link);border-radius:11px;font-size:14px;font-weight:700;line-height:1.4;display:inline-flex;align-items:center;gap:8px;padding:5px 14px}
-.pill:hover{background:var(--soft);border-color:var(--accent)}
+.sidecol .lk.mid,.leave .lk.mid{align-self:center}
+.pill{min-height:40px;align-self:flex-start;border:1px solid transparent;background:var(--soft);color:var(--link);border-radius:11px;font-size:14px;font-weight:700;line-height:1.4;display:inline-flex;align-items:center;gap:8px;padding:5px 14px}
+.pill:hover{background:var(--soft3)}
 .pill .icon{width:18px;height:18px}
 .small{font-size:13px;font-weight:500}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .two{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;align-items:start}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.grid2.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .field .alert{margin-top:2px;font-size:13px;padding:7px 11px}
 .field>[id$=-help]:not(:has(*)){display:none}
 .rows dd{overflow-wrap:anywhere}
@@ -71,9 +72,11 @@
 .clause{display:grid;grid-template-columns:38px minmax(0,1fr);gap:6px;align-items:start}
 .clause>bdi{font-weight:700;color:var(--accent);font-size:13.5px;padding-top:10px}
 .grow{field-sizing:content;min-height:46px;line-height:1.8}
-.cells{display:flex;flex-direction:column;gap:12px}
-.cells fieldset{border:1px solid var(--line2);border-radius:12px;padding:10px 12px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
-.cells legend{font-size:13px;font-weight:700;color:var(--muted);padding:0 6px}
+.cells{display:flex;flex-direction:column;gap:20px}
+.cells fieldset+fieldset{border-top:1px solid var(--line);padding-top:16px}
+.cells fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.cells legend{float:inline-start;width:100%;font-size:13px;font-weight:700;color:var(--muted);padding:0}
+.cells legend+.field{clear:both}
 .cells .field{font-weight:500;font-size:13.5px}
 .alert .row{justify-content:flex-start}
 .leave{width:min(92vw,400px)}
@@ -83,6 +86,7 @@
 .changes dd{margin:0;overflow-wrap:anywhere}
 .saved{min-height:22px;font-size:13.5px;font-weight:500;color:var(--ok)}
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;border-top:1px solid var(--line);padding-top:8px}
+.pager [rel=next]{margin-inline-start:auto}
 
 /* نص العقد على الشاشة. */
 .doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;font-size:16px;line-height:1.95;overflow-wrap:anywhere;min-width:0}
@@ -129,7 +133,7 @@ mark.tmp{background:#ffe08a}
 .q{margin:0;padding:7px 12px;border-inline-start:3px solid #e0a800;background:var(--warnbg);border-radius:8px;font-size:13.5px;line-height:1.75;max-height:130px;overflow:auto;white-space:pre-line;overflow-wrap:anywhere}
 .q.edit{border-color:#814fc3;background:var(--soft)}
 .notes{display:flex;flex-direction:column;gap:10px}
-.note{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;background:var(--card);font-size:14px;scroll-margin:8px 16px 16px}
+.note{border:1px solid transparent;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;background:var(--soft2);font-size:14px;scroll-margin:8px 16px 16px}
 .note.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
 .note header{display:flex;align-items:center;gap:9px;font-size:13.5px;line-height:1.45}
 .note header b,.note header .muted{display:block}
@@ -159,8 +163,26 @@ mark.tmp{background:#ffe08a}
 .sgn label{flex:1 1 200px;display:flex;align-items:center;gap:12px;min-height:40px;font-weight:700;font-size:14px}
 .sgn input{flex:1;min-width:0;min-height:40px;accent-color:#1a3abf}
 .signed svg{display:block;width:100%;max-width:230px;height:96px}
+.signed img{display:block;width:auto;height:auto;max-width:min(100%,230px);max-height:96px}
+.way{display:flex;flex-direction:column;gap:12px}
+.seg label>span{display:flex;align-items:center;gap:8px}
+.seg label .icon{flex:none;width:18px;height:18px}
+.photo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.photo .drop{flex:1 1 100%}
+.photo .pad:not([hidden])~.drop{flex:0 1 auto;min-height:44px;padding:6px 16px;border-color:transparent;background:var(--soft);font-size:14px}
+.photo .pad:not([hidden])~.drop:hover{background:var(--soft3)}
+.photo .lk.mid{align-self:center}
+.photo .pad{width:100%;height:210px;padding:18px;display:grid;place-items:center}
+.photo .pad img{display:block;max-width:100%;max-height:172px;width:auto;height:auto}
+.photo:has(.pad[hidden]) .drop{min-height:210px;flex-direction:column}
+.photo:has(.pad[hidden]) .drop .icon{width:30px;height:30px}
 @media not print{[data-theme=dark] .signed{width:fit-content;max-width:100%;padding:2px 10px;border-radius:12px;background:#fcfbff}[data-theme=dark] .sgn input{accent-color:var(--accent)}}
-.code-panel{max-width:440px;width:100%}
+/* بطاقة الرمز بعرض بطاقة المسار فوقها: الرمز في جهة، والتوقيع الذي يؤكده في الأخرى. */
+.code-parts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 28px;align-items:stretch}
+.code-enter,.code-seen{display:flex;flex-direction:column;min-width:0}
+.code-enter{gap:14px}
+.code-seen{gap:4px;align-items:center;justify-content:center;text-align:center;padding:16px;border-radius:14px;background:var(--soft2)}
+.code-seen .signed{display:grid;place-items:center;width:100%;margin-block:4px}
 .code-panel form{display:flex;flex-direction:column;gap:14px}
 .code-panel .row form{display:block}
 
@@ -170,7 +192,7 @@ mark.tmp{background:#ffe08a}
   .fill .input{min-height:46px}
 }
 @media (max-width:900px){
-  .two,.rv{grid-template-columns:minmax(0,1fr)}
+  .two,.rv,.code-parts{grid-template-columns:minmax(0,1fr)}
   .flip>.col{order:-1}
   .stick{position:static}
   .stick .panel{max-height:none}
@@ -188,6 +210,9 @@ mark.tmp{background:#ffe08a}
   .bar{display:flex;gap:10px;align-items:center;position:fixed;z-index:25;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
   .bar .button.primary{flex:1}
   .bar .lk{white-space:nowrap}
+  /* ومع زر الإرسال يكفي رابط النص أيقونته، ويبقى اسمه لقارئ الشاشة. */
+  .bar [data-edit]:has(+ .button:not([hidden])){min-width:44px;justify-content:center;gap:0}
+  .bar [data-edit]:has(+ .button:not([hidden])) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .decision .button.primary{display:none}
   .doc thead{display:none}
   .doc table,.doc tbody,.doc tr,.doc td{display:block;width:auto}
@@ -201,6 +226,7 @@ mark.tmp{background:#ffe08a}
   .panel .button.auto,.list .button.primary{width:auto;align-self:center}
   .lk.mid{align-self:center}
   .saved{text-align:center}
+  .grid2.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid2>*{grid-column:1/-1}
   .grid2>.half{grid-column:auto}
   .act{flex-direction:column;align-items:stretch}
@@ -225,9 +251,9 @@ mark.tmp{background:#ffe08a}
 [data-main] .icon+.icon,[data-main].send .icon:first-child{display:none}
 [data-main].send .icon+.icon{display:block}
 /* النص الذي كتبه المستخدم يتبع اتجاه لغته، فلا تختل أرقامه وعلاماته في الواجهة الأخرى. */
-.note .t,.q,.fill td:nth-child(2),.changes dd,.rows dd,.msg p{unicode-bidi:plaintext}
-[dir=rtl] :is(.fill td:nth-child(2),.rows dd){text-align:right}
-[dir=ltr] :is(.fill td:nth-child(2),.rows dd){text-align:left}
+.note .t,.q,.fill td:nth-child(2),.fill .input,.changes dd,.rows dd,.sheet dd,.msg p{unicode-bidi:plaintext}
+[dir=rtl] :is(.fill td:nth-child(2),.fill .input,.rows dd,.sheet dd){text-align:right}
+[dir=ltr] :is(.fill td:nth-child(2),.fill .input,.rows dd,.sheet dd){text-align:left}
 
 /* ختم الجهة: خانة بيضاء كورق العقد في الوضعين، وبجانبها الاختيار والحفظ. */
 .seal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center}
@@ -244,3 +270,38 @@ mark.tmp{background:#ffe08a}
 .two>.col .seal .button.auto{width:100%}
 .two>.col .seal .lk{justify-content:center}
 @media (max-width:760px){.seal{grid-template-columns:minmax(0,1fr);justify-items:center}.seal-side{width:100%}.seal .act{flex-direction:column;align-items:stretch}.panel .seal .button.auto{width:100%}.seal .lk{justify-content:center}}
+
+/* بيانات الجهة: ثلاث مجموعات متجاورة، وفي كل منها عمود للبيان وعمود للقيمة. */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 36px;align-items:start}
+.sheet h3{margin:0 0 4px;font-size:14.5px;font-weight:900;color:var(--link)}
+.sheet dl{margin:0}
+.sheet dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:8px 0}
+.sheet dl>div+div{border-top:1px solid var(--line)}
+.sheet dt{font-size:13px;line-height:1.6;color:var(--muted)}
+.sheet dd{margin:0;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+.sheet .none{font-weight:400;color:var(--muted)}
+.ends{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding-top:14px;border-top:1px solid var(--line)}
+.ends .ask[open]{flex:1 1 100%}
+.ends .ask summary{display:inline-flex}
+
+/* العقود بانتظار الإجراء: صفوف بأعمدة ثابتة يفصلها خط رفيع، والإطار للبطاقة وحدها. */
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:grid;grid-template-columns:minmax(0,1fr) auto 220px;gap:6px 28px;align-items:center;padding:14px 0}
+.todo li+li{border-top:1px solid var(--line)}
+.todo li:first-child{padding-top:4px}
+.todo li:last-child{padding-bottom:0}
+.todo strong{font-size:15.5px;line-height:1.6}
+.todo p{font-size:14px;line-height:1.65}
+.todo-text{min-width:0;overflow-wrap:anywhere}
+.todo-since{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.todo-since .icon{width:16px;height:16px;flex:none}
+.todo .button.button{width:100%;min-width:0;min-height:44px;padding-inline:14px}
+@media (max-width:760px){
+  .todo li{grid-template-columns:minmax(0,1fr)}
+  .todo .button.button{margin-top:6px}
+}
+
+/* الخانة الناقصة وتاريخ العقد: عبارة واضحة بدل النقاط. */
+.date-line{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft2);line-height:1.9}
+.gap::after{content:attr(data-say)}
+.auto-date{font-weight:700;color:var(--link)}

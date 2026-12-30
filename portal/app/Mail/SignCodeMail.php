@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Contract;
+use App\Models\Project;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** رمز التوقيع: يسمّي العقد، ويقول إن إدخاله توقيع، فلا يُظن رمز دخول. */
@@ -30,8 +31,8 @@ class SignCodeMail extends LoginCodeMail
 
     private function say(string $key): string
     {
-        return __('contract_mail.code.'.$key, [
-            'project' => $this->contract->project->displayName(), 'minutes' => config('portal.code_minutes'),
-        ]);
+        return Project::tidy(__('contract_mail.code.'.$key, [
+            'project' => $this->contract->project->mailName(), 'minutes' => config('portal.code_minutes'),
+        ]));
     }
 }

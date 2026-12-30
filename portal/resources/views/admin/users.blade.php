@@ -17,7 +17,7 @@
                         <span class="avatar" aria-hidden="true">{{ mb_substr($person->displayName(), 0, 1) }}</span>
                         <span class="name">
                             <strong><bdi>{{ $person->displayName() }}</bdi></strong>
-                            <span class="muted"><bdi dir="ltr">{{ $person->email }}</bdi></span>
+                            <span class="muted"><x-email :value="$person->email" /></span>
                         </span>
                         <span class="held">
                             @forelse ($roles->get($person->id) ?? [] as $row)

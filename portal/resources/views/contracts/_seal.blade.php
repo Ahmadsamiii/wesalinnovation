@@ -12,7 +12,7 @@
         @endif
     </div>
     <div class="seal-side">
-        <p class="muted" id="seal-about">{{ $t('about') }}</p>
+        <p class="muted" id="seal-about">{{ App\Support\Roles\RoleTitles::fit($t('about'), $contract->project->manager) }}</p>
         <label class="drop @error('seal') bad @enderror" data-seal="{{ $t('invalid') }}">
             <x-icon name="up" />
             <span data-seal-name>{{ $sealed ? $t('replace') : $t('choose') }}</span>

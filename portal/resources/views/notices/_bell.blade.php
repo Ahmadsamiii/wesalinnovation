@@ -22,5 +22,5 @@
             @endforeach
         </ul>
     @endif
-    <a class="bell-all" href="{{ route('notices.index') }}">{{ __('notices.see_all') }}</a>
+    <a class="bell-all" href="{{ route('notices.index') }}"><x-icon name="list" /><span>{{ __('notices.see_all') }}</span></a>
 </div>

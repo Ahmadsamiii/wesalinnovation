@@ -3,8 +3,10 @@
 namespace App\Mail;
 
 use App\Models\Contract;
+use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Contracts\ContractFacts;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Collection;
 
@@ -57,9 +59,9 @@ class ReminderMail extends PortalMail
             'lines' => [__('contract_mail.grouped.about.'.$this->key)],
             'facts' => [
                 ...$this->contracts->map(fn (Contract $contract): array => [
-                    $contract->project->displayName(), __('contracts.server.waiting.'.$contract->step),
+                    Project::tidy($contract->project->mailName()), ContractFacts::waiting($contract),
                 ])->values(),
-                ...$this->late->map(fn (Contract $contract): array => [$contract->project->displayName(), self::delay($contract)])->values(),
+                ...$this->late->map(fn (Contract $contract): array => [Project::tidy($contract->project->mailName()), self::delay($contract)])->values(),
             ],
             'actionUrl' => $this->activation ?? route('home'),
             'actionLabel' => __($this->activation === null ? 'contract_mail.grouped.action' : 'contract_mail.action.activate'),
@@ -78,7 +80,7 @@ class ReminderMail extends PortalMail
         $people = ContractAccess::waiting($contract)->map(fn (User $user): string => $user->displayName())->implode(__('contracts.server.place.separator'));
 
         return __('contract_mail.grouped.'.($people === '' ? 'delayed' : 'delayed_with'), [
-            'step' => __('contracts.server.waiting.'.$contract->step), 'people' => $people,
+            'step' => ContractFacts::waiting($contract), 'people' => $people,
         ]);
     }
 }

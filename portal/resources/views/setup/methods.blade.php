@@ -30,6 +30,6 @@
             @endforeach
         </fieldset>
         <x-error field="primary" id="primary-error" />
-        <button class="button primary wide">{{ __('portal.continue') }}</button>
+        <button class="button primary wide"><span>{{ __('portal.continue') }}</span><x-icon name="next" /></button>
     </form>
 </x-layout>

@@ -6,6 +6,7 @@ use App\Support\Pdf\Canvas;
 use App\Support\Pdf\Column;
 use App\Support\Pdf\Layout;
 use App\Support\Pdf\Line;
+use App\Support\Pdf\Picture;
 use App\Support\Pdf\Resources;
 use App\Support\Pdf\ShapedText;
 use App\Support\Pdf\TextStyle;
@@ -49,8 +50,6 @@ class SignatureCard
     /** الفراغ بين حد الخانة وما يُرسم فيها. */
     private const BOX_MARGIN = 1.6;
 
-    private const EMPTY = '........................';
-
     private ShapedText $party;
 
     /** @var list<Line> */
@@ -63,6 +62,11 @@ class SignatureCard
     private array $captions;
 
     private ?array $strokes;
+
+    /** @var array{image: callable, ratio: float}|null توقيع رُفعت صورته بدل رسمه */
+    private ?array $ink;
+
+    private string $inkName;
 
     /** @var array{image: callable, ratio: float}|null */
     private ?array $seal;
@@ -77,14 +81,17 @@ class SignatureCard
         $label = Theme::body()->colored(Theme::MUTED);
 
         $this->party = $type->text($party['party'], self::partyStyle());
-        $this->entity = $type->text($party['entity'] ?? self::EMPTY, self::entityStyle())->balanced($width);
+        $this->entity = $type->text(filled($party['entity'] ?? null) ? $party['entity'] : $labels['blank'], self::entityStyle())->balanced($width);
         $this->captions = array_map(fn (string $key) => $type->text($labels[$key], self::captionStyle()), ['signature' => 'signature', 'seal' => 'seal']);
         $this->strokes = $party['strokes'] ?? null;
+        $this->ink = isset($this->strokes['image'])
+            ? ['image' => Picture::image(base64_decode($this->strokes['image'])), 'ratio' => $this->strokes['w'] / $this->strokes['h']] : null;
+        $this->inkName = 'signature '.$party['party'];
         $this->seal = $party['seal'] ?? null;
         $this->sealName = 'seal '.$party['party'];
 
         foreach (['name', 'title', 'date'] as $key) {
-            $value = filled($party[$key] ?? null) ? $party[$key] : self::EMPTY;
+            $value = filled($party[$key] ?? null) ? $party[$key] : $labels[$key === 'date' ? 'auto' : 'blank'];
             $this->rows[] = [
                 $type->text($labels[$key], $label)->lines(self::LABEL_WIDTH),
                 $type->text($value, Theme::body()->weighing(700))->lines($width - self::LABEL_WIDTH),
@@ -143,7 +150,9 @@ class SignatureCard
         $signature = $this->drawBox($canvas, $inner->inner(0, $width), $top + 5, 'signature');
         $seal = $this->drawBox($canvas, $inner->inner($width + self::BOX_GAP, $width), $top + 5, 'seal');
 
-        if ($this->strokes !== null) {
+        if ($this->ink !== null) {
+            $canvas->image($this->inkName, $this->ink['image'], self::fitted($signature, $this->ink['ratio']));
+        } elseif ($this->strokes !== null) {
             $this->drawStrokes($canvas, $signature);
         }
 

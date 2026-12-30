@@ -6,6 +6,6 @@
             <div><dt>{{ __('portal.login.email') }}</dt><dd dir="ltr">{{ $user->email }}</dd></div>
             <div><dt>{{ __('portal.setup.primary_is') }}</dt><dd>{{ __('portal.method.'.$user->two_factor_primary->value) }}</dd></div>
         </dl>
-        <a class="button primary wide" href="{{ route('home') }}">{{ __('portal.setup.open') }}</a>
+        <a class="button primary wide" href="{{ route('home') }}"><span>{{ __('portal.setup.open') }}</span><x-icon name="enter" /></a>
     </div>
 </x-layout>

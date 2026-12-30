@@ -42,7 +42,17 @@ class Picture
     /** @return callable(PdfFile): int */
     public static function png(string $path): callable
     {
-        $chunks = self::chunks(is_file($path) ? file_get_contents($path) : '');
+        return self::image(self::load($path));
+    }
+
+    /**
+     * صورة PNG من بياناتها، لا من ملف.
+     *
+     * @return callable(PdfFile): int
+     */
+    public static function image(string $data): callable
+    {
+        $chunks = self::chunks($data);
         $header = self::header($chunks);
         [$colors, $alpha] = self::CHANNELS[$header['type']];
         // الفك والفصل هنا لا عند التضمين، فتظهر الصورة التالفة قبل بدء الرسم.
@@ -55,9 +65,99 @@ class Picture
     /** نسبة العرض إلى الارتفاع، فتُرسم الصورة بشكلها. */
     public static function ratio(string $path): float
     {
-        $header = self::header(self::chunks(is_file($path) ? file_get_contents($path) : ''));
+        [$width, $height] = self::size(self::load($path));
 
-        return $header['width'] / $header['height'];
+        return $width / $height;
+    }
+
+    /** @return array{int, int} العرض والارتفاع. */
+    public static function size(string $data): array
+    {
+        $header = self::header(self::chunks($data));
+
+        return [$header['width'], $header['height']];
+    }
+
+    /**
+     * القنوات الأربع بعد رفع ترشيحها، وآخرها الشفافية: بايت لكل بكسل. تلزمها صورة ملونة ذات شفافية بعمق 8.
+     *
+     * @return list<string>
+     */
+    public static function planes(string $data): array
+    {
+        $chunks = self::chunks($data);
+        $header = self::header($chunks);
+
+        if ($header['type'] !== 6 || $header['depth'] !== 8) {
+            throw new InvalidArgumentException('صورة PNG بلا قناة شفافية.');
+        }
+
+        $rows = self::rows($chunks['IDAT'], $header);
+
+        return array_map(fn (int $channel): string => self::plane($rows, $channel, $header['width']), [0, 1, 2, 3]);
+    }
+
+    /** الصورة نفسها بلا ما أُلحق بها: لا نص ولا موقع ولا بايت بعد نهايتها. */
+    public static function bare(string $data): string
+    {
+        $chunks = self::chunks($data);
+        $rows = self::rows($chunks['IDAT'], self::header($chunks));
+        $parts = ['IHDR' => $chunks['IHDR'], 'IDAT' => gzcompress($rows), 'IEND' => ''];
+
+        return self::SIGNATURE.implode('', array_map(
+            fn (string $type, string $part): string => pack('N', strlen($part)).$type.$part.pack('N', crc32($type.$part)), array_keys($parts), $parts,
+        ));
+    }
+
+    private static function load(string $path): string
+    {
+        return is_file($path) ? file_get_contents($path) : '';
+    }
+
+    /** قناة واحدة من صورة رباعية القنوات: ترشيح PNG يعمل على كل قناة مستقلة. */
+    private static function plane(string $rows, int $channel, int $width): string
+    {
+        $pick = '/.{'.$channel.'}(.).{'.(3 - $channel).'}/s';
+        $above = str_repeat("\0", $width);
+        $plain = '';
+
+        foreach (str_split($rows, $width * 4 + 1) as $row) {
+            $plain .= $above = self::unfiltered($row[0].preg_replace($pick, '$1', substr($row, 1)), $above);
+        }
+
+        return $plain;
+    }
+
+    /** سطر من قناة واحدة كما كان قبل ترشيح PNG. أوله بايت نوع الترشيح. */
+    private static function unfiltered(string $row, string $above): string
+    {
+        $filter = ord($row[0]);
+        $left = $corner = 0;
+        $plain = '';
+
+        for ($x = 0; $x < strlen($above); $x++) {
+            $up = ord($above[$x]);
+            $left = (ord($row[$x + 1]) + match ($filter) {
+                0 => 0,
+                1 => $left,
+                2 => $up,
+                3 => intdiv($left + $up, 2),
+                4 => self::paeth($left, $up, $corner),
+                default => throw new InvalidArgumentException('صورة PNG بترشيح غير معروف.'),
+            }) & 255;
+            $corner = $up;
+            $plain .= chr($left);
+        }
+
+        return $plain;
+    }
+
+    /** أقرب الجيران الثلاثة إلى مجموعهم، كما يعرّفه معيار PNG. */
+    private static function paeth(int $left, int $up, int $corner): int
+    {
+        [$a, $b, $c] = [abs($up - $corner), abs($left - $corner), abs($left + $up - 2 * $corner)];
+
+        return $a <= $b && $a <= $c ? $left : ($b <= $c ? $up : $corner);
     }
 
     /**
@@ -70,7 +170,7 @@ class Picture
         $pixels = $header['width'] * $header['height'];
         $painted = $header['type'] !== 3 || strlen($chunks['PLTE'] ?? '') >= 3;
 
-        if (! in_array($header['depth'], self::DEPTHS[$header['type']] ?? [], true) || $header['interlace'] !== 0
+        if (! in_array($header['depth'], self::DEPTHS[$header['type']] ?? [], true) || $header['compression'] + $header['filter'] + $header['interlace'] !== 0
             || $pixels === 0 || $pixels > self::MAX_PIXELS || ! $painted) {
             throw new InvalidArgumentException('صورة PNG بنوع غير مدعوم أو أكبر من الحد.');
         }
@@ -89,7 +189,7 @@ class Picture
             throw new InvalidArgumentException('صورة PNG ناقصة.');
         }
 
-        return $rows;
+        return substr($rows, 0, $size);
     }
 
     /** @return array<string, string> */

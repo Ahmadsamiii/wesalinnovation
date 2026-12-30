@@ -4,14 +4,14 @@
 @endif
 
 @foreach ($lines as $line)
-{!! $line !!}
+{!! \App\Support\MailText::plain($line) !!}
 @endforeach
 @if ($window)
 
 {!! $window->headline() !!}
 {!! __('projects.window.until') !!}: {!! $window->date() !!}{!! __('projects.window.until_end') !!}
 {!! __('projects.window.rule') !!}
-{!! __('projects.window.mail_sent', ['date' => $window->date('dddd D MMMM YYYY', \App\Support\Projects\WorkingDays::today())]) !!}
+{!! __('projects.window.mail_sent', ['date' => $window->date(null, \App\Support\Projects\WorkingDays::today())]) !!}
 @endif
 @if ($facts)
 
@@ -22,7 +22,7 @@
 @if ($after)
 
 @foreach ($after as $line)
-{!! $line !!}
+{!! \App\Support\MailText::plain($line) !!}
 @endforeach
 @endif
 @if ($code)

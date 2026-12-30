@@ -39,6 +39,8 @@
                 <div data-signatory @if ($same) hidden @endif>
                     @include('contracts._field', ['name' => 'signatory_phone', 'label' => $t('phone'), 'value' => $details->signatory_phone, 'required' => ! $same] + $phone)
                 </div>
+            </div>
+            <div class="grid2 three">
                 <label class="field">{{ $t('auth_type') }}
                     <select class="input" name="auth_type" required @error('auth_type') aria-invalid="true" @enderror>
                         @foreach (['board', 'poa', 'register', 'bylaws', 'letter', 'other'] as $type)
@@ -69,7 +71,7 @@
         </section>
         <section class="panel" aria-labelledby="rep-title">
             <x-panel-head icon="user" id="rep-title" :title="$t('rep')" />
-            <div class="grid2">
+            <div class="grid2 three">
                 @include('contracts._field', ['name' => 'rep_name', 'label' => $t('full_name'), 'value' => $details->rep_name, 'max' => 100])
                 @include('contracts._field', ['name' => 'rep_email', 'label' => $t('email'), 'value' => $details->rep_email, 'type' => 'email', 'ltr' => true])
                 @include('contracts._field', ['name' => 'rep_phone', 'label' => $t('phone'), 'value' => $details->rep_phone] + $phone)

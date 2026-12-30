@@ -8,6 +8,6 @@
         <label class="field">{{ $noteLabel }}
             <textarea class="input area" name="note" rows="3" maxlength="2000" required>{{ old('note') }}</textarea>
         </label>
-        <button class="button secondary">{{ $send }}</button>
+        <button class="button secondary"><x-icon name="send" /><span>{{ $send }}</span></button>
     </form>
 </details>

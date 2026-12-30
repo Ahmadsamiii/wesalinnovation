@@ -23,6 +23,11 @@
     let joined = false;
     let gone = [];
 
+    /* خانة لم تُكتب قيمتها بعد تُقبل فارغة، ولا يُفرغ بند مكتوب. */
+    const must = function (id, removed) {
+        const field = form.elements['blocks[' + id + ']'];
+        field.required = !removed && !field.placeholder;
+    };
     const isText = function (field) { return /^(title$|name$|blocks|cells)/.test(field.name); };
     const texts = function () { return Array.from(form.elements).filter(isText); };
     const removals = function () {
@@ -111,7 +116,7 @@
 
     function changed(event) {
         const field = event.target;
-        if (field.name === 'remove[]') { form.elements['blocks[' + field.value + ']'].required = !field.checked; }
+        if (field.name === 'remove[]') { must(field.value, field.checked); }
         if (isText(field)) { dirty = true; }
         remember();
         show(error, emptied() ? error.dataset.empty : '');
@@ -179,7 +184,7 @@
         texts().forEach(function (field) { if (text.has(field.name)) { field.value = text.get(field.name); } });
         all('[name="remove[]"]', form).forEach(function (box) {
             box.checked = left.values.remove.includes(box.value);
-            form.elements['blocks[' + box.value + ']'].required = !box.checked;
+            must(box.value, box.checked);
         });
         if (form.elements.add) { form.elements.add.value = left.values.add; }
         openAdd();

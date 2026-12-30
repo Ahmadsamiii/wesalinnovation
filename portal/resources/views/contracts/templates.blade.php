@@ -42,7 +42,7 @@
                         </select>
                     </label>
                 </div>
-                <button class="button secondary">{{ $t('create') }}</button>
+                <button class="button secondary"><x-icon name="plus" /><span>{{ $t('create') }}</span></button>
             </form>
         </details>
     </section>

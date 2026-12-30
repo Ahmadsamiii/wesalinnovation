@@ -102,12 +102,13 @@
 
     function copyAndDownload() {
         all('[data-copy]').forEach(function (button) {
-            var label = button.textContent;
+            var name = button.querySelector('span') || button;
+            var label = name.textContent;
             button.hidden = false;
             button.addEventListener('click', function () {
                 var done = function (text) {
-                    button.textContent = text;
-                    setTimeout(function () { button.textContent = label; }, 2500);
+                    name.textContent = text;
+                    setTimeout(function () { name.textContent = label; }, 2500);
                 };
                 if (!navigator.clipboard) { return done(button.dataset.failed); }
                 navigator.clipboard.writeText(textOf(button.dataset.copy)).then(
@@ -221,7 +222,8 @@
         var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh' });
 
         setInterval(function () {
-            node.textContent = format.format(new Date());
+            // «1:20:08ص» بلا مسافة قبل ص وم، كما يكتبه الخادم.
+            node.textContent = format.format(new Date()).replace(/\s(?=[صم]$)/, '');
             // يوم جديد في الرياض: تُطلب الصفحة من جديد ليتغير التاريخ.
             if (day && today.format(new Date()) > day.dataset.day) { location.reload(); }
         }, 1000);
@@ -355,6 +357,13 @@
             requestAnimationFrame(function () { meter.value = value; });
         });
     }
+
+    /* إعداد الحساب: الوضع المختار يظهر فورًا. */
+    all('[data-theme-pick]').forEach(function (radio) {
+        function show() { if (radio.checked) { document.documentElement.dataset.theme = radio.value; } }
+        radio.addEventListener('change', show);
+        show();
+    });
 
     all('.me, .bell').forEach(menu);
     all('.bell').forEach(bell);

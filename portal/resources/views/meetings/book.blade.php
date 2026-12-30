@@ -3,11 +3,11 @@
     <div class="mt-head">
         <h1>{{ __('meetings.pick') }}</h1>
         <p><strong>{{ $offer->organisation() }}</strong></p>
-        <p class="muted">{{ __('meetings.pick_about', ['manager' => $offer->host->displayName()]) }}</p>
+        <p class="muted">{{ str_replace(':manager', $offer->host->displayName(), App\Support\Roles\RoleTitles::fit(__('meetings.pick_about'), $offer->host)) }}</p>
     </div>
     @if ($current)
         <p class="alert alert-info"><x-icon name="cal" /><span>{{ __('meetings.changing', ['day' => $current->day(), 'hours' => $current->hours()]) }}
-            <a class="mt-keep" href="{{ request()->fullUrlWithQuery(['day' => null, 'time' => null, 'page' => null, 'change' => null]) }}">{{ __('meetings.keep') }}</a></span></p>
+            <a class="mt-keep" href="{{ request()->fullUrlWithQuery(['day' => null, 'time' => null, 'page' => null, 'change' => null]) }}"><x-icon name="undo" /><span>{{ __('meetings.keep') }}</span></a></span></p>
     @endif
     @if ($days === [])
         <p class="alert alert-info"><x-icon name="cal" /><span>{{ __('meetings.none', ['email' => config('intake.reply_to')]) }}</span></p>
@@ -24,14 +24,14 @@
             </ul>
             @if ($pages > 1)
                 <div class="mt-pages">
-                    @if ($page > 0)<a class="button secondary" href="{{ $to(['page' => $page - 1]) }}#days">{{ __('meetings.earlier') }}</a>@endif
-                    @if ($page < $pages - 1)<a class="button secondary" href="{{ $to(['page' => $page + 1]) }}#days">{{ __('meetings.later') }}</a>@endif
+                    @if ($page > 0)<a class="button secondary" href="{{ $to(['page' => $page - 1]) }}#days"><x-icon name="previous" /><span>{{ __('meetings.earlier') }}</span></a>@endif
+                    @if ($page < $pages - 1)<a class="button secondary" href="{{ $to(['page' => $page + 1]) }}#days"><span>{{ __('meetings.later') }}</span><x-icon name="next" /></a>@endif
                 </div>
             @endif
         </section>
         <section class="panel" id="times" aria-labelledby="times-title">
             @include('meetings._step', ['number' => 2, 'done' => $start !== null, 'id' => 'times-title', 'title' => __('meetings.step_time'),
-                'about' => $day === null ? __('meetings.choose_day') : __('meetings.step_time_about', ['day' => MeetingTime::format(MeetingTime::at($day, 0), 'dddd D MMMM')])])
+                'about' => $day === null ? __('meetings.choose_day') : __('meetings.step_time_about', ['day' => MeetingTime::format(MeetingTime::at($day, 0), \App\Support\DayFormat::short())])])
             @if (session('error'))
                 <p class="alert alert-error" role="alert"><x-icon name="warn" /><span>{{ session('error') }}</span></p>
             @endif

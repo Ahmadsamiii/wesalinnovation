@@ -15,8 +15,8 @@
             <p>{{ $step['body'] }}</p>
             <div class="tour-dots" aria-hidden="true"></div>
             <div class="tour-end">
-                <button class="lk" type="button" data-do="end" data-skip>{{ __('guide.tour.skip') }}</button>
-                <button class="button secondary" type="button" data-do="back">{{ __('guide.tour.back') }}</button>
+                <button class="lk" type="button" data-do="end" data-skip><x-icon name="close" /><span>{{ __('guide.tour.skip') }}</span></button>
+                <button class="button secondary" type="button" data-do="back"><x-icon name="previous" /><span>{{ __('guide.tour.back') }}</span></button>
                 <button class="button primary" type="button" data-do="next"><span data-next>{{ __('guide.tour.next') }}</span><span data-finish>{{ __('guide.tour.finish') }}</span><x-icon name="next" /></button>
             </div>
         </div>

@@ -47,14 +47,18 @@
                 </div>
             </form>
             <nav class="pager" aria-label="{{ $t('articles') }}">
-                @if ($at > 0)<a class="lk" href="{{ $go($parts[$at - 1]['key']) }}" rel="prev"><span>{{ $t('previous') }}: {{ $parts[$at - 1]['title'] }}</span></a>@endif
-                @if ($at < count($parts) - 1)<a class="lk" href="{{ $go($parts[$at + 1]['key']) }}" rel="next"><span>{{ $t('following') }}: {{ $parts[$at + 1]['title'] }}</span></a>@endif
+                @if ($at > 0)<a class="lk" href="{{ $go($parts[$at - 1]['key']) }}" rel="prev"><x-icon name="previous" /><span>{{ $t('previous') }}: {{ $parts[$at - 1]['title'] }}</span></a>@endif
+                @if ($at < count($parts) - 1)<a class="lk" href="{{ $go($parts[$at + 1]['key']) }}" rel="next"><span>{{ $t('following') }}: {{ $parts[$at + 1]['title'] }}</span><x-icon name="next" /></a>@endif
             </nav>
         </section>
         <div class="col stick">
             <section class="panel" aria-labelledby="parts-title">
                 <h2 id="parts-title">{{ $t('articles') }}</h2>
                 <p class="alert alert-info">{{ $t('locked') }}</p>
+                @if ($headBlank)
+                    <p class="alert alert-info">{{ $t('head_blank') }}</p>
+                    <a class="lk mid" href="{{ route('contract.template', [$project, 'locale' => $document['locale']]) }}"><x-icon name="pen" /><span>{{ $t('head_fill') }}</span></a>
+                @endif
                 <ul class="parts">
                     @foreach ($parts as $item)
                         <li><a href="{{ $go($item['key']) }}" @if ($item['key'] === $part['key']) aria-current="page" @endif>

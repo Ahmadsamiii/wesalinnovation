@@ -68,6 +68,9 @@
     @if ($canAct)
         <div class="bar" data-bar>
             <a class="lk" href="#notes" aria-label="{{ $t('to_notes') }}"><x-icon name="note" /><span data-total>{{ count($notes) }}</span></a>
+            @if ($legal)
+                <a class="lk" data-edit href="{{ route('contract.draft', $project) }}"><x-icon name="pen" /><span>{{ $t('edit_text') }}</span></a>
+            @endif
             <button class="button primary" form="decision" data-main><x-icon name="check" /><x-icon name="send" /><span>{{ $approveLabel }}</span></button>
         </div>
     @endif

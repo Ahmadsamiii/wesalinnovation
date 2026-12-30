@@ -77,14 +77,15 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <!--[if mso]><style>body,table,td,p,a,h1,span{font-family:Tahoma,Arial,sans-serif!important}</style><![endif]-->
 </head>
 <body class="bg" style="margin:0;padding:0;background:#f6f4fc">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">{{ $lines[0] ?? $after[0] ?? $title }}{!! str_repeat('&#847;&zwnj;&nbsp;', 60) !!}</div>
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">{{ \App\Support\MailText::plain($lines[0] ?? $after[0] ?? $title) }}{!! str_repeat('&#847;&zwnj;&nbsp;', 60) !!}</div>
 <div role="article" aria-label="{{ $title }}" lang="{{ $lang }}" dir="{{ $dir }}">
 <table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="background:#f6f4fc">
 <tr><td class="wrap" align="center" style="padding:28px 12px">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" align="center"><tr><td><![endif]-->
 <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden">
 <tr><td height="6" bgcolor="#5039a8" style="height:6px;line-height:6px;font-size:6px;background:#5039a8;background-image:linear-gradient(90deg,#814fc3,#5039a8,#282692)">&nbsp;</td></tr>
-<tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:28px 40px 0;text-align:{{ $side }}">
+{{-- الشعار في المنتصف دائمًا، في اللغتين ولكل مستلم. --}}
+<tr><td class="pad" dir="{{ $dir }}" align="center" style="padding:28px 40px 0;text-align:center">
 <img class="light-only" src="{{ asset('images/mail/logo.png') }}" width="200" height="73" alt="{{ __('portal.company') }}" style="display:inline-block;width:200px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#20134f">
 <!--[if !mso]><!-->
 <div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/logo-dark.png') }}" width="200" height="73" alt="{{ __('portal.company') }}" style="display:inline-block;width:200px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
@@ -102,7 +103,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <tr><td class="pad ink" dir="{{ $dir }}" align="{{ $side }}" style="padding:22px 40px 0;{{ $text }}">
 @foreach ($lines as $line)
 {{-- العنوان في موضوع الرسالة وحده، فلا يُعاد بعد التحية. --}}
-<p class="ink" style="margin:0 0 12px;{{ $text }}">{{ $line }}</p>
+<p class="ink" style="margin:0 0 12px;{{ $text }}">{{ \App\Support\MailText::html($line) }}</p>
 @endforeach
 @includeWhen($window !== null, 'mail._window')
 @if ($facts)
@@ -118,7 +119,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 </table>
 @endif
 @foreach ($after as $line)
-<p class="ink" style="margin:0 0 12px;{{ $text }}">{{ $line }}</p>
+<p class="ink" style="margin:0 0 12px;{{ $text }}">{{ \App\Support\MailText::html($line) }}</p>
 @endforeach
 @if ($code)
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 18px">

@@ -133,6 +133,10 @@ return [
         'server' => 'Server (:name)',
         'empty' => 'No changes yet.',
         'personal_changed' => 'Personal email changed',
+        'with' => [
+            'contract_mail' => 'Automatically with a contract email',
+            'expired_link' => 'Requested by the account holder after the link expired',
+        ],
         'action' => [
             'role_granted' => 'Role granted',
             'role_revoked' => 'Role removed',

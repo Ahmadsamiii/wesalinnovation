@@ -14,7 +14,7 @@
             <tr @class(['band' => $band])>
                 @foreach ($cells as $c => $cell)
                     <td data-u="{{ $unit }}.r{{ $r }}.c{{ $c }}" data-row="{{ $r + 1 }}" @if ($band && $c === 0 && $columns > count($cells)) colspan="{{ $columns - count($cells) + 1 }}" @endif
-                        @if (! $band && $columns > 2) data-h="{{ $block['head'][$c] ?? '' }}" @endif @class(['k' => ! $band && $c === 0 && $columns === 2])>{{ \App\Support\Riyal::html($cell, $lang ?? $locale) }}</td>
+                        @if (! $band && $columns > 2) data-h="{{ $block['head'][$c] ?? '' }}" @endif @class(['k' => ! $band && $c === 0 && $columns === 2])>{{ App\Support\Contracts\Blanks::html($cell, $lang ?? $locale) }}</td>
                 @endforeach
             </tr>
         @endforeach

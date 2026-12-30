@@ -82,8 +82,8 @@
                 </ul>
                 <div class="mt-acts">
                     <button class="button save" name="act" value="save"><x-icon name="save" /><span>{{ __('meetings.save') }}</span></button>
-                    <button class="button secondary" name="act" value="open">{{ __('meetings.open_all') }}</button>
-                    <button class="button secondary" name="act" value="close">{{ __('meetings.close_all') }}</button>
+                    <button class="button secondary" name="act" value="open"><x-icon name="check" /><span>{{ __('meetings.open_all') }}</span></button>
+                    <button class="button secondary" name="act" value="close"><x-icon name="stop" /><span>{{ __('meetings.close_all') }}</span></button>
                     @if (! $usual && $calendar->isChanged($day))
                         <button class="button secondary" name="act" value="reset"><x-icon name="undo" /><span>{{ __('meetings.reset') }}</span></button>
                     @endif

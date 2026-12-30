@@ -3,7 +3,7 @@
 .lk:hover span{text-decoration:underline;text-underline-offset:4px}
 .lk .icon{width:18px;height:18px;flex:none}
 .lk.back{margin-block:-6px}
-.page .button.primary{align-self:flex-start}
+.page .button.primary,.page .panel>.button.save,.page-form>.button.save,.page form>.button.save{align-self:flex-start}
 .page-form{display:flex;flex-direction:column;gap:14px}
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
 .bar .button.primary{align-self:flex-end}
@@ -37,6 +37,7 @@
 .list.roles li>div{min-width:min(100%,180px)}
 .pages{display:flex;gap:20px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 16px;align-items:start}
+.pair.even{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .pair small{font-size:13px;font-weight:400}
 .shell .pick .alert{margin-top:10px}
 @media (max-width:900px),(pointer:coarse){

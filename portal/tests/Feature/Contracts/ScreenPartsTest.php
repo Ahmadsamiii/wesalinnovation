@@ -38,16 +38,16 @@ class ScreenPartsTest extends ContractTestCase
         $this->speaking($this->owner, 'en')->get(route('projects.show', $this->project))->assertOk()->assertSee('chairman@example.sa')->assertDontSee('Chairman');
     }
 
-    public function test_one_waiting_contract_has_the_main_button_and_several_do_not(): void
+    public function test_the_first_waiting_contract_alone_has_the_main_button(): void
     {
         $this->reach('request');
-        $button = '<a class="button %s auto" href="'.$this->to('show').'"><svg class="icon"';
-        $this->on($this->pm)->get(route('home'))->assertSee(sprintf($button, 'primary'), false);
+        $this->on($this->pm)->get(route('home'))->assertSee('<a class="button primary" href="'.$this->to('show').'"><span>', false);
         $this->get(route('projects.show', $this->project))->assertSee('<a class="button primary" href="'.$this->to('show').'"><span>'.__('contracts.server.task_action.request'), false);
 
         $second = Contract::of($this->newProject('TESTOFF2'));
         $second->update(['step' => 'request', 'step_since' => now()]);
-        $this->get(route('home'))->assertSee(sprintf($button, 'secondary'), false)->assertDontSee('button primary auto', false);
+        $home = $this->get(route('home'))->assertSee('<a class="button secondary" href="', false)->getContent();
+        $this->assertSame(1, substr_count($home, '<a class="button primary" href="'));
     }
 
     public function test_the_signed_contract_shows_its_number_and_date(): void
@@ -116,6 +116,35 @@ class ScreenPartsTest extends ContractTestCase
         }
     }
 
+    public function test_the_drafter_reaches_the_text_from_the_bar_of_the_phone(): void
+    {
+        $this->reach('pm_review');
+        $this->note($this->pm)->assertCreated();
+        $edit = '<a class="lk" data-edit href="'.$this->to('draft').'"><svg class="icon"';
+        $this->assertStringNotContainsString($edit, $this->bar($this->pm));
+
+        $this->sendNotes($this->pm);
+        $this->assertStringContainsString($edit, $this->bar($this->lawyer));
+    }
+
+    public function test_the_first_article_leads_to_the_next_at_the_end_of_the_line(): void
+    {
+        $this->reach('drafting');
+        $this->draft($this->lawyer);
+        $page = $this->on($this->lawyer)->get($this->to('draft', ['part' => 'parties']))->assertSee('rel="next"', false);
+        $page->assertDontSee('rel="prev"', false)->assertDontSee('data-following', false);
+        $this->assertStringContainsString('.pager [rel=next]{margin-inline-start:auto}', file_get_contents(public_path('css/contract.css')));
+    }
+
+    public function test_links_of_words_alone_carry_an_icon(): void
+    {
+        $page = $this->on($this->admin())->get(route('home'))->assertOk()->getContent();
+
+        foreach (['/<a class="open"[^>]*><span>[^<]+<\/span><svg class="icon"/u', '/<a class="bell-all"[^>]*><svg class="icon"/u'] as $link) {
+            $this->assertMatchesRegularExpression($link, $page);
+        }
+    }
+
     public function test_every_template_names_the_codes_the_portal_sends(): void
     {
         $phrases = ['ar' => 'ورموز التحقق المرسلة إلى البريد أو الجوال المسجل', 'en' => 'the codes sent to the registered email or mobile'];
@@ -123,6 +152,14 @@ class ScreenPartsTest extends ContractTestCase
         foreach (glob(resource_path('contracts/*.json')) as $file) {
             $this->assertStringContainsString($phrases[str_contains($file, '.en.') ? 'en' : 'ar'], file_get_contents($file), $file);
         }
+    }
+
+    /** شريط الجوال وحده من صفحة المراجعة. */
+    private function bar(User $user): string
+    {
+        $html = $this->on($user)->get($this->to('show'))->assertOk()->assertViewIs('contracts.review')->getContent();
+
+        return strstr(strstr($html, '<div class="bar"'), '</div>', true);
     }
 
     private function track(User $user): TestResponse

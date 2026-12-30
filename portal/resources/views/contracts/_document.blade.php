@@ -6,17 +6,18 @@
     $lang = $document['locale'];
     $say = fn (string $key, array $with = []): string => __('contracts.ui.review.'.$key, $with, $lang);
     $annotate ??= false;
+    $gaps = fn (string $text, string $unit = '') => App\Support\Contracts\Blanks::html($text, $lang, $unit);
 @endphp
-<article class="doc" id="doc" lang="{{ $lang }}" dir="{{ $lang === 'ar' ? 'rtl' : 'ltr' }}" aria-label="{{ __('contracts.ui.review.text') }}">
+<article class="doc" id="doc" lang="{{ $lang }}" dir="{{ $lang === 'ar' ? 'rtl' : 'ltr' }}" aria-label="{{ __('contracts.ui.review.text') }}" data-say="{{ __('contracts.server.text.blank', [], $lang) }}">
     <div class="doc-head">
         <div class="signs" aria-hidden="true"><i class="sl"></i><i class="bx"></i></div>
         <h2>{{ $document['name'] }}</h2>
-        <p class="pj"><small>{{ $say('project') }}</small><span>{{ $document['project'] }}</span></p>
+        <p class="pj"><small>{{ $say('project') }}</small><span>{{ $gaps($document['project']) }}</span></p>
     </div>
     <h3><i class="sl" aria-hidden="true"></i><i class="bx" aria-hidden="true"></i><span class="ti">{{ $say('data') }}</span></h3>
     <div class="tw"><table><tbody>
         @foreach ($document['summary'] as [$label, $value])
-            <tr><td class="k">{{ $label }}</td><td>{{ \App\Support\Riyal::html($value, $lang) }}</td></tr>
+            <tr><td class="k">{{ $label }}</td><td>{{ $gaps((string) $value) }}</td></tr>
         @endforeach
     </tbody></table></div>
     @foreach ($document['parts'] as $part)
@@ -29,7 +30,7 @@
             <h3>
                 <i class="sl" aria-hidden="true"></i>
                 <span class="bx">@if ($part['number'] !== null)<b>{{ $say($part['kind'], ['number' => $part['number']]) }}</b>@endif</span>
-                <span class="ti" data-u="{{ $part['key'] }}">{{ $part['title'] }}</span>
+                <span class="ti" data-u="{{ $part['key'] }}">{{ $gaps($part['title']) }}</span>
                 @if ($annotate)
                     <button type="button" class="nb" data-note-on="{{ $part['key'] }}" aria-label="{{ __('contracts.ui.review.on_title', ['title' => $part['title']]) }}"><x-icon name="note" /></button>
                 @endif
@@ -38,13 +39,13 @@
                 @php($unit = $part['key'].'.'.$block['key'])
                 @switch($block['type'])
                     @case('text')
-                        <p class="p" data-u="{{ $unit }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</p>
+                        <p class="p" data-u="{{ $unit }}">{{ $gaps($block['text'], $unit) }}</p>
                         @break
                     @case('heading')
-                        <h4 data-u="{{ $unit }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</h4>
+                        <h4 data-u="{{ $unit }}">{{ $gaps($block['text']) }}</h4>
                         @break
                     @case('clause')
-                        <div class="c"><bdi>{{ $block['number'] }}</bdi><span data-u="{{ $unit }}" data-clause="{{ $block['number'] }}">{{ \App\Support\Riyal::html($block['text'], $lang) }}</span></div>
+                        <div class="c"><bdi>{{ $block['number'] }}</bdi><span data-u="{{ $unit }}" data-clause="{{ $block['number'] }}">{{ $gaps($block['text']) }}</span></div>
                         @break
                     @case('table')
                         @include('contracts._table')

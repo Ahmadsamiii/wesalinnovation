@@ -13,6 +13,9 @@ class Document
     /** خانة لم تُعبأ. لا يُرسل عقد وفيه خانة فارغة عدا تاريخه، فهو تاريخ آخر توقيع. */
     public const BLANK = '................................';
 
+    /** الخانة في النص. والنقطة التي بعد نقاطها الاثنتين والثلاثين نقطة آخر الجملة، لا جزء منها. */
+    public const DOTS = '/\.{32}(?=\.(?!\.))|\.{8,}/';
+
     private const DATE_UNIT = 'parties.b1';
 
     private const UNIT = '/^(parties|[ax]\d{1,3})(?:\.(b\d{1,4})(?:\.r(\d{1,4})\.c(\d{1,2}))?)?$/D';
@@ -122,7 +125,20 @@ class Document
      */
     public static function blanks(array $document): array
     {
-        return self::partsWhere($document, fn (string $text, string $unit): bool => $unit !== self::DATE_UNIT && self::isBlank($text));
+        return [
+            ...(self::isHeadBlank($document) ? [__('contracts.server.place.data')] : []),
+            ...self::partsWhere($document, fn (string $text, string $unit): bool => $unit !== self::DATE_UNIT && self::isBlank($text)),
+        ];
+    }
+
+    /**
+     * في اسم المشروع أو جدول البيانات خانة ناقصة. لا يُعدَّلان مع المواد، فتُكتب قيمتها وتُنشأ المسودة من جديد.
+     *
+     * @param  array<string, mixed>  $document
+     */
+    public static function isHeadBlank(array $document): bool
+    {
+        return self::isBlank(implode("\n", [$document['project'], ...array_column($document['summary'], 1)]));
     }
 
     /**
@@ -164,7 +180,13 @@ class Document
      */
     public static function datable(array $document): bool
     {
-        return preg_match_all('/\.{8,}/', (string) self::unit($document, self::DATE_UNIT)) === 1;
+        return self::isDateLine(self::DATE_UNIT, (string) self::unit($document, self::DATE_UNIT));
+    }
+
+    /** السطر الذي يعبئ النظام تاريخه، وفيه خانة واحدة. */
+    public static function isDateLine(string $unit, string $text): bool
+    {
+        return $unit === self::DATE_UNIT && preg_match_all(self::DOTS, $text) === 1;
     }
 
     /**
@@ -191,7 +213,7 @@ class Document
     public static function dated(array $document, string $number, string $date): array
     {
         $intro = (string) self::unit($document, self::DATE_UNIT);
-        $document = self::write($document, self::DATE_UNIT, preg_replace('/\.{8,}/', $date, $intro, 1));
+        $document = self::write($document, self::DATE_UNIT, preg_replace(self::DOTS, $date, $intro, 1));
 
         return array_replace($document, ['number' => $number, 'date' => $date]);
     }

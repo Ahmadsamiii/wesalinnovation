@@ -9,9 +9,9 @@
         </div>
         <dl class="mt-facts">
             <div><dt>{{ __('meetings.fact.organisation') }}</dt><dd>{{ $meeting->text('organisation') }}</dd></div>
-            <div><dt>{{ __('meetings.fact.manager') }}</dt><dd>{{ $meeting->manager->displayName() }}</dd></div>
+            <div><dt>{{ App\Support\Roles\RoleTitles::fit(__('meetings.fact.manager'), $meeting->manager) }}</dt><dd>{{ $meeting->manager->displayName() }}</dd></div>
         </dl>
-        <p class="muted">{{ __('meetings.booked_about') }}</p>
+        <p class="muted">{{ App\Support\Roles\RoleTitles::fit(__('meetings.booked_about'), $meeting->manager) }}</p>
         <a class="button secondary" href="{{ request()->fullUrlWithQuery(['change' => 1]) }}"><x-icon name="cal" /><span>{{ __('meetings.change') }}</span></a>
     </section>
 </x-open-page>

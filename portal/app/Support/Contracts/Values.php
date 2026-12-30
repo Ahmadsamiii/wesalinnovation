@@ -76,7 +76,7 @@ class Values
         $values = [];
 
         foreach (self::rows($contract, $locale) as $row) {
-            $own = PartEditor::plain((string) ($written[$row['key']] ?? ''));
+            $own = self::own((string) ($written[$row['key']] ?? ''));
             $values[$row['key']] = $own === '' || $own === $row['value'] || ! in_array($row['source'], [null, 'proposed'], true)
                 ? ['value' => $row['value'], 'source' => $row['source']]
                 : ['value' => $own, 'source' => 'written'];
@@ -85,6 +85,14 @@ class Values
         }
 
         return $values;
+    }
+
+    /** ما كُتب في الحقل. وعبارة الخانة إن نُسخت إليه ليست قيمة. */
+    private static function own(string $written): string
+    {
+        $text = Blanks::restore(PartEditor::plain($written));
+
+        return str_contains($text, Document::BLANK) ? '' : $text;
     }
 
     /**

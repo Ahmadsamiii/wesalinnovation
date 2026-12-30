@@ -2,6 +2,7 @@
 
 namespace App\Support\Contracts;
 
+use App\Enums\AuditAction;
 use App\Enums\LinkPurpose;
 use App\Enums\UserStatus;
 use App\Mail\ContractMail;
@@ -9,7 +10,9 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\AccountLinks;
+use App\Support\Audit;
 use App\Support\Projects\Notify;
+use App\Support\Staff\InviteRenewal;
 use Illuminate\Support\Collection;
 
 /** رسائل خطوات العقد: واحدة لكل شخص، ولا رسالة لمن نفّذ الخطوة إلا تأكيدًا. */
@@ -105,14 +108,21 @@ class ContractMails
         return (new ContractMail($contract, $key, ContractMail::page($contract, $key), self::activation($user)))->greet($user);
     }
 
-    /** رابط تفعيل جديد للعميل الذي لم يفعّل حسابه، فلا تصله رسالة لا يستطيع فتح ما فيها. */
+    /**
+     * رابط تفعيل لمن لم يفعّل حسابه، عميلًا أو مديرًا تنفيذيًا، فلا تصله رسالة لا يستطيع فتح ما فيها.
+     * ولا يُبطل روابط الرسائل السابقة، ومنها دعوته. كلها تبطل حين يفعّل حسابه.
+     * ومن مضى على دعوته أسبوع بعد انتهائها، ومدير النظام، يصلهما الإشعار بلا رابط تفعيل.
+     */
     public static function activation(User $user): ?string
     {
-        if (! $user->isClient() || $user->status !== UserStatus::Invited) {
+        if (! InviteRenewal::allows($user)) {
             return null;
         }
 
-        return route('activate', AccountLinks::issue($user, LinkPurpose::Invite, now()->addHours(config('portal.invite_hours'))));
+        $token = AccountLinks::add($user, LinkPurpose::Invite, now()->addHours(config('portal.invite_hours')));
+        Audit::record(AuditAction::Invited, $user, meta: ['with' => 'contract_mail']);
+
+        return route('activate', $token);
     }
 
     /**

@@ -34,6 +34,14 @@
             </div>
             <x-error field="honorific" id="honorific-error" />
         </fieldset>
+        <fieldset class="pick">
+            <legend class="pick-label">{{ __('portal.setup.theme') }}</legend>
+            <div class="chips">
+                @foreach (['light' => 'sun', 'dark' => 'moon'] as $value => $icon)
+                    <label class="chip"><input type="radio" name="theme" value="{{ $value }}" data-theme-pick @checked(old('theme', \App\Support\Theme::current()) === $value)><span><x-icon :name="$icon" />{{ __('portal.setup.theme_'.$value) }}</span></label>
+                @endforeach
+            </div>
+        </fieldset>
         @if ($askName)
             <div class="field">
                 <label for="name_en">{{ __('portal.setup.name_en') }}</label>
@@ -42,6 +50,6 @@
             <x-error field="name_en" id="name-en-error" />
         @endif
         <x-password-fields />
-        <button class="button primary wide">{{ __('portal.continue') }}</button>
+        <button class="button primary wide"><span>{{ __('portal.continue') }}</span><x-icon name="next" /></button>
     </form>
 </x-layout>

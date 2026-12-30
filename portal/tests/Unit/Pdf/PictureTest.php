@@ -39,6 +39,24 @@ class PictureTest extends TestCase
         unlink($path);
     }
 
+    public function test_the_opacity_is_read_back_from_every_filter(): void
+    {
+        // خمسة أسطر، كل سطر بترشيح مختلف، وقناة الشفافية وحدها غير صفرية.
+        $row = fn (int $filter, int ...$values): string => chr($filter).implode('', array_map(fn (int $value): string => "\0\0\0".chr($value), $values));
+        $rows = $row(0, 10, 20, 30).$row(1, 10, 10, 10).$row(2, 1, 1, 1).$row(3, 5, 5, 5).$row(4, 1, 1, 1);
+        $opacity = Picture::planes(self::png([3, 5, 8, self::RGBA], $rows))[3];
+
+        $this->assertSame([[10, 20, 30], [10, 20, 30], [11, 21, 31], [10, 20, 30], [11, 21, 31]], array_map(
+            fn (string $line): array => array_map(ord(...), str_split($line)), str_split($opacity, 3),
+        ));
+    }
+
+    public function test_a_picture_without_transparency_has_no_opacity(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        Picture::planes(self::png([1, 1, 8, 2], "\0rgb"));
+    }
+
     #[DataProvider('unusable')]
     public function test_an_unusable_file_is_refused(string $data): void
     {
@@ -52,7 +70,9 @@ class PictureTest extends TestCase
         return [
             'empty' => [''],
             'not png' => ['GIF89a'],
-            'interlaced' => [self::png([1, 1, 8, 2], "\0rgb", 1)],
+            'interlaced' => [self::png([1, 1, 8, 2], "\0rgb", [0, 0, 1])],
+            'unknown compression' => [self::png([1, 1, 8, 2], "\0rgb", [1, 0, 0])],
+            'unknown filter method' => [self::png([1, 1, 8, 2], "\0rgb", [0, 7, 0])],
             'too large' => [self::png([5000, 5000, 8, 2], "\0rgb")],
             'no palette' => [self::png([1, 1, 8, 3], "\0a")],
             'odd depth' => [self::png([1, 1, 4, self::RGBA], "\0ab")],
@@ -64,12 +84,13 @@ class PictureTest extends TestCase
 
     /**
      * @param  array{int, int, int, int}  $header  العرض والارتفاع والعمق والنوع.
+     * @param  array{int, int, int}  $methods  الضغط والترشيح والتداخل.
      */
-    public static function png(array $header, string $rows, int $interlace = 0): string
+    public static function png(array $header, string $rows, array $methods = [0, 0, 0]): string
     {
         $chunk = fn (string $type, string $data) => pack('N', strlen($data)).$type.$data.pack('N', crc32($type.$data));
 
-        return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNC5', ...[...$header, 0, 0, $interlace]))
+        return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNC5', ...[...$header, ...$methods]))
             .$chunk('IDAT', gzcompress($rows)).$chunk('IEND', '');
     }
 

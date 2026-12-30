@@ -4,6 +4,8 @@ namespace App\Mail;
 
 use App\Models\OfferApproval;
 use App\Models\Project;
+use App\Support\Readable;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** تنبيه مدير المشروع: اعتماد جديد، أو اعتماد ثانٍ، أو تعذّر بريد المالك. */
@@ -21,7 +23,9 @@ class ManagerNoticeMail extends PortalMail
     {
         $key = in_array($this->event, ['second', 'mail_failed'], true) ? $this->event : 'approved';
 
-        return Project::tidy(__('projects.notice.'.$key, ['project' => $this->approval->project->displayName()]));
+        return Project::tidy(str_replace(
+            ':project', $this->approval->project->mailName(), RoleTitles::fit(__('projects.notice.'.$key), null, $this->approval->user),
+        ));
     }
 
     public function notice(): array
@@ -39,9 +43,9 @@ class ManagerNoticeMail extends PortalMail
 
         return [
             'title' => $this->title(),
-            'lines' => [$check ? Project::tidy(__('projects.notice.check', ['project' => $this->approval->project->displayName()])) : __('projects.notice.why.'.$this->event)],
+            'lines' => [$check ? Project::tidy(__('projects.notice.check', ['project' => $this->approval->project->mailName()])) : __('projects.notice.why.'.$this->event)],
             'facts' => [
-                [__('projects.notice.approver'), $this->approval->approver_name],
+                [__('projects.notice.approver'), Readable::text($this->approval->approver_name)],
                 [__('projects.notice.email'), $this->approval->approver_email],
                 [__('projects.notice.phone'), $this->approval->approver_phone],
                 [__('projects.mail.ref'), $this->approval->ref],

@@ -18,6 +18,8 @@ use App\Support\Contracts\ContractMails;
 use App\Support\NewPassword;
 use App\Support\SafeMail;
 use App\Support\SignIn;
+use App\Support\Staff\InviteRenewal;
+use App\Support\Theme;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,6 +53,7 @@ class ActivationController extends Controller
                 return false;
             }
 
+            AccountLinks::revoke($user, LinkPurpose::Invite);
             $user->forceFill($profile + [
                 'password' => $password,
                 'status' => UserStatus::Active,
@@ -60,7 +63,7 @@ class ActivationController extends Controller
             ])->save();
 
             return true;
-        });
+        }, 3);
 
         if (! $activated) {
             return $this->invalid();
@@ -75,7 +78,7 @@ class ActivationController extends Controller
         return redirect()->route($user->isClient() ? 'home' : 'setup.methods');
     }
 
-    /** رابط العميل المنتهي: يطلب غيره ببريده. الرد واحد سواء وُجد الحساب أم لم يوجد. */
+    /** الرابط المنتهي: يطلب صاحبه غيره ببريد حسابه. الرد واحد سواء وُجد الحساب أم لم يوجد. */
     public function resend(Request $request): RedirectResponse
     {
         $email = CompanyEmail::normalize($request->validate(
@@ -84,14 +87,13 @@ class ActivationController extends Controller
         )['email']);
         $limiter = 'activation:'.sha1($email);
         $user = User::where('email', $email)->first();
-        $eligible = $user?->isClient() && $user->status === UserStatus::Invited;
 
-        if ($eligible && ! RateLimiter::tooManyAttempts($limiter, 3)) {
+        if (InviteRenewal::allows($user) && ! RateLimiter::tooManyAttempts($limiter, 3)) {
             RateLimiter::hit($limiter, config('portal.lock_minutes') * 60);
             $expires = now()->addHours(config('portal.invite_hours'));
-            $url = route('activate', AccountLinks::issue($user, LinkPurpose::Invite, $expires));
+            $url = route('activate', AccountLinks::add($user, LinkPurpose::Invite, $expires));
             $locale = app()->getLocale();
-            Audit::record(AuditAction::Invited, $user);
+            Audit::record(AuditAction::Invited, $user, meta: ['with' => 'expired_link']);
             defer(fn () => SafeMail::send($user->inbox(), new InvitationMail($user, $url), $locale, $user->id));
         }
 
@@ -108,6 +110,7 @@ class ActivationController extends Controller
         $rules = [
             'gender' => ['required', Rule::enum(Gender::class)],
             'honorific' => ['required', Honorific::rule($request->input('gender'))],
+            'theme' => ['nullable', Rule::in(Theme::THEMES)],
         ];
 
         // من اختار الإنجليزية وليس له اسم لاتيني يكتبه، وإلا خوطب بلا اسم.
@@ -115,11 +118,13 @@ class ActivationController extends Controller
             $rules['name_en'] = ['required', 'string', 'max:100', "regex:/^\\p{Latin}[\\p{Latin} .'\\-]*$/u"];
         }
 
-        return $request->validate($rules, [
+        $profile = $request->validate($rules, [
             'gender.*' => __('portal.setup.gender_required'),
             'honorific.*' => __('portal.setup.honorific_required'),
             'name_en.*' => __('portal.setup.name_en_required'),
         ]);
+
+        return ['theme' => $profile['theme'] ?? Theme::LIGHT] + $profile;
     }
 
     private static function needsLatinName(User $user): bool

@@ -6,13 +6,10 @@
     </section>
     <section class="panel" aria-labelledby="sent-title">
         <x-panel-head icon="system-management" id="sent-title" :title="__('contracts.ui.details.sent_title')" />
-        @include('contracts._details')
-        @if ($canChange ?? ($role === 'owner' && $details->status !== 'change_requested'))
-            @include('contracts._ask', [
-                'action' => route('contract.details.change', $project), 'icon' => 'pen', 'look' => 'pill',
-                'label' => __('contracts.ui.details.change'), 'noteLabel' => __('contracts.ui.details.change_note'), 'send' => __('contracts.ui.details.change_send'),
-            ])
-        @endif
+        @include('contracts._details', ['action' => ($canChange ?? ($role === 'owner' && $details->status !== 'change_requested')) ? [
+            'action' => route('contract.details.change', $project), 'icon' => 'pen',
+            'label' => __('contracts.ui.details.change'), 'noteLabel' => __('contracts.ui.details.change_note'), 'send' => __('contracts.ui.details.change_send'),
+        ] : null])
     </section>
     @include('contracts._seal-panel')
 </x-contract>

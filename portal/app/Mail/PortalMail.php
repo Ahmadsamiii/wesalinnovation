@@ -61,16 +61,19 @@ abstract class PortalMail extends Mailable
             ? null
             : ($formal ? Greeting::formal($this->recipient) : Greeting::daily($this->recipient));
 
-        $look = $this->recipient?->look() ?? 'm';
+        $look = $this->recipient?->gender?->look() ?? 'x';
+        $body = $this->body();
+        // ما ليس له قيمة بلغة الرسالة لا يظهر سطره.
+        $facts = array_values(array_filter($body['facts'] ?? [], fn (array $fact): bool => filled($fact[1])));
 
-        return new Content(view: 'mail.message', text: 'mail.message-text', with: $this->body() + [
+        return new Content(view: 'mail.message', text: 'mail.message-text', with: ['facts' => $facts] + $body + [
             'greeting' => $greeting,
             'look' => $look,
             'signoff' => __('portal.mail.signoff.'.$look),
             'signer' => __('portal.mail.signer'),
             // السنة من يوم الإرسال بتوقيت الرياض.
             'rights' => __('portal.mail.rights', ['year' => now('Asia/Riyadh')->year]),
-            'lines' => [], 'facts' => [], 'after' => [], 'code' => null, 'window' => null, 'actionUrl' => null,
+            'lines' => [], 'after' => [], 'code' => null, 'window' => null, 'actionUrl' => null,
             'actionLabel' => null, 'note' => null, 'secondUrl' => null, 'secondLabel' => null, 'footer' => null,
         ]);
     }

@@ -4,10 +4,13 @@ namespace Tests\Feature\Contracts;
 
 use App\Enums\AuditAction;
 use App\Enums\MemberRole;
+use App\Enums\UserStatus;
 use App\Mail\ContractMail;
+use App\Mail\InvitationMail;
 use App\Mail\LoginCodeMail;
 use App\Mail\SignCodeMail;
 use App\Models\AuditLog;
+use App\Models\User;
 use App\Support\Contracts\Flow;
 use App\Support\EmailCode;
 use Closure;
@@ -39,6 +42,26 @@ class SigningTest extends ContractTestCase
         $this->reach('drafting');
         $this->on($this->lawyer)->post($this->to('draft.party'), ['step' => 'drafting']);
         $this->assertSame('right@example.sa', $this->reach('client_sign')->signatory->email);
+    }
+
+    /** من أُعيد العقد لأنه ليس المفوّض لا يطلب لنفسه رابطًا يحيي دعوته. */
+    public function test_a_released_signatory_cannot_renew_the_invitation(): void
+    {
+        $this->reach('client_sign');
+        $wrong = User::where('email', 'signer@example.sa')->sole();
+        $wrong->forceFill(['status' => UserStatus::Invited, 'activated_at' => null])->save();
+        $asks = function () use ($wrong): int {
+            Mail::fake();
+            auth()->logout();
+            $this->post(route('activate.resend'), ['email' => $wrong->email])->assertSessionHas('notice');
+            $this->get(route('login'));
+
+            return Mail::sent(InvitationMail::class)->count();
+        };
+
+        $this->assertSame(1, $asks());
+        $this->on($this->pm)->post($this->to('sign.return'), ['step' => 'client_sign', 'note' => 'المفوّض تغيّر'])->assertSessionHas('notice');
+        $this->assertSame(0, $asks());
     }
 
     public function test_the_same_signatory_may_come_back_and_the_log_says_so(): void

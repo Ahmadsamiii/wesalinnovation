@@ -57,10 +57,10 @@
                         <strong>{{ __('projects.event.'.$event->type) }}: {{ $gates->firstWhere('code', $event->meta['gate'])?->text('name') }}</strong>
                         <p class="muted">
                             <bdi>{{ $event->user?->displayName() ?? __('projects.approvals.system') }}</bdi>
-                            <time datetime="{{ $event->created_at->toIso8601String() }}">{{ $event->created_at->timezone('Asia/Riyadh')->locale(app()->getLocale())->isoFormat('D MMMM YYYY h:mm a') }}</time>
+                            <time datetime="{{ $event->created_at->toIso8601String() }}">{{ $event->created_at->timezone('Asia/Riyadh')->locale(app()->getLocale())->isoFormat(\App\Support\DayFormat::moment()) }}</time>
                         </p>
                         @isset($event->meta['note'])
-                            <p class="said">{{ $event->meta['note'] }}</p>
+                            <p class="said" dir="auto">{{ $event->meta['note'] }}</p>
                         @endisset
                     </div>
                 </li>

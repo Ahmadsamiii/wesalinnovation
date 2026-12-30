@@ -15,6 +15,7 @@ use App\Mail\ReminderMail;
 use App\Mail\SignCodeMail;
 use App\Support\Contracts\AmountWords;
 use App\Support\Contracts\ContractMails;
+use App\Support\MailText;
 use App\Support\Projects\Members;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Mail;
@@ -119,7 +120,7 @@ class MailsTest extends ContractTestCase
         $html = (new OwnerApprovedMail($this->project->approvals()->sole()->load('user'), null))->render();
 
         foreach (__('contract_mail.steps') as $line) {
-            $this->assertStringContainsString($line, $html);
+            $this->assertStringContainsString((string) MailText::html($line), $html);
         }
     }
 

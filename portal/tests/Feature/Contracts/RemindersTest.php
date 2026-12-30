@@ -180,7 +180,7 @@ class RemindersTest extends ContractTestCase
         $this->owner->forceFill(['status' => 'invited', 'password' => null])->save();
         $this->remindOn('2027-01-04');
         $mail = Mail::sent(ContractMail::class)->sole();
-        $mail->assertSeeInHtml('يحل محل الرابط السابق')->assertSeeInHtml($mail->activation);
+        $mail->assertSeeInHtml('الرابط صالح')->assertSeeInHtml($mail->activation);
         $this->post($mail->activation, $this->activation())->assertRedirect(route('home'));
         $this->assertSame(['r_details '.$this->owner->email], $this->remindOn('2027-01-06'));
     }

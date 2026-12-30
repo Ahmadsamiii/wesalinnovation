@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\ContractVersion;
 use App\Models\User;
 use App\Support\Projects\Members;
+use App\Support\Roles\RoleTitles;
 use Closure;
 use Illuminate\Support\Facades\DB;
 
@@ -83,7 +84,7 @@ class Flow
             return __('contracts.server.approve.'.(self::signsNext($contract, $by) ? 'and_sign' : 'client'));
         }
 
-        return __('contracts.server.'.$verb.'.'.self::landing($contract, $by));
+        return RoleTitles::fit(__('contracts.server.'.$verb.'.'.self::landing($contract, $by)), $contract->project->manager);
     }
 
     /** مالك المشروع هو المفوّض بالتوقيع، فينتقل بعد الموافقة إلى صفحة التوقيع. */

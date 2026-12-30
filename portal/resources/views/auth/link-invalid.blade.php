@@ -8,11 +8,11 @@
                 <label class="field">{{ __('portal.link.client_email') }}
                     <input class="input" type="email" name="email" autocomplete="email" dir="ltr" required>
                 </label>
-                <button class="button primary wide">{{ __('portal.link.again') }}</button>
+                <button class="button primary wide"><x-icon name="send" /><span>{{ __('portal.link.again') }}</span></button>
             </form>
-            <a class="button secondary wide" href="{{ route('login') }}">{{ __('portal.sign_in') }}</a>
+            <a class="button secondary wide" href="{{ route('login') }}"><span>{{ __('portal.sign_in') }}</span><x-icon name="enter" /></a>
         @else
-            <a class="button primary wide" href="{{ route('password.request') }}">{{ __('portal.link.again') }}</a>
+            <a class="button primary wide" href="{{ route('password.request') }}"><x-icon name="send" /><span>{{ __('portal.link.again') }}</span></a>
         @endif
     </div>
 </x-layout>

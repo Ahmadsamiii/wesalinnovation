@@ -7,6 +7,7 @@ use App\Models\ContractVersion;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
 use App\Support\Contracts\ContractLog;
 use App\Support\Contracts\Details;
@@ -136,7 +137,7 @@ class ContractController extends ContractBaseController
             'version' => ['id' => $version->id, 'number' => $internal ? $version->number : $version->sharedNumber()],
             'notes' => Notes::present(Notes::visible($version, $user, $internal), $user),
             'approveLabel' => Flow::label($contract, $user),
-            'landing' => __('contracts.server.waiting.'.Flow::landing($contract, $user)),
+            'landing' => ContractFacts::waiting($contract, Flow::landing($contract, $user)),
             'help' => __('contracts.server.help.'.(['client' => 'client', 'legal' => 'legal'][$mode] ?? 'staff')),
             'ceoVacant' => $internal && Flow::needsReason($contract, $user),
             'party' => $mode === 'legal' ? Readiness::party($contract, $version) : null,

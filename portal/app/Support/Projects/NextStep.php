@@ -9,6 +9,8 @@ use App\Support\Access;
 use App\Support\Contracts\ContractAccess;
 use App\Support\Contracts\ContractMails;
 use App\Support\Contracts\Tasks;
+use App\Support\DayFormat;
+use App\Support\Roles\RoleTitles;
 
 /**
  * الخطوة التي يقف عندها المشروع، ومن ينجزها. لكل صفة نصها، فيعرف من يفتح المشروع
@@ -25,7 +27,7 @@ class NextStep
     /** @return Step|null */
     public static function of(Project $project, User $user, string $role): ?array
     {
-        return match ($project->status) {
+        $step = match ($project->status) {
             'awaiting_contract' => self::contract($project, $user, $role),
             'contract_signed' => $role === 'manager'
                 ? self::mine('kickoff', '#manage-title')
@@ -34,6 +36,9 @@ class NextStep
             'delivered' => $role === 'manager' ? self::mine('support', '#manage-title') : self::wait('delivered', route('projects.deliverables', $project), $project),
             default => null,
         };
+        $fit = fn (string $text): string => RoleTitles::fit($text, $project->manager);
+
+        return $step === null ? null : ['title' => $fit($step['title']), 'about' => $fit($step['about'])] + $step;
     }
 
     /**
@@ -109,7 +114,7 @@ class NextStep
         }
 
         if (self::beforeKickoff($project)) {
-            $date = $project->kickoff_date->locale(app()->getLocale())->isoFormat('dddd D MMMM');
+            $date = $project->kickoff_date->locale(app()->getLocale())->isoFormat(DayFormat::short());
 
             return self::wait('before', route('projects.roadmap', $project), $project, ['date' => $date]);
         }

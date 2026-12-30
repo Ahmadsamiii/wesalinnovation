@@ -87,6 +87,6 @@ class ProjectNoticeMail extends PortalMail
     {
         $item = $this->item !== null && method_exists($this->item, 'text') ? $this->item->text('name') : '';
 
-        return Project::tidy(__('projects.'.$part.'.'.$this->key, ['item' => $item, 'project' => $this->project->displayName()]));
+        return Project::tidy(__('projects.'.$part.'.'.$this->key, ['item' => $item, 'project' => $this->project->mailName()]));
     }
 }

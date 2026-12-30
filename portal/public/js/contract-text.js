@@ -6,9 +6,31 @@
     'use strict';
 
     const doc = document.getElementById('doc');
+    /* الخانة الناقصة في النص أحرف بلا عرض بعدد نقاطها، فتبقى المواضع كما في الخادم، وتظهر مكانها عبارتها. */
+    const HIDDEN = '\u2060';
     const units = new Map(window.Contract.all('[data-u]', doc).map(function (node) {
-        return [node.dataset.u, { node: node, text: node.textContent }];
+        const gap = node.querySelector('.gap');
+
+        return [node.dataset.u, { node: node, text: node.textContent, say: (gap || doc).dataset.say, look: gap ? gap.className : 'gap miss' }];
     }));
+
+    function hide(text) { return text.replace(/\.{32}(?=\.(?!\.))|\.{8,}/g, function (dots) { return HIDDEN.repeat(dots.length); }); }
+
+    /* المقتبس بالعبارة التي يراها القارئ. */
+    function quoted(unit, a, b) { return unit.text.slice(a, b).replace(/\u2060+/g, unit.say); }
+
+    /* قطعة من النص، ولكل خانة فيها عبارة واحدة وإن قسمتها ملاحظة. */
+    function pieces(unit, start, end) {
+        return (unit.text.slice(start, end).match(/\u2060+|[^\u2060]+/g) || []).map(function (part, i) {
+            if (part[0] !== HIDDEN) { return document.createTextNode(part); }
+            const gap = document.createElement('span');
+            gap.className = unit.look;
+            gap.dataset.say = i === 0 && start > 0 && unit.text[start - 1] === HIDDEN ? '' : unit.say;
+            gap.textContent = part;
+
+            return gap;
+        });
+    }
 
     function toPoints(text, offset) { return Array.from(text.slice(0, offset)).length; }
 
@@ -31,8 +53,10 @@
         let b = offsetIn(unit.node, range.endContainer, range.endOffset, text.length);
         while (a < b && /\s/.test(text[a])) { a++; }
         while (b > a && /\s/.test(text[b - 1])) { b--; }
+        while (b > a && a > 0 && text[a] === HIDDEN && text[a - 1] === HIDDEN) { a--; }
+        while (b > a && text[b] === HIDDEN && text[b - 1] === HIDDEN) { b++; }
 
-        return b > a ? { u: id, a: toPoints(text, a), b: toPoints(text, b), q: text.slice(a, b) } : null;
+        return b > a ? { u: id, a: toPoints(text, a), b: toPoints(text, b), q: quoted(unit, a, b) } : null;
     }
 
     function selected() {
@@ -49,28 +73,28 @@
     }
 
     function whole(id) {
-        const text = units.get(id).text;
+        const unit = units.get(id);
 
-        return [{ u: id, a: 0, b: Array.from(text).length, q: text }];
+        return [{ u: id, a: 0, b: Array.from(unit.text).length, q: quoted(unit, 0, unit.text.length) }];
     }
 
     /* ملاحظات على النص نفسه قد تتقاطع، فيُقسَّم النص عند كل بداية ونهاية. */
     function paintUnit(unit, spots) {
         const cuts = Array.from(new Set([0, unit.text.length].concat(spots.flatMap(function (spot) { return [spot.a, spot.b]; }))))
             .sort(function (x, y) { return x - y; });
-        const pieces = cuts.slice(1).map(function (end, i) {
+        const parts = cuts.slice(1).flatMap(function (end, i) {
             const start = cuts[i];
             const over = spots.filter(function (spot) { return spot.a <= start && spot.b >= end; });
-            const text = document.createTextNode(unit.text.slice(start, end));
+            const text = pieces(unit, start, end);
             if (!over.length) { return text; }
             const mark = document.createElement('mark');
             mark.dataset.note = over[over.length - 1].id;
             over.forEach(function (spot) { mark.classList.add.apply(mark.classList, spot.classes); });
-            mark.append(text);
+            mark.append.apply(mark, text);
 
             return mark;
         });
-        unit.node.replaceChildren.apply(unit.node, pieces);
+        unit.node.replaceChildren.apply(unit.node, parts);
     }
 
     /* marks: [{id, classes, segments}] */
@@ -86,7 +110,7 @@
         });
         units.forEach(function (unit, id) {
             if (spots.has(id)) { paintUnit(unit, spots.get(id)); return; }
-            if (unit.node.querySelector('mark')) { unit.node.textContent = unit.text; }
+            if (unit.node.querySelector('mark')) { paintUnit(unit, []); }
         });
     }
 
@@ -94,8 +118,8 @@
         Object.keys(changed || {}).forEach(function (id) {
             const unit = units.get(id);
             if (!unit) { return; }
-            unit.text = changed[id];
-            unit.node.textContent = changed[id];
+            unit.text = hide(changed[id]);
+            paintUnit(unit, []);
         });
     }
 

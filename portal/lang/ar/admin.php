@@ -133,6 +133,10 @@ return [
         'server' => 'الخادم (:name)',
         'empty' => 'لا توجد تغييرات بعد.',
         'personal_changed' => 'تغيّر البريد الشخصي',
+        'with' => [
+            'contract_mail' => 'تلقائيًا مع رسالة عقد',
+            'expired_link' => 'بطلب من صاحب الحساب بعد انتهاء الرابط',
+        ],
         'action' => [
             'role_granted' => 'تم منح دور',
             'role_revoked' => 'تم سحب دور',

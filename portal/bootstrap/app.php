@@ -35,6 +35,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // صورة التوقيع لا تُعاد إلى الجلسة مع خطأ النموذج: محفوظة في التبويب.
+        $exceptions->dontFlash('image');
+
         // صفحة بقيت مفتوحة حتى انتهت جلستها: تعود إلى الدخول برسالة بدل «419».
         $exceptions->render(function (HttpException $e) {
             if ($e->getPrevious() instanceof TokenMismatchException) {

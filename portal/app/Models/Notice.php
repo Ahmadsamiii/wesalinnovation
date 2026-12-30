@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\Localized;
+use App\Support\DayFormat;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -51,7 +52,7 @@ class Notice extends Model
     {
         $arabic = app()->getLocale() === 'ar';
         $day = $this->day();
-        $hour = $day->isoFormat($arabic ? 'h:mm a' : 'h:mm A');
+        $hour = $day->isoFormat(DayFormat::time());
         $comma = $arabic ? '، ' : ', ';
 
         return match ($this->period()) {

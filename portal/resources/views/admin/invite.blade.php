@@ -9,7 +9,7 @@
         @csrf
         <section class="panel" aria-labelledby="person-title">
             <h2 id="person-title">{{ __('admin.invite.person') }}</h2>
-            <div class="pair">
+            <div class="pair even">
                 @include('admin._field', ['name' => 'name', 'label' => __('admin.invite.name'), 'value' => $person?->name, 'required' => true])
                 @include('admin._field', ['name' => 'name_en', 'label' => __('admin.invite.name_en'), 'value' => $person?->name_en, 'ltr' => true])
                 @include('admin._field', ['name' => 'email', 'label' => __('admin.invite.email'), 'value' => $person?->email, 'type' => 'email', 'max' => 255, 'ltr' => true, 'required' => true, 'hint' => __('admin.invite.email_hint')])

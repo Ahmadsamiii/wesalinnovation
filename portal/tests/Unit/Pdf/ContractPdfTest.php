@@ -106,6 +106,17 @@ class ContractPdfTest extends TestCase
         $this->assertStringContainsString('WI-C-2027-0001', PdfReader::pages($both)[0]);
     }
 
+    public function test_an_uploaded_signature_is_printed_in_place_of_a_drawing(): void
+    {
+        $signatures = ContractFixture::signatures('ar');
+        $image = PictureTest::png([3, 1, 8, 6], "\0".str_repeat('abcd', 3));
+        $signatures['client']['strokes'] = ['w' => 3, 'h' => 1, 'image' => base64_encode($image)];
+        $pdf = ContractPdf::make(ContractFixture::document('ar', 1), ['signatures' => $signatures]);
+
+        $this->assertSame(1, substr_count($pdf, '/Width 3 /Height 1 /ColorSpace /DeviceRGB'));
+        $this->assertSame(1, substr_count(PdfReader::streams($pdf), '0.102 0.227 0.749 RG'));
+    }
+
     public function test_each_party_has_a_named_place_for_the_signature_and_the_seal(): void
     {
         $seals = array_map(fn (array $size): string => $this->sealFile($size), [[1, 1], [2, 1]]);

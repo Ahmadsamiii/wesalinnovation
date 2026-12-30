@@ -1,5 +1,5 @@
 /*
- * التوقيع: خطوط تُرسم بالفأرة أو الإصبع أو القلم داخل SVG له مقاس ثابت، فيبقى التوقيع
+ * التوقيع برسمه أو برفع صورته. الرسم خطوط بالفأرة أو الإصبع أو القلم داخل SVG له مقاس ثابت، فيبقى التوقيع
  * كما هو عند تدوير الجوال. ترسل النقاط نفسها لا صورة، وتبقى في التبويب حتى يكتمل التوقيع.
  */
 (function () {
@@ -19,6 +19,7 @@
     const width = form.querySelector('[data-width]');
     const error = form.querySelector('[data-sign-error]');
     const key = form.dataset.key;
+    const photo = window.Contract.signaturePhoto(form, key + '.image');
     const drawing = read(field.value) || read(kept.get(key)) || { w: 420, h: window.innerWidth < 600 ? PHONE_HEIGHT : 170, width: Number(width.value), lines: [] };
     let current = null;
     let pointer = null;
@@ -116,11 +117,25 @@
     width.addEventListener('input', function () { drawing.width = Number(width.value); draw(); if (field.value) { kept.set(key, field.value); } });
     form.querySelector('[data-undo]').addEventListener('click', function () { remove(1); });
     form.querySelector('[data-clear]').addEventListener('click', function () { remove(drawing.lines.length); });
+    /* يظهر ما يخص الطريقة المختارة، ولا يُرسل غيره. */
+    function choose(way) {
+        form.querySelector('[name=way][value=' + way + ']').checked = true;
+        form.querySelectorAll('[data-way]').forEach(function (part) { part.hidden = part.dataset.way !== way; });
+        field.disabled = way === 'upload';
+        form.querySelector('[name=image]').disabled = way !== 'upload';
+        show(error, '');
+        kept.set(key + '.way', way);
+    }
+
+    form.querySelectorAll('[name=way]').forEach(function (radio) { radio.addEventListener('change', function () { choose(radio.value); }); });
+    choose(kept.get(key + '.way') === 'upload' ? 'upload' : 'draw');
     form.addEventListener('submit', function (event) {
-        if (drawing.lines.length) { return; }
+        const upload = field.disabled;
+        const missing = upload ? photo.missing() : (drawing.lines.length ? '' : error.dataset.empty);
+        if (!missing) { return; }
         event.preventDefault();
-        show(error, error.dataset.empty);
-        pad.scrollIntoView({ block: 'center', behavior: glide });
+        show(error, missing);
+        (upload ? photo.area : pad).scrollIntoView({ block: 'center', behavior: glide });
     });
     once(form);
     draw();

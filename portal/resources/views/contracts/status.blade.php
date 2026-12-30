@@ -69,13 +69,10 @@
     @if (! empty($details))
         <section class="panel" aria-labelledby="details-title">
             <x-panel-head icon="system-management" id="details-title" :title="__('contracts.ui.details.title')" />
-            @include('contracts._details')
-            @if ($canReturn ?? false)
-                @include('contracts._ask', [
-                    'action' => route('contract.details.return', $project), 'icon' => 'back', 'look' => 'pill',
-                    'label' => __('contracts.ui.request.return'), 'noteLabel' => __('contracts.ui.request.return_note'), 'send' => __('contracts.ui.request.return_send'),
-                ])
-            @endif
+            @include('contracts._details', ['action' => ($canReturn ?? false) ? [
+                'action' => route('contract.details.return', $project), 'icon' => 'back',
+                'label' => __('contracts.ui.request.return'), 'noteLabel' => __('contracts.ui.request.return_note'), 'send' => __('contracts.ui.request.return_send'),
+            ] : null])
         </section>
     @endif
 </x-contract>

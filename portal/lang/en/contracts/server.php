@@ -29,6 +29,8 @@ return [
     ],
 
     'text' => [
+        'blank' => '(Write the value here)',
+        'auto_date' => '(filled in automatically at signing)',
         'money' => '⃁ :amount',
         'working_days' => '{1} 1 working day|[2,*] :days working days',
         'numbered' => 'no. :number', 'dated' => 'dated :date', 'draft' => 'Draft',
@@ -177,6 +179,7 @@ return [
         'phone' => 'Enter a valid mobile number.', 'file' => 'Attach a PDF or an image, up to 20 MB.',
         'characters' => 'Some symbols cannot be written in the contract file. Remove them.',
         'foreign' => 'Write this value in English.',
+        'signature' => 'The signature image could not be accepted. A clearer picture of the signature alone on white paper is needed.',
         'strokes' => 'Draw the signature in the space provided.', 'consent' => 'Consent to electronic signature is needed.',
         'date' => 'Enter a valid date.', 'future' => 'The document date cannot be later than today.',
     ],

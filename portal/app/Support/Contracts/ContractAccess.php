@@ -112,9 +112,9 @@ class ContractAccess
             'details', 'client_review' => self::owners($contract),
             'request', 'pm_review' => collect([self::manager($contract, $roster)]),
             'drafting' => self::lawyers($contract, $roster),
-            'ceo_approval' => self::ceo($roster),
+            'ceo_approval' => $roster->expected(PortalSystem::Management, 'ceo', 'acting'),
             'client_sign' => self::members($contract)->where('id', $contract->signatory_id),
-            'ceo_sign' => $roster->granted(PortalSystem::Management, 'ceo'),
+            'ceo_sign' => $roster->expected(PortalSystem::Management, 'ceo', 'granted'),
             default => collect(),
         };
         $people = $people->filter(fn (?User $user): bool => $user !== null && $user->status !== UserStatus::Suspended)->values()->toBase();
@@ -165,10 +165,10 @@ class ContractAccess
         return RoleHolders::acting(PortalSystem::Legal, 'lawyer')->isEmpty();
     }
 
-    /** لا مدير تنفيذي ولا بديل له. */
+    /** لا مدير تنفيذي ولا بديل له، ولا من دُعي إلى المنصب. المدعو تنتظره المسودة حتى يفعّل حسابه. */
     public static function ceoVacant(): bool
     {
-        return self::ceo()->isEmpty();
+        return (new Roster)->expected(PortalSystem::Management, 'ceo', 'acting')->isEmpty();
     }
 
     /**

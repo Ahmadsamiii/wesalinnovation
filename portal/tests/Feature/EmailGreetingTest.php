@@ -139,6 +139,19 @@ class EmailGreetingTest extends TestCase
             ->assertPlainCookie('portal_locale', 'en');
     }
 
+    public function test_the_logo_is_centred_in_every_language_and_form(): void
+    {
+        foreach (['ar', 'en'] as $locale) {
+            foreach ([Gender::Male, Gender::Female, null] as $gender) {
+                $html = (new LoginCodeMail('482913'))->greet($this->person(['gender' => $gender]))->locale($locale)->render();
+                $cell = substr($html, 0, (int) strpos($html, 'images/mail/logo'));
+                $cell = substr($cell, (int) strrpos($cell, '<td'));
+                $this->assertStringContainsString('align="center"', $cell, $locale);
+                $this->assertStringContainsString('text-align:center', $cell, $locale);
+            }
+        }
+    }
+
     public function test_the_closing_follows_gender_and_the_rights_year_follows_riyadh(): void
     {
         // آخر يوم في 2026 بالتوقيت العالمي هو أول يوم في 2027 بالرياض.
@@ -151,7 +164,9 @@ class EmailGreetingTest extends TestCase
             $this->assertStringContainsString('لتقنية المعلومات © 2027', $html);
             // دعوة الضغط على الزر تتبع الجنس أيضًا.
             $reset = (new PasswordResetMail('https://portal.example/reset/x'))->greet($this->person(['gender' => $gender]))->locale('ar')->render();
-            $this->assertStringContainsString($gender === Gender::Female ? 'اضغطي على الزر بالأسفل' : 'اضغط على الزر بالأسفل', $reset);
+            $this->assertStringContainsString(match ($gender) {
+                Gender::Female => 'اضغطي على الزر بالأسفل', Gender::Male => 'اضغط على الزر بالأسفل', null => 'المتابعة من الزر بالأسفل',
+            }, $reset);
 
             foreach (config('portal.links') as $url) {
                 $this->assertStringContainsString('href="'.$url.'"', $html);

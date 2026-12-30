@@ -7,7 +7,7 @@
                 @default<p class="muted">{{ __('portal.two_factor.backup_hint') }}</p>
             @endswitch
         </x-heading>
-        <form class="stack" method="post" action="{{ route('two-factor.verify') }}">
+        <form class="stack tall" method="post" action="{{ route('two-factor.verify') }}">
             @csrf
             @if ($method->value === 'backup')
                 <label class="vh" for="backup-code">{{ __('portal.two_factor.backup_label') }}. {{ __('portal.two_factor.auto') }}</label>
@@ -21,12 +21,12 @@
         </form>
         <div class="row between">
             @if ($user->needsSetup() || $user->isClient())
-                <a class="link" href="{{ route('login') }}">{{ __('portal.back') }}</a>
+                <a class="link" href="{{ route('login') }}"><x-icon name="previous" /><span>{{ __('portal.back') }}</span></a>
             @else
-                <a class="link" href="{{ route('two-factor.options') }}">{{ __('portal.two_factor.other') }}</a>
+                <a class="link" href="{{ route('two-factor.options') }}"><x-icon name="app" /><span>{{ __('portal.two_factor.other') }}</span></a>
             @endif
             @if ($method->value === 'mail')
-                <form method="post" action="{{ route('two-factor.resend') }}">@csrf<button class="link">{{ __('portal.two_factor.resend') }}</button></form>
+                <form method="post" action="{{ route('two-factor.resend') }}">@csrf<button class="link"><x-icon name="refresh" /><span>{{ __('portal.two_factor.resend') }}</span></button></form>
             @endif
         </div>
     </div>

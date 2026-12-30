@@ -8,12 +8,19 @@ use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 
-/** روابط التفعيل واستعادة كلمة المرور: لمرة واحدة، ولمدة محدودة، وتُحفظ بصمتها فقط. */
+/** روابط التفعيل واستعادة كلمة المرور: كل رابط لمرة واحدة، ولمدة محدودة، وتُحفظ بصمتها فقط. */
 class AccountLinks
 {
     public static function issue(User $user, LinkPurpose $purpose, CarbonInterface $expiresAt): string
     {
         self::revoke($user, $purpose);
+
+        return self::add($user, $purpose, $expiresAt);
+    }
+
+    /** رابط إضافي لا يُبطل ما قبله: لرسائل تصل تباعًا، فيعمل زر كل رسالة منها حتى يُستعمل واحد. */
+    public static function add(User $user, LinkPurpose $purpose, CarbonInterface $expiresAt): string
+    {
         $token = Str::random(64);
 
         AccountLink::create([

@@ -31,7 +31,7 @@ class ContractIndexController extends Controller
             'counts' => ['requests' => Contract::whereIn('step', self::REQUESTS)->count(), 'all' => Contract::count()],
             'rows' => $contracts->map(fn (Contract $contract): array => [
                 'project' => $contract->project->displayName(), 'client' => $contract->project->client->text('name'),
-                'step' => __('contracts.server.waiting.'.$contract->step), 'since' => ContractFacts::date($contract->step_since),
+                'step' => ContractFacts::waiting($contract), 'since' => ContractFacts::date($contract->step_since),
                 'waiting' => ! $contract->isDone() && Tasks::awaits($contract, $user, $roster), 'url' => route('contract.show', $contract->project_id),
             ])->all(),
         ]);

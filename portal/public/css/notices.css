@@ -9,10 +9,12 @@
 .bell-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 16px;border-bottom:1px solid var(--line)}
 .bell-menu>.muted{padding:26px 16px;text-align:center;font-size:14px}
 .bell-menu .nts{padding:6px}
-.bell-all{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--card);border-top:1px solid var(--line);color:var(--link);font-size:14px;font-weight:700}
+.bell-all{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;background:var(--card);border-top:1px solid var(--line);color:var(--link);font-size:14px;font-weight:700}
+.bell-all .icon{width:18px;height:18px;flex:none}
 .bell-all:hover{background:var(--soft2);text-decoration:underline;text-underline-offset:4px}
 .bell-all:focus-visible{outline-offset:-3px;box-shadow:none}
-.nt-link{min-height:44px;padding:0 4px;border:0;border-radius:10px;background:none;color:var(--link);font-size:14px;font-weight:700}
+.nt-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;border-radius:10px;background:none;color:var(--link);font-size:14px;font-weight:700}
+.nt-link .icon{width:17px;height:17px}
 .nt-link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* الإشعار: غير المقروء بخط أثقل وخلفية ونقطة، لا باللون وحده. */

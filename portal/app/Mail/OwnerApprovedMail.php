@@ -5,6 +5,8 @@ namespace App\Mail;
 use App\Models\OfferApproval;
 use App\Models\Project;
 use App\Support\Intake\ApprovalDocument;
+use App\Support\Readable;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Envelope;
@@ -23,7 +25,7 @@ class OwnerApprovedMail extends PortalMail
     {
         return new Envelope(
             replyTo: [new Address(config('intake.reply_to'))],
-            subject: Project::tidy(__('projects.mail.subject', ['project' => $this->approval->project->displayName()])),
+            subject: $this->title(),
         );
     }
 
@@ -54,10 +56,15 @@ class OwnerApprovedMail extends PortalMail
         $project = $this->approval->project;
 
         return [
-            'kind' => 'project', 'project' => $project->id, 'title' => Project::tidy(__('projects.mail.subject', ['project' => $project->displayName()])),
+            'kind' => 'project', 'project' => $project->id, 'title' => $this->title(),
             'place' => $project->displayName(), 'action' => __('projects.notify.open'),
             'path' => route('projects.show', $project, false), 'once' => 'approval:'.$this->approval->id.':owner',
         ];
+    }
+
+    private function title(): string
+    {
+        return Project::tidy(__('projects.mail.subject', ['project' => $this->approval->project->mailName()]));
     }
 
     protected function body(): array
@@ -65,8 +72,8 @@ class OwnerApprovedMail extends PortalMail
         $project = $this->approval->project;
 
         return [
-            'title' => Project::tidy(__('projects.mail.subject', ['project' => $project->displayName()])),
-            'lines' => [Project::tidy(__('projects.mail.approved', ['project' => $project->displayName()]))],
+            'title' => $this->title(),
+            'lines' => [Project::tidy(__('projects.mail.approved', ['project' => $project->mailName()]))],
             'facts' => $this->facts(),
             'after' => [__('projects.mail.abilities'), ...__('contract_mail.steps')],
             'actionUrl' => $this->activationUrl ?? route('login'),
@@ -78,7 +85,7 @@ class OwnerApprovedMail extends PortalMail
     }
 
     /**
-     * @return list<array{string, string}>
+     * @return list<array{string, ?string}>
      */
     private function facts(): array
     {
@@ -89,12 +96,12 @@ class OwnerApprovedMail extends PortalMail
             [__('projects.mail.ref'), $this->approval->ref],
             [__('projects.mail.date'), $date],
             [__('projects.mail.total'), __('projects.mail.amount', ['amount' => number_format($project->total_halalas / 100)])],
-            [__('projects.mail.duration'), __('projects.mail.days', ['days' => $project->duration_days])],
-            [__('projects.mail.manager'), $project->text('manager_name')],
-            [__('projects.mail.manager_phone'), $project->manager_phone],
+            [__('projects.mail.duration'), __('projects.mail.days', ['days' => trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days])])],
+            [RoleTitles::fit(__('projects.mail.manager'), $project->manager), Readable::text($project->text('manager_name'))],
+            [RoleTitles::fit(__('projects.mail.manager_phone'), $project->manager), $project->manager_phone],
             [__('projects.mail.system'), route('home')],
             [__('projects.mail.username'), $this->approval->user->email],
-            [__('projects.mail.role'), __('projects.mail.owner')],
+            [__('projects.mail.role'), RoleTitles::fit(__('projects.mail.owner'), null, $this->approval->user)],
         ];
     }
 }

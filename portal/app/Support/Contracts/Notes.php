@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\ContractNote;
 use App\Models\ContractVersion;
 use App\Models\User;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -37,7 +38,7 @@ class Notes
         return ContractNote::where('contract_version_id', $version->id)
             ->where(fn (Builder $query) => $query->whereNotNull('sent_at')->orWhere('author_id', $user->id))
             ->when(! $internal, fn (Builder $query) => $query->where('author_role', 'client'))
-            ->with('author')->orderBy('id')->get();
+            ->with(['author', 'contract'])->orderBy('id')->get();
     }
 
     /**
@@ -47,11 +48,24 @@ class Notes
     public static function present(Collection $notes, User $user): array
     {
         return $notes->map(fn (ContractNote $note): array => [
-            'id' => $note->id, 'kind' => $note->kind, 'segments' => $note->segments, 'body' => $note->body,
+            'id' => $note->id, 'kind' => $note->kind, 'segments' => self::quoted($note), 'body' => $note->body,
             'mine' => $note->author_id === $user->id, 'sent' => $note->sent_at !== null, 'resolved' => $note->resolution,
-            'author' => ['name' => $note->author->displayName(), 'title' => __('contracts.server.roles.'.$note->author_role)],
+            'author' => ['name' => $note->author->displayName(), 'title' => RoleTitles::acted(__('contracts.server.roles.'.$note->author_role), $note->author_role, $note->author)],
             'internal' => $note->author_role !== 'client',
         ])->values()->all();
+    }
+
+    /**
+     * النص المقتبس كما يظهر في العقد. وما يُحفظ منه يبقى كما هو ليُعاد ربطه بموضعه.
+     *
+     * @return list<array{u: string, a: int, b: int, q: string}>
+     */
+    private static function quoted(ContractNote $note): array
+    {
+        return array_map(
+            fn (array $segment): array => array_replace($segment, ['q' => Blanks::say($segment['q'], $note->contract->locale ?? 'ar', $segment['u'])]),
+            $note->segments,
+        );
     }
 
     /**

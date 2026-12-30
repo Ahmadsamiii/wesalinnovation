@@ -95,7 +95,16 @@ class PartEditor
     {
         $new = self::text($written[$key] ?? null);
 
-        return $new === null && $text !== '' && array_key_exists($key, $written) ? throw new ContractRefused('empty_clause') : $new ?? $text;
+        // خانة لم تُكتب قيمتها بعد تظهر فارغة، وتبقى فراغًا في العقد.
+        if ($new === null && Blanks::isWhole($text)) {
+            return $text;
+        }
+
+        if ($new === null) {
+            return $text !== '' && array_key_exists($key, $written) ? throw new ContractRefused('empty_clause') : $text;
+        }
+
+        return Blanks::keep($text, $new);
     }
 
     /** بلا رموز تحكم ولا علامات اتجاه خفية. */
@@ -111,7 +120,7 @@ class PartEditor
             return null;
         }
 
-        $clean = self::plain($value);
+        $clean = Blanks::restore(self::plain($value));
 
         if ($clean === '') {
             return null;

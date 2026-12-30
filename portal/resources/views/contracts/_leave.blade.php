@@ -6,5 +6,5 @@
         <button type="button" class="button secondary" data-keep><x-icon name="save" /><span>{{ $t('keep') }}</span></button>
     @endif
     <button type="button" class="lk mid" data-drop><x-icon name="trash" /><span>{{ $t('drop') }}</span></button>
-    <button type="button" class="lk mid" data-stay-here>{{ $t('stay') }}</button>
+    <button type="button" class="lk mid" data-stay-here><x-icon name="check" /><span>{{ $t('stay') }}</span></button>
 </dialog>

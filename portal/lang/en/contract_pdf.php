@@ -3,6 +3,7 @@
 return [
     'number' => 'Contract no.',
     'date' => 'Date',
+    'auto' => 'filled in automatically at signing',
     'project' => 'Project',
     'summary' => 'Contract details',
     'article' => 'Article :number',
@@ -17,6 +18,8 @@ return [
         'name' => 'Signatory',
         'title' => 'Position',
         'date' => 'Signed on',
+        'auto' => 'Filled in automatically at signing',
+        'blank' => 'Write the value here',
         'signature' => 'Signature',
         'seal' => 'Seal',
     ],

@@ -5,6 +5,8 @@ namespace App\Mail;
 use App\Models\Meeting;
 use App\Support\Meetings\CalendarFile;
 use App\Support\Meetings\MeetingOffer;
+use App\Support\Readable;
+use App\Support\Roles\RoleTitles;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -46,12 +48,17 @@ class MeetingMail extends PortalMail
 
         return [
             'title' => $this->title(),
-            'lines' => [__('meetings.mail.'.$side.'.'.$this->event)],
+            'lines' => [$this->fit('meetings.mail.'.$side.'.'.$this->event)],
             'facts' => $this->facts(),
-            'after' => $this->event === 'cancelled' ? [__('meetings.mail.removed')] : [__('meetings.mail.'.$side.'.place'), __('meetings.mail.attached')],
+            'after' => $this->event === 'cancelled' ? [__('meetings.mail.removed')] : [$this->fit('meetings.mail.'.$side.'.place'), __('meetings.mail.attached')],
             'actionUrl' => $this->forManager ? $this->page() : MeetingOffer::url($this->meeting->offer),
             'actionLabel' => $this->forManager ? $this->pageName() : __('meetings.mail.action.'.$this->event),
         ];
+    }
+
+    private function fit(string $key): string
+    {
+        return RoleTitles::fit(__($key), $this->meeting->manager);
     }
 
     private function title(): string
@@ -60,7 +67,7 @@ class MeetingMail extends PortalMail
     }
 
     /**
-     * @return list<array{string, string}>
+     * @return list<array{string, ?string}>
      */
     private function facts(): array
     {
@@ -70,19 +77,19 @@ class MeetingMail extends PortalMail
             [__('meetings.fact.time'), $meeting->hours()],
             [__('meetings.fact.length'), __('meetings.length')],
             [__('meetings.fact.organisation'), $meeting->text('organisation')],
-            [__('meetings.fact.project'), $meeting->text('project')],
+            [__('meetings.fact.project'), Readable::text($meeting->text('project'))],
         ];
 
         if (! $this->forManager) {
-            return [...$facts, [__('meetings.fact.manager'), $meeting->manager->displayName()]];
+            return [...$facts, [$this->fit('meetings.fact.manager'), $meeting->manager->displayName()]];
         }
 
-        return array_values(array_filter([
+        return [
             ...$facts,
-            [__('meetings.fact.name'), $meeting->contact_name],
+            [__('meetings.fact.name'), Readable::text($meeting->contact_name)],
             [__('meetings.fact.email'), $meeting->contact_email],
-            [__('meetings.fact.phone'), (string) $meeting->contact_phone],
-        ], fn (array $fact): bool => $fact[1] !== ''));
+            [__('meetings.fact.phone'), $meeting->contact_phone],
+        ];
     }
 
     private function pageName(): string

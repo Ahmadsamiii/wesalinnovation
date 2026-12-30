@@ -64,6 +64,19 @@
         sync();
     }
 
+    /* البيان الناقص يتغير وصفه فور كتابة قيمته. */
+    function gap(cell) {
+        const input = cell.closest('tr').querySelector('input');
+        function sync() {
+            const empty = input.value.trim() === '';
+            cell.textContent = empty ? cell.dataset.gap : cell.dataset.full;
+            cell.className = empty ? 'miss' : 'muted';
+        }
+        input.addEventListener('input', sync);
+        sync();
+    }
+
+    all('[data-gap]').forEach(gap);
     all('[data-same]').forEach(samePerson);
     all('[data-drop]').forEach(dropArea);
     if (document.querySelector('[data-kind]')) { kindValues(all('[data-kind]')); }

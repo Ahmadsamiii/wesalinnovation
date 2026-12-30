@@ -46,7 +46,7 @@ class Annexes
             $rows[] = [$this->line('phase', ['number' => $phase->position, 'name' => $this->text($phase, 'name')]), $this->amount($phase->amount_halalas)];
 
             foreach ($tasks->get($phase->id, []) as $task) {
-                $rows[] = [$task->code, $this->text($task, 'name'), $this->text($task, 'description'), $this->amount($task->amount_halalas)];
+                $rows[] = [$this->code($task->code), $this->text($task, 'name'), $this->text($task, 'description'), $this->amount($task->amount_halalas)];
             }
         }
 
@@ -131,6 +131,12 @@ class Annexes
         $text = (string) $item->getAttribute($this->locale === 'en' ? $field.'_en' : $field);
 
         return $text === '' || ($this->locale === 'en' && preg_match('/\p{Arabic}/u', $text) === 1) ? Document::BLANK : $text;
+    }
+
+    /** رمز المهمة بلغة العقد: «م 26» بدل «T26». */
+    private function code(string $code): string
+    {
+        return $this->locale === 'ar' ? preg_replace('/^T0*(\d+)$/D', 'م $1', $code) : $code;
     }
 
     private function amount(int $halalas): string

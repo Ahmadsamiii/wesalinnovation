@@ -4,6 +4,7 @@ namespace App\Support\Contracts;
 
 use App\Models\Contract;
 use App\Models\ProjectEvent;
+use App\Support\Roles\RoleTitles;
 
 /** سجل العقد كما يُعرض: كله للشركة، وما يخص العميل وحده للعميل بلا أسباب ولا أسماء داخلية. */
 class ContractLog
@@ -37,14 +38,15 @@ class ContractLog
     private static function entry(ProjectEvent $event, bool $internal): array
     {
         $meta = $event->meta ?? [];
+        $role = $meta['role'] ?? null;
         $named = $internal || self::CLIENT[$event->type];
         // ملاحظة الإعادة والتعديل كُتبت بين العميل ومدير مشروعه. أسباب التجاوز داخلية.
         $shared = in_array($event->type, ['contract_details_returned', 'contract_signing_returned', 'contract_change_requested'], true);
 
         return [
-            'title' => __('contracts.server.log.'.substr($event->type, strlen('contract_')), ['version' => $meta['version'] ?? '', 'count' => $meta['count'] ?? '']),
+            'title' => RoleTitles::acted(__('contracts.server.log.'.substr($event->type, strlen('contract_')), ['version' => $meta['version'] ?? '', 'count' => $meta['count'] ?? '']), $role, $event->user),
             'person' => $named ? $event->user?->displayName() : null,
-            'role' => $named && isset($meta['role']) ? __('contracts.server.roles.'.$meta['role']) : null,
+            'role' => $named && $role !== null ? RoleTitles::acted(__('contracts.server.roles.'.$role), $role, $event->user) : null,
             'date' => ContractFacts::time($event->created_at),
             'note' => $internal || $shared ? $meta['reason'] ?? null : null,
             'self' => $internal && ($meta['self'] ?? false),
