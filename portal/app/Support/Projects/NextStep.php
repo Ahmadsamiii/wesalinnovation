@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Access;
+use App\Support\Contracts\ContractAccess;
 use App\Support\Contracts\ContractMails;
 use App\Support\Contracts\Tasks;
 
@@ -67,7 +68,9 @@ class NextStep
         }
 
         if (Tasks::awaits($contract, $user)) {
-            return self::step(true, 'mine.contract.'.$contract->step, $url, __('contracts.server.task_action.'.$contract->step));
+            $self = $contract->step === 'request' && ContractAccess::draftsOwn($user, $contract);
+
+            return self::step(true, 'mine.contract.'.($self ? 'request_self' : $contract->step), $url, __('contracts.server.task_action.'.$contract->step));
         }
 
         // لا مالك مفعّل يكمل البيانات، فالبداية من حسابات الجهة.
@@ -75,7 +78,9 @@ class NextStep
             return self::owner($project);
         }
 
-        return self::step(false, 'wait.contract.'.($role === 'manager' ? 'staff.' : 'client.').$contract->step, $url, __('guide.wait.contract.action'));
+        $self = $role === 'manager' && $contract->step === 'drafting' && ContractAccess::legalVacant();
+
+        return self::step(false, 'wait.contract.'.($role === 'manager' ? 'staff.' : 'client.').$contract->step.($self ? '_self' : ''), $url, __('guide.wait.contract.action'));
     }
 
     /** @return Step */

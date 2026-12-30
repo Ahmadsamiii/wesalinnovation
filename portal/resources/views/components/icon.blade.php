@@ -12,6 +12,7 @@
     @case('menu')<path d="M4 7h16M4 12h16M4 17h16"/>@break
     @case('home')<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>@break
     @case('user')<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>@break
+    @case('enter')<path d="M10 4h9v16h-9"/><path d="M3 12h11M10.500 8l4 4-4 4"/>@break
     @case('exit')<path d="M14 4H5v16h9"/><path d="M10 12h11M17.500 8l4 4-4 4"/>@break
     @case('language')<path d="M3 6h11M8.500 3.500V6M12 6c-1 4.500-4 7.500-8 9M6 9c1.200 2.500 3 4 5.500 5"/><path d="M12 21l4.500-11L21 21M13.500 17.500h6"/>@break
     @case('chevron')<path d="M6 9.500l6 6 6-6"/>@break

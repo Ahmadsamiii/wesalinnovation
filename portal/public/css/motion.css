@@ -4,7 +4,9 @@
 /* الزر المشغول: علامة انتظار مكان الأيقونة، والنص باقٍ. */
 .busy{pointer-events:none}
 .busy>.icon{display:none!important}
-.busy::before{content:"";flex:none;width:16px;height:16px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%}
+/* مؤشر الانتظار يحل محل الأيقونة في مكانها، فلا يتحرك النص. */
+.busy:has(>.icon:last-child:not(:first-child))::before{order:1}
+.busy::before{content:"";flex:none;box-sizing:border-box;width:18px;height:18px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%}
 
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}

@@ -86,7 +86,10 @@ class ContractController extends ContractBaseController
         $contract = $this->contract($request, $project, 'pm', 'admin');
         $data = $request->validate(['note' => ['nullable', 'string', 'max:2000'], 'reason' => ['nullable', 'string', 'max:1000']]);
 
-        return $this->toContract(Flow::request($contract, $request->user(), $this->seen($request), $data), 'requested');
+        $moved = Flow::request($contract, $request->user(), $this->seen($request), $data);
+        $self = ContractAccess::draftsOwn($request->user(), $moved);
+
+        return $this->toContract($moved, $self ? 'started' : 'requested');
     }
 
     private function act(Contract $contract, User $user): View|RedirectResponse
@@ -98,7 +101,7 @@ class ContractController extends ContractBaseController
             ]),
             'request' => $this->page('request', 'request', $contract, [
                 'details' => $contract->details, 'legalVacant' => ContractAccess::legalVacant(),
-                'drafts' => ContractAccess::lawyers($contract)->contains('id', $user->id),
+                'own' => ContractAccess::draftsOwn($user, $contract),
                 'changeNote' => $contract->details?->status === 'change_requested' ? $contract->details->note : null,
             ]),
             'drafting' => $this->drafting($contract, $user),

@@ -11,6 +11,7 @@ return [
         'contract' => [
             'details' => ['title' => 'Complete the entity details', 'about' => 'The contract is prepared from these details: the entity and its authorised signatory. Preparation starts once they are sent.'],
             'request' => ['title' => 'Request the contract', 'about' => 'The entity details are complete. Review them, then send the contract request to Legal Affairs.'],
+            'request_self' => ['title' => 'Prepare the contract', 'about' => 'The entity details are complete. Review them, then start drafting the contract from here.'],
             'drafting' => ['title' => 'Prepare the contract draft', 'about' => 'Create the draft from an approved template, review its clauses, then send it for approval.'],
             'pm_review' => ['title' => 'Review the contract draft', 'about' => 'Read the draft, then approve it or write notes on it.'],
             'ceo_approval' => ['title' => 'Approve the contract draft', 'about' => 'Once approved, the draft goes to the client for review.'],
@@ -38,6 +39,7 @@ return [
                 'details' => ['title' => 'Entity details are with the project owner', 'about' => 'No action is needed now. A notification arrives once the details are sent. Next, request the contract.'],
                 'request' => ['title' => 'The contract request is with the project manager', 'about' => 'The entity details are complete, and the contract is waiting to be requested.'],
                 'drafting' => ['title' => 'Legal Affairs is drafting the contract', 'about' => 'No action is needed now. A notification arrives when the draft is ready to review.'],
+                'drafting_self' => ['title' => 'The project manager is drafting the contract', 'about' => 'No action is needed now. Once the draft is sent, it moves to the next step.'],
                 'pm_review' => ['title' => 'The draft is with the project manager', 'about' => 'The draft is waiting for the project manager to review it.'],
                 'ceo_approval' => ['title' => 'The draft is with the CEO', 'about' => 'No action is needed now. Once approved, the draft goes to the client.'],
                 'client_review' => ['title' => 'The draft is with the project owner', 'about' => 'No action is needed now. Once the owner approves it, the contract moves to signing.'],

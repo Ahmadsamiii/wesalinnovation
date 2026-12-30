@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Contracts;
 
+use App\Enums\PortalSystem;
 use App\Enums\UserStatus;
 use App\Models\Project;
 use App\Models\RoleAssignment;
@@ -27,6 +28,27 @@ class NextStepTest extends ContractTestCase
         $this->reach('request');
         $this->assertStep($this->step($this->pm, 'manager'), true, 'guide.mine.contract.request.title', $this->to('show'));
         $this->assertStep($this->step($this->owner, 'owner'), false, 'guide.wait.contract.client.request.title', $this->to('show'));
+    }
+
+    public function test_the_manager_drafts_the_contract_when_legal_affairs_is_vacant(): void
+    {
+        $this->vacate(PortalSystem::Legal);
+        $this->reach('request');
+        $this->assertStep($this->step($this->pm, 'manager'), true, 'guide.mine.contract.request_self.title', $this->to('show'));
+        $this->on($this->pm)->post($this->to('request'), ['step' => 'request', 'reason' => 'سبب'])->assertSessionHas('notice', __('contracts.server.notice.started'));
+
+        // مدير نظام آخر يرى من يصوغ فعلًا، والسجل يذكر مدير المشروع بصفته.
+        $this->assertStep($this->step($this->admin(), 'manager'), false, 'guide.wait.contract.staff.drafting_self.title', $this->to('show'));
+        $this->draftAndSend($this->pm);
+        $this->assertSame('pm', $this->project->events()->where('type', 'contract_draft_sent')->sole()->meta['role']);
+    }
+
+    public function test_the_admin_prepares_the_contract_when_no_one_else_can(): void
+    {
+        $this->vacate(PortalSystem::Legal);
+        $this->reach('request');
+        $this->pm->forceFill(['status' => UserStatus::Suspended])->save();
+        $this->assertStep($this->step($this->admin(), 'manager'), true, 'guide.mine.contract.request_self.title', $this->to('show'));
     }
 
     public function test_the_manager_starts_with_the_owner_when_there_is_none(): void
@@ -99,6 +121,9 @@ class NextStepTest extends ContractTestCase
                 $this->assertTrue(Lang::hasForLocale('guide.'.$group.$step.'.title', $locale), $group.$step);
                 $this->assertTrue(Lang::hasForLocale('guide.'.$group.$step.'.about', $locale), $group.$step);
             }
+        }
+        foreach (['guide.mine.contract.request_self', 'guide.wait.contract.staff.drafting_self'] as $key) {
+            $this->assertTrue(Lang::hasForLocale($key.'.title', $locale) && Lang::hasForLocale($key.'.about', $locale), $key);
         }
     }
 

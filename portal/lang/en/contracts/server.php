@@ -137,7 +137,7 @@ return [
     'notice' => [
         'seal_saved' => 'The entity seal was saved.', 'seal_removed' => 'The entity seal was deleted.',
         'saved' => 'Saved. The details can be completed later.', 'details_sent' => 'The details were sent to the project manager.',
-        'returned' => 'The details were returned to the client.', 'change' => 'The change request was sent to the project manager.', 'requested' => 'The contract request was sent.',
+        'returned' => 'The details were returned to the client.', 'change' => 'The change request was sent to the project manager.', 'requested' => 'The contract request was sent.', 'started' => 'Contract drafting has started.',
         'created' => 'The draft was created. Review the articles before sending it.', 'part' => 'The article was saved.', 'sent' => 'The draft was sent.',
         'approved' => 'The draft was approved.', 'client_approved' => 'The draft was approved. Next, the contract is signed.', 'notes' => 'The notes were sent.',
         'signed' => 'The contract was signed.', 'complete' => 'Both parties have signed, and the contract is in effect.', 'template' => 'The template was saved.',

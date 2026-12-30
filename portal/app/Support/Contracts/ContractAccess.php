@@ -87,7 +87,18 @@ class ContractAccess
     {
         $actor = self::ACTORS[$contract->step];
 
+        // مدير المشروع يصوغ بصفته، لا بصفة الشؤون القانونية التي لا مسؤول لها.
+        if ($actor === 'legal' && self::legalVacant() && self::manager($contract)?->id === $user->id) {
+            return 'pm';
+        }
+
         return in_array($actor, self::capacities($user, $contract), true) ? $actor : 'admin';
+    }
+
+    /** من يطلب العقد هو من يصوغه: هو المحامي نفسه، أو لا مسؤول للشؤون القانونية. */
+    public static function draftsOwn(User $user, Contract $contract): bool
+    {
+        return self::legalVacant() || self::lawyers($contract)->contains('id', $user->id);
     }
 
     /**

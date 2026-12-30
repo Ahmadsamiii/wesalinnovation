@@ -1,4 +1,3 @@
-@php($own = $drafts || $legalVacant)
 <x-contract :project="$project" :contract="$contract" :user="$user" :role="$role" :title="$title" :tag="$tag">
     @include('contracts._track')
     @if ($changeNote)

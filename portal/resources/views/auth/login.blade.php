@@ -14,6 +14,6 @@
             <x-error field="password" id="password-error" />
         </div>
         <div class="row end"><a class="link" href="{{ route('password.request') }}">{{ __('portal.login.forgot') }}</a></div>
-        <button class="button primary wide">{{ __('portal.login.submit') }}</button>
+        <button class="button primary wide"><span>{{ __('portal.login.submit') }}</span><x-icon name="enter" /></button>
     </form>
 </x-layout>
