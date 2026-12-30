@@ -17,7 +17,13 @@
 <meta property="og:image:height" content="630">
 <link rel="preload" href="/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className+=' js';</script>
+<script>
+document.documentElement.className+=' js';
+/* اللغة قبل أول رسم: رابط ?lang= ثم لغة الزائر المحفوظة في مساعد وصال، وإلا العربية */
+(function(){var l='ar',m=/[?&]lang=(ar|en)\b/.exec(location.search);
+try{if(m)l=m[1];else if(JSON.parse(localStorage.getItem('wesal_lang')||'""')==='en'||(!localStorage.getItem('wesal_lang')&&localStorage.getItem('wesal-lang')==='en'))l='en';}catch(e){}
+var d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';})();
+</script>
 <style>
 @font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Bold.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap}
@@ -27,10 +33,12 @@
 html,body{height:100%}
 body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,Tahoma,sans-serif;line-height:1.8;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow:hidden}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:12px}
+:root{--focus:#5039a8}
+.welcome,.top,.fin{--focus:#52bdf9}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:12px}
 [hidden]{display:none!important}
 svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.skip{position:absolute;top:-100px;right:16px;z-index:50;background:#fff;color:var(--primary);padding:10px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
+.skip{position:absolute;top:-100px;inset-inline-start:16px;z-index:50;background:#fff;color:var(--primary);padding:10px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none}
 .skip:focus{top:0}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{transform:scale(1)}}
@@ -308,18 +316,130 @@ bdi{unicode-bidi:isolate}
   .fsoc a{width:36px;height:36px}
 }
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ===== المقاسات الموحدة لوصال (بعد أنماط الارتفاع فتغلبها) ===== */
+body{font-size:15px;line-height:1.75}
+svg.ico{width:20px;height:20px;stroke-width:1.75}
+.lang{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.2)}
+.lang svg.ico{width:18px;height:18px}
+.welcome>button.lang{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:18px;z-index:2}
+.welcome,.fin{padding:calc(28px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
+.brand{margin-bottom:32px}
+.lockup{gap:14px}
+.lockup svg.mk{height:66px}.lockup .wm{height:40px}.lockup .sep{height:32px}
+/* الشعار كله 160 بكسل عرضًا على الأقل في كل الشاشات */
+.lk .mk,.fin .brand .lk .mk{height:54px}.lk .wm,.fin .brand .lk .wm{height:34px}.lk .sp,.fin .brand .lk .sp{height:28px}
+.main,.fin .main{max-width:400px}
+.ttl{font-size:clamp(23px,7vw,28px);line-height:1.45}
+.fin h2{font-size:clamp(23px,7vw,28px);line-height:1.45}
+.sub{margin-top:6px;font-size:15px;line-height:1.75}
+.ask{margin-top:26px}
+.lbl,.capl{font-size:14px;line-height:1.75}
+.capl small{font-size:13px}
+.field{height:46px;min-height:46px;margin-top:6px;padding:0 14px;border-width:1px;border-radius:12px;font-size:16px;line-height:2}
+.cap{margin-top:16px}.capl{margin-bottom:6px}
+.cap .grid{gap:8px;max-width:none}
+.cap span{min-height:44px;border-width:1px;border-radius:12px;font-size:15px}
+.privacy{margin-top:14px;font-size:13px}
+.go,.fin .acts .go{min-height:48px;border-radius:12px;font-size:15px;font-weight:700;gap:10px;box-shadow:0 10px 24px -10px rgba(32,19,79,.7)}
+.go{margin-top:16px}
+.go .arr{width:28px;height:28px;border-radius:9px}
+.go .arr svg{width:16px;height:16px;animation:none}
+[dir=ltr] .go .arr svg{transform:scaleX(-1)}
+.skipname{min-height:44px;margin-top:6px;padding:8px 14px;font-size:14px}
+.foot{margin-top:26px;font-size:13px;line-height:1.7}
+.app{max-width:600px}
+.top{min-height:66px;padding:calc(6px + env(safe-area-inset-top)) 18px 6px}
+.top .sd,.speak{width:44px;height:44px}
+.speak{border-width:1px;border-radius:12px}
+.event{margin:14px auto 4px;font-size:13px;line-height:1.7}
+.log{padding:12px 18px 20px;gap:10px}
+.msg{padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.75}
+.msg.w,.typing,.card{border-radius:16px;border-start-end-radius:6px}
+.msg.u{border-radius:16px;border-start-start-radius:6px}
+.typing{padding:14px 16px}
+.chips{gap:8px}
+.chip,.endbtn{min-height:44px;padding:0 14px;border-width:1px;border-radius:12px;font-size:14px}
+.card{padding:16px}
+.card h3{font-size:15.5px;margin-bottom:10px}.card p{font-size:14.5px;margin-bottom:10px}
+.card .row{gap:8px}
+.card .soc{width:44px;height:44px;border-radius:12px}.card .soc svg,.fsoc a svg{width:20px;height:20px}
+.cta{min-height:46px;border-radius:12px;font-size:15px;font-weight:700;box-shadow:0 8px 20px -8px rgba(40,38,146,.7)}
+.endbar{padding:10px 18px 0}
+.composer{padding:8px 18px calc(12px + env(safe-area-inset-bottom));gap:8px}
+.composer a.fld{min-height:46px;padding:0 14px;border-radius:12px;font-size:15px}
+.composer a.round{width:46px;height:46px;border-radius:12px}
+.wa{min-height:46px;margin-top:8px;border-width:1px;border-radius:12px;font-size:15px}
+.wa svg.ico{width:20px;height:20px}
+.mini{margin-top:4px}
+.back{min-height:44px;font-size:14px}
+.fsoc{gap:8px;margin-top:6px}
+.fsoc a{width:44px;height:44px;border-width:1px}
+.pzcard,.numcard{margin-top:16px;padding:14px 16px 12px;border-radius:18px}
+.pzhost{width:min(100%,232px)}
+.pzline{margin-top:8px;padding-top:6px;font-size:15px}
+.pzline .num{font-size:28px}
+.numcard{border-width:1px}
+.numcard .n1,.numcard .n2{font-size:15px}
+.numcard .num{font-size:52px}
+.fin .brand{margin-bottom:18px}
+.fin .m1{margin-top:14px;font-size:16px}
+.fin .m2{margin-top:2px;font-size:14.5px;line-height:1.7}
+.fin .acts{margin-top:16px}
+@media(min-width:900px){
+  .ttl,.fin h2{font-size:34px}
+  .sub{font-size:17px}
+  .field{font-size:15px}
+  .lockup svg.mk{height:76px}.lockup .wm{height:46px}.lockup .sep{height:36px}
+  .pzhost{width:260px}
+  .cap span{min-height:46px}
+}
+@media(max-width:419px){.lang span{display:none}}
+@media(max-height:760px){
+  .welcome,.fin{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:14px}
+  .brand{margin-bottom:16px}.fin .brand{margin-bottom:10px}
+  .ask{margin-top:14px}.cap{margin-top:10px}.privacy{margin-top:8px}.foot{margin-top:14px}
+  .pzhost{width:min(100%,196px)}.pzcard{margin-top:10px;padding:8px 12px}.fin .m1{margin-top:8px}.fin .acts{margin-top:10px}.wa{margin-top:6px}
+}
+@media(max-height:680px){.pzhost{width:min(100%,150px)}.pzline{margin-top:4px;padding-top:4px}.pzline .num{font-size:22px}.fin h2{font-size:23px}.fin .m2{font-size:14px;line-height:1.6}.mini,.fsoc{margin-top:0}}
+[dir=ltr] .ttl,[dir=ltr] .fin h2{font-size:clamp(20px,6.3vw,28px)}
+@media(min-width:900px){[dir=ltr] .ttl,[dir=ltr] .fin h2{font-size:30px}}
+@media(max-width:359px){.lockup{gap:11px}.lockup svg.mk{height:58px}.lockup .wm{height:36px}.lockup .sep{height:28px}}
+html[lang=en] .cap label.f{display:none}
+[dir=ltr].js .txt{clip-path:inset(-10px 100% -10px 0)}
+
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+.go,.wa,.chip,.endbtn,.cta,.soc,.fsoc a,.speak,.round{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+.numcard,.pzcard{animation:m-pop var(--t3) var(--ease)}
+.go .arr svg{transition:transform var(--t2) var(--ease)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.go:hover:not([disabled]),.wa:hover:not([disabled]),.chip:hover:not([disabled]),.endbtn:hover:not([disabled]),.cta:hover:not([disabled]),.soc:hover:not([disabled]),.fsoc a:hover:not([disabled]),.speak:hover:not([disabled]),.round:hover:not([disabled]){transform:translateY(-2px)}
+.go:hover .arr svg{transform:translateX(-3px)}[dir=ltr] .go:hover .arr svg{transform:scaleX(-1) translateX(-3px)}
+}
+@media (prefers-reduced-motion:no-preference){.go:active:not([disabled]),.wa:active:not([disabled]),.chip:active:not([disabled]),.endbtn:active:not([disabled]),.cta:active:not([disabled]),.soc:active:not([disabled]),.fsoc a:active:not([disabled]),.speak:active:not([disabled]),.round:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}/* اللمحة الأخيرة فورًا بلا حركة: النصوص المكشوفة بالحركة تبلغ حالها النهائية */*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#nm">تخطَّ إلى حقل الاسم</a>
+<a class="skip" href="#nm" data-en="Skip to the name field">تخطَّ إلى حقل الاسم</a>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
 
 <main class="welcome" id="welcome">
   <div class="arcs" aria-hidden="true"><i></i><i></i></div>
+  <button class="lang" id="lang" type="button" aria-label="English"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="langT" translate="no">English</span></button>
 
   <div class="brand">
-    <div class="lockup" role="img" aria-label="شعار وصال">
+    <div class="lockup" role="img" aria-label="شعار وصال" data-en-aria="Wesal logo">
       <div class="ripple" aria-hidden="true"><span></span><span></span><span></span></div>
       <img class="wm" src="/assets/hello-word-white.png" alt="" width="831" height="471">
       <span class="sep" aria-hidden="true"></span>
@@ -332,53 +452,53 @@ bdi{unicode-bidi:isolate}
 
   <div class="main">
     <h1 class="ttl" aria-label="شكراً لزيارتك جناح وصال"><span class="tw" id="ty"><span class="txt" aria-hidden="true">شكراً لزيارتك جناح وصال</span><i class="caret" aria-hidden="true" hidden></i></span></h1>
-    <p class="sub rv">في هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة</p>
+    <p class="sub rv" data-en="at the AI Hackathon for People with Disabilities">في هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة</p>
 
     <form class="ask rv" id="ask" autocomplete="off" novalidate>
       <label class="lbl" for="nm" id="lbl">اكتب لنا اسمك، لأننا نحب نخصّص كل شيء لك</label>
-      <input class="field" id="nm" name="nm" type="text" maxlength="30" placeholder="اسمك" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" spellcheck="false" aria-describedby="priv">
+      <input class="field" id="nm" name="nm" type="text" maxlength="30" placeholder="اسمك" data-en-ph="Your name" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" spellcheck="false" aria-describedby="priv">
       <div class="cap" role="radiogroup" aria-labelledby="capL">
-        <p class="capl" id="capL">صفتك <small>(اختياري)</small></p>
+        <p class="capl" id="capL"><b data-en="You are">صفتك</b> <small data-en="(optional)">(اختياري)</small></p>
         <div class="grid">
-          <label><input type="radio" name="cap" value="jm"><span>محكّم</span></label>
-          <label><input type="radio" name="cap" value="jf"><span>محكّمة</span></label>
-          <label><input type="radio" name="cap" value="vm"><span>زائر</span></label>
-          <label><input type="radio" name="cap" value="vf"><span>زائرة</span></label>
+          <label><input type="radio" name="cap" value="jm"><span data-en="Judge">محكّم</span></label>
+          <label class="f"><input type="radio" name="cap" value="jf"><span data-en="Judge">محكّمة</span></label>
+          <label><input type="radio" name="cap" value="vm"><span data-en="Visitor">زائر</span></label>
+          <label class="f"><input type="radio" name="cap" value="vf"><span data-en="Visitor">زائرة</span></label>
         </div>
       </div>
-      <p class="privacy" id="priv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>اللي تكتبه يبقى في جهازك بس، وزيارتك تُحسب كرقم فقط</p>
+      <p class="privacy" id="priv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-en="What you write stays on your device. Your visit is counted as a number only">اللي تكتبه يبقى في جهازك بس، وزيارتك تُحسب كرقم فقط</span></p>
       <button class="go" type="submit"><span id="goTxt">جرّب وصال</span><span class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
-      <button class="skipname" type="button" id="skipname">ابدأ بدون اسم</button>
+      <button class="skipname" type="button" id="skipname" data-en="Start without a name">ابدأ بدون اسم</button>
     </form>
   </div>
 
-  <p class="foot rv">من فعاليات المؤتمر الدولي السابع لذوي الإعاقة، تحت رعاية كريمة من خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل&nbsp;سعود حفظه&nbsp;الله</p>
+  <p class="foot rv" data-en="Part of the 7th International Conference on Disability, held under the patronage of the Custodian of the Two Holy Mosques, King Salman bin Abdulaziz Al Saud, may God protect him">من فعاليات المؤتمر الدولي السابع لذوي الإعاقة، تحت رعاية كريمة من خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل&nbsp;سعود حفظه&nbsp;الله</p>
   <noscript><p class="foot"><a href="/#chat" style="color:#fff">افتح مساعد وصال</a></p></noscript>
 </main>
 
 <div class="app" id="app" hidden>
   <header class="top">
     <span class="sd" aria-hidden="true"></span>
-    <div class="lk" role="img" aria-label="شعار وصال">
+    <div class="lk" role="img" aria-label="شعار وصال" data-en-aria="Wesal logo">
       <img class="wm" src="/assets/hello-word-white.png" alt="" width="831" height="471">
       <span class="sp" aria-hidden="true"></span>
       <img class="mk" src="/assets/hello-mark-white.png" alt="" width="1130" height="814">
     </div>
-    <button class="speak" id="speak" type="button" aria-pressed="false" aria-label="اسمع الرسائل بصوت"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button class="speak" id="speak" type="button" aria-pressed="false" aria-label="اسمع الرسائل بصوت" data-en-aria="Listen to the messages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></button>
   </header>
-  <p class="event">هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة، ضمن المؤتمر الدولي السابع لذوي الإعاقة</p>
-  <main class="log" id="log" tabindex="-1" aria-live="polite" aria-label="محادثة مع وصال"></main>
-  <div class="endbar"><button class="endbtn" id="endbtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>إنهاء التجربة</button></div>
+  <p class="event" data-en="AI Hackathon for People with Disabilities, part of the 7th International Conference on Disability">هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة، ضمن المؤتمر الدولي السابع لذوي الإعاقة</p>
+  <main class="log" id="log" tabindex="-1" aria-live="polite" aria-label="محادثة مع وصال" data-en-aria="Conversation with Wesal"></main>
+  <div class="endbar"><button class="endbtn" id="endbtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-en="End the demo">إنهاء التجربة</span></button></div>
   <div class="composer">
-    <a class="fld" href="/#chat">اسأل وصال مباشرة</a>
-    <a class="round" href="/#chat" aria-label="كلّم وصال بصوتك"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></a>
+    <a class="fld" href="/#chat" data-en="Ask Wesal directly">اسأل وصال مباشرة</a>
+    <a class="round" href="/#chat" aria-label="كلّم وصال بصوتك" data-en-aria="Talk to Wesal with your voice"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></a>
   </div>
 </div>
 
 <section class="fin" id="fin" hidden aria-labelledby="finT">
   <div class="arcs" aria-hidden="true"><i></i><i></i></div>
   <div class="brand">
-    <div class="lk" role="img" aria-label="شعار وصال">
+    <div class="lk" role="img" aria-label="شعار وصال" data-en-aria="Wesal logo">
       <img class="wm" src="/assets/hello-word-white.png" alt="" width="831" height="471">
       <span class="sp" aria-hidden="true"></span>
       <img class="mk" src="/assets/hello-mark-white.png" alt="" width="1130" height="814">
@@ -389,21 +509,21 @@ bdi{unicode-bidi:isolate}
     <div class="wait" id="wait" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="pzcard" id="pzcard" hidden>
       <div class="pzhost" id="pzhost"></div>
-      <div class="pzline"><span id="pn1"></span><b class="num" id="pnum">0</b><span>في جناح وصال</span></div>
+      <div class="pzline"><span id="pn1"></span><b class="num" id="pnum">0</b><span data-en="at the Wesal booth">في جناح وصال</span></div>
     </div>
     <div class="numcard" id="numcard" hidden>
       <p class="n1" id="n1"></p>
       <p class="num" id="num" aria-live="polite">0</p>
-      <p class="n2">في جناح وصال</p>
+      <p class="n2" data-en="at the Wesal booth">في جناح وصال</p>
     </div>
     <p class="sr" id="pzlive" aria-live="polite"></p>
     <p class="m1" id="m1" hidden></p>
     <p class="m2" id="m2" hidden></p>
     <div class="acts" id="acts" hidden>
-      <a class="go" href="https://wesalinnovation.sa/#chat"><span>انتقل للصفحة الرئيسية</span><span class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
-      <a class="wa" id="wa" href="https://wa.me/966500039204" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.3-1.8-.9-.7.8a3.6 3.6 0 0 1-1.6-1.6l.8-.7-.9-1.8z" fill="currentColor" stroke="none"/></svg><span>تواصل معنا عبر WhatsApp</span></a>
+      <a class="go" href="https://wesalinnovation.sa/#chat"><span data-en="Go to the main page">انتقل للصفحة الرئيسية</span><span class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a>
+      <a class="wa" id="wa" href="https://wa.me/966500039204" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.3-1.8-.9-.7.8a3.6 3.6 0 0 1-1.6-1.6l.8-.7-.9-1.8z" fill="currentColor" stroke="none"/></svg><span data-en="Contact us on WhatsApp">تواصل معنا عبر WhatsApp</span></a>
       <div class="mini">
-        <button class="back" type="button" id="back">رجوع للمحادثة</button>
+        <button class="back" type="button" id="back" data-en="Back to the conversation">رجوع للمحادثة</button>
       </div>
       <div class="fsoc" id="fsoc"></div>
     </div>
@@ -417,6 +537,8 @@ bdi{unicode-bidi:isolate}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s,r){return (r||document).querySelector(s);}
 var welcome=$('#welcome'),app=$('#app'),log=$('#log'),input=$('#nm'),lbl=$('#lbl'),goTxt=$('#goTxt'),txt=$('.txt'),caret=$('.caret'),speakBtn=$('#speak');
+var EN=document.documentElement.lang==='en',TITLE_AR=document.title;
+function tr(ar,en){return EN?en:ar;}
 var NAME='',GENDER='',ROLE='';   /* الاسم والصيغة يبقيان في ذاكرة الصفحة فقط: لا تخزين ولا إرسال */
 
 function showAll(){[].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.add('on');});txt.style.clipPath='none';caret.hidden=true;}
@@ -425,12 +547,40 @@ setTimeout(showAll,7000);
 /* ---------------------------------------------------- الصفة والصيغة (محكّم، محكّمة، زائر، زائرة) */
 function G(m,f,n){return GENDER==='f'?f:(GENDER==='m'?m:(n===undefined?m:n));}
 function renderWelcome(){
-  lbl.textContent=(GENDER==='f'?'اكتبي':'اكتب')+' لنا اسمك، لأننا نحب نخصّص كل شيء لك';
-  goTxt.textContent=(GENDER==='f'?'جرّبي':'جرّب')+' وصال';
+  lbl.textContent=tr((GENDER==='f'?'اكتبي':'اكتب')+' لنا اسمك، لأننا نحب نخصّص كل شيء لك','Tell us your name, so we can make this personal');
+  goTxt.textContent=tr((GENDER==='f'?'جرّبي':'جرّب')+' وصال','Try Wesal');
 }
 [].forEach.call(document.querySelectorAll('.cap input'),function(i){i.addEventListener('change',function(){
   if(!i.checked)return;ROLE=i.value.charAt(0);GENDER=i.value.charAt(1);renderWelcome();
 });});
+
+/* ---------------------------------------------------- اللغة: العربية في الصفحة نفسها، والإنجليزية في data-en */
+var HEAD=['شكراً لزيارتك جناح وصال','Thank you for visiting Wesal'],typing=0;
+function swap(attr,get,set){[].forEach.call(document.querySelectorAll('['+attr+']'),function(e){
+  var k=attr+'-ar';if(!e.hasAttribute(k))e.setAttribute(k,get(e));set(e,e.getAttribute(EN?attr:k));});}
+function paintLang(){
+  var d=document.documentElement;d.lang=EN?'en':'ar';d.dir=EN?'ltr':'rtl';
+  document.title=tr(TITLE_AR,'Wesal | AI Hackathon for People with Disabilities');
+  var md=$('meta[name=description]');if(!md.dataset.ar)md.dataset.ar=md.content;
+  md.content=tr(md.dataset.ar,'The Wesal booth at the AI Hackathon for People with Disabilities. A Saudi assistant that answers people with disabilities about their rights, the services available to them and assistive technology.');
+  $('meta[property="og:title"]').content=document.title;$('meta[property="og:description"]').content=md.content;
+  swap('data-en',function(e){return e.textContent;},function(e,v){e.textContent=v;});
+  swap('data-en-aria',function(e){return e.getAttribute('aria-label');},function(e,v){e.setAttribute('aria-label',v);});
+  swap('data-en-ph',function(e){return e.placeholder;},function(e,v){e.placeholder=v;});
+  txt.textContent=HEAD[EN?1:0];$('.ttl').setAttribute('aria-label',HEAD[EN?1:0]);
+  $('#langT').textContent=EN?'Arabic':'English';$('#lang').setAttribute('aria-label',$('#langT').textContent);
+  renderWelcome();
+}
+$('#lang').addEventListener('click',function(){
+  EN=!EN;typing++;                                   /* يوقف كتابة العنوان الجارية */
+  try{localStorage.setItem('wesal_lang',JSON.stringify(EN?'en':'ar'));}catch(e){}
+  /* الرابط الذي فيه ?lang= يتبع آخر اختيار، فلا يعيده تحديث الصفحة إلى اللغة السابقة */
+  try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.href.replace(/([?&]lang=)[^&#]*/,'$1'+(EN?'en':'ar')));}catch(e){}
+  /* الصيغة المؤنثة لا تظهر بالإنجليزية: ينتقل الاختيار إلى الظاهر من الصفة نفسها */
+  var c=$('.cap input:checked'),m=EN&&c&&c.value.charAt(1)==='f'&&$('.cap input[value="'+c.value.charAt(0)+'m"]');
+  if(m){m.checked=true;GENDER='m';}
+  paintLang();pickVoice();fillLinks();showAll();
+});
 
 /* ---------------------------------------------------- الكتابة المتحركة للعنوان */
 function reveal(sel,delay){setTimeout(function(){[].forEach.call(document.querySelectorAll(sel),function(e){e.classList.add('on');});},delay);}
@@ -439,13 +589,14 @@ function finishTyping(){reveal('.sub',150);reveal('.ask',650);reveal('.foot',110
 function typeHeading(){
   var node=txt.firstChild,s=node.nodeValue,us=units(s),range=document.createRange(),base=txt.getBoundingClientRect(),L=[],top0=null,wrapped=false;
   us.forEach(function(u){range.setStart(node,u[0]);range.setEnd(node,u[1]);var r=range.getBoundingClientRect();
-    if(top0===null)top0=r.top;else if(Math.abs(r.top-top0)>6)wrapped=true;L.push(r.left-base.left);});
+    if(top0===null)top0=r.top;else if(Math.abs(r.top-top0)>6)wrapped=true;L.push(EN?base.right-r.right:r.left-base.left);});
   if(wrapped||reduce||!us.length){txt.style.clipPath='none';finishTyping();return;}
   caret.hidden=false;
-  var k=0;
+  var k=0,mine=typing;
   (function step(){
-    txt.style.clipPath='inset(-10px 0 -10px '+L[k]+'px)';
-    caret.style.left=(L[k]-2)+'px';
+    if(mine!==typing)return;
+    txt.style.clipPath=EN?'inset(-10px '+L[k]+'px -10px 0)':'inset(-10px 0 -10px '+L[k]+'px)';
+    caret.style.left=(EN?base.width-L[k]:L[k]-2)+'px';
     k++;
     if(k<us.length)setTimeout(step,72);
     else setTimeout(function(){
@@ -455,21 +606,28 @@ function typeHeading(){
   })();
 }
 var started=false;
-function begin(){if(started)return;started=true;setTimeout(typeHeading,Math.max(0,1250-(window.performance?performance.now():0)));}
+function begin(){if(started||typing)return;started=true;setTimeout(typeHeading,Math.max(0,1250-(window.performance?performance.now():0)));}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(begin);setTimeout(begin,1600);}else begin();
 
 /* ---------------------------------------------------- المحادثة: كل الردود ثابتة وجاهزة، بلا أي استدعاء للشبكة */
 var ICONS=[
- ['إكس','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.5L3.3 21h2.2l6.2-7.1 5 7.1H21l-7.8-9.9L20.4 3h-2.2l-5.8 6.6L7.3 3H3Z"/></svg>','https://x.com/wesalInnovation'],
- ['إنستقرام','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>','https://www.instagram.com/wesalInnovation'],
- ['لينكد إن','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.8v.2M12 16.5v-3.6c0-1.2.8-2 2-2s2 .8 2 2v3.6"/></svg>','https://www.linkedin.com/company/wesalksa0'],
- ['WhatsApp','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.3-1.8-.9-.7.8a3.6 3.6 0 0 1-1.6-1.6l.8-.7-.9-1.8z" fill="currentColor" stroke="none"/></svg>','https://wa.me/966500039204'],
- ['البريد الإلكتروني','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>','mailto:info@wesalinnovation.sa']
+ [['إكس','X'],'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.5L3.3 21h2.2l6.2-7.1 5 7.1H21l-7.8-9.9L20.4 3h-2.2l-5.8 6.6L7.3 3H3Z"/></svg>','https://x.com/wesalInnovation'],
+ [['إنستقرام','Instagram'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>','https://www.instagram.com/wesalInnovation'],
+ [['لينكد إن','LinkedIn'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.8v.2M12 16.5v-3.6c0-1.2.8-2 2-2s2 .8 2 2v3.6"/></svg>','https://www.linkedin.com/company/wesalksa0'],
+ [['WhatsApp','WhatsApp'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.4 2.2 2.3 4.1 4.5 4.5l1-1.3-1.8-.9-.7.8a3.6 3.6 0 0 1-1.6-1.6l.8-.7-.9-1.8z" fill="currentColor" stroke="none"/></svg>','https://wa.me/966500039204'],
+ [['البريد الإلكتروني','Email'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>','mailto:info@wesalinnovation.sa']
 ];
-function socials(cls,skip){return ICONS.filter(function(i){return i[0]!==skip;}).map(function(i){var ext=i[2].indexOf('http')===0;return '<a class="'+cls+'" href="'+i[2]+'" aria-label="'+i[0]+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+i[1]+'</a>';}).join('');}
-var SOC='<div class="row">'+socials('soc')+'</div>';
+function socials(cls,skip){return ICONS.filter(function(i){return i[0][1]!==skip;}).map(function(i){var ext=i[2].indexOf('http')===0;return '<a class="'+cls+'" href="'+i[2]+'" aria-label="'+i[0][EN?1:0]+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+i[1]+'</a>';}).join('');}
 
-function answers(){return {
+function answersEn(){return {
+ help:{q:'What can you help me with?',a:['I answer questions about your rights, the services that suit you and assistive technology.','I keep the answer clear, and I name the official body and how to reach it.']},
+ reader:{q:'Do you work with a screen reader?',a:['Yes. I was built to work with screen readers and the keyboard.','You can type your question or say it out loud.']},
+ src:{q:'What are your sources?',a:['I rely on Saudi laws and official bodies, such as the Authority for the Care of People with Disabilities, the Ministry of Human Resources and Social Development, the Human Resources Development Fund (HADAF), the Tawafuq programme and the Taqat platform.','If I am not sure about something, I say so and point you to the official body.']},
+ who:{q:'Who made you?',a:['The team at Wesal Innovation for Information Technology, a Saudi company from Riyadh.']},
+ soc:{q:'Where can I follow you?',a:[],card:'<h3>Follow Wesal</h3><div class="row">'+socials('soc')+'</div>'},
+ go:{q:'I want to try it now',a:['Great. Press the button and ask your first question.'],card:'<p>The full conversation with Wesal</p><a class="cta" href="/#chat">Start the conversation</a>'}
+};}
+function answers(){if(EN)return answersEn();var SOC='<div class="row">'+socials('soc')+'</div>';return {
  help:{q:'وش تقدر تساعدني فيه؟',a:['أجاوبك عن حقوقك، والخدمات اللي تناسبك، والتقنيات المساعدة.','وأجاوبك بشكل واضح، وأذكر لك الجهة الرسمية وكيف توصل لها.']},
  reader:{q:'تشتغل مع قارئ الشاشة؟',a:['إيه، انبنيت عشان أشتغل مع قارئ الشاشة ولوحة المفاتيح.',G('وتقدر تكتب سؤالك أو تقوله بصوتك.','وتقدرين تكتبين سؤالك أو تقولينه بصوتك.','والسؤال بالكتابة أو بالصوت، اللي يريحك.')]},
  src:{q:'وش مصادرك؟',a:['أعتمد على الأنظمة والجهات السعودية، مثل هيئة رعاية الأشخاص ذوي الإعاقة، ووزارة الموارد البشرية والتنمية الاجتماعية، وصندوق تنمية الموارد البشرية (هدف)، وبرنامج توافق، ومنصة طاقات.','وإذا ما كنت متأكد من معلومة، أقولها بصراحة وأوجّهك للجهة الرسمية.']},
@@ -489,6 +647,7 @@ function say(a){a=[].concat(a);var t=node('typing','<i></i><i></i><i></i>');retu
 function chips(keys,ans){
   var c=node('chips');
   keys.forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=ans[k].q;b.addEventListener('click',function(){pick(k,c);});c.appendChild(b);});
+  down();
 }
 function pick(k,c){
   var ans=answers();c.remove();used[k]=1;
@@ -498,7 +657,15 @@ function pick(k,c){
   p=p.then(function(){if(ans[k].card){return wait(300).then(function(){node('card',ans[k].card);});}});
   p.then(function(){return wait(300);}).then(function(){var rest=ORDER.filter(function(x){return !used[x];});if(rest.length)chips(rest,answers());});
 }
+function chatEn(){
+  var at='at the Wesal booth.',ask='What would you like to know';
+  wait(600).then(function(){return say(NAME?['Welcome ',{n:1},', it is good to have you '+at]:'Welcome, it is good to have you '+at);})
+   .then(function(){return say('I am Wesal, a Saudi AI assistant. I answer people with disabilities about their rights, the services that suit them and assistive technology, and I rely on official sources.');})
+   .then(function(){return say(NAME?[ask+', ',{n:1},'? Choose from the questions below.']:ask+'? Choose from the questions below.');})
+   .then(function(){chips(ORDER,answers());});
+}
 function chat(){
+  if(EN){chatEn();return;}
   var pre=G('حيّاك الله','حيّاكِ الله','حيّاك الله');
   var tail=ROLE==='j'?G('، شرّفتنا في جناح وصال.','، شرّفتينا في جناح وصال.'):ROLE==='v'?G('، نوّرتنا في جناح وصال.','، نوّرتينا في جناح وصال.'):' في جناح وصال.';
   var hello=NAME?[pre+' ',{n:1},tail]:[pre+tail];
@@ -512,9 +679,9 @@ function chat(){
 
 /* ---------------------------------------------------- قراءة الرسائل بصوت (اختياري) */
 var talk=false,voice=null,tts='speechSynthesis' in window;
-function pickVoice(){var v=speechSynthesis.getVoices();voice=v.filter(function(x){return x.lang==='ar-SA';})[0]||v.filter(function(x){return /^ar/i.test(x.lang);})[0]||null;}
+function pickVoice(){if(!tts)return;var v=speechSynthesis.getVoices(),want=tr('ar-SA','en-US'),any=tr(/^ar/i,/^en/i);voice=v.filter(function(x){return x.lang===want;})[0]||v.filter(function(x){return any.test(x.lang);})[0]||null;}
 if(tts){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}else speakBtn.hidden=true;
-function speak(t){if(!talk||!tts)return;var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u);}
+function speak(t){if(!talk||!tts)return;var u=new SpeechSynthesisUtterance(t);u.lang=tr('ar-SA','en-US');if(voice)u.voice=voice;u.rate=.95;speechSynthesis.speak(u);}
 speakBtn.addEventListener('click',function(){
   talk=!talk;speakBtn.setAttribute('aria-pressed',talk?'true':'false');
   if(!talk){speechSynthesis.cancel();return;}
@@ -525,8 +692,12 @@ window.addEventListener('pagehide',function(){if(tts)speechSynthesis.cancel();})
 
 /* ---------------------------------------------------- إنهاء التجربة */
 var fin=$('#fin'),finT=$('#finT'),waitEl=$('#wait'),numcard=$('#numcard'),numEl=$('#num'),n1El=$('#n1'),m1El=$('#m1'),m2El=$('#m2'),acts=$('#acts');
-$('#fsoc').innerHTML=socials('','WhatsApp');
-$('#wa').href='https://wa.me/966500039204?text='+encodeURIComponent('السلام عليكم، زرت جناح وصال في هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة وأبغى أتواصل معكم.');
+function fillLinks(){
+  $('#fsoc').innerHTML=socials('','WhatsApp');
+  $('#wa').href='https://wa.me/966500039204?text='+encodeURIComponent(tr('السلام عليكم، زرت جناح وصال في هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة وأبغى أتواصل معكم.','Hello, I visited the Wesal booth at the AI Hackathon for People with Disabilities and would like to get in touch.'));
+}
+fillLinks();
+if(EN)paintLang();
 /* رقم الزائر يُحسب عند أول مسح، حتى لو لم يُكمل التجربة. العدّاد على الخادم، ولا يُختلق رقم أبداً:
    إن لم يصل الرقم تُعرض شاشة الشكر بدونه. الجهاز نفسه يحتفظ برقمه فلا يُعدّ مرتين. */
 var VKEY='wesal_hello_visit',visitNo=null,visitReq=null;
@@ -561,25 +732,25 @@ function countUp(to,el){
 var pzcard=$('#pzcard'),pzhost=$('#pzhost'),pzlive=$('#pzlive'),pn1=$('#pn1'),pnum=$('#pnum'),board=null;
 function showBoard(n){
   var P=window.WesalPuzzle,k=P.pieceOf(n),lap=P.lapOf(n);
-  pn1.textContent=G('أنت الزائر رقم','أنتِ الزائرة رقم','أنت الزائر رقم');
-  m1El.textContent='وهذا مو مجرد رقم زيارة.';
-  m2El.textContent=G('أنت ساهمت','أنتِ ساهمتِ','أنت ساهمت')+' في دعم فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.';
+  pn1.textContent=tr(G('أنت الزائر رقم','أنتِ الزائرة رقم','أنت الزائر رقم'),'You are visitor number');
+  m1El.textContent=tr('وهذا مو مجرد رقم زيارة.','This is more than a visit count.');
+  m2El.textContent=tr(G('أنت ساهمت','أنتِ ساهمتِ','أنت ساهمت')+' في دعم فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.','You helped support the idea behind Wesal: that every person with a disability gets the right information when they need it, in the simplest and fastest way.');
   if(board){board.destroy();board=null;}
   pzhost.textContent='';
   pzcard.hidden=false;pnum.textContent=reduce?String(n):'0';
   board=P.mount(pzhost);
-  board.label('لوحة شعار وصال تتركب قطعة قطعة مع كل زائر. ركّبت قطعتك رقم '+k+' من '+P.COUNT+' في الشعار رقم '+lap+'.');
+  board.label(tr('لوحة شعار وصال تتركب قطعة قطعة مع كل زائر. ركّبت قطعتك رقم '+k+' من '+P.COUNT+' في الشعار رقم '+lap+'.','The Wesal logo is built piece by piece, one piece per visitor. You placed piece '+k+' of '+P.COUNT+' in logo number '+lap+'.'));
   m1El.hidden=false;m2El.hidden=false;acts.hidden=false;acts.classList.remove('late');void acts.offsetWidth;acts.classList.add('late');
   countUp(n,pnum);
   pzlive.textContent='';
-  setTimeout(function(){pzlive.textContent=pn1.textContent+' '+n+' في جناح وصال';},reduce?0:1500);
+  setTimeout(function(){pzlive.textContent=pn1.textContent+' '+n+tr(' في جناح وصال',' at the Wesal booth');},reduce?0:1500);
   board.fill(k-1,true,function(){
     board.land(k,{num:n,done:function(){if(k===P.COUNT)board.celebrate({});}});
   });
 }
 function finish(){
   if(tts)speechSynthesis.cancel();
-  finT.textContent='';finT.appendChild(document.createTextNode(NAME?'شكراً لك يا ':'شكراً لك'));
+  finT.textContent='';finT.appendChild(document.createTextNode(NAME?tr('شكراً لك يا ','Thank you, '):tr('شكراً لك','Thank you')));
   if(NAME){var b=document.createElement('bdi');b.textContent=NAME;finT.appendChild(b);}
   numcard.hidden=true;pzcard.hidden=true;m1El.hidden=true;m2El.hidden=true;acts.hidden=true;waitEl.hidden=false;
   fin.hidden=false;requestAnimationFrame(function(){fin.classList.add('on');});
@@ -587,13 +758,13 @@ function finish(){
     waitEl.hidden=true;
     if(n&&window.WesalPuzzle){showBoard(n);return;}
     if(n){
-      n1El.textContent=G('أنت الزائر رقم','أنتِ الزائرة رقم','أنت الزائر رقم');
-      m1El.textContent='وهذا مو مجرد رقم زيارة.';
-      m2El.textContent=G('أنت ساهمت','أنتِ ساهمتِ','أنت ساهمت')+' في دعم فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.';
+      n1El.textContent=tr(G('أنت الزائر رقم','أنتِ الزائرة رقم','أنت الزائر رقم'),'You are visitor number');
+      m1El.textContent=tr('وهذا مو مجرد رقم زيارة.','This is more than a visit count.');
+      m2El.textContent=tr(G('أنت ساهمت','أنتِ ساهمتِ','أنت ساهمت')+' في دعم فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.','You helped support the idea behind Wesal: that every person with a disability gets the right information when they need it, in the simplest and fastest way.');
       numcard.hidden=false;numEl.textContent='0';
     }else{
-      m1El.textContent='نشكرك على وقتك معنا.';
-      m2El.textContent='فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.';
+      m1El.textContent=tr('نشكرك على وقتك معنا.','Thank you for your time with us.');
+      m2El.textContent=tr('فكرة وصال: أن توصل المعلومة الصحيحة لكل شخص من ذوي الإعاقة يحتاجها، بأبسط أسلوب وأسرع طريقة.','The idea behind Wesal: that every person with a disability gets the right information when they need it, in the simplest and fastest way.');
     }
     m1El.hidden=false;m2El.hidden=false;acts.hidden=false;
     if(n)countUp(n);

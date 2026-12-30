@@ -12,6 +12,12 @@
 <link rel="preload" href="fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* اللغة قبل أول رسم: رابط ?lang= ثم لغة الزائر المحفوظة في مساعد وصال، وإلا العربية */
+(function(){var l='ar',m=/[?&]lang=(ar|en)\b/.exec(location.search);
+try{if(m)l=m[1];else if(JSON.parse(localStorage.getItem('wesal_lang')||'""')==='en'||(!localStorage.getItem('wesal_lang')&&localStorage.getItem('wesal-lang')==='en'))l='en';}catch(e){}
+var d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';})();
+</script>
 <style>
 /* ===== خط ثمانية Thmanyah Sans — الخط الرسمي للهوية ===== */
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Regular.woff2') format('woff2'),url('fonts/thmanyahsans-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
@@ -21,11 +27,11 @@
 /* ===== ألوان الهوية ورموزها — مطابقة لما في index.html ===== */
 :root{
 --primary:#282692;--secondary:#814fc3;--navy:#20134f;--sky:#52bdf9;
---white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#8a7fa3;--text:#3d3558;--ink:#1a1632;
---f-h2:clamp(1.375rem,2.5vw,2rem);--f-h3:clamp(1.125rem,2vw,1.5rem);--f-body:1rem;--f-sm:0.875rem;--f-xs:0.75rem;
+--white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#6b5f86;--text:#3d3558;--ink:#1a1632;
+--f-h2:clamp(1.3125rem,3vw,1.625rem);--f-h3:clamp(1.0625rem,2vw,1.125rem);--f-body:.9375rem;--f-sm:.90625rem;--f-xs:.8125rem;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
---sh-sm:0 1px 3px rgba(40,38,146,.04),0 4px 12px rgba(40,38,146,.06);--sh-md:0 2px 4px rgba(40,38,146,.04),0 8px 24px rgba(40,38,146,.08);
---r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-full:9999px;
+--sh-sm:0 1px 3px rgba(40,38,146,.04),0 4px 12px rgba(40,38,146,.06);--sh-md:0 2px 4px rgba(40,38,146,.04),0 6px 20px rgba(40,38,146,.08);
+--r-sm:8px;--r-md:12px;--r-lg:14px;--r-xl:18px;--r-full:9999px;
 --g-brand:linear-gradient(135deg,#814fc3 0%,#5039a8 40%,#282692 100%);
 --ease:cubic-bezier(.4,0,.2,1);--dur:.2s;--dur-md:.35s;
 --f-scale:100;
@@ -37,44 +43,53 @@
 [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,sans-serif;letter-spacing:-.005em;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;font-size:calc(var(--f-scale) * 0.01 * 1rem);min-height:100vh;display:flex;flex-direction:column;}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:var(--r-sm);}
+:root{--focus:#5039a8;--ring:rgba(80,57,168,.35);}
+[data-contrast="dark"]{--focus:#52bdf9;--ring:rgba(82,189,249,.4);}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm);}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-.skip{position:absolute;top:-100%;right:var(--s4);background:var(--primary);color:var(--white);padding:var(--s2) var(--s4);border-radius:0 0 var(--r-sm) var(--r-sm);z-index:100;font-size:var(--f-sm);text-decoration:none;}
+[hidden]{display:none!important;}
+.skip{position:absolute;top:-100%;inset-inline-start:var(--s4);background:var(--primary);color:var(--white);padding:var(--s2) var(--s4);border-radius:0 0 var(--r-sm) var(--r-sm);z-index:100;font-size:var(--f-sm);text-decoration:none;}
 .skip:focus{top:0;}
 
 /* ===== الترويسة ===== */
-.top{padding:var(--s4) var(--s6);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);}
-.top img{height:36px;width:auto;display:block;}
-[data-contrast="dark"] .top .lg-color{display:none;}
-.top .lg-white{display:none;}
+.top{width:100%;max-width:1160px;margin-inline:auto;min-height:70px;padding:5px 40px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);}
+@media(max-width:900px){.top{min-height:66px;padding-inline:20px;}}
+.top-end{display:flex;align-items:center;gap:var(--s2);}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.lang:hover{border-color:var(--secondary);}
+/* عرض الشعار نفسه 160 بكسل (حدّه الأدنى)، والهامش السالب يعوّض فراغ ملف الصورة */
+.top .lg-color{width:168px;height:auto;margin:-4px -4px;}
+.top .lg-white{width:168px;height:auto;margin:-12px -4px;}
+.top img{display:block;}
+[data-contrast="dark"] .top .lg-color,.top .lg-white{display:none;}
 [data-contrast="dark"] .top .lg-white{display:block;}
-.top-back{font-size:var(--f-sm);font-weight:500;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-sm);transition:color var(--dur) var(--ease);}
+.top-back{font-size:var(--f-sm);font-weight:500;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3);border-radius:var(--r-sm);transition:color var(--dur) var(--ease);}
 .top-back:hover{color:var(--primary);}
 
 /* ===== البطاقة ===== */
-main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:var(--s6) var(--s4) var(--s12);}
-.card{width:100%;max-width:620px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-md);overflow:hidden;}
-.card-head{background:var(--g-brand);color:#fff;padding:var(--s6) var(--s8);}
-.card-head h1{font-size:var(--f-h3);font-weight:700;line-height:1.4;}
-.card-head p{font-size:var(--f-sm);opacity:.85;margin-top:var(--s1);}
-.card-body{padding:var(--s8);}
-@media(max-width:480px){.card-body{padding:var(--s6) var(--s5);}.card-head{padding:var(--s5) var(--s5);}}
+main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:20px 18px 36px;}
+.card{width:100%;max-width:600px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-md);overflow:hidden;}
+.card-head{background:var(--g-brand);color:#fff;padding:18px 26px;}
+.card-head h1{font-size:clamp(1.3125rem,3vw,1.625rem);font-weight:700;line-height:1.4;}
+.card-head p{font-size:var(--f-sm);opacity:.9;margin-top:2px;}
+.card-body{padding:24px 26px;}
+@media(max-width:480px){.card-body{padding:18px 16px;}.card-head{padding:16px;}}
 
 /* ===== شريط التقدم ===== */
-.progress{margin-bottom:var(--s6);}
+.progress{margin-bottom:18px;}
 .progress-info{display:flex;justify-content:space-between;font-size:var(--f-xs);font-weight:600;color:var(--muted);margin-bottom:var(--s2);}
-.progress-track{height:8px;background:var(--surface-alt);border-radius:var(--r-full);overflow:hidden;}
+.progress-track{height:6px;background:var(--surface-alt);border-radius:var(--r-full);overflow:hidden;}
 .progress-fill{height:100%;background:var(--g-brand);border-radius:var(--r-full);transition:width var(--dur-md) var(--ease);}
 
 /* ===== السؤال والخيارات ===== */
 .q-title{font-size:var(--f-h3);font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:var(--s2);}
 .q-title:focus{outline:none;}
-.q-hint{font-size:var(--f-sm);color:var(--muted);margin-bottom:var(--s5);}
-.opts{display:flex;flex-direction:column;gap:var(--s3);}
-.opt{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:right;font-family:inherit;font-size:var(--f-body);font-weight:500;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-md);padding:var(--s4) var(--s5);cursor:pointer;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);}
+.q-hint{font-size:var(--f-sm);color:var(--muted);margin-bottom:var(--s4);}
+.opts{display:flex;flex-direction:column;gap:var(--s2);margin-top:14px;}
+.opt{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:46px;text-align:start;font-family:inherit;font-size:var(--f-body);font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:9px 14px;cursor:pointer;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);}
 .opt:hover{border-color:var(--secondary);}
 .opt[aria-checked="true"]{border-color:var(--secondary);background:rgba(129,79,195,.08);color:var(--ink);font-weight:600;}
-.opt-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;position:relative;transition:border-color var(--dur) var(--ease);}
+.opt-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;position:relative;transition:border-color var(--dur) var(--ease);}
 .opt[aria-checked="true"] .opt-dot{border-color:var(--secondary);}
 .opt[aria-checked="true"] .opt-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--secondary);}
 .opt-dot.sq{border-radius:6px;}
@@ -82,109 +97,140 @@ main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:v
 [data-bigtouch="true"] .opt{padding:var(--s5) var(--s5);font-size:1.05rem;}
 
 /* مقياس ١–٥ وصف ٠–١٠ */
-.scale{display:flex;gap:var(--s2);direction:ltr;}
+.scale{display:flex;gap:6px;margin-top:14px;direction:ltr;}
 .scale.nps{flex-wrap:wrap;}
-.scale-btn{flex:1;min-width:44px;min-height:52px;font-family:inherit;font-size:var(--f-body);font-weight:600;color:var(--text);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);}
-.scale.nps .scale-btn{flex:0 1 calc((100% - 10*var(--s2))/11);}
-@media(max-width:480px){.scale.nps .scale-btn{flex:0 1 calc((100% - 5*var(--s2))/6);}}
+.scale-btn{flex:1;min-width:0;min-height:46px;font-family:inherit;font-size:var(--f-body);font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease);}
+.scale.nps .scale-btn{flex:0 1 calc((100% - 60px)/11);}
+@media(max-width:640px){.scale.nps .scale-btn{flex:0 1 calc((100% - 30px)/6);min-width:44px;}}
 .scale-btn:hover{border-color:var(--secondary);}
 .scale-btn[aria-checked="true"]{border-color:var(--secondary);background:var(--g-brand);color:#fff;}
-.scale-ends{display:flex;justify-content:space-between;font-size:var(--f-xs);color:var(--muted);margin-top:var(--s2);}
+.scale-ends{direction:ltr;display:flex;gap:12px;justify-content:space-between;font-size:var(--f-xs);color:var(--muted);margin-top:var(--s2);}
 [data-bigtouch="true"] .scale-btn{min-height:60px;}
 
 /* نص حر */
-.q-text{width:100%;font-family:inherit;font-size:var(--f-body);color:var(--ink);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-md);padding:var(--s4);resize:vertical;min-height:104px;transition:border-color var(--dur) var(--ease);}
-.q-text:focus{border-color:var(--secondary);outline:none;}
+.q-text{width:100%;margin-top:14px;font-family:inherit;font-size:var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px;resize:vertical;min-height:96px;transition:border-color var(--dur) var(--ease);}
+.q-text:focus{border-color:var(--secondary);outline:none;box-shadow:0 0 0 3px var(--ring);}
 .q-text::placeholder{color:var(--muted);}
-input.q-text{min-height:auto;resize:none;}
-.follow{margin-top:var(--s5);}
+/* سطر 2em وحشوة أقل حتى لا تُقصّ نقاط الياء (README: نقاط الياء في الحقول) */
+input.q-text{min-height:46px;resize:none;line-height:2;padding-block:5px;}
+@media(max-width:900px),(pointer:coarse){.q-text{font-size:16px;}}
+.follow{margin-top:var(--s4);}
+.follow .q-text{margin-top:0;}
 .follow label{display:block;font-size:var(--f-sm);font-weight:600;color:var(--ink);margin-bottom:var(--s2);}
 
 /* ===== الأزرار ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-family:inherit;font-weight:600;border:none;border-radius:var(--r-full);cursor:pointer;transition:all var(--dur-md) var(--ease);text-decoration:none;line-height:1.4;font-size:var(--f-body);padding:var(--s3) var(--s8);}
-.btn-primary{background:var(--g-brand);color:#fff;box-shadow:0 4px 16px rgba(40,38,146,.2);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(40,38,146,.3);}
-.btn-ghost{background:none;color:var(--muted);font-weight:500;padding:var(--s3) var(--s4);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);font-family:inherit;font-weight:700;border:none;border-radius:var(--r-md);cursor:pointer;min-height:46px;transition:all var(--dur-md) var(--ease);text-decoration:none;line-height:1.4;font-size:var(--f-body);padding:8px 24px;}
+.btn-primary{background:var(--g-brand);color:#fff;box-shadow:0 4px 12px rgba(40,38,146,.2);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(40,38,146,.28);}
+.btn-ghost{background:none;color:var(--muted);font-weight:500;padding:8px 14px;}
 .btn-ghost:hover{color:var(--primary);}
 .btn-surface{background:var(--surface);color:var(--primary);border:1px solid var(--border);}
 .btn-surface:hover{box-shadow:var(--sh-md);transform:translateY(-1px);}
 .btn[disabled]{opacity:.5;cursor:not-allowed;transform:none!important;}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s8);flex-wrap:wrap;}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:22px;flex-wrap:wrap;}
 .controls-start{display:flex;gap:var(--s2);align-items:center;}
-[data-bigtouch="true"] .btn{padding:var(--s4) var(--s8);}
+[data-bigtouch="true"] .btn{padding:14px 28px;}
 
 /* ===== شاشة البداية: خطوات الرحلة ===== */
-.journey{display:flex;flex-direction:column;gap:var(--s3);margin:var(--s6) 0;}
-.j-step{display:flex;gap:var(--s4);align-items:flex-start;padding:var(--s4) var(--s5);background:var(--surface-alt);border-radius:var(--r-md);}
-.j-num{width:28px;height:28px;border-radius:50%;background:var(--g-brand);color:#fff;font-size:var(--f-sm);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.journey{display:flex;flex-direction:column;gap:var(--s2);margin:14px 0 4px;}
+.j-step{display:flex;gap:var(--s3);align-items:flex-start;padding:12px 14px;background:var(--surface-alt);border-radius:var(--r-md);}
+.j-num{width:26px;height:26px;border-radius:50%;background:var(--g-brand);color:#fff;font-size:var(--f-sm);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
 .j-step b{display:block;color:var(--ink);font-size:var(--f-body);}
-.j-step span{font-size:var(--f-sm);color:var(--muted);}
-.note{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s5);padding:var(--s3) var(--s4);background:rgba(129,79,195,.07);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--f-xs);color:var(--muted);line-height:1.8;}
+.j-step div span{font-size:var(--f-sm);color:var(--muted);}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:var(--s3) var(--s4);background:rgba(129,79,195,.07);border:1px solid var(--border);border-radius:var(--r-md);font-size:var(--f-xs);color:var(--muted);line-height:1.7;}
 .note svg{width:16px;height:16px;color:var(--secondary);flex-shrink:0;margin-top:2px;}
 
 /* ===== شاشة الشكر / عدم التوفر ===== */
-.done{text-align:center;padding:var(--s6) 0;}
-.done-ic{width:72px;height:72px;border-radius:50%;background:var(--g-brand);display:flex;align-items:center;justify-content:center;margin:0 auto var(--s5);}
-.done-ic svg{width:36px;height:36px;color:#fff;}
-.done h2{font-size:var(--f-h2);font-weight:700;color:var(--ink);margin-bottom:var(--s2);}
-.done p{color:var(--muted);max-width:400px;margin:0 auto var(--s6);}
-.done .row{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap;}
+.done{text-align:center;padding:12px 0;}
+.done-ic{width:52px;height:52px;border-radius:50%;background:var(--g-brand);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.done-ic svg{width:26px;height:26px;color:#fff;}
+.done h2{font-size:var(--f-h2);font-weight:700;color:var(--ink);margin-bottom:6px;}
+.done p{color:var(--muted);max-width:400px;margin:0 auto 18px;}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 
 /* ===== رسالة خطأ ===== */
 .alert{display:none;margin-top:var(--s5);padding:var(--s3) var(--s4);background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.25);border-radius:var(--r-md);color:#b91c1c;font-size:var(--f-sm);}
 [data-contrast="dark"] .alert{color:#fca5a5;}
 .alert.show{display:block;}
 
-footer{text-align:center;font-size:var(--f-xs);color:var(--muted);padding:var(--s5);}
+footer{text-align:center;font-size:var(--f-xs);color:var(--muted);padding:14px 18px 20px;}
+@media(max-width:480px){.top-back{display:none;}.top{padding-inline:18px;}}
+
+@media(max-width:640px){:root{--f-body:.90625rem}body{font-size:14.5px}.btn{font-size:15px}}
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+.card{animation:m-rise var(--t3) var(--ease) backwards}
+.btn,.lang,.opt,.scale-btn{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+#qTitle.step,#qBody.step{animation:m-rise var(--t2) var(--ease) backwards}#qBody.step{animation-delay:50ms}
+.alert.show,.follow,.done-ic{animation:m-pop var(--t2) var(--ease)}
+.tick{stroke-dasharray:1;animation:m-tick var(--t3) var(--ease) .15s backwards}
+.opt[aria-checked=true] .opt-dot::after{animation:m-dot var(--t2) var(--ease)}
+@keyframes m-dot{from{transform:scale(0)}}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.btn:hover:not([disabled]),.lang:hover:not([disabled]),.opt:hover:not([disabled]),.scale-btn:hover:not([disabled]),.opt:hover:not([disabled]),.scale-btn:hover:not([disabled]){transform:translateY(-2px)}
+.btn-primary:hover{box-shadow:0 10px 22px -6px rgba(80,57,168,.55)}
+}
+@media (prefers-reduced-motion:no-preference){.btn:active:not([disabled]),.lang:active:not([disabled]),.opt:active:not([disabled]),.scale-btn:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#main" data-t="skip">تخطَّ إلى المحتوى</a>
 
 <header class="top">
-  <a href="/" aria-label="الرجوع إلى موقع وصال">
-    <img class="lg-color" src="assets/logo-color.png" alt="وصال">
-    <img class="lg-white" src="assets/logo-white.png" alt="وصال">
+  <a href="/" id="homeA" aria-label="الرجوع إلى موقع وصال">
+    <img class="lg-color" src="assets/logo-color.png" width="2250" height="912" alt="">
+    <img class="lg-white" src="assets/logo-white.png" width="592" height="308" alt="">
   </a>
-  <a class="top-back" href="/">الرجوع للموقع ←</a>
+  <div class="top-end"><a class="top-back" href="/" data-t="back">الرجوع للموقع ←</a>
+  <button class="lang" id="lang" type="button" aria-label="English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="langT" translate="no">English</span></button></div>
 </header>
 
 <main id="main">
   <div class="card">
     <div class="card-head">
-      <h1 id="hTitle">استبانة</h1>
-      <p id="hDesc"></p>
+      <h1 id="hTitle" data-t="survey" dir="auto">استبانة</h1>
+      <p id="hDesc" dir="auto"></p>
     </div>
     <div class="card-body">
 
       <!-- الرابط غير صالح أو الاستبيان غير متاح حالياً -->
       <section id="vUnavailable" hidden>
         <div class="done">
-          <div class="done-ic" style="background:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
-          <h2>هذا الاستبيان غير متاح</h2>
-          <p>الرابط منتهي أو غير صحيح، أو أوقف مُنشئ الاستبيان استقباله للإجابات حالياً.</p>
-          <div class="row"><a class="btn btn-primary" href="/">الرجوع إلى وصال</a></div>
+          <div class="done-ic" style="background:var(--muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          <h2 data-t="unH">هذا الاستبيان غير متاح</h2>
+          <p data-t="unP">الرابط منتهي أو غير صحيح، أو أوقف مُنشئ الاستبيان استقباله للإجابات حالياً.</p>
+          <div class="row"><a class="btn btn-primary" href="/" data-t="toWesal">الرجوع إلى وصال</a></div>
         </div>
       </section>
 
       <!-- شاشة البداية: تشرح الرحلة وتوجّه من لم يجرّب بعد (لاستبيان يمنح تجربة موسّعة فقط) -->
       <section id="vIntro" hidden>
         <div id="introJourney" hidden>
-          <p style="color:var(--muted);font-size:var(--f-sm)">يهمنا رأيك بعد أن تجرّب وصال، وذلك في ثلاث خطوات:</p>
+          <p style="color:var(--muted);font-size:var(--f-sm)" data-t="jLead">يهمنا رأيك بعد أن تجرّب وصال، وذلك في ثلاث خطوات:</p>
           <div class="journey">
-            <div class="j-step"><span class="j-num">١</span><div><b>جرّب المساعد الذكي</b><span>اسأل وصال عن حق أو خدمة تهمك، فتجربتك الموسّعة مفعّلة</span></div></div>
-            <div class="j-step"><span class="j-num">٢</span><div><b>تصفّح الموقع</b><span>اطّلع على الدليل والمصادر الرسمية</span></div></div>
-            <div class="j-step"><span class="j-num">٣</span><div><b>أكمل الاستبانة</b><span>من رابط الدعوة نفسه في بريدك، في الوقت الذي يناسبك</span></div></div>
+            <div class="j-step"><span class="j-num">1</span><div><b data-t="j1">جرّب المساعد الذكي</b><span data-t="j1p">اسأل وصال عن حق أو خدمة تهمك، فتجربتك الموسّعة مفعّلة</span></div></div>
+            <div class="j-step"><span class="j-num">2</span><div><b data-t="j2">تصفّح الموقع</b><span data-t="j2p">اطّلع على الدليل والمصادر الرسمية</span></div></div>
+            <div class="j-step"><span class="j-num">3</span><div><b data-t="j3">أكمل الاستبانة</b><span data-t="j3p">من رابط الدعوة نفسه في بريدك، في الوقت الذي يناسبك</span></div></div>
           </div>
         </div>
         <p id="introMsg" style="color:var(--muted)"></p>
-        <div class="controls" style="margin-top:var(--s6)">
-          <a id="btnTry" class="btn btn-primary" hidden>جرّب وصال أولاً</a>
-          <button id="btnStart" class="btn btn-primary" type="button" onclick="startSurvey()">ابدأ الاستبانة</button>
+        <div class="controls" style="margin-top:16px">
+          <a id="btnTry" class="btn btn-primary" data-t="tryFirst" hidden>جرّب وصال أولاً</a>
+          <button id="btnStart" class="btn btn-primary" type="button" onclick="startSurvey()" data-t="start">ابدأ الاستبانة</button>
         </div>
         <div class="note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span id="privacyNote">تُحفظ إجاباتك أولاً بأول، ويمكنك العودة من الرابط نفسه لتكمل من حيث توقفت. نستخدم الإجابات لتطوير وصال فقط، دون ربطها بهويتك الشخصية.</span>
+          <span id="privacyNote" data-t="privL">تُحفظ إجاباتك أولاً بأول، ويمكنك العودة من الرابط نفسه لتكمل من حيث توقفت. نستخدم الإجابات لتطوير وصال فقط، دون ربطها بهويتك الشخصية.</span>
         </div>
       </section>
 
@@ -195,15 +241,15 @@ footer{text-align:center;font-size:var(--f-xs);color:var(--muted);padding:var(--
           <div class="progress-track"><div class="progress-fill" id="pgFill" style="width:0%"></div></div>
         </div>
         <form id="qForm" onsubmit="return false">
-          <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
-          <p class="q-hint" id="qHint"></p>
+          <h2 class="q-title" id="qTitle" dir="auto" tabindex="-1"></h2>
+          <p class="q-hint" id="qHint" dir="auto"></p>
           <div id="qBody"></div>
           <div class="controls">
             <div class="controls-start">
-              <button id="btnNext" class="btn btn-primary" type="button" onclick="next()">التالي</button>
-              <button id="btnSkip" class="btn btn-ghost" type="button" onclick="skip()">تخطَّ السؤال</button>
+              <button id="btnNext" class="btn btn-primary" type="button" onclick="next()" data-t="next">التالي</button>
+              <button id="btnSkip" class="btn btn-ghost" type="button" onclick="skip()" data-t="skipQ">تخطَّ السؤال</button>
             </div>
-            <button id="btnPrev" class="btn btn-ghost" type="button" onclick="prev()">→ السابق</button>
+            <button id="btnPrev" class="btn btn-ghost" type="button" onclick="prev()" data-t="prev">→ السابق</button>
           </div>
         </form>
         <div class="alert" id="alert" role="alert"></div>
@@ -212,12 +258,12 @@ footer{text-align:center;font-size:var(--f-xs);color:var(--muted);padding:var(--
       <!-- شاشة الشكر -->
       <section id="vDone" hidden>
         <div class="done">
-          <div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
-          <h2 id="doneTitle">شكراً لك، وصلتنا إجاباتك</h2>
-          <p id="doneMsg">سنعتمد على رأيك في تطوير وصال. وإذا أردت تعديل إجاباتك أو إضافة شيء، فعد إلى الرابط نفسه في أي وقت.</p>
+          <div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tick" pathLength="1" d="M20 6L9 17l-5-5"/></svg></div>
+          <h2 id="doneTitle" data-t="thanksL">شكراً لك، وصلتنا إجاباتك</h2>
+          <p id="doneMsg" data-t="doneMsg" dir="auto">سنعتمد على رأيك في تطوير وصال.</p>
           <div class="row">
-            <a class="btn btn-primary" href="/">الرجوع إلى وصال</a>
-            <button class="btn btn-surface" type="button" id="btnRedo" onclick="startSurvey()">عدّل إجاباتك</button>
+            <a class="btn btn-primary" href="/" data-t="toWesal">الرجوع إلى وصال</a>
+            <button class="btn btn-surface" type="button" id="btnRedo" onclick="startSurvey()" data-t="redoL">عدّل إجاباتك</button>
           </div>
         </div>
       </section>
@@ -227,7 +273,7 @@ footer{text-align:center;font-size:var(--f-xs);color:var(--muted);padding:var(--
   </div>
 </main>
 
-<footer>نفهمك ونسهّل وصولك</footer>
+<footer data-t="foot">نفهمك ونسهّل وصولك</footer>
 
 <!-- إعلان تغيّر الخطوة لقارئ الشاشة -->
 <div class="sr-only" aria-live="polite" id="live"></div>
@@ -258,8 +304,38 @@ const LS = {
   d.setAttribute('data-bigtouch', String(!!a.touch));
 })();
 
-/* أرقام عربية مثل بقية الموقع */
-const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+/* ---------- نصوص الصفحة باللغتين ----------
+   الأسئلة وخياراتها وعنوان الاستبيان يكتبها منشئه فتظهر كما كتبها. ما عداها هنا. */
+const T = {
+  ar: { doc: 'استبانة وصال', meta: 'استبانة قصيرة من منصة وصال لمعرفة رأيك في تجربتك.', brandT: 'وصال', skip: 'تخطَّ إلى المحتوى', homeA: 'الرجوع إلى موقع وصال', back: 'الرجوع للموقع ←', survey: 'استبانة',
+    unH: 'هذا الاستبيان غير متاح', unP: 'الرابط منتهي أو غير صحيح، أو أوقف مُنشئ الاستبيان استقباله للإجابات حالياً.', toWesal: 'الرجوع إلى وصال',
+    netH: 'تعذّر فتح الاستبيان', netP: 'لم نتمكن من الاتصال بالخادم. تحقق من اتصالك بالإنترنت وأعد تحميل الصفحة.',
+    jLead: 'يهمنا رأيك بعد أن تجرّب وصال، وذلك في ثلاث خطوات:', j1: 'جرّب المساعد الذكي', j1p: 'اسأل وصال عن حق أو خدمة تهمك، فتجربتك الموسّعة مفعّلة', j2: 'تصفّح الموقع', j2p: 'اطّلع على الدليل والمصادر الرسمية', j3: 'أكمل الاستبانة', j3p: 'من رابط الدعوة نفسه في بريدك، في الوقت الذي يناسبك',
+    tryFirst: 'جرّب وصال أولاً', answerNow: 'أريد الإجابة الآن', doneBefore: 'وصلتنا إجاباتك سابقاً، ويمكنك مراجعتها وتعديلها في أي وقت.', review: 'راجع إجاباتك وعدّلها', intro: 'يهمنا رأيك، وتصل إجاباتك مباشرة إلى فريق وصال.', resume: 'أكمل الاستبانة', start: 'ابدأ الاستبانة',
+    privL: 'تُحفظ إجاباتك أولاً بأول، ويمكنك العودة من الرابط نفسه لتكمل من حيث توقفت. نستخدم الإجابات لتطوير وصال فقط، دون ربطها بهويتك الشخصية.', privP: 'لا تُربط إجاباتك بهويتك الشخصية. ولأن هذا رابط عام، يُسجَّل إرسالك رداً جديداً ولا يمكن تعديله لاحقاً.',
+    qOf: (a, b) => 'السؤال ' + num(a) + ' من ' + num(b), pct: n => num(n) + '٪', of: (a, b) => num(a) + ' من ' + num(b), next: 'التالي', send: 'أرسل إجاباتك', skipQ: 'تخطَّ السؤال', prev: '→ السابق',
+    thanksL: 'شكراً لك، وصلتنا إجاباتك', thanksP: 'شكراً لك، وصلنا ردّك', doneMsg: 'سنعتمد على رأيك في تطوير وصال.', redoL: 'عدّل إجاباتك', redoP: 'تعبئة الاستبانة مرة أخرى', liveDone: 'تم إرسال إجاباتك بنجاح، شكراً لك.',
+    one: 'أجب عن سؤال واحد على الأقل قبل الإرسال.', fail: 'تعذّر الإرسال.', kept: ' إجاباتك محفوظة في هذه الصفحة، فحاول الإرسال مرة أخرى.', foot: 'نفهمك ونسهّل وصولك' },
+  en: { doc: 'Wesal survey', meta: 'A short survey from the Wesal platform to hear about your experience.', brandT: 'Wesal', skip: 'Skip to content', homeA: 'Back to the Wesal website', back: 'Back to the website →', survey: 'Survey',
+    unH: 'This survey is not available', unP: 'The link has expired or is incorrect, or its owner has paused new answers for now.', toWesal: 'Back to Wesal',
+    netH: 'We could not open the survey', netP: 'We could not reach the server. Check your internet connection and reload the page.',
+    jLead: 'We would like your opinion after you try Wesal, in three steps:', j1: 'Try the assistant', j1p: 'Ask Wesal about a right or a service that matters to you. Your extended trial is active', j2: 'Browse the website', j2p: 'See the guide and the official sources', j3: 'Complete the survey', j3p: 'From the same invitation link in your email, whenever it suits you',
+    tryFirst: 'Try Wesal first', answerNow: 'I want to answer now', doneBefore: 'We already have your answers. You can review and change them at any time.', review: 'Review and edit your answers', intro: 'Your opinion matters to us, and your answers go straight to the Wesal team.', resume: 'Continue the survey', start: 'Start the survey',
+    privL: 'Your answers are saved as you go, and you can return with the same link to continue where you stopped. We use them only to improve Wesal, without linking them to your identity.', privP: 'Your answers are not linked to your identity. Because this is a public link, each submission counts as a new response and cannot be edited later.',
+    qOf: (a, b) => 'Question ' + a + ' of ' + b, pct: n => n + '%', of: (a, b) => a + ' of ' + b, next: 'Next', send: 'Send your answers', skipQ: 'Skip this question', prev: '← Previous',
+    thanksL: 'Thank you, we have your answers', thanksP: 'Thank you, we have your response', doneMsg: 'Your opinion will help us improve Wesal.', redoL: 'Edit your answers', redoP: 'Fill in the survey again', liveDone: 'Your answers were sent. Thank you.',
+    one: 'Answer at least one question before sending.', fail: 'Could not send your answers.', kept: ' They are saved on this page, so try sending them again.', foot: 'We understand you and make access easier' }
+};
+/* رسائل الخادم بالعربية، وهذه ترجمة ما قد يصل منها إلى هذه الصفحة */
+const SERVER_EN = {
+  'هذا الاستبيان غير متاح حالياً.': 'This survey is not available right now.',
+  'أجب عن سؤال واحد على الأقل قبل الإرسال.': 'Answer at least one question before sending.',
+  'طلبات كثيرة في وقت قصير. انتظر دقيقة وحاول مرة أخرى.': 'Too many requests in a short time. Wait a minute and try again.'
+};
+let lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+const t = k => T[lang][k];
+/* الأرقام في العربية لاتينية أيضاً (الدستور، المادة 28) */
+const num = n => String(n);
 
 /* ---------- الحالة ---------- */
 const qp     = new URLSearchParams(location.search);
@@ -273,6 +349,7 @@ const DRAFT  = 'survey_draft_' + (TOKEN || PUBLIC || 'anon');
 let SURVEY = null, QUESTIONS = [], LINKED = false;
 let A    = LS.get(DRAFT, {});   // الإجابات — مفاتيحها معرّف السؤال (نص، كمفاتيح كائن JS)
 let step = 0;
+let STATE = null, view = '', unavailable = 'un';   // ما يلزم لإعادة الرسم عند تبديل اللغة
 const $  = id => document.getElementById(id);
 
 function api(payload) {
@@ -284,8 +361,41 @@ function api(payload) {
 }
 
 /* ---------- التنقل بين الشاشات ---------- */
-function show(view) {
+function show(v0) {
+  view = v0;
   ['vUnavailable', 'vIntro', 'vSurvey', 'vDone'].forEach(v => { $(v).hidden = v !== view; });
+}
+
+/* ---------- اللغة ---------- */
+function paint() {
+  const d = document.documentElement;
+  d.lang = lang; d.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.title = SURVEY ? SURVEY.title + ' | ' + t('brandT') : t('doc');
+  document.querySelector('meta[name=description]').content = t('meta');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+  $('homeA').setAttribute('aria-label', t('homeA'));
+  $('langT').textContent = lang === 'en' ? 'Arabic' : 'English';
+  $('lang').setAttribute('aria-label', $('langT').textContent);
+  if (SURVEY) $('hTitle').textContent = SURVEY.title;
+  if (view === 'vUnavailable') paintUnavailable();
+  if (view === 'vIntro') paintIntro(STATE);
+  if (view === 'vSurvey') render(false);
+  if (view === 'vDone') paintDone();
+}
+$('lang').addEventListener('click', () => { lang = lang === 'en' ? 'ar' : 'en'; LS.set('lang', lang);
+  /* الرابط الذي فيه ?lang= يتبع آخر اختيار، فلا يعيده تحديث الصفحة إلى اللغة السابقة */
+  try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.href.replace(/([?&]lang=)[^&#]*/,'$1'+lang));}catch(e){}
+  paint(); });
+function paintUnavailable() {
+  document.querySelector('#vUnavailable h2').textContent = t(unavailable + 'H');
+  document.querySelector('#vUnavailable p').textContent = t(unavailable + 'P');
+}
+/* الرابط غير صالح شيء، وانقطاع الاتصال شيء آخر: لا نقول لمن انقطع اتصاله إن رابطه منتهٍ */
+function showUnavailable(why) { unavailable = why; show('vUnavailable'); paintUnavailable(); }
+function paintDone() {
+  $('doneTitle').textContent = t(LINKED ? 'thanksL' : 'thanksP');
+  $('doneMsg').textContent = SURVEY.thank_you_message || t('doneMsg');
+  $('btnRedo').textContent = t(LINKED ? 'redoL' : 'redoP');
 }
 
 /* ---------- شاشة البداية ---------- */
@@ -298,17 +408,17 @@ function paintIntro(st) {
     $('introJourney').hidden = false;
     $('btnTry').hidden = false;
     $('btnTry').href = '/invite/' + TOKEN;
-    $('btnStart').textContent = 'أريد الإجابة الآن';
+    $('btnStart').textContent = t('answerNow');
     $('btnStart').className = 'btn btn-surface';
     $('introMsg').textContent = '';
   } else if (status === 'completed') {
-    $('introMsg').textContent = 'وصلتنا إجاباتك سابقاً، ويمكنك مراجعتها وتعديلها في أي وقت.';
-    $('btnStart').textContent = 'راجع إجاباتك وعدّلها';
+    $('introMsg').textContent = t('doneBefore');
+    $('btnStart').textContent = t('review');
   } else {
-    $('introMsg').textContent = 'يهمنا رأيك، وتصل إجاباتك مباشرة إلى فريق وصال.';
-    $('btnStart').textContent = Object.keys(A).length ? 'أكمل الاستبانة' : 'ابدأ الاستبانة';
+    $('introMsg').textContent = t('intro');
+    $('btnStart').textContent = Object.keys(A).length ? t('resume') : t('start');
   }
-  if (!LINKED) $('privacyNote').textContent = 'لا تُربط إجاباتك بهويتك الشخصية. ولأن هذا رابط عام، يُسجَّل إرسالك رداً جديداً ولا يمكن تعديله لاحقاً.';
+  $('privacyNote').textContent = t(LINKED ? 'privL' : 'privP');
   show('vIntro');
 }
 
@@ -317,8 +427,8 @@ function startSurvey() { step = 0; render(true); show('vSurvey'); }
 
 function render(focusTitle) {
   const s = QUESTIONS[step], n = QUESTIONS.length;
-  $('pgText').textContent = 'السؤال ' + ar(step + 1) + ' من ' + ar(n);
-  $('pgPct').textContent  = ar(Math.round(step / n * 100)) + '٪';
+  $('pgText').textContent = t('qOf')(step + 1, n);
+  $('pgPct').textContent  = t('pct')(Math.round(step / n * 100));
   $('pgFill').style.width = (step / n * 100) + '%';
   $('qTitle').textContent = s.question_text;
   $('qHint').textContent  = s.help_text || '';
@@ -333,11 +443,15 @@ function render(focusTitle) {
   if (s.type === 'short_text' || s.type === 'long_text') body.appendChild(buildText(s));
 
   $('btnPrev').style.visibility = step === 0 ? 'hidden' : 'visible';
-  $('btnNext').textContent = step === n - 1 ? 'أرسل إجاباتك' : 'التالي';
+  $('btnNext').textContent = step === n - 1 ? t('send') : t('next');
   $('btnSkip').hidden = step === n - 1 || !!s.is_required;
 
-  $('live').textContent = 'السؤال ' + ar(step + 1) + ' من ' + ar(n) + ': ' + s.question_text;
-  if (focusTitle !== false) $('qTitle').focus();
+  $('live').textContent = t('qOf')(step + 1, n) + ': ' + s.question_text;
+  if (focusTitle !== false) {
+    /* دخول السؤال الجديد: تُعاد الحركة بإزالة الصنف ثم إضافته */
+    ['qTitle', 'qBody'].forEach(id => { const e = $(id); e.classList.remove('step'); void e.offsetWidth; e.classList.add('step'); });
+    $('qTitle').focus();
+  }
 }
 
 /* اختيار فردي — أزرار بدور radio مع تقدم تلقائي بعد الاختيار، وسؤال متابعة
@@ -362,7 +476,7 @@ function buildSingle(s) {
       LS.set(DRAFT, A);
       grp.querySelectorAll('.opt').forEach(el => el.setAttribute('aria-checked', String(el === b)));
       if (o.has_followup) { renderFollow(wrap, s, o); $('follow_' + s.id)?.focus(); }
-      else { wrap.querySelector('.follow')?.remove(); setTimeout(next, 280); }
+      else { wrap.querySelector('.follow')?.remove(); autoNext(); }
     };
     grp.appendChild(b);
   });
@@ -377,7 +491,9 @@ function renderFollow(wrap, s, opt) {
   if (wrap.querySelector('.follow')) return;
   const f = document.createElement('div');
   f.className = 'follow';
-  f.innerHTML = '<label for="follow_' + s.id + '">' + opt.followup_label + '</label>';
+  const lab = document.createElement('label');
+  lab.htmlFor = 'follow_' + s.id; lab.dir = 'auto'; lab.textContent = opt.followup_label;
+  f.appendChild(lab);
   const t = document.createElement('textarea');
   t.className = 'q-text'; t.id = 'follow_' + s.id; t.maxLength = opt.followup_max || 500; t.rows = 3;
   t.value = (A[s.id] && A[s.id].followup_text) || '';
@@ -421,22 +537,26 @@ function buildScale(s) {
   const cur = A[s.id] && A[s.id].number;
   for (let v = s.scale_min; v <= s.scale_max; v++) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'scale-btn'; b.textContent = ar(v);
+    b.type = 'button'; b.className = 'scale-btn'; b.textContent = num(v);
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(cur === v));
-    b.setAttribute('aria-label', ar(v) + ' من ' + ar(s.scale_max));
+    b.setAttribute('aria-label', t('of')(v, s.scale_max));
     b.onclick = () => {
       A[s.id] = { number: v }; LS.set(DRAFT, A);
       grp.querySelectorAll('.scale-btn').forEach(o => o.setAttribute('aria-checked', String(o === b)));
-      setTimeout(next, 280);
+      autoNext();
     };
     grp.appendChild(b);
   }
   wrap.appendChild(grp);
   const ends = document.createElement('div');
   ends.className = 'scale-ends';
-  /* الشريط direction:ltr فالنهاية اليسرى هي القيمة الصغرى */
-  ends.innerHTML = '<span>' + (s.scale_max_label || '') + '</span><span>' + (s.scale_min_label || '') + '</span>';
+  /* الشريط وتسميتاه من اليسار إلى اليمين في اللغتين، فالصغرى يساراً دائماً */
+  [s.scale_min_label, s.scale_max_label].forEach(label => {
+    const e = document.createElement('span');
+    e.dir = 'auto'; e.textContent = label || '';
+    ends.appendChild(e);
+  });
   wrap.appendChild(ends);
   return wrap;
 }
@@ -455,13 +575,16 @@ function buildText(s) {
 }
 
 /* ---------- التنقل ---------- */
-function next() { step < QUESTIONS.length - 1 ? (step++, render()) : submit(); }
+/* الانتقال التلقائي بعد الاختيار: مؤقّت واحد يُلغى إن ضُغط زر قبله، وإلا قفز المستخدم سؤالين */
+let autoT = 0;
+function autoNext() { clearTimeout(autoT); autoT = setTimeout(next, 280); }
+function next() { clearTimeout(autoT); step < QUESTIONS.length - 1 ? (step++, render()) : submit(); }
 function skip() {
   delete A[QUESTIONS[step].id];
   LS.set(DRAFT, A);
   next();
 }
-function prev() { if (step > 0) { step--; render(); } }
+function prev() { clearTimeout(autoT); if (step > 0) { step--; render(); } }
 
 /* ---------- الإرسال ---------- */
 function submit() {
@@ -470,7 +593,7 @@ function submit() {
     .filter(a => Object.keys(a).length > 1);
   if (!answers.length) {
     step = 0; render();
-    showAlert('أجب عن سؤال واحد على الأقل قبل الإرسال.');
+    showAlert(t('one'));
     return;
   }
   $('btnNext').disabled = true;
@@ -478,15 +601,13 @@ function submit() {
   if (TOKEN) payload.token = TOKEN;
   else { payload.public = PUBLIC; if (CAMPAIGN) payload.campaign = CAMPAIGN; }
   api(payload).then(r => {
-    if (!r.ok) throw new Error(r.error || '');
+    if (!r.ok) throw Object.assign(new Error(), { server: r.error || '' });
     LS.del(DRAFT);
-    $('doneTitle').textContent = LINKED ? 'شكراً لك، وصلتنا إجاباتك' : 'شكراً لك، وصلنا ردّك';
-    $('doneMsg').textContent = SURVEY.thank_you_message || 'سنعتمد على رأيك في تطوير وصال.';
-    $('btnRedo').textContent = LINKED ? 'عدّل إجاباتك' : 'تعبئة الاستبانة مرة أخرى';
+    paintDone();
     show('vDone');
-    $('live').textContent = 'تم إرسال إجاباتك بنجاح، شكراً لك.';
+    $('live').textContent = t('liveDone');
   }).catch(e => {
-    showAlert((e.message || 'تعذّر الإرسال.') + ' إجاباتك محفوظة في هذه الصفحة، فحاول الإرسال مرة أخرى.');
+    showAlert(((lang === 'en' ? SERVER_EN[e.server] : e.server) || t('fail')) + t('kept'));
   }).finally(() => { $('btnNext').disabled = false; });
 }
 
@@ -496,15 +617,16 @@ function showAlert(msg) { const a = $('alert'); a.textContent = msg; a.classList
    بلا رمز دعوة ولا رمز رابط عام صحيحين: لا معنى لطلب الخادم أصلاً.
    غير ذلك: نجلب تعريف الاستبيان وحالته وأي إجابات سابقة معاً — المسودة
    المحلية لها الأولوية لأنها الأحدث، وإجابات الخادم تعبّي الفراغات. */
+paint();
 if (!TOKEN && !PUBLIC) {
-  show('vUnavailable');
+  showUnavailable('un');
 } else {
   const payload = { action: 'survey_public_state' };
   if (TOKEN) payload.token = TOKEN; else payload.public = PUBLIC;
   api(payload).then(st => {
-    if (!st.ok || !st.available) { show('vUnavailable'); return; }
-    SURVEY = st.survey; QUESTIONS = st.questions; LINKED = !!st.linked;
-    document.title = SURVEY.title + ' | وصال';
+    if (!st.ok || !st.available) { showUnavailable('un'); return; }
+    STATE = st; SURVEY = st.survey; QUESTIONS = st.questions; LINKED = !!st.linked;
+    document.title = SURVEY.title + ' | ' + t('brandT');
     $('hTitle').textContent = SURVEY.title;
     $('hDesc').textContent = SURVEY.description || '';
 
@@ -521,7 +643,7 @@ if (!TOKEN && !PUBLIC) {
       A = Object.assign(server, A);
     }
     paintIntro(st);
-  }).catch(() => show('vUnavailable'));
+  }).catch(() => showUnavailable('net'));
 }
 </script>
 </body>

@@ -11,72 +11,94 @@
 <link rel="preload" href="fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<script>
+/* اللغة قبل أول رسم: رابط ?lang= ثم اختيار الزائر المحفوظ، وإلا العربية */
+(function(){var l='ar',m=/[?&]lang=(ar|en)\b/.exec(location.search);
+try{if(m)l=m[1];else if(JSON.parse(localStorage.getItem('wesal_lang')||'""')==='en'||(!localStorage.getItem('wesal_lang')&&localStorage.getItem('wesal-lang')==='en'))l='en';}catch(e){}
+var d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';})();
+</script>
 <style>
-/* ===== نفس هوية منصة وصال — القيم منسوخة من corporate.html حرفياً ===== */
+/* ===== نفس هوية منصة وصال ===== */
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Regular.woff2') format('woff2'),url('fonts/thmanyahsans-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Medium.woff2') format('woff2'),url('fonts/thmanyahsans-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Bold.woff2') format('woff2'),url('fonts/thmanyahsans-Bold.otf') format('opentype');font-weight:600 700;font-style:normal;font-display:swap;}
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Black.woff2') format('woff2'),url('fonts/thmanyahsans-Black.otf') format('opentype');font-weight:800 900;font-style:normal;font-display:swap;}
 :root{
 --primary:#282692;--secondary:#814fc3;--tertiary:#5039a8;--navy:#20134f;--blue:#3e9eed;--sky:#52bdf9;
---white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#8a7fa3;--text:#3d3558;--ink:#1a1632;
---f-h1:clamp(1.5rem,4vw,2.1rem);--f-h3:clamp(1.05rem,2vw,1.25rem);--f-sm:.875rem;--f-xs:.75rem;
+--white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#6b5f86;--text:#3d3558;--ink:#1a1632;
+--f-h1:clamp(1.3125rem,3vw,1.625rem);--f-h3:clamp(1.0625rem,2vw,1.125rem);--f-sm:.90625rem;--f-xs:.8125rem;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
---sh-sm:0 1px 3px rgba(40,38,146,.04),0 4px 12px rgba(40,38,146,.06);--sh-md:0 2px 4px rgba(40,38,146,.04),0 8px 24px rgba(40,38,146,.08);
---r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-full:9999px;
+--sh-sm:0 1px 3px rgba(40,38,146,.04),0 4px 12px rgba(40,38,146,.06);--sh-md:0 2px 4px rgba(40,38,146,.04),0 6px 18px rgba(40,38,146,.08);
+--r-sm:8px;--r-md:12px;--r-lg:14px;--r-xl:16px;--r-full:9999px;
 --g-brand:linear-gradient(135deg,#814fc3 0%,#5039a8 40%,#282692 100%);
 --ease:cubic-bezier(.4,0,.2,1);--dur:.2s;
 }
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0a12;--surface:#15131f;--surface-alt:#221f30;--border:#3d3856;--muted:#beb7d2;--text:#f2f0f8;--ink:#ffffff;--primary:#cdbfff;--secondary:#bca3f5;--tertiary:#cdbfff;--blue:#7cc4ff;}.skip{--primary:#282692;}::placeholder{color:var(--muted);opacity:1;}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.7;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{max-width:100%}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:var(--r-sm)}
-.skip{position:absolute;top:-100%;right:var(--s4);background:var(--primary);color:#fff;padding:var(--s2) var(--s4);border-radius:0 0 var(--r-sm) var(--r-sm);z-index:999;font-size:var(--f-sm);text-decoration:none}
+:root{--focus:#5039a8;--ring:rgba(80,57,168,.35)}
+@media(prefers-color-scheme:dark){:root{--focus:#52bdf9;--ring:rgba(82,189,249,.4)}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-sm)}
+.skip{position:absolute;top:-100%;inset-inline-start:var(--s4);background:var(--primary);color:#fff;padding:var(--s2) var(--s4);border-radius:0 0 var(--r-sm) var(--r-sm);z-index:999;font-size:var(--f-sm);text-decoration:none}
 .skip:focus{top:0}
 h1,h2,h3{font-weight:700;color:var(--ink);letter-spacing:-.01em}
 h1{font-size:var(--f-h1);line-height:1.3}
-h3{font-size:var(--f-h3);line-height:1.4;margin-bottom:var(--s3)}
+h3{font-size:var(--f-h3);line-height:1.4;margin-bottom:10px}
 p{color:var(--text)}
 a{color:inherit}
 .ico{width:20px;height:20px;flex-shrink:0}
-.wrap{max-width:720px;margin:0 auto;padding:0 var(--s6)}
-@media(max-width:640px){.wrap{padding:0 var(--s4)}}
+.wrap{width:100%;max-width:800px;margin:0 auto;padding:0 20px}
+.top .wrap{max-width:1160px;min-height:70px;padding-inline:40px}
+@media(max-width:900px){.top .wrap{min-height:66px;padding-inline:20px}}
+@media(max-width:640px){.wrap,.top .wrap{padding-inline:18px}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s3) var(--s6);border-radius:var(--r-full);font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);min-height:44px;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:9px 20px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.5;text-decoration:none;border:none;cursor:pointer;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);min-height:46px;font-family:inherit}
 .btn-primary{background:var(--g-brand);color:#fff;box-shadow:var(--sh-sm)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:var(--sh-md)}
 .btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 .btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--border)}
 .btn-outline:hover{border-color:var(--secondary);color:var(--secondary)}
 
-header.top{padding:var(--s5) 0;border-bottom:1px solid var(--border)}
+header.top{padding:0;border-bottom:1px solid var(--border);background:var(--surface)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
-.brand{display:flex;align-items:center;gap:var(--s3);font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
-.brand-mark{width:34px;height:34px;border-radius:var(--r-md);background:var(--g-brand);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;flex-shrink:0}
-.home-link{font-size:var(--f-sm);font-weight:600;color:var(--secondary);text-decoration:none}
+.brand{display:block;flex:none;padding:0}
+/* عرض الشعار نفسه 160 بكسل (حدّه الأدنى)، والهامش السالب يعوّض فراغ ملف الصورة */
+.brand img{display:block;width:168px;height:auto;margin:-4px}
+.brand .lw{margin:-12px -4px}
+.brand .lw{display:none}
+@media(prefers-color-scheme:dark){.brand .lc{display:none}.brand .lw{display:block}}
+.nav-end{display:flex;align-items:center;gap:var(--s2)}
+.home-link{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:14px;font-weight:700;color:var(--secondary);text-decoration:none}
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lang:hover{border-color:var(--secondary)}
 .home-link:hover{text-decoration:underline}
 
-main{padding:var(--s10) 0 var(--s16)}
+main{flex:1;padding:28px 0 40px}
+@media(max-width:640px){main{padding:18px 0 28px}header .home-link{display:none}}
+.foot-new{display:none}@media(max-width:640px){.foot-new{display:inline-flex}}
+.foot-new{font-size:14px}
 
 /* حالة التحميل */
 .loading{text-align:center;padding:var(--s16) 0;color:var(--muted)}
-.page-spin{width:34px;height:34px;border:3px solid var(--border);border-top-color:var(--secondary);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto var(--s5)}
+.page-spin{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--secondary);border-radius:50%;animation:rot .8s linear infinite;margin:0 auto var(--s5)}
 @keyframes rot{to{transform:rotate(360deg)}}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-3px}
 
 /* حالة الخطأ */
-.error-box{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s10) var(--s6)}
-.error-box h1{margin-bottom:var(--s3)}
-.error-box p{color:var(--muted);margin-bottom:var(--s6)}
+.error-box{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);max-width:520px;margin-inline:auto;padding:var(--s8) var(--s6)}
+.error-box h1{margin-bottom:6px}
+.error-box p{color:var(--muted);margin-bottom:18px}
 
 /* رأس التذكرة */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s6);margin-bottom:var(--s5);box-shadow:var(--sh-sm)}
-@media(max-width:640px){.card{padding:var(--s5)}}
-.ticket-head h1{margin-bottom:var(--s2);word-break:break-word}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:20px;margin-bottom:14px;box-shadow:var(--sh-sm)}
+@media(max-width:640px){.card{padding:16px}}
+.ticket-head h1{margin-bottom:2px;word-break:break-word}
 .ticket-ref{font-size:var(--f-sm);color:var(--muted);direction:ltr;display:inline-block}
-.status-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:var(--r-full);font-size:var(--f-xs);font-weight:700;white-space:nowrap}
+.status-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;gap:8px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:var(--r-full);font-size:var(--f-xs);font-weight:700;white-space:nowrap}
 .st-new{background:#e0e7ff;color:#3730a3}
 .st-in_progress{background:#ede4fb;color:#282692}
 .st-waiting{background:#fef3c7;color:#92400e}
@@ -95,144 +117,174 @@ main{padding:var(--s10) 0 var(--s16)}
 .st-reopened{background:#7c2d12;color:#fed7aa}.pr-critical{background:#7f1d1d;color:#fecaca}
 .pr-high{background:#7c2d12;color:#fed7aa}.pr-normal{background:#3b2e6b;color:#e0d4fc}.pr-low{background:#374151;color:#e5e7eb}
 }
-.meta-grid{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);margin-top:var(--s5);font-size:var(--f-sm)}
+.meta-grid{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:14px;font-size:var(--f-sm)}
 .meta-grid b{display:block;color:var(--ink);font-size:var(--f-sm)}
 .meta-grid span{color:var(--muted);font-size:var(--f-xs)}
 .details-body,.resolution-body{white-space:pre-wrap;word-break:break-word;font-size:var(--f-sm);line-height:1.8}
 .resolution-card{border-color:#a7d8c4;background:rgba(16,185,129,.06)}
 
 /* السجل الزمني */
-.timeline{display:flex;flex-direction:column;gap:var(--s4)}
-.entry{padding:var(--s4) var(--s5);border-radius:var(--r-md);background:var(--surface-alt);border:1px solid var(--border)}
-.entry.mine{background:var(--surface);border-inline-start:4px solid var(--secondary)}
-.entry.team{background:var(--surface);border-inline-start:4px solid var(--blue)}
+.timeline{display:flex;flex-direction:column;gap:10px}
+.entry{padding:12px 16px;border-radius:var(--r-md);background:var(--surface-alt);border:1px solid var(--border)}
+.entry.mine{background:var(--surface);border-inline-start:3px solid var(--secondary)}
+.entry.team{background:var(--surface);border-inline-start:3px solid var(--blue)}
 .entry.system{background:transparent;border:1px dashed var(--border);text-align:center}
-.entry-head{display:flex;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s2);font-size:var(--f-xs);color:var(--muted);font-weight:700;flex-wrap:wrap}
+.entry-head{display:flex;justify-content:space-between;gap:2px var(--s3);margin-bottom:4px;font-size:var(--f-xs);color:var(--muted);font-weight:700;flex-wrap:wrap}
 .entry-body{white-space:pre-wrap;word-break:break-word;font-size:var(--f-sm);color:var(--text)}
 .entry.system .entry-body{color:var(--muted);font-size:var(--f-xs)}
 
 /* عناصر النماذج — نفس مقاييس منصة وصال */
-.form-group{margin-bottom:var(--s5)}
-.form-group label{display:block;font-size:var(--f-sm);font-weight:600;color:var(--ink);margin-bottom:var(--s2)}
-.form-input{width:100%;padding:var(--s3) var(--s4);border:1px solid var(--border);border-radius:var(--r-md);font-family:inherit;font-size:var(--f-sm);color:var(--ink);background:var(--surface);outline:none;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
-.form-input:focus{border-color:var(--secondary);box-shadow:0 0 0 3px rgba(129,79,195,.1)}
-textarea.form-input{min-height:100px;resize:vertical;line-height:1.7}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.form-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r-md);font-family:inherit;font-size:15px;color:var(--ink);background:var(--surface);outline:none;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.form-input:focus{border-color:var(--secondary);box-shadow:0 0 0 3px var(--ring)}
+textarea.form-input{min-height:92px;resize:vertical;line-height:1.7}
+@media(max-width:900px),(pointer:coarse){.form-input{font-size:16px}}
 /* نقاط الياء وذيول الحروف تنزل أعمق مما يصرّح به خط ثمانية، والمتصفح يقصّ نص الحقل عند
    حدود سطره («في» تصير «فى»): سطر 2em، وحشوة رأسية أقل بالفرق فلا يتغيّر ارتفاع الحقل */
 input.form-input,select.form-input{line-height:2;padding-block:calc(var(--s3) - .375em)}
 input.form-input::placeholder{overflow:visible}   /* صندوق النص البديل في كروم بسطر مفروض يقصّ ما تحته */
 .field-hint{font-size:var(--f-xs);color:var(--muted);margin-top:6px}
-.form-error{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.25);color:#b91c1c;padding:var(--s3) var(--s4);border-radius:var(--r-md);font-size:var(--f-sm);margin-bottom:var(--s5);display:none}
+.form-error{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.25);color:#b91c1c;padding:var(--s3) var(--s4);border-radius:var(--r-md);font-size:var(--f-sm);margin-bottom:14px;display:none}
 .form-error.on{display:block}
-.form-ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#047857;padding:var(--s3) var(--s4);border-radius:var(--r-md);font-size:var(--f-sm);margin-bottom:var(--s5);display:none}
+.form-ok{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#047857;padding:var(--s3) var(--s4);border-radius:var(--r-md);font-size:var(--f-sm);margin-bottom:14px;display:none}
 .form-ok.on{display:block}
 @media(prefers-color-scheme:dark){.form-error{color:#fca5a5}.form-ok{color:#6ee7b7}}
 
 /* كتل الإجراء: مُحلّة/مغلقة */
-.action-block{margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--border)}
+.action-block{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.hint{color:var(--muted);font-size:var(--f-sm);margin-bottom:14px}
+.again{margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 
 /* تقييم الرضا */
-.stars{border:0;padding:0;margin:0 0 var(--s4);display:flex;gap:var(--s2);flex-wrap:wrap}
+.stars{border:0;padding:0;margin:0 0 12px;display:flex;gap:4px;flex-wrap:wrap}
 .star-lbl{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:var(--s2);border-radius:var(--r-md);min-width:44px;min-height:44px;justify-content:center}
 .star-lbl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.star-lbl:focus-within{outline:3px solid var(--sky);outline-offset:2px}
-.star-ico{font-size:1.6rem;line-height:1;color:var(--border)}
+.star-lbl:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.star-ico{font-size:1.45rem;line-height:1;color:var(--border)}
 .star-txt{font-size:var(--f-xs);color:var(--muted)}
 .star-lbl.filled .star-ico{color:#f5a524}
 .star-lbl:hover .star-ico{color:#f5a524}
 
-footer{padding:var(--s8) 0;text-align:center;font-size:var(--f-xs);color:var(--muted)}
-footer a{color:var(--secondary);text-decoration:underline}
+footer{padding:18px 0 24px;text-align:center;font-size:var(--f-xs);color:var(--muted)}
+footer a{color:var(--secondary);text-decoration:underline;padding-block:15px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.star-ico{transition:color var(--t1),transform var(--t2) var(--ease)}
+
+@media(max-width:640px){body{font-size:14.5px}}
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+.card{animation:m-rise var(--t3) var(--ease) backwards}
+.btn,.lang{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+.card~.card{animation-delay:50ms}.card~.card~.card{animation-delay:100ms}.card~.card~.card~.card{animation-delay:150ms}
+.form-error,.form-ok{animation:m-pop var(--t2) var(--ease)}
+.star-lbl.filled .star-ico{transform:scale(1.12)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.btn:hover:not([disabled]),.lang:hover:not([disabled]){transform:translateY(-2px)}
+.btn-primary:hover{box-shadow:0 10px 22px -6px rgba(80,57,168,.55)}
+}
+@media (prefers-reduced-motion:no-preference){.btn:active:not([disabled]),.lang:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#main" data-t="skip">تخطَّ إلى المحتوى</a>
 
 <header class="top">
 <div class="wrap nav">
-<a class="brand" href="/homepage/"><span class="brand-mark" aria-hidden="true">و</span> وصال الابتكار</a>
-<a class="home-link" href="/homepage/#contact">فتح تذكرة جديدة</a>
+<a class="brand" id="brand" href="/homepage/" aria-label="وصال الابتكار لتقنية المعلومات"><img class="lc" src="/assets/logo-color.png" width="2250" height="912" alt=""><img class="lw" src="/assets/logo-white.png" width="592" height="308" alt=""></a>
+<div class="nav-end"><a class="home-link" href="/homepage/#contact" data-t="newT">فتح تذكرة جديدة</a>
+<button class="lang" id="lang" type="button" aria-label="English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="langT" translate="no">English</span></button></div>
 </div>
 </header>
 
 <main id="main">
 <div class="wrap">
 
+<noscript><style>#loadingView{display:none}</style><div class="error-box"><p>تحتاج هذه الصفحة إلى تفعيل JavaScript في المتصفح لعرض تذكرتك.<br><span lang="en" dir="ltr">Turn on JavaScript in your browser to see your ticket.</span></p></div></noscript>
 <div id="loadingView" class="loading" role="status" aria-live="polite">
 <div class="page-spin" aria-hidden="true"></div>
-<p>جارٍ تحميل تذكرتك...</p>
+<p data-t="loading">جارٍ تحميل تذكرتك...</p>
 </div>
 
 <div id="errorView" hidden>
 <div class="error-box">
-<h1>تعذّر فتح التذكرة</h1>
+<h1 data-t="errH">تعذّر فتح التذكرة</h1>
 <p id="errorMsg"></p>
-<a class="btn btn-primary" href="/homepage/#contact">افتح تذكرة جديدة</a>
+<a class="btn btn-primary" href="/homepage/#contact" data-t="newT2">افتح تذكرة جديدة</a>
 </div>
 </div>
 
 <div id="ticketView" hidden>
 
 <div class="card ticket-head">
-<h1 id="tType">-</h1>
+<h1 id="tType" dir="auto">-</h1>
 <span class="ticket-ref" id="tRef">-</span>
 <div class="status-row" id="statusRow" aria-live="polite">
 <span class="pill" id="statusPill">-</span>
 <span class="pill" id="prioPill">-</span>
 </div>
 <div class="meta-grid">
-<div><span>أُنشئت</span><b id="tCreated">-</b></div>
-<div><span>آخر تحديث</span><b id="tUpdated">-</b></div>
+<div><span data-t="created">أُنشئت</span><b id="tCreated">-</b></div>
+<div><span data-t="updated">آخر تحديث</span><b id="tUpdated">-</b></div>
 </div>
 </div>
 
 <div class="card">
-<h3>تفاصيل طلبك</h3>
-<p class="details-body" id="tDetails"></p>
+<h3 data-t="details">تفاصيل طلبك</h3>
+<p class="details-body" id="tDetails" dir="auto"></p>
 </div>
 
 <div class="card resolution-card" id="resolutionCard" hidden>
-<h3>ملخّص الحل من الفريق</h3>
-<p class="resolution-body" id="tResolution"></p>
+<h3 data-t="resH">ملخّص الحل من الفريق</h3>
+<p class="resolution-body" id="tResolution" dir="auto"></p>
 </div>
 
 <div class="card">
-<h3>سجل المحادثة</h3>
+<h3 data-t="log">سجل المحادثة</h3>
 <div class="timeline" id="timelineList"></div>
 
 <!-- يظهر لأي حالة غير closed -->
 <form id="replyForm" class="action-block" novalidate hidden>
-<h3>أضف ردّاً</h3>
+<h3 data-t="addReply">أضف ردّاً</h3>
 <div class="form-error" id="replyErr" role="alert" aria-live="assertive"></div>
 <div class="form-ok" id="replyOk" role="status" aria-live="polite"></div>
 <div class="form-group">
-<label for="replyBody">ردّك</label>
-<textarea id="replyBody" class="form-input" rows="4" placeholder="اكتب ردك هنا..." required></textarea>
+<label for="replyBody" data-t="yourReply">ردّك</label>
+<textarea id="replyBody" class="form-input" rows="4" data-ph="replyPh" placeholder="اكتب ردك هنا..." required></textarea>
 </div>
-<button type="submit" class="btn btn-primary" id="replyBtn">إرسال الرد</button>
+<button type="submit" class="btn btn-primary" id="replyBtn" data-t="sendReply">إرسال الرد</button>
 </form>
 
 <!-- يظهر فقط عندما تكون الحالة resolved -->
 <div class="action-block" id="resolvedBlock" hidden>
-<h3>هل تم حل مشكلتك؟</h3>
-<p style="color:var(--muted);font-size:var(--f-sm);margin-bottom:var(--s4)">إذا كان الحل كافياً فلا تحتاج إلى أي إجراء، وستُغلق التذكرة تلقائياً بعد أسبوع من تاريخ الحل. وإذا كانت المشكلة ما زالت قائمة فأعد فتح التذكرة وسنكمل معك.</p>
+<h3 data-t="solvedH">هل تم حل مشكلتك؟</h3>
+<p class="hint" data-t="solvedP">إذا كان الحل كافياً فلا تحتاج إلى أي إجراء، وستُغلق التذكرة تلقائياً بعد أسبوع من تاريخ الحل. وإذا كانت المشكلة ما زالت قائمة فأعد فتح التذكرة وسنكمل معك.</p>
 <div class="form-group">
-<label for="reopenNote1">صف ما زال ناقصاً (اختياري)</label>
-<textarea id="reopenNote1" class="form-input" rows="3" placeholder="اكتب هنا إن أردت توضيح سبب إعادة الفتح..."></textarea>
+<label for="reopenNote1" data-t="missing">صف ما زال ناقصاً (اختياري)</label>
+<textarea id="reopenNote1" class="form-input" rows="3" data-ph="reopenPh1" placeholder="اكتب هنا إن أردت توضيح سبب إعادة الفتح..."></textarea>
 </div>
 <div class="form-error" id="reopenErr1" role="alert" aria-live="assertive"></div>
-<button type="button" class="btn btn-outline" id="reopenBtn1">لم تُحل، أعد فتحها</button>
+<button type="button" class="btn btn-outline" id="reopenBtn1" data-t="reopen1">لم تُحل، أعد فتحها</button>
 </div>
 
 <!-- يظهر فقط عندما تكون الحالة closed -->
 <div class="action-block" id="closedBlock" hidden>
 <div id="rateBlock">
-<h3>قيّم تجربتك معنا</h3>
-<p style="color:var(--muted);font-size:var(--f-sm);margin-bottom:var(--s4)">أُغلقت تذكرتك، ويساعدنا تقييمك على تحسين خدمتنا.</p>
+<h3 data-t="rateH">قيّم تجربتك معنا</h3>
+<p class="hint" data-t="rateP">أُغلقت تذكرتك، ويساعدنا تقييمك على تحسين خدمتنا.</p>
 <fieldset class="stars" id="starsField">
-<legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">التقييم من 1 إلى 5 نجوم</legend>
+<legend class="sr" data-t="rateL">التقييم من 1 إلى 5 نجوم</legend>
 <label class="star-lbl" data-v="1"><input type="radio" name="csat" value="1"><span class="star-ico" aria-hidden="true">★</span><span class="star-txt">1</span></label>
 <label class="star-lbl" data-v="2"><input type="radio" name="csat" value="2"><span class="star-ico" aria-hidden="true">★</span><span class="star-txt">2</span></label>
 <label class="star-lbl" data-v="3"><input type="radio" name="csat" value="3"><span class="star-ico" aria-hidden="true">★</span><span class="star-txt">3</span></label>
@@ -240,18 +292,18 @@ footer a{color:var(--secondary);text-decoration:underline}
 <label class="star-lbl" data-v="5"><input type="radio" name="csat" value="5"><span class="star-ico" aria-hidden="true">★</span><span class="star-txt">5</span></label>
 </fieldset>
 <div class="form-error" id="rateErr" role="alert" aria-live="assertive"></div>
-<button type="button" class="btn btn-primary" id="rateBtn" disabled>إرسال التقييم</button>
+<button type="button" class="btn btn-primary" id="rateBtn" data-t="rateBtn" disabled>إرسال التقييم</button>
 </div>
 <div id="ratedNote" class="form-ok" role="status" aria-live="polite"></div>
 
-<div style="margin-top:var(--s6)">
-<h3>ما زلت بحاجة لمساعدة؟</h3>
+<div class="again">
+<h3 data-t="stillH">ما زلت بحاجة لمساعدة؟</h3>
 <div class="form-group">
-<label for="reopenNote2">صف المشكلة المتبقية (اختياري)</label>
-<textarea id="reopenNote2" class="form-input" rows="3" placeholder="اكتب هنا إن أردت توضيح ما تحتاجه..."></textarea>
+<label for="reopenNote2" data-t="remaining">صف المشكلة المتبقية (اختياري)</label>
+<textarea id="reopenNote2" class="form-input" rows="3" data-ph="reopenPh2" placeholder="اكتب هنا إن أردت توضيح ما تحتاجه..."></textarea>
 </div>
 <div class="form-error" id="reopenErr2" role="alert" aria-live="assertive"></div>
-<button type="button" class="btn btn-outline" id="reopenBtn2">أعد فتح هذه التذكرة</button>
+<button type="button" class="btn btn-outline" id="reopenBtn2" data-t="reopen2">أعد فتح هذه التذكرة</button>
 </div>
 </div>
 
@@ -262,13 +314,76 @@ footer a{color:var(--secondary);text-decoration:underline}
 </main>
 
 <footer>
-<p>وصال الابتكار لتقنية المعلومات. إذا واجهت مشكلة في هذه الصفحة فراسلنا على <a href="mailto:info@wesalinnovation.sa">info@wesalinnovation.sa</a></p>
+<a class="home-link foot-new" href="/homepage/#contact" data-t="newT">فتح تذكرة جديدة</a>
+<p class="wrap"><span data-t="foot">وصال الابتكار لتقنية المعلومات. إذا واجهت مشكلة في هذه الصفحة فراسلنا على</span> <a href="mailto:info@wesalinnovation.sa">info@wesalinnovation.sa</a></p>
 </footer>
 
 <script>
 /* ================= متابعة تذكرة الدعم — بلا حساب =================
-   نفس نمط النداء المستخدم في index.html وcorporate.html حرفياً. */
+   نفس نمط النداء المستخدم في index.html. */
 const API='api/';
+
+/* ---------- نصوص الصفحة باللغتين (العربية مطابقة لما في HTML) ---------- */
+const T={
+ar:{title:'متابعة تذكرة الدعم | وصال الابتكار',brand:'وصال الابتكار لتقنية المعلومات',skip:'تخطَّ إلى المحتوى',newT:'فتح تذكرة جديدة',newT2:'افتح تذكرة جديدة',loading:'جارٍ تحميل تذكرتك...',errH:'تعذّر فتح التذكرة',
+created:'أُنشئت',updated:'آخر تحديث',details:'تفاصيل طلبك',resH:'ملخّص الحل من الفريق',log:'سجل المحادثة',addReply:'أضف ردّاً',yourReply:'ردّك',replyPh:'اكتب ردك هنا...',sendReply:'إرسال الرد',
+solvedH:'هل تم حل مشكلتك؟',solvedP:'إذا كان الحل كافياً فلا تحتاج إلى أي إجراء، وستُغلق التذكرة تلقائياً بعد أسبوع من تاريخ الحل. وإذا كانت المشكلة ما زالت قائمة فأعد فتح التذكرة وسنكمل معك.',
+missing:'صف ما زال ناقصاً (اختياري)',reopenPh1:'اكتب هنا إن أردت توضيح سبب إعادة الفتح...',reopen1:'لم تُحل، أعد فتحها',rateH:'قيّم تجربتك معنا',rateP:'أُغلقت تذكرتك، ويساعدنا تقييمك على تحسين خدمتنا.',rateL:'التقييم من 1 إلى 5 نجوم',rateBtn:'إرسال التقييم',
+stillH:'ما زلت بحاجة لمساعدة؟',remaining:'صف المشكلة المتبقية (اختياري)',reopenPh2:'اكتب هنا إن أردت توضيح ما تحتاجه...',reopen2:'أعد فتح هذه التذكرة',foot:'وصال الابتكار لتقنية المعلومات. إذا واجهت مشكلة في هذه الصفحة فراسلنا على',
+moment:'لحظة...',sending:'جارٍ الإرسال',reopening:'جارٍ إعادة الفتح',netLoad:'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وأعد تحميل الصفحة.',badLink:'رابط المتابعة غير صحيح أو انتهت صلاحيته.',
+docT:(ref,st)=>'تذكرة '+ref+' ('+st+') | وصال الابتكار',errT:'تعذّر فتح التذكرة | وصال الابتكار',prio:p=>'أولوية '+p,system:'النظام',rated:n=>'شكراً، قيّمت هذه التذكرة بـ'+n+' من 5.',
+short:'اكتب ردك أولاً.',netReply:'لم يصل ردك، ويبدو أن الاتصال منقطع. حاول مرة أخرى.',failReply:'تعذّر إرسال الرد.',sent:'تم إرسال ردك.',net:'تعذّر الاتصال. حاول مرة أخرى.',failReopen:'تعذّرت إعادة فتح التذكرة.',failRate:'تعذّر إرسال التقييم.',
+st:{new:'جديدة',in_progress:'قيد المعالجة',waiting:'بانتظارك',escalated:'مُحالة',resolved:'تم الحل',closed:'مغلقة',reopened:'أُعيد فتحها'},pr:{critical:'حرجة',high:'عالية',normal:'عادية',low:'منخفضة'}},
+en:{title:'Track your support ticket | Wesal Innovation',brand:'Wesal Innovation for Information Technology',skip:'Skip to content',newT:'Open a new ticket',newT2:'Open a new ticket',loading:'Loading your ticket...',errH:'We could not open the ticket',
+created:'Created',updated:'Last update',details:'Your request',resH:'Resolution from the team',log:'Conversation',addReply:'Add a reply',yourReply:'Your reply',replyPh:'Write your reply here...',sendReply:'Send reply',
+solvedH:'Is your problem solved?',solvedP:'If the solution works for you, there is nothing more to do. The ticket closes automatically one week after it was resolved. If the problem is still there, reopen the ticket and we will continue with you.',
+missing:'What is still missing? (optional)',reopenPh1:'Tell us why you are reopening the ticket, if you like...',reopen1:'Not solved, reopen it',rateH:'Rate your experience',rateP:'Your ticket is closed. Your rating helps us improve our service.',rateL:'Rating from 1 to 5 stars',rateBtn:'Send rating',
+stillH:'Still need help?',remaining:'Describe what is left (optional)',reopenPh2:'Tell us what you need, if you like...',reopen2:'Reopen this ticket',foot:'Wesal Innovation for Information Technology. If something is wrong with this page, write to us at',
+moment:'One moment...',sending:'Sending',reopening:'Reopening',netLoad:'Could not reach the server. Check your internet connection and reload the page.',badLink:'The tracking link is incorrect or has expired.',
+docT:(ref,st)=>'Ticket '+ref+' ('+st+') | Wesal Innovation',errT:'We could not open the ticket | Wesal Innovation',prio:p=>p+' priority',system:'System',rated:n=>'Thank you. You rated this ticket '+n+' out of 5.',
+short:'Write your reply first.',netReply:'Your reply did not reach us. The connection seems to be down. Try again.',failReply:'Could not send the reply.',sent:'Your reply was sent.',net:'Could not connect. Try again.',failReopen:'Could not reopen the ticket.',failRate:'Could not send the rating.',
+st:{new:'New',in_progress:'In progress',waiting:'Waiting for you',escalated:'Escalated',resolved:'Resolved',closed:'Closed',reopened:'Reopened'},pr:{critical:'Critical',high:'High',normal:'Normal',low:'Low'}}
+};
+/* ما يرسله الخادم بالعربية من نصوص ثابتة (أنواع الطلب، ورسائل النظام، والأخطاء). ما يكتبه الناس يبقى كما كتبوه */
+const SERVER_EN={
+'تعديل الاسم':'Change name','تعديل رقم الجوال':'Change mobile number','تعديل البريد الإلكتروني':'Change email address','تعديل تاريخ الميلاد':'Change date of birth','مشكلة في الرصيد أو الأسئلة':'Problem with balance or questions','مشكلة تقنية في المنصة':'Technical problem on the platform','بلاغ عن معلومة غير دقيقة':'Report of inaccurate information','حذف الحساب':'Delete account','أخرى':'Other','صعوبة وصول':'Accessibility difficulty','استفسار عام':'General inquiry','فرصة عمل أو شراكة':'Job or partnership opportunity',
+'وصلنا ردّك ورجعت التذكرة قيد المعالجة.':'We received your reply and the ticket is in progress again.','بدأ فريقنا معالجة طلبك.':'Our team has started working on your request.','إن كان الحل يكفيك ستُغلق تذكرتك تلقائياً خلال أسبوع. اعترض خلال هذه المدة إن احتجت.':'If the solution works for you, your ticket closes automatically within a week. Reopen it during that time if you need to.','أُغلقت هذه التذكرة تلقائياً لعدم ورود ردّ من صاحبها خلال 10 أيام من طلب معلومات إضافية. افتح تذكرة جديدة إن كنت ما زلت بحاجة للمساعدة.':'This ticket closed automatically because we received no reply within 10 days of asking for more information. Open a new ticket if you still need help.','بقي يومان على إغلاق هذه التذكرة تلقائياً لعدم الرد. أرسل ردّك إن كنت ما زلت بحاجة إلى المساعدة.':'This ticket closes automatically in two days because we received no reply. Send your reply if you still need help.','لم يصلنا ردّك بعد على هذا الطلب منذ 5 أيام. إن لم نستلم ردّاً خلال 5 أيام أخرى (10 أيام إجمالاً) ستُغلق التذكرة تلقائياً.':'We have been waiting for your reply for 5 days. If we receive none within 5 more days (10 in total), the ticket closes automatically.','أُغلقت هذه التذكرة تلقائياً لعدم ورود اعتراض على الحل خلال 7 أيام. إن احتجت إعادة فتحها لاحقاً فذلك متاح خلال 14 يوماً من الإغلاق.':'This ticket closed automatically because there was no objection to the solution within 7 days. You can still reopen it within 14 days of closing.',
+'أنت':'You','فريق وصال':'Wesal team',
+'رابط المتابعة غير صحيح أو انتهت صلاحيته.':'The tracking link is incorrect or has expired.','رابط المتابعة غير صحيح.':'The tracking link is incorrect.','اكتب ردك أولاً.':'Write your reply first.','التذكرة غير موجودة.':'The ticket was not found.','هذه التذكرة مغلقة. افتح تذكرة جديدة وسنربطها بها.':'This ticket is closed. Open a new ticket and we will link it to this one.','هذه التذكرة ليست مغلقة.':'This ticket is not closed.','مضى أكثر من 14 يوماً على إغلاقها. افتح تذكرة جديدة وسنربطها بهذه التذكرة.':'It was closed more than 14 days ago. Open a new ticket and we will link it to this one.','التقييم من 1 إلى 5.':'The rating is from 1 to 5.','التقييم متاح بعد إغلاق التذكرة فقط.':'You can rate a ticket only after it is closed.','طلبات كثيرة في وقت قصير. انتظر دقيقة وحاول مرة أخرى.':'Too many requests in a short time. Wait a minute and try again.'
+};
+let lang=document.documentElement.lang==='en'?'en':'ar';
+let state=null;   // آخر رد من الخادم، ليُعاد رسمه عند تبديل اللغة
+const t=k=>T[lang][k];
+const fromServer=s=>lang==='en'&&SERVER_EN[s]||s;
+/* خطأ الخادم: نصه بالعربية، وترجمته إن عرفناها، وإلا نص الصفحة نفسها */
+const serverError=(res,fallback)=>lang==='en'?(SERVER_EN[res.error]||t(fallback)):(res.error||t(fallback));
+/* اسم الموظف يصل «سارة من فريق وصال»: في الإنجليزية يبقى الاسم إن كان لاتينيًا */
+function whoLabel(w){
+  if(lang!=='en')return w;
+  const m=/^(.*) من فريق وصال$/.exec(w);
+  if(m)return /[\u0600-\u06ff]/.test(m[1])?'Wesal team':m[1]+', Wesal team';
+  return SERVER_EN[w]||w;
+}
+function paint(){
+  const d=document.documentElement;d.lang=lang;d.dir=lang==='en'?'ltr':'rtl';document.title=t('title');
+  document.querySelector('meta[name=description]').content=lang==='en'?'Track your Wesal Innovation support ticket with your tracking link. No account needed.':'تابع حالة تذكرة الدعم الفني في وصال الابتكار برمز المتابعة الخاص بك، دون الحاجة إلى حساب.';
+  document.querySelectorAll('[data-t]').forEach(e=>{if(!e.querySelector('.spin'))e.textContent=t(e.dataset.t);});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph);});
+  document.querySelectorAll('a[href^="/homepage/"]').forEach(a=>{a.setAttribute('href','/homepage/'+(lang==='en'?'en/':'')+(a.hash||''));});
+  document.getElementById('brand').setAttribute('aria-label',t('brand'));
+  const other=lang==='en'?'Arabic':'English';
+  document.getElementById('langT').textContent=other;document.getElementById('lang').setAttribute('aria-label',other);
+  ['replyErr','replyOk','reopenErr1','reopenErr2','rateErr'].forEach(id=>showMsg(id,''));
+  if(state)draw();
+}
+document.getElementById('lang').addEventListener('click',()=>{
+  lang=lang==='en'?'ar':'en';
+  try{localStorage.setItem('wesal_lang',JSON.stringify(lang));}catch(e){}
+  /* الرابط الذي فيه ?lang= يتبع آخر اختيار، فلا يعيده تحديث الصفحة إلى اللغة السابقة */
+  try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.href.replace(/([?&]lang=)[^&#]*/,'$1'+lang));}catch(e){}
+  paint();
+});
+
 async function api(path,body){
   try{
     const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body||{})});
@@ -284,19 +399,17 @@ function showMsg(id,txt){
 function btnLoad(id,on,label){
   const b=document.getElementById(id);if(!b)return;
   b.disabled=on;
-  if(on){b.dataset.html=b.innerHTML;b.innerHTML='<span class="spin"></span> '+(label||'لحظة...');}
-  else if(b.dataset.html){b.innerHTML=b.dataset.html;}
+  if(on){b.innerHTML='<span class="spin"></span> '+(label||t('moment'));}
+  else b.textContent=t(b.dataset.t);
 }
 /* نفس تنسيق التاريخ في index.html: ميلادي بأرقام لاتينية، بلا تقويم هجري مربك */
 function fmtDate(ts){
   if(!ts)return '-';
   const d=new Date(ts);
+  if(lang==='en')return d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'})
        +' '+d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
 }
-
-const STATUS_LABELS={new:'جديدة',in_progress:'قيد المعالجة',waiting:'بانتظارك',escalated:'مُحالة',resolved:'تم الحل',closed:'مغلقة',reopened:'أُعيد فتحها'};
-const PRIO_LABELS={critical:'حرجة',high:'عالية',normal:'عادية',low:'منخفضة'};
 
 const params=new URLSearchParams(location.search);
 const token=(params.get('token')||'').trim();
@@ -307,39 +420,44 @@ const ticketView=document.getElementById('ticketView');
 
 /* ---------- تحميل التذكرة وعرضها ---------- */
 async function loadTicket(){
-  const res=await api('tickets.php',{action:'track',token});
+  state=await api('tickets.php',{action:'track',token});
+  draw();
+}
+function draw(){
+  const res=state;
   if(!res.ok){
     loadingView.hidden=true; ticketView.hidden=true;
     document.getElementById('errorMsg').textContent = res.offline
-      ? 'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت وأعد تحميل الصفحة.'
-      : (res.error || 'رابط المتابعة غير صحيح أو انتهت صلاحيته.');
+      ? t('netLoad')
+      : serverError(res,'badLink');
     errorView.hidden=false;
-    document.title='تعذّر فتح التذكرة | وصال الابتكار';
+    document.title=t('errT');
     return;
   }
   render(res.ticket, res.entries);
   loadingView.hidden=true; errorView.hidden=true; ticketView.hidden=false;
 }
 
-function render(t, entries){
-  document.title='تذكرة '+t.ref+' ('+(STATUS_LABELS[t.status]||t.status)+') | وصال الابتكار';
+function render(tk, entries){
+  const status=t('st')[tk.status]||tk.status;
+  document.title=t('docT')(tk.ref,status);
 
-  document.getElementById('tType').textContent=t.subject||t.type;
-  document.getElementById('tRef').textContent=t.ref;
+  document.getElementById('tType').textContent=fromServer(tk.subject||tk.type);
+  document.getElementById('tRef').textContent=tk.ref;
 
   const statusPill=document.getElementById('statusPill');
-  statusPill.textContent=STATUS_LABELS[t.status]||t.status;
-  statusPill.className='pill st-'+t.status;
+  statusPill.textContent=status;
+  statusPill.className='pill st-'+tk.status;
   const prioPill=document.getElementById('prioPill');
-  prioPill.textContent='أولوية '+(PRIO_LABELS[t.priority]||t.priority);
-  prioPill.className='pill pr-'+t.priority;
+  prioPill.textContent=t('prio')(t('pr')[tk.priority]||tk.priority);
+  prioPill.className='pill pr-'+tk.priority;
 
-  document.getElementById('tCreated').textContent=fmtDate(t.created);
-  document.getElementById('tUpdated').textContent=fmtDate(t.updated||t.created);
-  document.getElementById('tDetails').textContent=t.details;
+  document.getElementById('tCreated').textContent=fmtDate(tk.created);
+  document.getElementById('tUpdated').textContent=fmtDate(tk.updated||tk.created);
+  document.getElementById('tDetails').textContent=tk.details;
 
   const resCard=document.getElementById('resolutionCard');
-  if(t.resolution){resCard.hidden=false;document.getElementById('tResolution').textContent=t.resolution;}
+  if(tk.resolution){resCard.hidden=false;document.getElementById('tResolution').textContent=tk.resolution;}
   else{resCard.hidden=true;}
 
   const list=document.getElementById('timelineList');
@@ -351,13 +469,13 @@ function render(t, entries){
     const head=document.createElement('div');
     head.className='entry-head';
     const who=document.createElement('span');
-    who.textContent=isSystem?'النظام':e.who;
+    who.textContent=isSystem?t('system'):whoLabel(e.who);
     const when=document.createElement('span');
     when.textContent=fmtDate(e.t);
     head.appendChild(who);head.appendChild(when);
     const body=document.createElement('div');
     body.className='entry-body';
-    body.textContent=e.body;
+    body.dir='auto';body.textContent=isSystem?fromServer(e.body):e.body;
     div.appendChild(head);div.appendChild(body);
     list.appendChild(div);
   });
@@ -366,14 +484,14 @@ function render(t, entries){
   const replyForm=document.getElementById('replyForm');
   const resolvedBlock=document.getElementById('resolvedBlock');
   const closedBlock=document.getElementById('closedBlock');
-  replyForm.hidden = t.status==='closed';
-  resolvedBlock.hidden = t.status!=='resolved';
-  closedBlock.hidden = t.status!=='closed';
+  replyForm.hidden = tk.status==='closed';
+  resolvedBlock.hidden = tk.status!=='resolved';
+  closedBlock.hidden = tk.status!=='closed';
 
-  if(t.status==='closed'){
+  if(tk.status==='closed'){
     const rateBlock=document.getElementById('rateBlock');
     const ratedNote=document.getElementById('ratedNote');
-    if(t.csat===null){
+    if(tk.csat===null){
       rateBlock.hidden=false; ratedNote.classList.remove('on');
       currentRating=0;
       document.getElementById('rateBtn').disabled=true;
@@ -381,12 +499,13 @@ function render(t, entries){
       document.querySelectorAll('#starsField .star-lbl').forEach(l=>l.classList.remove('filled'));
     }else{
       rateBlock.hidden=true;
-      ratedNote.textContent='شكراً، قيّمت هذه التذكرة بـ'+t.csat+' من 5.';
+      ratedNote.textContent=t('rated')(tk.csat);
       ratedNote.classList.add('on');
     }
   }
 }
 
+paint();
 loadTicket();
 
 /* ---------- الرد ---------- */
@@ -394,28 +513,28 @@ document.getElementById('replyForm').addEventListener('submit', async e=>{
   e.preventDefault();
   showMsg('replyErr','');showMsg('replyOk','');
   const body=document.getElementById('replyBody').value.trim();
-  if(body.length<2) return showMsg('replyErr','اكتب ردك أولاً.');
-  btnLoad('replyBtn',true,'جارٍ الإرسال');
+  if(body.length<2) return showMsg('replyErr',t('short'));
+  btnLoad('replyBtn',true,t('sending'));
   const res=await api('tickets.php',{action:'reply',token,body});
   btnLoad('replyBtn',false);
   if(!res.ok) return showMsg('replyErr', res.offline
-    ? 'لم يصل ردك، ويبدو أن الاتصال منقطع. حاول مرة أخرى.'
-    : (res.error||'تعذّر إرسال الرد.'));
+    ? t('netReply')
+    : serverError(res,'failReply'));
   document.getElementById('replyBody').value='';
-  showMsg('replyOk','تم إرسال ردك.');
   await loadTicket();
+  showMsg('replyOk',t('sent'));
 });
 
 /* ---------- إعادة الفتح (من حالة resolved أو closed) ---------- */
 async function doReopen(noteId, errId, btnId){
   showMsg(errId,'');
   const body=document.getElementById(noteId).value.trim();
-  btnLoad(btnId,true,'جارٍ إعادة الفتح');
+  btnLoad(btnId,true,t('reopening'));
   const res=await api('tickets.php',{action:'reopen',token,body});
   btnLoad(btnId,false);
   if(!res.ok) return showMsg(errId, res.offline
-    ? 'تعذّر الاتصال. حاول مرة أخرى.'
-    : (res.error||'تعذّرت إعادة فتح التذكرة.'));
+    ? t('net')
+    : serverError(res,'failReopen'));
   await loadTicket();
 }
 document.getElementById('reopenBtn1').addEventListener('click', ()=>doReopen('reopenNote1','reopenErr1','reopenBtn1'));
@@ -432,12 +551,12 @@ document.getElementById('starsField').addEventListener('change', e=>{
 document.getElementById('rateBtn').addEventListener('click', async ()=>{
   if(!currentRating) return;
   showMsg('rateErr','');
-  btnLoad('rateBtn',true,'جارٍ الإرسال');
+  btnLoad('rateBtn',true,t('sending'));
   const res=await api('tickets.php',{action:'rate',token,csat:currentRating});
   btnLoad('rateBtn',false);
   if(!res.ok) return showMsg('rateErr', res.offline
-    ? 'تعذّر الاتصال. حاول مرة أخرى.'
-    : (res.error||'تعذّر إرسال التقييم.'));
+    ? t('net')
+    : serverError(res,'failRate'));
   await loadTicket();
 });
 </script>
