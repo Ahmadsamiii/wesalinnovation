@@ -101,7 +101,7 @@ class ReplyWindowTest extends IntakeTestCase
         $this->assertSame(0, array_sum($this->window()->clock()));
         $page = $this->page('projects.approvals', $this->owner);
         $this->assertStringContainsString(__('projects.window.rule_passed'), $page);
-        $this->assertStringNotContainsString('role="timer"', $page);
+        $this->assertStringNotContainsString('class="cd-timer"', $page);
     }
 
     public function test_no_clock_runs_before_the_owner_is_told(): void
@@ -120,7 +120,7 @@ class ReplyWindowTest extends IntakeTestCase
             $this->assertStringContainsString('class="countdown open"', $page);
             $this->assertStringContainsString(__('projects.window.open_page', locale: $locale), $page);
             $this->assertStringContainsString(route('projects.approvals', $this->project), $page);
-            $this->assertMatchesRegularExpression('/role="timer" aria-live="off"/', $page);
+            $this->assertMatchesRegularExpression('/class="cd-timer" role="timer" aria-live="off"/', $page);
             $this->assertStringContainsString('css/countdown.css', $page);
 
             $this->assertStringContainsString('class="countdown small open"', $this->page('projects.show', $this->manager, $locale));

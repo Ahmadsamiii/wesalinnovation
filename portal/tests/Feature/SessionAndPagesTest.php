@@ -17,6 +17,13 @@ class SessionAndPagesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_the_last_thirty_seconds_show_a_way_to_stay_or_leave(): void
+    {
+        $this->signedIn(User::factory()->create())->get('/')->assertOk()
+            ->assertSee('data-idle="900" data-warn="30"', false)->assertSee(__('portal.session.stay'))
+            ->assertSee('<form id="idle-exit" method="post" action="'.route('logout').'"', false);
+    }
+
     public function test_fifteen_idle_minutes_end_the_session(): void
     {
         $user = User::factory()->create();

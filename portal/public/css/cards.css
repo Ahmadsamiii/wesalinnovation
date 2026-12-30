@@ -27,13 +27,13 @@
 .track small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 
 /* بطاقة الخطوة الحالية أعلى المشروع. */
-.next{gap:18px}
-.next.mine{border-color:var(--accent)}
+.next-card{gap:18px}
+.next-card.mine{border-color:var(--accent)}
 .next-now{display:flex;align-items:center;gap:14px}
 .next-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .next-text h2{font-size:20px;line-height:1.5}
 .next-eye{font-size:13px;font-weight:700;color:var(--accent)}
-.next.mine .ph-icon{background:var(--solid);color:#fff}
+.next-card.mine .ph-icon{background:var(--solid);color:#fff}
 
 /* رأس البطاقة. */
 .ph{display:flex;align-items:center;gap:12px}
@@ -199,7 +199,7 @@
 
 @media (max-width:760px){
   .track li{flex:1 0 84px;font-size:12.5px}
-  .next .track li{flex:1 1 0;font-size:12px}
+  .next-card .track li{flex:1 1 0;font-size:12px}
   .next-now{flex-wrap:wrap}
   .next-text{flex:1 1 calc(100% - 60px)}
   .next-now>.button{flex:1 1 100%}

@@ -203,9 +203,12 @@ return [
 
     'session' => [
         'expired' => 'You were signed out. Sign in again to go on.',
-        'warning_title' => 'Your session ends in one minute',
-        'warning_body' => 'No activity was seen for a while.',
+        'warning_title' => 'You will be signed out automatically',
+        'warning_body' => 'No activity was seen for a while. When the count ends, you will need to sign in again.',
         'stay' => 'Keep working',
+        'seconds' => 'seconds left',
+        'time' => 'You have :seconds seconds.',
+        'soon' => 'Less than 10 seconds left.',
     ],
 
     // Title used in email greetings, and its name in the picker, by gender.

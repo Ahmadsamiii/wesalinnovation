@@ -40,5 +40,8 @@ return [
     'meeting' => ['from' => 9, 'to' => 21, 'minutes' => 60, 'days' => 20, 'lead_minutes' => 60, 'link_days' => 60, 'keep_days' => 90],
 
     'idle_minutes' => (int) env('SESSION_IDLE_TIMEOUT', 15),
+
+    // شاشة المهلة تظهر في آخر هذه الثواني من المدة نفسها، ولا تزيدها.
+    'idle_warning_seconds' => 30,
     'absolute_minutes' => (int) env('SESSION_ABSOLUTE_TIMEOUT', 720),
 ];

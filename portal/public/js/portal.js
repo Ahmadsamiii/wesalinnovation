@@ -130,11 +130,10 @@
     }
 
     function offlineGuard() {
-        var message = document.querySelector('.offline');
         document.addEventListener('submit', function (event) {
-            if (navigator.onLine) { message.hidden = true; return; }
-            event.preventDefault();
-            message.hidden = false;
+            // للصفحة رسالتها، ولشاشة المهلة رسالتها لأنها تغطي الصفحة.
+            all('.offline').forEach(function (message) { message.hidden = navigator.onLine; });
+            if (!navigator.onLine) { event.preventDefault(); }
         });
     }
 
@@ -145,9 +144,29 @@
             .catch(function () {});
     }
 
-    /* تنبيه قبل الخروج التلقائي بدقيقة. آخر نشاط مشترك بين التبويبات، والخادم هو الحكم. */
+    /* العد في شاشة المهلة: الرقم والحلقة، وتنبيه واحد لقارئ الشاشة في آخر 10 ثوانٍ. */
+    function idleCount(dialog) {
+        var warn = Number(dialog.dataset.warn) * 1000;
+        var number = dialog.querySelector('[data-left]');
+        var ring = dialog.querySelector('.idle-left');
+        var status = dialog.querySelector('[data-soon]');
+
+        return function (left) {
+            var soon = left <= 10000;
+            number.textContent = Math.ceil(left / 1000);
+            ring.setAttribute('stroke-dashoffset', 100 - left / warn * 100);
+            if (dialog.classList.contains('soon') === soon) { return; }
+            dialog.classList.toggle('soon', soon);
+            status.textContent = soon ? status.dataset.soon : '';
+        };
+    }
+
+    /* شاشة مهلة قبل الخروج التلقائي. آخر نشاط مشترك بين التبويبات، والخادم هو الحكم. */
     function idleWatch(dialog) {
         var limit = Number(dialog.dataset.idle) * 1000;
+        var warn = Number(dialog.dataset.warn) * 1000;
+        var count = idleCount(dialog);
+        var timer;
         var lastPing = Date.now();
         var KEY = 'portal.activity';
 
@@ -170,6 +189,16 @@
             ping();
         }
 
+        function tick() {
+            var idle = Date.now() - (Number(localStorage.getItem(KEY)) || 0);
+            if (idle < limit - warn) { dialog.close(); return; }
+            count(Math.max(0, limit - idle));
+            // تُفتح حتى إن فات وقتها والتبويب مخفي: بها تعرف صفحة المسودة أن الخروج تلقائي فلا تسأل.
+            if (!dialog.open) { dialog.showModal(); }
+            // يُوقَف المؤقت قبل الإرسال: إرسال كل ثانية يلغي الانتقال السابق على خادم بطيء.
+            if (idle >= limit) { clearInterval(timer); document.getElementById('expire').submit(); }
+        }
+
         touch();
         ['pointerdown', 'keydown', 'scroll', 'pointermove'].forEach(function (name) {
             document.addEventListener(name, active, { passive: true });
@@ -177,13 +206,11 @@
         dialog.querySelector('[data-stay]').addEventListener('click', stay);
         dialog.addEventListener('cancel', stay);
 
-        // يُوقَف المؤقت قبل الإرسال: إرسال كل ثانية يلغي الانتقال السابق على خادم بطيء.
-        var timer = setInterval(function () {
-            var idle = Date.now() - (Number(localStorage.getItem(KEY)) || 0);
-            if (idle >= limit) { clearInterval(timer); document.getElementById('expire').submit(); return; }
-            if (idle >= limit - 60000 && !dialog.open) { dialog.showModal(); }
-            if (idle < limit - 60000 && dialog.open) { dialog.close(); }
-        }, 1000);
+        document.addEventListener('submit', function (event) {
+            if (event.target.id === 'idle-exit' && !event.defaultPrevented) { clearInterval(timer); }
+        });
+        window.addEventListener('pageshow', function (event) { if (event.persisted) { location.reload(); } });
+        timer = setInterval(tick, 500);
     }
 
     /* الوقت الحي بتوقيت الرياض، بأرقام لاتينية. */

@@ -179,6 +179,19 @@ form:has(#use-mail:not(:checked)) .primary-choice,form:has(#use-app:not(:checked
 .idle,.leave{border:0;border-radius:18px;padding:22px;max-width:min(92vw,380px);background:var(--card);color:var(--ink);text-align:center}
 .idle[open],.leave[open]{display:flex;flex-direction:column;gap:12px}
 .idle h2,.leave h2{margin:0;font-size:18px;line-height:1.5}
+.idle{width:400px;max-width:calc(100vw - 32px);padding:30px 26px 24px}
+.idle :is(h2,p){text-wrap:balance}
+.idle h2{font-size:21px;font-weight:900}
+.idle p{font-size:15px;line-height:1.75;color:var(--muted)}
+.idle-ring{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:132px;height:132px;margin:0 auto 6px;color:var(--accent)}
+.idle-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.idle-ring circle{fill:none;stroke:var(--soft);stroke-width:8}
+.idle-ring .idle-left{stroke:currentColor;stroke-linecap:round}
+.idle-ring b{font-size:44px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums lining-nums}
+.idle-ring span{font-size:12px;color:var(--muted)}
+.idle.soon .idle-ring{color:var(--errline)}
+.idle-end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:8px}
+.idle-end .button{white-space:nowrap}
 .idle::backdrop,.leave::backdrop{background:rgba(20,10,52,.62)}
 
 /* اللمس والجوال: مساحة ضغط 44 بكسل، وخط الحقول 16 حتى لا يكبّر المتصفح الصفحة. */

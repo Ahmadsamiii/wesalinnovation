@@ -1,7 +1,7 @@
 {{-- أول ما يراه من يفتح المشروع: أين وصل، وما المطلوب الآن، ومن ينجزه. ونقطة الاعتماد المفتوحة معها مهلتها. --}}
 @php($step = App\Support\Projects\NextStep::of($project, $user, $role))
 @if ($step)
-    <section @class(['panel', 'next', 'mine' => $step['mine']]) aria-labelledby="next-title" data-tour="next">
+    <section @class(['panel', 'next-card', 'mine' => $step['mine']]) aria-labelledby="next-title" data-tour="next">
         <ol class="track" aria-label="{{ __('guide.stages') }}">
             @foreach (App\Support\Projects\NextStep::stages($project) as $stage)
                 <li class="{{ $stage['state'] }}" @if ($stage['state'] === 'now') aria-current="step" @endif>
