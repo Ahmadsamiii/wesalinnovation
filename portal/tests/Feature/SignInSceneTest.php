@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\SetLocale;
+use App\Support\PublicImage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -39,7 +40,7 @@ class SignInSceneTest extends TestCase
         foreach (['f', 'm'] as $look) {
             $html = (string) $this->withCookie('portal_look', $look)->get(route('login'))->getContent();
             $file = "images/login-$look-tall.jpg";
-            $source = '<source media="(max-width:820px) and (orientation:portrait)" srcset="'.asset($file).'" width="896" height="1536">';
+            $source = '<source media="(max-width:820px) and (orientation:portrait)" srcset="'.PublicImage::url($file).'" width="896" height="1536">';
 
             // الصورة الطولية متى وُجدت بمقاسها، وقبلها لا يُطلب ملف غير موجود.
             $this->assertSame(is_file(public_path($file)), str_contains($html, $source));
@@ -48,6 +49,18 @@ class SignInSceneTest extends TestCase
                 $this->assertSame([896, 1536], array_slice((array) getimagesize(public_path($file)), 0, 2));
             }
         }
+    }
+
+    public function test_the_photo_link_changes_with_the_photo(): void
+    {
+        foreach (['f', 'm'] as $look) {
+            $file = "images/login-$look.jpg";
+            $version = substr((string) md5_file(public_path($file)), 0, 8);
+
+            $this->withCookie('portal_look', $look)->get(route('login'))
+                ->assertSee('<img src="'.asset($file).'?v='.$version.'" alt="">', false);
+        }
+        $this->assertSame(asset('images/none.jpg'), PublicImage::url('images/none.jpg'));
     }
 
     public function test_the_person_and_the_card_swap_sides_with_the_language(): void

@@ -202,7 +202,7 @@ function mailPage(string $lang, string $title, string $greeting, string $innerHt
          . sprintf($cell, 22) . "\r\n" . $innerHtml . "</td></tr>\r\n"
          . sprintf($cell, 22) . mailImage('signoff-' . $lang, $t['signoff_size'], $t['signoff'])
          . '<p class="ink" style="margin:0;' . MAIL_SANS . ';font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:' . $t['side'] . '">' . $t['company'] . "</p></td></tr>\r\n"
-         . '<tr><td style="padding:6px 0 0;line-height:0;font-size:0"><img src="' . MAIL_ASSETS . "/images/mail/wave.png\" width=\"600\" height=\"90\" alt=\"\" style=\"display:block;width:100%;height:auto\"></td></tr>\r\n"
+         . '<tr><td style="padding:6px 0 0;line-height:0;font-size:0"><img src="' . MAIL_ASSETS . "/images/mail/wave.png?v=98981ff8\" width=\"600\" height=\"90\" alt=\"\" style=\"display:block;width:100%;height:auto\"></td></tr>\r\n"
          . "</table>\r\n<!--[if mso]></td></tr></table><![endif]-->\r\n" . mailFooter($lang) . "</td></tr>\r\n</table>\r\n</body></html>";
 }
 

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\Gender;
 use App\Models\User;
+use App\Support\PublicImage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -28,7 +29,7 @@ class WelcomeCardTest extends TestCase
 
         $this->assertStringContainsString('class="hero with-photo"', $card);
         $this->assertSame(1, substr_count($card, '<img '));
-        $this->assertStringContainsString('images/'.$file.'" alt="" aria-hidden="true" width="'.$width.'" height="'.$height.'"', $card);
+        $this->assertStringContainsString(PublicImage::url('images/'.$file).'" alt="" aria-hidden="true" width="'.$width.'" height="'.$height.'"', $card);
         $this->assertLiveClock($card);
     }
 

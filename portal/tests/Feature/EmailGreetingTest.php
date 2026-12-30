@@ -139,7 +139,7 @@ class EmailGreetingTest extends TestCase
             ->assertPlainCookie('portal_locale', 'en');
     }
 
-    public function test_the_logo_is_centred_in_every_language_and_form(): void
+    public function test_the_logo_is_centred_and_the_wave_is_fresh_in_every_language_and_form(): void
     {
         foreach (['ar', 'en'] as $locale) {
             foreach ([Gender::Male, Gender::Female, null] as $gender) {
@@ -148,6 +148,8 @@ class EmailGreetingTest extends TestCase
                 $cell = substr($cell, (int) strrpos($cell, '<td'));
                 $this->assertStringContainsString('align="center"', $cell, $locale);
                 $this->assertStringContainsString('text-align:center', $cell, $locale);
+                // رابط الموجة ببصمة محتواها، فلا تبقى القديمة محفوظة في الشبكة.
+                $this->assertMatchesRegularExpression('~images/mail/wave\.png\?v=[0-9a-f]{8}"~', $html);
             }
         }
     }

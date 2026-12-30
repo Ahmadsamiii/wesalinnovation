@@ -154,7 +154,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <!--<![endif]-->
 <p class="ink" style="margin:0;{{ $sans }};font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }}">{{ $signer }}</p>
 </td></tr>
-<tr><td style="padding:6px 0 0;line-height:0;font-size:0"><img src="{{ asset('images/mail/wave.png') }}" width="600" height="90" alt="" style="display:block;width:100%;height:auto"></td></tr>
+<tr><td style="padding:6px 0 0;line-height:0;font-size:0"><img src="{{ \App\Support\PublicImage::url('images/mail/wave.png') }}" width="600" height="90" alt="" style="display:block;width:100%;height:auto"></td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto">

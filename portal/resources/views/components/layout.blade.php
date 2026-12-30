@@ -17,8 +17,8 @@
     <div class="picture picture-{{ $look }}" aria-hidden="true">
         <picture>
             {{-- الجوال يحمّل الصورة الطولية وحدها، وتملأ شاشته كلها. --}}
-            @if (is_file(public_path($tall)))<source media="(max-width:820px) and (orientation:portrait)" srcset="{{ asset($tall) }}" width="896" height="1536">@endif
-            <img src="{{ asset('images/login-'.$look.'.jpg') }}" alt="">
+            @if (is_file(public_path($tall)))<source media="(max-width:820px) and (orientation:portrait)" srcset="{{ \App\Support\PublicImage::url($tall) }}" width="896" height="1536">@endif
+            <img src="{{ \App\Support\PublicImage::url('images/login-'.$look.'.jpg') }}" alt="">
         </picture>
         <span></span>
         <canvas data-scene="login-{{ $look }}"></canvas>

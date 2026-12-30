@@ -62,6 +62,8 @@ $checks = [
     'رسالة المتابع نفسه بلا نسخة ثانية' => $rcpt($mail[3]) === 1,
     'رأس الصفحة يمنع قلب الألوان' => str_contains($body($mail[0]), '<meta name="color-scheme" content="light only">'),
     'كل رسالة تخرج بالقالب الموحد' => str_contains($body($mail[0]), '/images/mail/logo.png') && str_contains($body($mail[0]), '/images/mail/wave.png'),
+    // الشبكة تحفظ الصورة برابطها، فتتغير بصمتها في الرابط متى تغيرت الصورة
+    'رابط الموجة ببصمة صورتها' => str_contains($body($mail[0]), '/images/mail/wave.png?v=' . substr(md5_file(__DIR__ . '/../portal/public/images/mail/wave.png'), 0, 8) . '"'),
     'اسم المخاطَب يُرمَّز' => str_contains(mailPage('ar', 't', '<b>س</b>', ''), '&lt;b&gt;س&lt;/b&gt;'),
     'النسخة الإنجليزية بلا حرف عربي' => !preg_match('/\p{Arabic}/u', mailPage('en', 'Title', 'Hello Sara,',
         mailLine('Text', 'en') . mailFacts([['Total', mailMoney('10', 'en')]], 'en') . mailButton('https://example.sa', 'Open', 'en') . mailNote('Note', 'en'))),

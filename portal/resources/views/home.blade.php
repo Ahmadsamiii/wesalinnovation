@@ -14,7 +14,7 @@
         @endpush
     @endif
     <section @class(['hero', 'with-photo' => $photo])>
-        @if ($photo)<img src="{{ asset($file) }}" alt="" aria-hidden="true" width="{{ $wide }}" height="{{ $tall }}" loading="eager">@endif
+        @if ($photo)<img src="{{ \App\Support\PublicImage::url($file) }}" alt="" aria-hidden="true" width="{{ $wide }}" height="{{ $tall }}" loading="eager">@endif
         @if ($photo)<canvas data-scene="welcome-{{ $photo }}" aria-hidden="true"></canvas>@endif
         <h2>{{ __('portal.home.welcome', ['name' => \Illuminate\Support\Str::before($user->displayName(), ' ')]) }}</h2>
         <p data-day="{{ $now->format('Y-m-d') }}"><x-icon name="cal" /><span>{{ $now->locale($locale)->isoFormat(\App\Support\DayFormat::full()) }}</span></p>
