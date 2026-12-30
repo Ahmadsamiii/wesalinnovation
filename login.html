@@ -11,6 +11,12 @@
 <link rel="preload" href="/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/thmanyahsans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* اللغة قبل أول رسم: رابط ?lang= ثم اختيار الزائر المحفوظ (نفس مفتاح مساعد وصال)، وإلا العربية */
+(function(){var l='ar',m=/[?&]lang=(ar|en)\b/.exec(location.search);
+try{if(m)l=m[1];else if(JSON.parse(localStorage.getItem('wesal_lang')||'""')==='en'||(!localStorage.getItem('wesal_lang')&&localStorage.getItem('wesal-lang')==='en'))l='en';}catch(e){}
+var d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';if(l==='en')document.title='Sign in | Wesal';})();
+</script>
 <style>
 /* نفس هوية وصال: القيم منسوخة من homepage/assets/home.css حتى تبقى الصفحتان تجربة واحدة */
 @font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyahsans-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -21,73 +27,106 @@
 @media(prefers-contrast:more){:root{--border:#5a4f7a;--muted:#3d3558}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:'Thmanyah Sans','Segoe UI',system-ui,sans-serif;line-height:1.75;color:var(--text);background:radial-gradient(1200px 600px at 100% -10%,rgba(129,79,195,.22),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(82,189,249,.16),transparent 60%),var(--bg);-webkit-font-smoothing:antialiased}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
-.skip{position:absolute;top:-100%;right:16px;background:var(--primary);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;z-index:9;text-decoration:none}.skip:focus{top:0}
-.card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:0 4px 8px rgba(40,38,146,.05),0 24px 60px rgba(40,38,146,.14);overflow:hidden}
-.card-head{padding:28px 28px 22px;color:#fff;background:linear-gradient(160deg,#12103a 0%,#282892 50%,#814fc3 100%)}
-.card-head img{height:44px;width:auto;display:block;margin-bottom:14px}
-.card-head h1{font-size:1.6rem;line-height:1.3;color:#fff}
-.card-head p{margin-top:6px;color:rgba(255,255,255,.86);font-size:.95rem}
-.card-body{padding:26px 28px 28px}
-label{display:block;font-weight:600;color:var(--ink);margin-bottom:6px;font-size:.95rem}
-.field{margin-bottom:18px}
-input[type=email],input[type=password],input[type=text]{width:100%;min-height:48px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;line-height:2;padding-block:6px}
-input:focus{border-color:var(--primary);outline:0;box-shadow:0 0 0 3px rgba(82,189,249,.45)}
-input[dir=ltr]{text-align:right}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 18px;font-size:15px;font-family:'Thmanyah Sans','Segoe UI',system-ui,sans-serif;line-height:1.7;color:var(--text);background:radial-gradient(1200px 600px at 100% -10%,rgba(129,79,195,.22),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(82,189,249,.16),transparent 60%),var(--bg);-webkit-font-smoothing:antialiased}
+:root{--focus:#5039a8;--ring:rgba(80,57,168,.35)}
+@media(prefers-color-scheme:dark){:root{--focus:#52bdf9;--ring:rgba(82,189,249,.4)}}
+.card-head{--focus:#52bdf9}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;top:-100%;inset-inline-start:16px;background:var(--primary);color:#fff;padding:8px 16px;border-radius:0 0 8px 8px;z-index:9;text-decoration:none}.skip:focus{top:0}
+.card{width:100%;min-width:0;max-width:404px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 2px 6px rgba(40,38,146,.05),0 18px 40px -8px rgba(40,38,146,.16);overflow:hidden}
+.card-head{padding:18px 24px 18px;color:#fff;background:linear-gradient(160deg,#12103a 0%,#282892 50%,#814fc3 100%)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.card-head img{width:160px;height:auto;display:block;flex:none}   /* الحد الأدنى للشعار الأفقي 160 بكسل */
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.lang:hover{background:rgba(255,255,255,.2)}
+.card-head h1{font-size:26px;line-height:1.35;color:#fff}
+.card-head p{margin-top:2px;color:rgba(255,255,255,.88);font-size:15px}
+.card-body{padding:22px 24px 20px}
+label{display:block;font-weight:600;color:var(--ink);margin-bottom:6px;font-size:14px}
+.field{margin-bottom:14px}
+input[type=email],input[type=password],input[type=text]{width:100%;min-height:46px;padding:10px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:12px;line-height:2;padding-block:4px}
+input:focus{border-color:var(--primary);outline:0;box-shadow:0 0 0 3px var(--ring)}
+html[dir=rtl] input[dir=ltr]{text-align:right}
 .pw{position:relative}
-.pw input{padding-inline-end:76px}
-.pw button{position:absolute;inset-block:6px;inset-inline-end:6px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--primary);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 20px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(135deg,#814fc3,#5039a8 45%,#282692);box-shadow:0 8px 22px rgba(80,57,168,.32)}
+.pw input{padding-inline-end:70px}
+/* حقل كلمة المرور اتجاهه لاتيني دائمًا، فزر الإظهار في نهايته بحسب اتجاه الصفحة */
+html[dir=rtl] .pw input{padding-inline:70px 14px}
+.pw button{position:absolute;inset-block:0;inset-inline-end:2px;min-width:52px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--primary);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:0 20px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(135deg,#814fc3,#5039a8 45%,#282692);box-shadow:0 6px 16px -4px rgba(80,57,168,.4);margin-top:4px}
 .btn:hover{filter:brightness(1.06)}
 .btn[disabled]{opacity:.7;cursor:progress}
-.btn.alt{background:var(--surface);color:var(--primary);border:1.5px solid var(--primary);box-shadow:none;margin-top:10px}
+.btn.alt{background:var(--surface);color:var(--primary);border:1px solid var(--primary);box-shadow:none;margin-top:10px}
 .btn.plain{background:transparent;color:var(--muted);border:0;box-shadow:none;min-height:44px;font-weight:600;margin-top:6px}
 .spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
-.msg{display:none;margin-bottom:16px;padding:12px 14px;border-radius:12px;font-size:.95rem}
+.msg{display:none;margin-bottom:14px;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.6}
 .msg.on{display:block}
 .msg.err{background:var(--err-bg);color:var(--err);border:1px solid currentColor}
 .msg.ok{background:var(--ok-bg);color:var(--ok);border:1px solid currentColor}
-.links{margin-top:22px;display:grid;gap:8px;font-size:.92rem}
-.links a{color:var(--primary);font-weight:600}
+.links{margin-top:14px;display:grid;font-size:14px}
+.links a{justify-self:start;display:inline-flex;align-items:center;min-height:32px;color:var(--primary);font-weight:600;text-underline-offset:3px}
 @media(prefers-color-scheme:dark){.links a,.pw button,.btn.alt{color:#c9b6f5}.btn.alt{border-color:#c9b6f5}}
-.who{padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:16px}
+.who{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:16px}
 .who b{color:var(--ink)}
-.who span{display:block;color:var(--muted);font-size:.9rem}
+.who span{display:block;color:var(--muted);font-size:13.5px}
+.signed{font-size:18px;color:var(--ink);margin-bottom:10px}
+@media(max-width:900px),(pointer:coarse){input[type=email],input[type=password],input[type=text]{font-size:16px}.lang,.links a{min-height:44px}.links{margin-top:10px}}
+@media(max-width:480px){.card-head{padding:16px 18px}.card-head h1{font-size:21px}.card-head p{font-size:14.5px}.card-body{padding:18px 18px 14px}.signed{font-size:17px}.head-row{margin-bottom:14px}}
+@media(max-width:339px){.lang svg{display:none}.lang{padding:0 10px}}
 [hidden]{display:none!important}
+
+@media(max-width:640px){body{font-size:14.5px}}
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+.card{animation:m-rise var(--t3) var(--ease) backwards}
+.btn,.lang{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+.msg.on,.who{animation:m-pop var(--t2) var(--ease)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.btn:hover:not([disabled]),.lang:hover:not([disabled]){transform:translateY(-2px)}
+.btn:hover:not(.ghost,.plain){box-shadow:0 10px 22px -6px rgba(80,57,168,.55)}
+}
+@media (prefers-reduced-motion:no-preference){.btn:active:not([disabled]),.lang:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#form">تخطَّ إلى النموذج</a>
+<a class="skip" href="#form" data-t="skip">تخطَّ إلى النموذج</a>
 <main class="card">
 <div class="card-head">
-<img src="/assets/logo-white.png" alt="وصال" width="180" height="44">
-<h1 id="ttl">تسجيل الدخول</h1>
-<p>حساب واحد لمساعد وصال ولمساحة العمل.</p>
+<div class="head-row"><img id="logo" src="/assets/logo-horizontal-white.png" alt="وصال الابتكار لتقنية المعلومات" width="774" height="256"><button class="lang" id="lang" type="button" aria-label="English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="langT" translate="no">English</span></button></div>
+<h1 id="ttl" data-t="ttl">تسجيل الدخول</h1>
+<p data-t="lead">حساب واحد لمساعد وصال ولمساحة العمل.</p>
 </div>
 <div class="card-body">
 <div id="err" class="msg err" role="alert" tabindex="-1"></div>
 <div id="note" class="msg ok" role="status"></div>
 
 <form id="form" novalidate>
-<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
-<div class="field"><label for="pass">كلمة المرور</label><div class="pw"><input id="pass" name="password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="showPw" aria-pressed="false" aria-controls="pass">إظهار</button></div></div>
-<button class="btn" id="go" type="submit">دخول</button>
+<div class="field"><label for="email" data-t="email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
+<div class="field"><label for="pass" data-t="pass">كلمة المرور</label><div class="pw"><input id="pass" name="password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" id="showPw" aria-pressed="false" aria-controls="pass">إظهار</button></div></div>
+<button class="btn" id="go" type="submit" data-t="go">دخول</button>
 <div class="links">
-<a href="/chat#forgot">نسيت كلمة المرور؟</a>
-<a href="/chat#register">ليس لك حساب؟ أنشئ حساباً في مساعد وصال</a>
-<a href="/homepage/">العودة إلى الموقع</a>
+<a href="/chat#forgot" data-t="forgot">نسيت كلمة المرور؟</a>
+<a href="/chat#register" data-t="register">ليس لك حساب؟ أنشئ حساباً في مساعد وصال</a>
+<a href="/homepage/" data-t="home">العودة إلى الموقع</a>
 </div>
 </form>
 
 <section id="signedIn" hidden aria-labelledby="ttl2">
-<h2 id="ttl2" style="font-size:1.15rem;color:var(--ink);margin-bottom:12px">أنت مسجّل الدخول</h2>
+<h2 class="signed" id="ttl2" data-t="ttl2">أنت مسجّل الدخول</h2>
 <div class="who"><b id="whoName"></b><span id="whoRole"></span></div>
-<a class="btn" id="toWorkspace" href="/workspace/" hidden>افتح مساحة العمل</a>
-<a class="btn alt" id="toChat" href="/chat">افتح مساعد وصال</a>
-<button class="btn plain" id="logout" type="button">تسجيل الخروج</button>
+<a class="btn" id="toWorkspace" href="/workspace/" data-t="ws" hidden>افتح مساحة العمل</a>
+<a class="btn alt" id="toChat" href="/chat" data-t="chat">افتح مساعد وصال</a>
+<button class="btn plain" id="logout" type="button" data-t="out">تسجيل الخروج</button>
 </section>
 </div>
 </main>
@@ -98,6 +137,33 @@ input[dir=ltr]{text-align:right}
 var API='/api/auth.php';
 var $=function(id){return document.getElementById(id);};
 var params=new URLSearchParams(location.search);
+
+/* نصوص الشاشة باللغتين. العربية مطابقة لما في الصفحة، فتظهر بلا سكربت أيضًا */
+var T={
+ar:{title:'تسجيل الدخول | وصال',skip:'تخطَّ إلى النموذج',logo:'وصال الابتكار لتقنية المعلومات',ttl:'تسجيل الدخول',lead:'حساب واحد لمساعد وصال ولمساحة العمل.',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار',hide:'إخفاء',go:'دخول',wait:'لحظة',
+forgot:'نسيت كلمة المرور؟',register:'ليس لك حساب؟ أنشئ حساباً في مساعد وصال',home:'العودة إلى الموقع',ttl2:'أنت مسجّل الدخول',ws:'افتح مساحة العمل',chat:'افتح مساعد وصال',out:'تسجيل الخروج',hi:'مرحباً بك',
+badEmail:'اكتب بريداً إلكترونياً صحيحاً.',noPass:'اكتب كلمة المرور.',net:'تعذّر الاتصال بالخادم. تحقق من الاتصال وأعد المحاولة.',fail:'تعذّر تسجيل الدخول. حاول مرة أخرى.',idle:'سجّلنا خروجك تلقائياً بعد مدة دون نشاط. سجّل دخولك للمتابعة.'},
+en:{title:'Sign in | Wesal',skip:'Skip to the form',logo:'Wesal Innovation for Information Technology',ttl:'Sign in',lead:'One account for the Wesal assistant and the workspace.',email:'Email',pass:'Password',show:'Show',hide:'Hide',go:'Sign in',wait:'One moment',
+forgot:'Forgot your password?',register:'No account yet? Create one in the Wesal assistant',home:'Back to the website',ttl2:'You are signed in',ws:'Open the workspace',chat:'Open the Wesal assistant',out:'Sign out',hi:'Welcome',
+badEmail:'Enter a valid email address.',noPass:'Enter your password.',net:'Could not reach the server. Check your connection and try again.',fail:'Could not sign you in. Try again.',idle:'We signed you out after a period of inactivity. Sign in to continue.'}
+};
+/* رسائل الخادم عربية دائمًا: تُترجم هنا بحسب رمز الحالة */
+var STATUS_EN={401:'The email or password is incorrect.',403:'Your account is currently suspended. Write to us from the Contact page so we can review it with you.',429:'Too many requests in a short time. Wait a minute and try again.'};
+var ROLE_EN={user:'Beneficiary',reviewer:'Content reviewer',mod:'Moderator',admin:'System administrator',sysadmin:'System administrator',executive:'Chief Executive Officer',pm:'Project manager',finance:'Finance manager',medical:'Medical director',team_member:'Team member',client:'Client',hr:'Human resources manager',crm:'Client relations manager'};
+var lang=document.documentElement.lang==='en'?'en':'ar',me=null;
+/* آخر رسالة ظاهرة: دالة تعيد نصها بلغة الشاشة، فتتبدل معها */
+var shown={};
+function t(k){return T[lang][k];}
+function paint(){
+  var d=document.documentElement;d.lang=lang;d.dir=lang==='en'?'ltr':'rtl';document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(function(e){if(!e.hasAttribute('aria-busy')||e.getAttribute('aria-busy')==='false')e.textContent=t(e.getAttribute('data-t'));});
+  $('logo').alt=t('logo');
+  $('showPw').textContent=t($('pass').type==='password'?'show':'hide');
+  document.querySelector('[data-t=home]').href=lang==='en'?'/homepage/en/':'/homepage/';
+  $('langT').textContent=lang==='en'?'Arabic':'English';$('lang').setAttribute('aria-label',$('langT').textContent);
+  Object.keys(shown).forEach(function(id){say(id,shown[id]);});
+  if(me)paintUser();
+}
 
 /* الوجهة بعد الدخول: رابط المتصفح next، ولا يُقبل إلا على هذا الموقع ونطاقاته الفرعية
    (الموقع الرئيسي وchat. وworkspace.)، وبمخطط http أو https فقط. غير ذلك يُهمَل. */
@@ -116,11 +182,11 @@ var next=safeNext(params.get('next'));
 
 function api(body){
   return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})
-    .then(function(r){return r.json().catch(function(){return null;}).then(function(j){return j&&typeof j==='object'?j:{ok:false,offline:true};});})
+    .then(function(r){return r.json().catch(function(){return null;}).then(function(j){if(!j||typeof j!=='object')return {ok:false,offline:true};j.status=r.status;return j;});})
     .catch(function(){return {ok:false,offline:true};});
 }
-function show(el,text){el.textContent=text||'';el.classList.toggle('on',!!text);}
-function busy(on){var b=$('go');b.disabled=on;b.setAttribute('aria-busy',on?'true':'false');b.innerHTML=on?'<span class="spin" aria-hidden="true"></span> لحظة':'دخول';}
+function say(id,text){shown[id]=text;var s=typeof text==='function'?text():(text||''),el=$(id);el.textContent=s;el.classList.toggle('on',!!s);}
+function busy(on){var b=$('go');b.disabled=on;b.setAttribute('aria-busy',on?'true':'false');b.innerHTML=on?'<span class="spin" aria-hidden="true"></span> '+t('wait'):t('go');}
 
 /* من له دور في مساحة العمل غير مدير النظام يبدأ منها، ومدير النظام يختار، وغيرهما إلى المحادثة.
    كلمة المرور المؤقتة تُغيَّر من المحادثة فتذهب إليها دائماً. */
@@ -130,11 +196,14 @@ function route(user){
   if(user.workspace&&user.role!=='admin')return '/workspace/';
   return user.workspace?null:'/chat';
 }
+function paintUser(){
+  $('whoName').textContent=me.name||me.email||'';
+  $('whoRole').textContent=lang==='en'?(ROLE_EN[me.eff_role||me.role]||''):(me.role_label||'');
+}
 function signedIn(user){
   $('form').hidden=true;$('signedIn').hidden=false;
-  $('ttl').textContent='مرحباً بك';
-  $('whoName').textContent=user.name||user.email||'';
-  $('whoRole').textContent=user.role_label||'';
+  $('ttl').setAttribute('data-t','hi');$('ttl').textContent=t('hi');
+  me=user;paintUser();
   $('toWorkspace').hidden=!user.workspace;
   var first=$('toWorkspace').hidden?$('toChat'):$('toWorkspace');
   first.focus();
@@ -150,20 +219,20 @@ api({action:'me'}).then(function(r){if(r.ok&&r.user)arrived(r.user);});
 
 $('showPw').addEventListener('click',function(){
   var p=$('pass'),on=p.type==='password';
-  p.type=on?'text':'password';this.textContent=on?'إخفاء':'إظهار';this.setAttribute('aria-pressed',on?'true':'false');
+  p.type=on?'text':'password';this.textContent=t(on?'hide':'show');this.setAttribute('aria-pressed',on?'true':'false');
 });
 
 $('form').addEventListener('submit',function(e){
   e.preventDefault();
-  show($('err'),'');
+  say('err','');
   var email=$('email').value.trim().toLowerCase(),pass=$('pass').value;
-  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){show($('err'),'اكتب بريداً إلكترونياً صحيحاً.');$('err').focus();return;}
-  if(!pass){show($('err'),'اكتب كلمة المرور.');$('err').focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){say('err',function(){return t('badEmail');});$('err').focus();return;}
+  if(!pass){say('err',function(){return t('noPass');});$('err').focus();return;}
   busy(true);
   api({action:'login',email:email,password:pass}).then(function(r){
     busy(false);
     if(!r.ok||!r.user){
-      show($('err'),r.offline?'تعذّر الاتصال بالخادم. تحقق من الاتصال وأعد المحاولة.':(r.error||'تعذّر تسجيل الدخول. حاول مرة أخرى.'));
+      say('err',function(){return r.offline?t('net'):(lang==='en'?STATUS_EN[r.status]:r.error)||t('fail');});
       $('err').focus();return;
     }
     arrived(r.user);
@@ -176,7 +245,16 @@ $('logout').addEventListener('click',function(){
 
 /* رسالة من صفحة أخرى: انتهت الجلسة (?ended=idle) أو خرج من مكان آخر */
 var ended=params.get('ended');
-if(ended==='idle')show($('note'),'سجّلنا خروجك تلقائياً بعد مدة دون نشاط. سجّل دخولك للمتابعة.');
+if(ended==='idle')say('note',function(){return t('idle');});
+
+$('lang').addEventListener('click',function(){
+  lang=lang==='en'?'ar':'en';
+  try{localStorage.setItem('wesal_lang',JSON.stringify(lang));}catch(e){}
+  /* الرابط الذي فيه ?lang= يتبع آخر اختيار، فلا يعيده تحديث الصفحة إلى اللغة السابقة */
+  try{if(/[?&]lang=/.test(location.search))history.replaceState(history.state,'',location.href.replace(/([?&]lang=)[^&#]*/,'$1'+lang));}catch(e){}
+  paint();
+});
+paint();
 })();
 </script>
 </body>

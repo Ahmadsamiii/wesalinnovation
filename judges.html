@@ -267,6 +267,165 @@ body.presenting main{position:fixed;inset:0;overflow:auto;max-width:none;margin:
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
 [dir=rtl] .ltr,.ltr{direction:ltr;unicode-bidi:isolate}
 
+/* ===== المقاسات الموحدة لوصال: شاشة فقط، فلا تمس ورق الطباعة ولا ملف PDF ===== */
+@media screen{
+body{font-size:15px;line-height:1.75}
+.ico{stroke-width:1.75}
+:focus-visible{outline-color:var(--accent)}
+.hero :focus-visible,.foot :focus-visible,.pres :focus-visible{outline-color:var(--sky)}
+.wrap{max-width:1160px;--gut:40px}
+html{scroll-padding-top:92px}
+.top .wrap{min-height:70px;padding-block:4px;gap:4px 10px}
+/* عرض الشعار نفسه 160 بكسل (حدّه الأدنى)، والهامش السالب يعوّض فراغ ملف الصورة */
+.brand .lc{width:168px;height:auto;margin:-4px}
+.brand .lw{width:168px;height:auto;margin:-12px -4px}
+.nav a,.nav button,.tbtn{min-height:40px;padding:0 12px;border-width:1px;border-radius:12px;font-size:14px;font-weight:700}
+.nav .ib{width:44px;min-height:44px}
+.tbtn{padding:0 11px}
+.hero{padding:48px 0 44px}
+.hero h1{font-size:40px;line-height:1.35}
+.hero p.lead{margin-top:6px;font-size:17px;line-height:1.7}
+.sform{margin-top:20px;max-width:620px}
+.sbox{border:1px solid transparent;border-radius:12px;box-shadow:0 10px 26px -10px rgba(10,6,36,.5)}
+.sbox:focus-within{outline:3px solid rgba(82,189,249,.55)}
+.sbox>.ico{inset-inline-start:14px;width:18px;height:18px}
+.sbox input,body:not([data-view=home]) .sbox input{min-height:46px;padding-block:4px;padding-inline:42px 92px;font-size:15px;border-radius:12px}
+.sbox .sx{inset-inline-end:44px}
+.sbox kbd{inset-inline-end:12px;font-size:13px}
+.chips{margin-top:14px}
+.chip{min-height:40px;padding:4px 13px;border-width:1px;border-radius:12px;font-size:14px;line-height:1.5}
+body:not([data-view=home]) .hero{padding:12px 0}
+main{padding-block:32px 64px}
+main h1.vt{font-size:26px;line-height:1.4}
+.crumb{margin-bottom:8px;font-size:13px}
+.vsub{margin-top:2px}
+.sec{margin-top:40px}
+main>section>h2,.sec>h2{font-size:27px!important;margin-bottom:14px!important}
+.grid,.cgrid{gap:14px}
+.ccard{gap:4px 14px;padding:18px}
+.cic,.tcard .cic{width:38px;height:38px;border-radius:11px;font-size:18px}
+.cic .ico{width:18px;height:18px;vertical-align:0}
+.ccard h3,.tcard b{font-size:15.5px;line-height:1.5}
+.ccard p,.tcard .td{font-size:14.5px;line-height:1.65}
+.ccard .cn{margin-top:2px;font-size:13px}
+.tcard{gap:12px;padding:18px}
+.note{padding:14px 18px;border-inline-start-width:3px;font-size:14.5px}
+.bar{margin:16px 0 12px}
+.fchip,.btn{min-height:46px;border-width:1px;border-radius:12px;font-size:15px;font-weight:700}
+.fchip,.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn.main{box-shadow:0 6px 16px -4px rgba(80,57,168,.4)}
+.chk{font-size:14px}.chk input{width:18px;height:18px}
+details.q>summary{align-items:center;gap:10px;padding:10px 16px;min-height:52px}
+.qt{font-size:15.5px;line-height:1.65}
+.q2{font-size:14px}
+.bg{font-size:12.5px}
+.askbtn{min-height:40px;border-width:1px;font-size:13px}
+.askn{font-size:13px}
+.chev{margin-top:0}
+.akn{font-weight:800}
+.askhome{margin-bottom:32px}
+.qb{padding:0 16px 16px}
+.ans .lbl{font-size:13px}
+.short{font-size:15.5px}.det{font-size:15px}
+.more>summary{font-size:14px}
+.verify{font-size:14px}
+.cg h2{font-size:18px}
+.cg h2 .cic{width:34px;height:34px}
+.num{min-width:26px;height:26px;font-size:13px}
+.fact{padding:14px 16px}
+.fact b{font-size:22px}
+.fact span{font-size:13.5px}
+.tr{max-width:760px;padding:24px;border-radius:18px}
+.tr .tq{font-size:21px;line-height:1.55}
+.prog{height:6px}
+.tstat{font-size:14px}
+.bar .f{min-width:0;max-width:100%}
+select,.sel{max-width:100%;min-width:0;min-height:46px;border-width:1px;font-size:15px}
+dialog{border-radius:18px!important}
+dialog h2#pdT{font-size:18px}
+dialog label.f span{font-size:14px}
+.toast{border-radius:12px!important;padding:10px 16px!important;font-size:14px}
+.pb{min-height:44px;padding:0 14px;border-width:1px;border-radius:12px;font-size:15px;font-weight:700}
+/* الذيل: القيم نفسها في فوتر مساعد وصال (index.html)، ويطابقهما check-judges-ui */
+.foot{margin-top:0;padding:48px 0 0}
+.fcont{max-width:1160px;padding:0 40px}
+.fgrid{gap:28px 32px;margin-bottom:32px}
+.fbrand p{line-height:1.7;margin:12px 0}
+.fbrand img{width:160px;height:auto}
+.foot .fsb{width:40px;height:40px}
+.foot h4{font-size:15px;margin-bottom:10px}
+.fpart{margin-top:24px;padding:18px 0}
+.fbottom{padding:16px 0}
+.fbottom span{font-size:13px}
+@media(max-width:1100px) and (min-width:900px){.nav a{padding:0 8px;font-size:13.5px}}
+@media(min-width:900px){details.q>summary{padding-block:8px}}
+@media(max-width:900px){.wrap{--gut:20px}.fcont{padding:0 20px}.foot .fsb{width:44px;height:44px}.foot .flink{display:flex;align-items:center;min-height:44px;padding:0}.foot .fcol p a{display:inline-flex;align-items:center;min-height:44px}.fcol p{margin-bottom:0}.crumb a{padding:11px 5px;margin:-11px -5px}.tundo{min-width:44px}}
+@media(max-width:900px),(pointer:coarse){
+  .sbox input,body:not([data-view=home]) .sbox input,select,.sel{font-size:16px}
+  .nav a,.nav button,.tbtn,.chip,.fchip,.btn.sm,.askbtn{min-height:44px}
+  .nav .ib,.tbtn{min-width:44px;justify-content:center}
+  .tundo{min-height:44px;margin-block:-8px}
+  .sbox kbd{display:none}.sbox .sx{inset-inline-end:2px}.sbox input{padding-inline-end:48px!important}
+}
+@media(max-width:899px){html{scroll-padding-top:130px}}
+@media(max-width:640px){
+  body{font-size:14.5px}
+  .wrap{--gut:18px}.fcont{padding:0 18px}
+  html{scroll-padding-top:80px}
+  .top .wrap{min-height:66px;padding-block:0}
+  #langLbl{display:none}                       /* الأيقونة وحدها، واسم الزر في aria-label */
+  .nav a,.nav button{min-height:50px;justify-content:flex-start;padding-top:7px;font-size:12px;font-weight:600}
+  .nav .ib{justify-content:center;padding:0}
+  .nav .ib{min-height:50px}
+  .hero{padding:30px 0 28px}
+  .hero h1{font-size:28px}.hero p.lead{font-size:15px}
+  .sform{margin-top:16px}
+  main{padding-block:20px 40px}
+  main h1.vt{font-size:21px}
+  main>section>h2,.sec>h2{font-size:21px!important;margin-bottom:12px!important}
+  .sec{margin-top:32px}
+  .grid,.cgrid{gap:10px}
+  .ccard,.tcard{padding:14px 16px}
+  .cg h2{font-size:17px}
+  details.q>summary{padding:10px 14px;gap:8px}.qb{padding:0 14px 14px}
+  .tr{padding:18px 16px}.tr .tq{font-size:18px}
+  .fact{padding:12px 14px}.facts{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}.fact b{font-size:20px}.fact span{font-size:13px}
+  .foot{padding-top:40px}
+}
+@media(max-width:600px){.fbottom span{font-size:12px}}
+/* أضيق من أن يتسع للشعار بحده الأدنى مع عدّاد الأسئلة المكررة: ينزل العدّاد عن الشعار بعلامة الرمز وحدها */
+@media(max-width:379px){.top:has(#askedBtn:not([hidden])) .brand img{width:62px;height:60px;margin:-8px;object-fit:cover;object-position:right center}}
+}
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+main.enter>*,.hero h1,.hero .lead,.hero .sform,.hero .chips{animation:m-rise var(--t3) var(--ease) backwards}
+main.enter>*:nth-child(2){animation-delay:50ms}
+main.enter>*:nth-child(3){animation-delay:100ms}
+main.enter>*:nth-child(4){animation-delay:150ms}
+main.enter>*:nth-child(5){animation-delay:200ms}
+main.enter>*:nth-child(n+6){animation-delay:250ms}
+.btn,.fchip,.tbtn,.chip,.pb,.askbtn,.ccard,.tcard{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+.hero .lead{animation-delay:50ms}.hero .sform{animation-delay:100ms}.hero .chips{animation-delay:150ms}
+details[open]>.qb,.more[open]>.det,.pdetb,.toast:not([hidden]),dialog[open]{animation:m-pop var(--t2) var(--ease)}
+.pbody>*{animation:m-rise var(--t3) var(--ease) backwards}
+.chev,.ccard>.ico{transition:transform var(--t2) var(--ease)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.btn:hover:not([disabled]),.fchip:hover:not([disabled]),.tbtn:hover:not([disabled]),.chip:hover:not([disabled]),.pb:hover:not([disabled]),.askbtn:hover:not([disabled]),.ccard:hover:not([disabled]),.tcard:hover:not([disabled]),.ccard:hover:not([disabled]),.tcard:hover:not([disabled]){transform:translateY(-2px)}
+.ccard:hover,.tcard:hover{box-shadow:var(--sh-lg);border-color:var(--secondary)}
+.ccard:hover>.ico{transform:translateX(3px)}[dir=rtl] .ccard:hover>.ico.flip{transform:scaleX(-1) translateX(3px)}
+}
+@media (prefers-reduced-motion:no-preference){.btn:active:not([disabled]),.fchip:active:not([disabled]),.tbtn:active:not([disabled]),.chip:active:not([disabled]),.pb:active:not([disabled]),.askbtn:active:not([disabled]),.ccard:active:not([disabled]),.tcard:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
+
 /* نافذة الطباعة */
 dialog{width:min(520px,calc(100% - 32px));margin:auto;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);box-shadow:var(--sh-lg)}
 dialog::backdrop{background:rgba(18,16,58,.6)}
@@ -484,7 +643,7 @@ crumb:'Home',results_for:'Search results for',no_results:'No matching results',t
 facts_t:'Numbers to memorize',top10:'Top ten questions',faq_sub:'What gets asked most, and the numbers every team member must know.',
 train_t:'Practice mode',train_scope:'Cluster',train_all:'All clusters',train_only:'Not yet mastered only',reveal:'Show the answer',know:'I know it',review:'Review later',next:'Next',prev:'Previous',mastered:'Mastered',of:'of',reset:'Reset progress',train_done:'You have mastered every question in this scope.',train_sub:'Read the question, answer out loud, then reveal and compare.',
 pres_t:'Presentation mode',detail_full:'Detailed answer',exit:'Exit',bigger:'Larger text',smaller:'Smaller text',
-print_t:'Print or save as PDF',print_note:'Questions print on Wesal’s official letterhead. Choose “Save as PDF” in the print dialog to keep a copy.',p_scope:'What to print',p_all:'All questions',p_faq:'Top ten questions',p_group:'Current cluster',p_lang:'Language',p_ar:'العربية',p_en:'English',p_both:'Arabic and English together',p_detail:'Include the detail',p_verify:'Include “to confirm with the team” notes',p_go:'Print',cancel:'Cancel',
+print_t:'Print or save as PDF',print_note:'Questions print on Wesal’s official letterhead. Choose “Save as PDF” in the print dialog to keep a copy.',p_scope:'What to print',p_all:'All questions',p_faq:'Top ten questions',p_group:'Current cluster',p_lang:'Language',p_ar:'Arabic',p_en:'English',p_both:'Arabic and English together',p_detail:'Include the detail',p_verify:'Include “to confirm with the team” notes',p_go:'Print',cancel:'Cancel',
 print_title:'Judges’ Q&A',print_sub:'Wesal platform. Expected committee questions and answers',date:'Date',internal:'For the team’s internal use',
 f_proj:'Project information',f_num:'Entry number',f_track:'Track',f_cat:'Category',f_links:'Links',f_site:'Official website',f_repo:'GitHub repository',f_contact:'Contact',
 f_legal:'© 2026 Wesal Innovation for Information Technology. Internal team page, not indexed',
@@ -590,7 +749,7 @@ function syncAskedBtn(){
 }
 function askBtn(it){
   var n=askN(it.id);
-  return '<button type="button" class="askbtn'+(n?' on':'')+'" data-ask="'+it.id+'" title="'+esc(T('ask_aria'))+'" aria-label="'+esc(T('ask_aria')+(n?'، '+T('ask_cur')+' '+n:''))+'">'+ic('tally')+'<span class="askt">'+esc(T('ask'))+'</span>'+(n?'<span class="askn">'+n+'</span>':'')+'</button>';
+  return '<button type="button" class="askbtn'+(n?' on':'')+'" data-ask="'+it.id+'" title="'+esc(T('ask_aria'))+'" aria-label="'+esc(T('ask_aria')+(n?(state.lang==='ar'?'، ':', ')+T('ask_cur')+' '+n:''))+'">'+ic('tally')+'<span class="askt">'+esc(T('ask'))+'</span>'+(n?'<span class="askn">'+n+'</span>':'')+'</button>';
 }
 function askTools(it){
   if(!askN(it.id))return '';
@@ -858,7 +1017,7 @@ function renderFoot(){
   var L=LI(),c=D.contact,p=D.project,i;
   var soc=[['wa',c.whatsapp,'whatsapp'],['ig',c.instagram,'instagram'],['li',c.linkedin,'linkedin'],['x',c.x,'x']],s='';
   for(i=0;i<soc.length;i++)s+='<a class="fsb" href="'+esc(soc[i][1])+'" target="_blank" rel="noopener" aria-label="'+esc(T('soc_'+soc[i][0]))+'"><svg class="fico" aria-hidden="true" focusable="false"><use href="#ic-brand-'+soc[i][2]+'"/></svg></a>';
-  var logo='<img src="/assets/logo-footer.webp" width="95" height="36" alt="'+esc(T('f_logo'))+'">';
+  var logo='<img src="/assets/logo-footer.webp" width="560" height="212" alt="'+esc(T('f_logo'))+'">';
   var pt=[['kscdr','pt_k',3342,1057],['hackathon','pt_h',2152,924],['ai-year','pt_a',3806,1467]],pl='';
   for(i=0;i<pt.length;i++)pl+=(i?'<span class="fsep" aria-hidden="true"></span>':'')+'<img src="/partners/'+pt[i][0]+'.png?v=4" width="'+pt[i][2]+'" height="'+pt[i][3]+'" alt="'+esc(T(pt[i][1]))+'" loading="lazy" decoding="async">';
   document.getElementById('foot').innerHTML='<div class="fcont"><div class="fgrid">'+
@@ -879,7 +1038,8 @@ function applyChrome(){
   var els=document.querySelectorAll('[data-i]');for(var i=0;i<els.length;i++)els[i].textContent=T(els[i].getAttribute('data-i'));
   els=document.querySelectorAll('[data-iph]');for(i=0;i<els.length;i++)els[i].setAttribute('placeholder',T(els[i].getAttribute('data-iph')));
   els=document.querySelectorAll('[data-ia]');for(i=0;i<els.length;i++){var t=T(els[i].getAttribute('data-ia'));els[i].setAttribute('aria-label',t);if(els[i].classList.contains('ib'))els[i].title=t}
-  document.getElementById('langLbl').textContent=l==='ar'?'English':'العربية';
+  document.querySelector('meta[name=description]').content=l==='ar'?'أسئلة لجنة التحكيم المتوقعة وأجوبتها لفريق وصال، بالعربية والإنجليزية.':'Questions the judging panel is likely to ask, with the Wesal team’s answers, in Arabic and English.';
+  document.getElementById('langLbl').textContent=l==='ar'?'English':'Arabic';
   document.getElementById('nav').setAttribute('aria-label',l==='ar'?'التنقل الرئيسي':'Main navigation');
   var pl=document.getElementById('pLang').options;pl[0].textContent=T('p_ar');pl[1].textContent=T('p_en');pl[2].textContent=T('p_both');
   renderFoot();renderChips();syncThemeIcon();syncAskedBtn();syncDl();
@@ -891,8 +1051,16 @@ function syncThemeIcon(){document.getElementById('themeIco').innerHTML='<use hre
 /* ------------------------------------------------------------ التوجيه */
 function parse(){return location.hash.replace(/^#\/?/,'').split('/').map(function(s){try{return decodeURIComponent(s)}catch(e){return s}})}
 var lastSearchTyping=false;
+/* دخول العرض: الحركة عند الانتقال بين الصفحات وحده، لا مع كل إعادة رسم (تصفية أو عدّاد) */
+var enterT=0;
+function enter(v){
+  clearTimeout(enterT);main.classList.remove('enter');
+  if(v==='search'||v==='present'||v==='train')return;
+  main.classList.add('enter');enterT=setTimeout(function(){main.classList.remove('enter')},900);
+}
 function route(){
   var p=parse(),r=null,input=document.getElementById('q');
+  enter(p[0]);
   switch(p[0]){
     case 'c':r=viewCluster(p[1]);break;
     case 'q':r=viewQuestion(p[1]);break;

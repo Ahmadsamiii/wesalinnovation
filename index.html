@@ -62,7 +62,7 @@
      النص قبل تحميل السكربت: اختيار الزائر الصريح في وصال أولاً، وإلا إعداد نظامه، بنفس
      منطق motionReduced() وapplyC() وsetFS() أسفل الصفحة -->
 <script>function deviceContrast(){try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':matchMedia('(prefers-contrast: more)').matches?'high':'';}catch(e){return '';}}
-(function(){try{var p=/[?&]lp-preview/.test(location.search),g=function(k,d){var v=p?null:localStorage.getItem('wesal_'+k);return v?JSON.parse(v):d;},d=document.documentElement,s=g('a11y',{}),c=g('contrast',null),f=g('fs',100);d.setAttribute('data-reduce-motion',s.motion===true||(!s.motionSet&&matchMedia('(prefers-reduced-motion: reduce)').matches));if(!p)d.setAttribute('data-contrast',c===null?deviceContrast():c);if(f>=80&&f<=150)d.style.setProperty('--f-scale',f);}catch(e){}})();</script>
+(function(){try{document.documentElement.classList.add('js');var p=/[?&]lp-preview/.test(location.search),g=function(k,d){var v=p?null:localStorage.getItem('wesal_'+k);return v?JSON.parse(v):d;},d=document.documentElement,s=g('a11y',{}),c=g('contrast',null),f=g('fs',100);d.setAttribute('data-reduce-motion',s.motion===true||(!s.motionSet&&matchMedia('(prefers-reduced-motion: reduce)').matches));if(!p)d.setAttribute('data-contrast',c===null?deviceContrast():c);if(f>=80&&f<=150)d.style.setProperty('--f-scale',f);}catch(e){}})();</script>
 <style>
 /* ===== خط ثمانية Thmanyah Sans — الخط الرسمي للهوية ===== */
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Regular.woff2') format('woff2'),url('fonts/thmanyahsans-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
@@ -71,19 +71,19 @@
 @font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyahsans-Black.woff2') format('woff2'),url('fonts/thmanyahsans-Black.otf') format('opentype');font-weight:800 900;font-style:normal;font-display:swap;}
 :root{
 --primary:#282692;--secondary:#814fc3;--tertiary:#5039a8;--navy:#20134f;--blue:#3e9eed;--sky:#52bdf9;
---white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#8a7fa3;--text:#3d3558;--ink:#1a1632;
---f-display:clamp(2.25rem,5vw,3.5rem);--f-h1:clamp(1.75rem,3.5vw,2.75rem);--f-h2:clamp(1.375rem,2.5vw,2rem);--f-h3:clamp(1.125rem,2vw,1.5rem);--f-body:1rem;--f-sm:0.875rem;--f-xs:0.75rem;
+--white:#ffffff;--bg:#f8f6fd;--surface:#ffffff;--surface-alt:#f1eef8;--border:#e4ddf0;--muted:#6b6088;--focus:#5039a8;--ring:rgba(80,57,168,.35);--text:#3d3558;--ink:#1a1632;
+--f-display:clamp(1.75rem,3.6vw,2.5rem);--f-h1:clamp(1.3125rem,2.4vw,1.625rem);--f-sec:clamp(1.3125rem,2.5vw,1.6875rem);--f-h2:var(--f-sec);--f-h3:clamp(1.0625rem,1.6vw,1.125rem);--f-card:.96875rem;--f-body:.9375rem;--f-sm:.875rem;--f-xs:.8125rem;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s20:80px;--s24:96px;
 --sh-xs:0 1px 2px rgba(40,38,146,.04);--sh-sm:0 1px 3px rgba(40,38,146,.04),0 4px 12px rgba(40,38,146,.06);--sh-md:0 2px 4px rgba(40,38,146,.04),0 8px 24px rgba(40,38,146,.08);--sh-lg:0 4px 8px rgba(40,38,146,.04),0 16px 40px rgba(40,38,146,.12);--sh-glow:0 0 40px rgba(129,79,195,.15);
 --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-2xl:32px;--r-full:9999px;
 --g-brand:linear-gradient(135deg,#814fc3 0%,#5039a8 40%,#282692 100%);--g-hero:linear-gradient(160deg,#12103a 0%,#1a1560 20%,#282692 45%,#4a35a8 70%,#6b42bc 85%,#814fc3 100%);--g-glass:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));--g-card:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,246,253,.8));--g-accent:linear-gradient(135deg,#52bdf9 0%,#3e9eed 100%);
---ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(0,0,.2,1);--ease-spring:cubic-bezier(.175,.885,.32,1.275);--ease-enter:cubic-bezier(.16,1,.3,1);--dur:.2s;--dur-md:.35s;--dur-lg:.5s;
+--ease:cubic-bezier(.2,.7,.2,1);--ease-out:var(--ease);--ease-spring:var(--ease);--ease-enter:var(--ease);--t1:160ms;--t2:240ms;--t3:480ms;--dur:var(--t1);--dur-md:var(--t2);--dur-lg:var(--t3);
 --f-scale:100;
 }
 [data-contrast="high"]{--bg:#fff;--surface:#f5f5f5;--border:#999;--muted:#333;--text:#111;--ink:#000;}
 /* الوضع الداكن: خلفية سوداء ونص أبيض. ألوان الهوية الغامقة (primary وsecondary) تُستعمل نصاً
    وأيقونات، فتأخذ هنا درجتها الفاتحة. يفحصه tools/check-dark.js */
-[data-contrast="dark"]{color-scheme:dark;--bg:#0b0a12;--surface:#15131f;--surface-alt:#221f30;--border:#3d3856;--muted:#beb7d2;--text:#f2f0f8;--ink:#ffffff;--primary:#cdbfff;--secondary:#bca3f5;--tertiary:#cdbfff;--blue:#7cc4ff;--g-hero:linear-gradient(160deg,#0b0a12 0%,#14112b 40%,#241c58 75%,#38297a 100%);--g-glass:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
+[data-contrast="dark"]{color-scheme:dark;--focus:#52bdf9;--ring:rgba(82,189,249,.4);--bg:#0b0a12;--surface:#15131f;--surface-alt:#221f30;--border:#3d3856;--muted:#beb7d2;--text:#f2f0f8;--ink:#ffffff;--primary:#cdbfff;--secondary:#bca3f5;--tertiary:#cdbfff;--blue:#7cc4ff;--g-hero:linear-gradient(160deg,#0b0a12 0%,#14112b 40%,#241c58 75%,#38297a 100%);--g-glass:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));}
 [data-contrast="dark"] .skip,[data-contrast="dark"] .btn-white{--primary:#282692;}
 [data-contrast="dark"] ::placeholder{color:var(--muted);opacity:1;}
 [data-contrast="dark"]{--g-accent:linear-gradient(135deg,#2b74c4 0%,#1f5fae 100%);}
@@ -94,8 +94,8 @@
 [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;}
 [data-reduce-motion="true"]{scroll-behavior:auto!important;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,sans-serif;letter-spacing:-.005em;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:calc(var(--f-scale) * 0.01 * 1rem);}
+html{scroll-behavior:smooth;font-size:calc(var(--f-scale) * 1%);}   /* كل المقاسات بوحدة rem، فتكبير الجذر يكبّر النص كله */
+body{font-family:'Thmanyah Sans','Segoe UI',system-ui,-apple-system,sans-serif;letter-spacing:-.005em;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:1rem;}
 body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:var(--r-sm);}
 .skip{position:absolute;top:-100%;right:var(--s4);background:var(--primary);color:var(--white);padding:var(--s2) var(--s4);border-radius:0 0 var(--r-sm) var(--r-sm);z-index:10000;font-size:var(--f-sm);text-decoration:none;}
@@ -110,15 +110,16 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .glass{background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:var(--sh-sm);}
 [data-contrast="dark"] .glass{background:rgba(21,19,31,.86);border-color:rgba(255,255,255,.06);}
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
 @keyframes dotBounce{0%,80%,100%{transform:scale(0);}40%{transform:scale(1);}}
-.anim{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease-enter),transform .8s var(--ease-enter);}
-.anim.in{opacity:1;transform:translateY(0);}
+/* النص ظاهر أصلاً: ما يصل إليه التمرير تبدأ حركته لحظة دخوله (initAnims)، ولا يُخفى قبلها.
+   والواجهة الرئيسية وحدها تنتظر heroIntro()، ولا تُخفى إلا حين يعمل السكربت (صنف js) */
+.js .hero-seq{opacity:0;transform:translateY(14px);transition:opacity var(--t3) var(--ease),transform var(--t3) var(--ease);}
+.js .hero-seq.in{opacity:1;transform:none;}
 /* التنقل بلوحة المفاتيح لا ينتظر الحركة: عنصر وصله التركيز يظهر فوراً */
-.anim:not(.in):focus-within{opacity:1;transform:none;transition:none;}
+.js .hero-seq:not(.in):focus-within{opacity:1;transform:none;transition:none;}
 .page{display:none;}.page.active{display:block;}
 /* NAV */
 .nav{position:fixed;top:0;right:0;left:0;z-index:1000;padding:var(--s3) 0;transition:background var(--dur-md) var(--ease),box-shadow var(--dur-md) var(--ease);}
@@ -174,17 +175,17 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .btn-md{padding:var(--s3) var(--s6);font-size:var(--f-sm);}
 .btn-lg{padding:var(--s4) var(--s8);font-size:var(--f-body);}
 .btn-primary{background:var(--g-brand);color:#fff;box-shadow:0 4px 16px rgba(40,38,146,.2);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(40,38,146,.3);}
+.btn-primary:hover{box-shadow:0 6px 18px rgba(40,38,146,.26);}
 .btn-outline{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;}
 .btn-outline:hover{background:rgba(255,255,255,.1);}
 .btn-surface{background:var(--surface);color:var(--primary);border:1px solid var(--border);}
-.btn-surface:hover{box-shadow:var(--sh-md);transform:translateY(-1px);}
+.btn-surface:hover{box-shadow:var(--sh-sm);}
 .btn-white{background:#fff;color:var(--primary);box-shadow:var(--sh-sm);}
-.btn-white:hover{box-shadow:var(--sh-md);transform:translateY(-2px);}
+.btn-white:hover{box-shadow:var(--sh-md);}
 
 /* CARDS */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s6);transition:all var(--dur-md) var(--ease);}
-.card:hover{box-shadow:var(--sh-md);transform:translateY(-4px);}
+.card:hover{box-shadow:var(--sh-md);}
 .card-icon{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;margin-bottom:var(--s4);color:#fff;}
 .card-icon.purple{background:var(--g-brand);}
 .card-icon.blue{background:var(--g-accent);}
@@ -212,13 +213,13 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* HERO */
 .hero{min-height:100vh;min-height:100svh;background:var(--g-hero);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--s24) var(--s6) var(--s16);overflow:hidden;}
 .hero-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.18;animation:float 8s var(--ease) infinite;}
-.hero-orb-1{width:400px;height:400px;background:radial-gradient(circle,#52bdf9,transparent);top:-10%;left:10%;animation-delay:0s;}
-.hero-orb-2{width:300px;height:300px;background:radial-gradient(circle,#814fc3,transparent);bottom:5%;right:5%;animation-delay:2s;}
-.hero-orb-3{width:250px;height:250px;background:radial-gradient(circle,#3e9eed,transparent);top:40%;right:30%;animation-delay:4s;}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.18;}
+.hero-orb-1{width:400px;height:400px;background:radial-gradient(circle,#52bdf9,transparent);top:-10%;left:10%;}
+.hero-orb-2{width:300px;height:300px;background:radial-gradient(circle,#814fc3,transparent);bottom:5%;right:5%;}
+.hero-orb-3{width:250px;height:250px;background:radial-gradient(circle,#3e9eed,transparent);top:40%;right:30%;}
 .hero-content{position:relative;z-index:2;max-width:860px;width:100%;min-width:0;}
 .hero-chip{display:inline-flex;align-items:center;gap:var(--s2);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:var(--s2) var(--s4);border-radius:var(--r-full);font-size:var(--f-sm);color:rgba(255,255,255,.9);margin-bottom:var(--s6);}
-.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s ease infinite;}
+.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:#34d399;}
 .hero h1{font-size:var(--f-display);font-weight:700;color:#fff;line-height:1.25;margin-bottom:var(--s5);max-width:800px;margin-inline:auto;}
 .hero-sub{font-size:clamp(1rem,1.5vw,1.2rem);color:rgba(255,255,255,.75);max-width:640px;margin:0 auto var(--s8);line-height:1.8;}
 .hero-search{max-width:600px;margin:0 auto var(--s6);position:relative;}
@@ -231,7 +232,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .hero-search-btn.mic{background:rgba(255,255,255,.15);color:#fff;}
 .hero-search-btn.mic:hover{background:rgba(255,255,255,.25);}
 .hero-search-btn.snd{background:var(--g-accent);color:#fff;}
-.hero-search-btn.snd:hover{transform:scale(1.05);}
+.hero-search-btn.snd:hover{filter:brightness(1.08);}
 .hero-btns{display:flex;align-items:center;justify-content:center;gap:var(--s4);margin-bottom:var(--s10);flex-wrap:wrap;}
 .hero-trust{display:flex;align-items:center;justify-content:center;gap:var(--s6);flex-wrap:wrap;}
 .hero-trust-item{display:flex;flex-direction:column;align-items:center;color:rgba(255,255,255,.85);}
@@ -247,7 +248,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .lp-preview .hero-deco [data-draw]{animation:none;stroke-dashoffset:0;}
 /* العنوان يُكتب حيّاً: نصه لا يُمسّ، وإنما يُكشف ما «كُتب» منه بقصّ (clip-path)
    يرسمه twPaint() من صناديق الحروف نفسها — فتبقى الحروف العربية متصلة والأسطر كما هي */
-.hero h1.tw-on{opacity:1;transform:none;transition:none;}
+.js .hero h1.tw-on,.hero h1.tw-on{opacity:1;transform:none;transition:none;}
 .tw-caret{position:absolute;top:0;left:0;width:3px;border-radius:3px;background:var(--sky);box-shadow:0 0 14px rgba(82,189,249,.7);pointer-events:none;opacity:0;transition:opacity .18s var(--ease);}
 .tw-caret.on{opacity:1;}
 .tw-caret.blink{animation:twBlink .9s ease-in-out 2;}
@@ -257,20 +258,11 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .hero-search-inner{position:relative;}
 .hero-search input.phx::placeholder{color:transparent;}
 .hero-ph{position:absolute;display:flex;align-items:center;overflow:hidden;white-space:nowrap;pointer-events:none;color:rgba(255,255,255,.5);font-size:var(--f-body);letter-spacing:normal;line-height:normal;transition:opacity .3s var(--ease);}
-.hero-search .hero-search-btn:active{transform:scale(.94);}
 /* تفاصيل التمرير: خط العنوان الصغير يمتدّ، وأرقام الخطوات تبرز مع بطاقتها */
-.sec-label.anim::before{transform:scaleX(0);transform-origin:right;transition:transform .9s var(--ease-enter) .2s;}
+.sec-label.anim::before{transform-origin:right;}
 [dir="ltr"] .sec-label.anim::before{transform-origin:left;}
-.sec-label.anim.in::before{transform:none;}
-.how-step.anim .how-num{opacity:0;transform:scale(.6);transition:opacity .5s var(--ease-enter),transform .8s var(--ease-spring);transition-delay:inherit;}
-.how-step.anim.in .how-num{opacity:1;transform:none;}
-.lp-preview .sec-label.anim::before,.lp-preview .how-step.anim .how-num{opacity:1;transform:none;transition:none;}
+.sec-label.anim.in::before{animation:m-line var(--t3) var(--ease) backwards;}
 /* تفاعلات دقيقة: ضغطة الزر محسوسة، وأيقونة البطاقة تستجيب للمؤشر */
-.btn:not([disabled]):active{transform:scale(.97);transition-duration:.1s;}
-@media (hover:hover){
-.card-icon{transition:transform var(--dur-md) var(--ease-spring);}
-.card:hover .card-icon{transform:translateY(-2px) scale(1.06);}
-}
 
 /* FEATURES */
 /* minmax(0,1fr) بدل 1fr: الافتراضي minmax(auto,1fr) يمنع العمود من الانكماش
@@ -317,8 +309,8 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .cta-sec h2{font-size:var(--f-h1);font-weight:700;color:#fff;margin-bottom:var(--s4);max-width:600px;margin-inline:auto;text-wrap:balance;}
 .cta-sec p{color:rgba(255,255,255,.75);margin-bottom:var(--s8);font-size:var(--f-body);}
 .cta-deco{position:absolute;border-radius:50%;opacity:.08;pointer-events:none;}
-.cta-deco-1{width:200px;height:200px;background:#52bdf9;top:-50px;left:10%;animation:float 6s ease infinite;}
-.cta-deco-2{width:150px;height:150px;background:#814fc3;bottom:-30px;right:15%;animation:float 8s ease infinite 1s;}
+.cta-deco-1{width:200px;height:200px;background:#52bdf9;top:-50px;left:10%;}
+.cta-deco-2{width:150px;height:150px;background:#814fc3;bottom:-30px;right:15%;}
 
 /* CHAT PAGE */
 .chat-wrap{display:flex;height:calc(100vh - 72px);margin-top:72px;}
@@ -372,7 +364,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .msg-editacts{display:flex;gap:var(--s2);justify-content:flex-end;}
 .msg-editbtn{width:36px;height:36px;border-radius:50%;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform var(--dur) var(--ease);}
 .msg-editbtn .ico{width:18px;height:18px;}
-.msg-editbtn:hover{transform:scale(1.06);}
+.msg-editbtn:hover{box-shadow:var(--sh-sm);}
 .msg-editbtn:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;}
 .msg-edityes{background:var(--g-brand);color:#fff;}
 .msg-editno{background:var(--surface-alt);color:var(--text);border:1px solid var(--border);}
@@ -384,7 +376,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .chat-mic-btn:hover{color:var(--primary);}
 .chat-mic-btn.recording{color:#ef4444;animation:pulse 1s ease infinite;}
 .chat-send-btn{background:var(--g-brand);color:#fff;}
-.chat-send-btn:hover{transform:scale(1.05);}
+.chat-send-btn:hover{filter:brightness(1.08);}
 @media(max-width:768px){.chat-sidebar{display:none;}.msg{max-width:90%;}}
 
 /* SETTINGS PAGE */
@@ -411,7 +403,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 /* DASHBOARD */
 .dash-shortcuts{display:flex;gap:var(--s3);margin-bottom:var(--s8);flex-wrap:wrap;}
 .dash-shortcut{color:var(--ink);display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s5);border-radius:var(--r-md);font-family:inherit;font-size:var(--f-sm);font-weight:500;cursor:pointer;transition:all var(--dur) var(--ease);}
-.dash-shortcut:hover{box-shadow:var(--sh-md);transform:translateY(-2px);}
+.dash-shortcut:hover{box-shadow:var(--sh-md);}
 .dash-section-title{font-size:var(--f-h3);font-weight:700;color:var(--ink);margin-bottom:var(--s4);}
 .saved-list{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s8);}
 .saved-item{display:flex;align-items:center;gap:var(--s4);padding:var(--s4);border-radius:var(--r-md);cursor:pointer;transition:all var(--dur) var(--ease);background:var(--surface);border:1px solid var(--border);}
@@ -516,7 +508,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 .footer-contact a:hover{color:#fff;text-decoration:underline;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:var(--s5) 0;display:flex;align-items:center;justify-content:center;text-align:center;}
 .footer-bottom span{font-size:var(--f-xs);}
-@media(max-width:600px){.footer-bottom span{margin-inline:-26px;text-wrap:balance;}}   /* سطر واحد على الجوال بلا تصغير الخط */
+@media(max-width:600px){.footer-bottom span{margin-inline:-14px;text-wrap:balance;}}   /* سطر واحد على الجوال بلا تصغير الخط */
 @media(max-width:1100px){.footer-grid{grid-template-columns:repeat(3,1fr);}.footer-brand{grid-column:1/-1;}.footer-brand p{max-width:520px;}.footer-contact{grid-column:1/-1;}.footer-contact p{display:inline-flex;margin-inline-end:var(--s8);}}
 @media(max-width:600px){.footer-grid{grid-template-columns:repeat(2,1fr);gap:var(--s8) var(--s5);}.footer-contact p{display:flex;margin-inline-end:0;}}
 
@@ -812,7 +804,7 @@ body[data-role="admin"] .super-only.blk{display:block;}
 .dash-stat:not(.admin-only),body[data-role="admin"] .dash-stat.admin-only,body[data-role="mod"] .dash-stat.admin-only{display:grid;}
 .dash-stat{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon label" "num num";align-items:center;gap:var(--s3);padding:var(--s5);border-radius:var(--r-lg);}
 .dash-stats .dash-stat.glass{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--border);box-shadow:var(--sh-xs);}
-.dash-stats .dash-stat:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:rgba(129,79,195,.35);}
+.dash-stats .dash-stat:hover{box-shadow:var(--sh-md);border-color:rgba(129,79,195,.35);}
 .dash-stat>div:last-child{display:contents;}
 .dash-stat-icon{grid-area:icon;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .dash-stat-icon svg{width:18px;height:18px;}
@@ -995,7 +987,7 @@ table.tbl tr:hover td{background:var(--surface-alt);}
 [data-lp-sec][hidden]{display:none!important;}
 .how-steps{flex-wrap:wrap;}
 .how-step{min-width:180px;}
-.lp-preview .anim{opacity:1!important;transform:none!important;transition:none!important;}
+.lp-preview .anim{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
 .lp-embedded [data-lp],.lp-embedded [data-lpf],.lp-embedded [data-lp-ph],.lp-embedded [data-lp-href],.lp-embedded [data-lpl]{cursor:pointer;}
 .lp-embedded [data-lp]:hover,.lp-embedded [data-lpf]:hover,.lp-embedded [data-lp-ph]:hover,.lp-embedded [data-lp-href]:hover{outline:2px dashed rgba(129,79,195,.75);outline-offset:3px;border-radius:4px;}
 .lp-embedded [data-lpl]:hover{outline:2px dashed rgba(129,79,195,.75);outline-offset:3px;}
@@ -1095,58 +1087,440 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 [data-contrast="dark"] [style*="color:#c0392b"]{color:#fca5a5!important;}
 [data-contrast="dark"] [style*="color:#047857"]{color:#6ee7b7!important;}
 [data-contrast="dark"] [style*="color:#b45309"]{color:#fcd34d!important;}
+
+/* ===== المقاس الموحّد لكل صفحات وصال =====
+   المقاسات بوحدة rem لأن «تكبير الخط» في إعدادات الوصول يكبّر جذر الصفحة. */
+.container{max-width:1160px;padding:0 40px}
+.sec{padding:64px 0}
+.sec-label{font-size:var(--f-xs);letter-spacing:0;margin-bottom:8px}
+.sec-title{font-size:var(--f-sec);margin-bottom:8px}
+.sec-sub,.sec-header .sec-sub{font-size:var(--f-body);line-height:1.8;margin-bottom:28px}
+.sec-header{margin-bottom:28px}
+.sec-header .sec-sub{margin-bottom:0}
+
+.nav{padding:0}
+.nav.scrolled{background:rgba(255,255,255,.94)}
+[data-contrast="dark"] .nav.scrolled{background:rgba(11,10,18,.94)}
+.nav-inner{max-width:1160px;height:70px;padding:0 40px;gap:18px}
+.nav-logo,.nav-logo .logo-text{height:60px}
+.nav-logo img{width:160px;height:auto}
+.nav-logo .lg-white{top:50%;transform:translateY(-50%)}
+.nav-links{margin-right:0;margin-inline-start:auto}
+.nav-link{font-size:.9375rem;padding:10px 12px}
+.nav-link.on::after{animation:m-line var(--t2) var(--ease)}
+.nav-icon-btn,.nav-cta{height:40px;min-width:40px;border-radius:12px;font-size:.875rem;font-weight:700}
+.nav-cta{padding:0 16px}
+.nav-link,.nav-cta,.nav-icon-btn{white-space:nowrap}
+.nav-avatar{width:36px;height:36px}
+.role-pill{font-size:.6875rem}
+.lang-label{min-width:1.4em;text-align:center}
+
+:where(.btn){background:var(--surface-alt);color:var(--text)}
+.btn{justify-content:center;min-height:46px;padding:8px 20px;border-radius:12px;font-size:.9375rem;font-weight:700}
+.btn-lg{min-height:46px;padding:8px 24px;font-size:.9375rem}
+.btn-md{min-height:40px;padding:6px 16px;font-size:.875rem}
+.btn .ico{width:18px;height:18px}
+.btn-outline{border-width:1px}
+.btn-primary{box-shadow:0 2px 10px rgba(40,38,146,.18)}
+
+.card{padding:20px}
+.card-icon,.value-icon,.contact-card-icon,.saved-icon{width:36px;height:36px;border-radius:10px;margin-bottom:12px}
+.value-icon,.contact-card-icon,.saved-icon{margin-bottom:0}
+.card-icon svg,.value-icon svg,.contact-card-icon svg,.saved-icon svg{width:18px;height:18px}
+.card-title,.value-card h3,.how-step h3,.res-card h4,.saved-info h4,.contact-card h4{font-size:var(--f-card);font-weight:700;line-height:1.55;margin-bottom:4px}
+.card-desc,.value-card p,.how-step p,.res-card p,.contact-card p,.res-featured p{font-size:var(--f-body);line-height:1.75}
+.feat-grid,.res-grid,.values-grid,.settings-grid,.test-grid,.stats-grid{gap:14px}
+.settings-group,.rating-sec{padding:20px}
+.settings-group h3,.rating-sec h3,.dash-section-title,.tbl-head h3,.tk-drawer-head h3,.lock-card h3,.idle-card h2{font-size:var(--f-h3)}
+.settings-group h3{margin-bottom:8px;gap:10px}
+
+.hero{min-height:0;padding:118px 40px 56px}
+.hero-chip{font-size:var(--f-xs);padding:5px 14px;margin-bottom:16px}
+.hero h1{margin-bottom:12px}
+.hero-sub{font-size:1.0625rem;margin-bottom:24px}
+.hero-search{margin-bottom:18px}
+.hero-search-inner{border-radius:16px;padding:6px 8px}
+.hero-search-btn{border-radius:12px}
+.hero-btns{gap:12px;margin-bottom:28px}
+.hero-trust-item strong{font-size:.9375rem}
+.hero-trust-item span{font-size:var(--f-xs);color:rgba(255,255,255,.75)}
+.how-num{font-size:2rem;line-height:1.3;margin-bottom:6px}
+.how-line{top:21px}
+[data-contrast="dark"] .how-num{background:none;-webkit-text-fill-color:#b9a2ec}
+.cta-sec,.about-hero{padding:56px 40px}
+.about-hero{padding-top:118px}
+.cta-sec h2{font-size:var(--f-sec);margin-bottom:8px}
+.cta-sec p{margin-bottom:20px;color:rgba(255,255,255,.85)}
+.about-hero p{color:rgba(255,255,255,.85)}
+.about-mission{gap:32px}
+.about-mission-text h2{font-size:var(--f-sec);margin-bottom:10px}
+.about-mission-text p{margin-bottom:10px}
+.about-mission-circle{width:148px;height:148px}
+.about-mission-circle .ico{width:56px;height:56px}
+.src-logo{height:84px;margin-bottom:12px}
+.src-logo img{max-width:184px}
+.src-name{font-size:var(--f-card)}
+
+.settings-wrap,.res-wrap,.contact-wrap{padding-top:102px;padding-bottom:64px}
+.setting-row{padding:12px 0;gap:12px}
+.setting-label,.a11y-lbl,.info-row{font-size:.9375rem}
+.setting-btns,.chat-mode-btns{border-radius:12px;padding:3px;gap:2px;position:relative}
+.setting-btn,.chat-mode-btn{position:relative;z-index:1;min-height:36px;padding:4px 14px;border-radius:9px;font-size:.875rem;font-weight:700}
+.fs-btn,.a11y-fs-btn{width:40px;height:40px;border-radius:12px}
+.seg-i{position:absolute;z-index:0;top:3px;bottom:3px;left:0;border-radius:9px;background:var(--g-brand);opacity:0;pointer-events:none}
+.seg .seg-i{opacity:1}
+.seg .setting-btn.on,.seg .chat-mode-btn.on{background:none}
+[data-contrast="high"] .seg-i{background:var(--primary)}
+
+.form-group{margin-bottom:14px}
+.form-group label{font-size:.875rem;font-weight:700;margin-bottom:6px}
+input.form-input,select.form-input,.res-search input,.tk-filters select,.tk-escalate-form select{min-height:46px;border-radius:12px;padding-block:6px;font-size:.9375rem}
+input.form-input,select.form-input,textarea.form-input{padding-inline-start:14px}
+input.form-input,textarea.form-input{padding-inline-end:14px}
+textarea.form-input{font-size:.9375rem;min-height:120px}
+select.form-input{padding-inline-end:32px}
+[dir="ltr"] select.form-input{background-position:right 12px center}
+.pw-wrap .form-input{padding-right:46px;padding-left:14px}
+[dir="ltr"] .pw-wrap .form-input{padding-right:14px;padding-left:46px}
+.auth-row>:is(.check-row,.btn,.auth-alt){grid-column:1/-1}
+.how-step .card-icon{background:var(--g-brand)}
+.form-input:focus,.res-search input:focus,.tk-compose textarea:focus,.tk-escalate-form :is(select,textarea):focus,.tk-filters select:focus{border-color:var(--focus);box-shadow:0 0 0 3px var(--ring);outline:none}
+.res-search{margin-bottom:14px}
+.res-filters{margin-bottom:20px}
+.res-chip,.chat-chip{border-radius:12px;min-height:40px;padding:6px 14px;font-size:.875rem}
+.res-featured{padding:24px;margin-bottom:14px;border-radius:18px;gap:8px}
+.res-featured h3{font-size:var(--f-h3)}
+.res-card{gap:8px}
+.res-card-footer a,.res-card-footer span{font-size:var(--f-xs)}
+.contact-grid{gap:20px}
+.contact-card{gap:12px;padding:14px 18px}
+.contact-info{gap:10px}
+.star-btn{min-width:40px;min-height:40px;border-radius:10px}
+.star-btn .ico{width:24px;height:24px}
+
+.legal-wrap{max-width:820px;padding:102px 24px 64px}
+.legal-wrap h1,.about-hero h1,.settings-wrap h1,.res-wrap h1,.contact-wrap h1{font-size:var(--f-h1)}
+.legal-date{margin-bottom:20px}
+.legal-wrap h2{font-size:var(--f-h3);margin:24px 0 6px}
+.legal-wrap p,.legal-wrap li{font-size:var(--f-body);line-height:1.9}
+.legal-wrap ul{padding-right:0;padding-inline-start:22px;margin:6px 0}
+.faq-item{margin-bottom:10px}
+.faq-item summary{padding:12px 18px;min-height:48px;font-size:var(--f-card)}
+.faq-item .faq-a{padding:0 18px 14px;font-size:var(--f-body)}
+
+.auth-aside{padding:48px 40px}
+.auth-aside img{width:160px;height:auto;margin-bottom:24px}
+.auth-aside h2{font-size:var(--f-sec);margin-bottom:8px}
+.auth-aside p{font-size:var(--f-body);margin-bottom:20px}
+.auth-points{gap:10px}
+.auth-main{padding:96px 24px 48px}
+.auth-card{max-width:420px}
+#pg-register .auth-card{max-width:460px}
+.auth-card h1{font-size:var(--f-h1);margin-bottom:4px}
+.auth-card .auth-lead{font-size:var(--f-body);margin-bottom:20px}
+.auth-back{margin-bottom:14px;font-size:.875rem;min-height:40px}
+.auth-alt{margin-top:16px}
+.auth-divider{margin:16px 0}
+.check-row{margin-bottom:14px}
+.form-error,.form-ok{padding:10px 14px;margin-bottom:14px}
+
+.chat-wrap{height:calc(100vh - 70px);height:calc(100dvh - 70px);margin-top:70px}
+.chat-sidebar{width:264px;padding:16px;gap:14px}
+.chat-sidebar h3{font-size:var(--f-xs)}
+.chat-sug-btn{font-size:.875rem;line-height:1.6;padding:9px 12px;margin-bottom:6px;text-align:start}
+.chat-topbar{padding:8px 18px;gap:10px;min-height:56px}
+.chat-topbar h2{font-size:var(--f-card);margin-left:0;margin-inline-end:auto}
+.chat-body{padding:20px 18px;gap:12px}
+.chat-body>.msg,.chat-input-area>*{width:100%;max-width:800px;margin-inline:auto}
+.chat-body>.msg-user{justify-content:flex-start}
+.chat-body>.msg>div:nth-child(2){max-width:calc(100% - 44px)}
+.msg-bubble{padding:11px 15px;font-size:var(--f-body)}
+.msg-act-btn{min-width:32px;min-height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+.chat-input-area{padding:12px 18px}
+.chat-chips{margin-bottom:10px}
+.chat-input-row{border-radius:16px;padding:5px}
+.chat-input-row textarea{font-size:.9375rem;padding-block:8px}
+.chat-input-btn{width:40px;height:40px;border-radius:12px}
+
+:root{--topbar-h:70px}
+.sb-logo img{width:160px;height:auto}
+.sb-logo .sb-mark{width:40px;height:40px}
+.dash-tab,.sb-link{min-height:40px;font-size:.875rem}
+.sb-title{font-size:.75rem}
+.dash-wrap{max-width:1160px;padding:24px 40px 56px}
+body.in-dash #nav .nav-inner{padding:0 24px}
+body.in-dash #nav .nav-dash-title{font-size:var(--f-h3)}
+.dash-hero{padding:22px 24px;margin-bottom:14px;border-radius:18px}
+.dash-hero h1{font-size:var(--f-h1)}
+.dash-hero .hero-balance{padding:12px 16px;border-radius:14px}
+.dash-hero .hero-balance b,.dash-stat-num{font-size:1.5rem}
+.dash-hero-meta{margin-top:10px}
+.dash-stats{gap:12px;margin-bottom:14px}
+.dash-stat{padding:14px 16px;gap:8px 10px}
+.diag-card{padding:16px 20px;margin-bottom:14px}
+.dash-shortcuts{gap:10px;margin-bottom:20px}
+.dash-shortcut{padding:10px 16px;font-size:.875rem;font-weight:700;min-height:44px}
+.dash-section-title{margin-bottom:10px}
+.saved-list{gap:10px;margin-bottom:20px}
+.saved-item{padding:12px 14px;gap:12px}
+.tbl-head{padding:12px 20px}
+.tbl-head>div{flex-wrap:wrap}
+.tbl-actions,.tk-filters{padding:12px 20px;gap:10px}
+.tbl-subtitle{padding:18px 20px 10px;font-size:var(--f-card)}
+.tbl-section{padding:18px 20px}
+[dir="ltr"] table.tbl td[dir="ltr"]{text-align:left!important}
+[dir="ltr"] .user-menu-head span{text-align:left}
+.mob-menu .mob-link{text-align:start}
+table.tbl{font-size:.875rem}
+table.tbl th,.tbl.tbl th{padding:10px 20px;text-align:start}
+table.tbl td{padding:11px 20px}
+select.form-input.sel-sm{width:auto;min-height:40px;padding-block:2px;font-size:.875rem;border-radius:10px}
+.tk-stat{padding:12px 16px}
+.tk-stat b{font-size:1.5rem}
+.tk-drawer-head,.tk-drawer-actions{padding:14px 20px}
+.tk-drawer-body{padding:18px 20px}
+.tk-compose textarea{font-size:.9375rem;border-radius:12px}
+.tk-vis-btn{min-height:40px;font-size:.875rem;border-radius:12px}
+.icon-btn-sm{width:36px;height:36px;border-radius:10px}
+.icon-btn-sm svg{width:16px;height:16px}
+.notif-panel-head button{min-height:36px;padding:0 6px;border-radius:9px;font-weight:700}
+.notif-item time,.tk-vis-tag,.msg-srctxt small{font-size:.75rem}
+.empty-state{padding:28px 20px;font-size:.9375rem}
+.empty-state svg{width:32px;height:32px}
+.lock-card{padding:28px 20px}
+.lock-card .lock-ico{width:48px;height:48px;margin-bottom:12px}
+.lock-card .lock-ico svg{width:22px;height:22px}
+.lock-card p{font-size:var(--f-body);margin-bottom:16px}
+.avatar-big{width:64px;height:64px}
+.avatar-edit{margin-bottom:14px}
+.dash-profile-grid{gap:14px}
+.info-row{padding:10px 0}
+.tk-item{padding:12px 14px;margin-bottom:10px}
+.toast{padding:12px 16px;font-size:.9375rem}
+.idle-card{padding:24px;border-radius:18px}
+.a11y-panel{padding:16px}
+.a11y-link{min-height:40px;padding:6px 12px;font-size:.875rem;border-radius:12px}
+
+.footer{padding:48px 0 0}
+.footer .container{max-width:1160px;padding:0 40px}
+.footer-grid{gap:28px 32px;margin-bottom:32px}
+.footer-brand img{width:160px!important;height:auto!important}
+.footer-brand p{line-height:1.7;margin:12px 0}
+.footer-social-btn{width:40px;height:40px}
+.footer h4{font-size:.9375rem;margin-bottom:10px}
+.footer-partners{margin-top:24px;padding:18px 0}
+.footer-bottom{padding:16px 0}
+.footer-bottom span{font-size:.8125rem}
+
+/* تباين الوسوم والنص فوق المتدرج: 4.5 إلى 1 على الأقل */
+:root:not([data-contrast="dark"]){--t-blue:#1b62a5;--t-green:#04724d;--t-orange:#a14a06;--t-rose:#be123c;--t-teal:#0b6b64}
+:root:not([data-contrast="dark"]) .tag-purple{color:#6f3fb4}
+:root:not([data-contrast="dark"]) .tag-blue{color:var(--t-blue)}
+:root:not([data-contrast="dark"]) .tag-green{color:var(--t-green)}
+:root:not([data-contrast="dark"]) .tag-orange{color:var(--t-orange)}
+:root:not([data-contrast="dark"]) .tag-rose{color:var(--t-rose)}
+:root:not([data-contrast="dark"]) .tag-teal{color:var(--t-teal)}
+:root:not([data-contrast="dark"]) :is(.pill-green,.tk-vis-tag.pub){color:var(--t-green)}
+:root:not([data-contrast="dark"]) .pill-amber{color:var(--t-orange)}
+.dash-hero-meta,.hb-renew{color:rgba(255,255,255,.95)}
+.dash-hero-role{background:rgba(18,16,58,.3)}
+.hero-sub,.about-hero p,.cta-sec p,.auth-aside p,.auth-point,.hero-trust-item span{color:rgba(255,255,255,.95)}
+
+/* خط مكبّر على الجوال: مساحة المحادثة لا يأكلها ما تحتها، والصفحة تُمرَّر */
+@media(max-width:600px){.fs-big .chat-wrap{height:auto}.fs-big .chat-body{flex:none;height:60vh;height:60dvh}}
+.hero-chip .dot{flex-shrink:0}
+
+/* حين لا يتسع الشريط (خط مكبّر): القائمة بدل الروابط، ثم رمز الشعار وحده */
+.nav-tight .nav-links,.nav-tight #nav .nav-cta{display:none}
+.nav-tight .burger{display:flex}
+.nav-tight .nav-tools{margin-inline-start:auto}
+.nav-tighter .nav-logo img{width:62px;height:60px;object-fit:cover;object-position:right center}
+.nav-tighter body.in-dash #nav .nav-inner{padding-inline:8px;gap:4px}
+.nav-tighter body.in-dash #nav .nav-tools{gap:3px}
+.contact-card>div:last-child{min-width:0}
+.contact-card p{overflow-wrap:anywhere}
+.info-row b{min-width:0;overflow-wrap:anywhere}
+.fs-big .info-row{flex-wrap:wrap}
+.nav-tighter #nav .nav-lang svg,.nav-tighter #nav .nav-id-text{display:none}
+
+/* حلقة التركيز: لون الهوية على الفاتح، والسماوي على المتدرج والداكن */
+:focus-visible{outline-color:var(--focus)}
+.nav:not(.scrolled),.hero,.cta-sec,.about-hero,.footer,.auth-aside,.dash-hero,.dash-tab.on{--focus:#52bdf9}
+.toggle input:focus-visible+.toggle-track,.src-link:focus-visible::after{outline-color:var(--focus)}
+
+@media(min-width:901px) and (max-width:1180px){
+.nav-inner{gap:10px;padding:0 24px}
+.nav-link{padding:10px 7px}
+.nav-tools{gap:6px}
+body:not(.in-dash) #nav .nav-id-text{display:none}
+}
+@media(min-width:901px) and (max-width:980px){
+.nav-inner{gap:6px;padding:0 16px}
+.nav-link{padding:10px 5px;font-size:.875rem}
+.nav-cta,.nav-icon-btn{padding-inline:10px}
+}
+@media(max-width:900px){
+.nav-inner{height:66px;padding:0 20px;gap:8px}
+.nav-tools{gap:6px;margin-inline-start:auto}
+.skip{min-height:44px;display:flex;align-items:center}
+.nav-icon-btn,.burger{height:44px;min-width:44px}
+.burger{width:44px}
+.container,.footer .container{padding-inline:20px}
+.hero,.cta-sec{padding-inline:20px}
+.hero,.about-hero{padding-top:102px}
+.settings-wrap,.res-wrap,.contact-wrap,.legal-wrap{padding-top:90px}
+.chat-wrap{height:calc(100vh - 66px);height:calc(100dvh - 66px);margin-top:66px}
+:root{--topbar-h:66px}
+.btn,.btn-md,.res-chip,.chat-chip,.setting-btn,.chat-mode-btn,.dash-tab,.sb-link,.tk-vis-btn,.a11y-link,.auth-back,.notif-panel-head button{min-height:44px}
+.fs-btn,.a11y-fs-btn,.chat-input-btn,.icon-btn-sm,.star-btn,.footer-social-btn,.mob-close,.nav-sb-btn,.sb-close,body.in-dash #nav .nav-icon-btn,.tk-drawer-close,.msg-editbtn{width:44px;height:44px;min-width:44px;min-height:44px}
+body.in-dash #nav .nav-icon-btn.nav-lang{width:auto}
+.msg-act-btn{min-width:44px;min-height:44px}
+.pw-toggle{width:44px;height:44px;inset-inline-start:2px;align-items:center;justify-content:center}
+.auth-alt button,.res-card-footer a,.auth-card .field-hint button{min-height:44px;display:inline-flex;align-items:center}
+.nav-id{min-width:44px;min-height:44px;justify-content:center}
+.toggle{min-height:26px}
+.a11y-row label.toggle::before,.setting-row label.toggle::before{content:'';position:absolute;inset:-9px 0}
+.footer-link{min-height:44px;padding:0}
+.footer-contact a{display:inline-flex;align-items:center;min-height:44px}
+.footer-contact p{align-items:center;padding:0}
+.footer-contact .ico{margin-top:0}
+.check-row{min-height:44px;align-items:center}
+.check-row .link-btn{display:inline-flex;align-items:center;min-height:44px}
+input.form-input,select.form-input,textarea.form-input,.res-search input,.hero-search input,.hero-ph,.chat-input-row textarea,.msg-edit-input,.tk-filters select,.tk-escalate-form :is(select,textarea),.tk-compose textarea,select.form-input.sel-sm{font-size:max(16px,1rem)}
+select.form-input.sel-sm{min-height:44px}
+.dash-wrap{padding:16px 20px 40px}
+body.in-dash #nav .nav-inner{padding:0 14px}
+.auth-main{padding:86px 20px 40px}
+}
+@media(min-width:601px) and (max-width:900px){
+.values-grid,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-mission{grid-template-columns:minmax(0,1fr) auto}
+.how-steps{flex-direction:row;align-items:flex-start;gap:16px}
+}
+@media(max-width:600px){
+.sec{padding:40px 0}
+.container,.footer .container,.nav-inner{padding-inline:18px}
+.hero,.cta-sec{padding-inline:18px}
+.hero{padding-bottom:40px}.cta-sec{padding-block:40px}.about-hero{padding:90px 18px 40px}
+.hero-sub{font-size:var(--f-body)}
+.settings-wrap,.res-wrap,.contact-wrap,.legal-wrap{padding-bottom:40px}
+.legal-wrap{padding-inline:18px}
+.card,.settings-group,.rating-sec{padding:16px}
+.res-featured{padding:16px;border-radius:16px}
+.feat-grid,.res-grid,.values-grid,.settings-grid,.about-mission{gap:10px}
+.about-mission{gap:20px}
+.about-mission-visual{display:none}
+.how-steps{gap:18px}
+.dash-wrap{padding:14px 14px 32px}
+.dash-hero{padding:16px}
+.dash-stat{padding:12px 14px}
+.tbl-head,.tbl-actions,.tk-filters,.tbl-subtitle,.tbl-section{padding-inline:14px}
+table.tbl th,table.tbl td{padding-inline:14px}
+.setting-row{flex-wrap:wrap}
+.chat-topbar{padding:6px 14px;gap:6px;flex-wrap:nowrap}
+.chat-topbar h2{flex:1;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-topbar .chat-mode-btn{padding-inline:10px}
+.chat-topbar .chat-input-btn{flex-shrink:0}
+/* البريد وكلمة المرور وتفضيل الإجابة بعرض السطر كاملاً حتى لا يُقص نصها */
+.auth-row>.form-group:nth-child(n+3){grid-column:1/-1}
+.chat-body{padding:14px}
+.chat-input-area{padding:10px 14px}
+.chat-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chat-chips .chat-chip{flex-shrink:0}
+.footer{padding:40px 0 0}
+.footer-bottom span{font-size:.75rem}
+.idle-card{padding:18px}
+}
+@media(max-width:430px){.chat-topbar h2{font-size:.875rem}}
+@media(max-width:374.98px){.chat-topbar h2{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.chat-mode-btns{margin-inline-end:auto}}
+@media(max-width:330px){.footer-bottom span{margin-inline:0}}
+/* الشعار الكامل لا يقل عن 160 بكسل، فإن لم يتسع له الشريط ظهر رمزه وحده */
+@media(max-width:374.98px){.nav-logo img{width:62px;height:60px;object-fit:cover;object-position:right center}}
+@media(max-width:479.98px){#nav.nav-signed .nav-logo img{width:62px;height:60px;object-fit:cover;object-position:right center}}
+
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-line{from{transform:scaleX(0)}}
+@keyframes m-tick{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:no-preference){
+.anim.in:not(.hero-seq){animation:m-rise var(--t3) var(--ease) backwards}
+.btn,.nav-cta,.nav-icon-btn,.res-chip,.chat-chip,.chat-sug-btn,.icon-btn-sm,.footer-social-btn,.card,.saved-item,.dash-shortcut{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+.nav-moved .page.active{animation:fadeIn var(--t2) var(--ease)}
+.seg-i{transition:transform var(--t2) var(--ease)}
+.user-menu.open,.notif-panel.open,.a11y-panel:not([hidden]){animation:m-pop var(--t2) var(--ease);transform-origin:top}
+.idle-warn:not([hidden]){animation:fadeIn var(--t2) var(--ease)}
+.idle-warn:not([hidden]) .idle-card{animation:m-pop var(--t2) var(--ease)}
+.faq-item[open] .faq-a{animation:m-rise var(--t2) var(--ease)}
+.form-error.on,.form-ok.on,.res-chip.on,.msg-suggestions .chat-chip,.msg-srccard{animation:m-pop var(--t2) var(--ease)}
+.toast{animation:m-rise var(--t2) var(--ease)}
+.toast.ok svg{animation:m-tick var(--t3) var(--ease) backwards}
+.star-btn.active .ico{animation:m-tick var(--t2) var(--ease)}
+.trial-track i,.pw-meter i{transition:width var(--t3) var(--ease),background var(--t2)}
+:is(.btn,.nav-cta,.nav-icon-btn,.res-chip,.chat-chip,.chat-sug-btn,.icon-btn-sm,.setting-btn,.chat-mode-btn,.chat-input-btn,.hero-search-btn,.dash-tab,.dash-shortcut):not([disabled]):active{transform:scale(.98);transition-duration:var(--t1)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.card:hover,.saved-item:hover,.dash-stats .dash-stat:hover,.dash-shortcut:hover{transform:translateY(-2px)}
+:is(.btn,.nav-cta,.res-chip,.chat-chip,.footer-social-btn):not([disabled]):hover{transform:translateY(-2px)}
+.src-card:hover .src-dom{text-decoration:underline}
+.res-card-footer a:hover{text-decoration:underline}
+}
+@media print{.anim,.hero-seq{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important}}
 </style>
 
 </head>
 <body>
 <a href="#main" class="skip">تخطي إلى المحتوى الرئيسي</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-<symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-<symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
-<symbol id="ic-a11y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 8v6"/><path d="M8 10l4 2 4-2"/><path d="M10 18l2-4 2 4"/><path d="M8 22l2-4"/><path d="M16 22l-2-4"/></symbol>
-<symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
-<symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
-<symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
-<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
-<symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
-<symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-<symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
-<symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
-<symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
-<symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-<symbol id="ic-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
-<symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
-<symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-<symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-<symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
-<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="ic-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
-<symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+<symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+<symbol id="ic-a11y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><path d="M12 8v6"/><path d="M8 10l4 2 4-2"/><path d="M10 18l2-4 2 4"/><path d="M8 22l2-4"/><path d="M16 22l-2-4"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+<symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="ic-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="ic-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="ic-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.600 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
 <symbol id="ic-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
-<symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
-<symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
-<symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
-<symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
-<symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
-<symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
-<symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 4.56 2.95A4.5 4.5 0 0 1 20 9.5a4.5 4.5 0 0 1-2.59 4.07A5 5 0 0 1 12 18"/><path d="M12 2a5 5 0 0 0-4.56 2.95A4.5 4.5 0 0 0 4 9.5a4.5 4.5 0 0 0 2.59 4.07A5 5 0 0 0 12 18"/><path d="M12 18v4"/><path d="M8 10h.01"/><path d="M16 10h.01"/></symbol>
-<symbol id="ic-hand-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="M7 21l1.6-1.4c.3-.4.8-.6 1.4-.6h4c.8 0 1.6-.3 2.1-.9l4.8-4.3a2 2 0 0 0-2.7-2.9L15 14"/><path d="M12 4l-1.5 1.5a2.12 2.12 0 0 0 0 3c.8.8 2.2.8 3 0L12 4z"/></symbol>
-<symbol id="ic-graduation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><line x1="22" y1="10" x2="22" y2="16"/></symbol>
-<symbol id="ic-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
-<symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
-<symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 4.56 2.95A4.5 4.5 0 0 1 20 9.5a4.5 4.5 0 0 1-2.59 4.07A5 5 0 0 1 12 18"/><path d="M12 2a5 5 0 0 0-4.56 2.95A4.5 4.5 0 0 0 4 9.5a4.5 4.5 0 0 0 2.59 4.07A5 5 0 0 0 12 18"/><path d="M12 18v4"/><path d="M8 10h.01"/><path d="M16 10h.01"/></symbol>
+<symbol id="ic-hand-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="M7 21l1.6-1.4c.3-.4.8-.6 1.4-.6h4c.8 0 1.6-.3 2.1-.9l4.8-4.3a2 2 0 0 0-2.7-2.9L15 14"/><path d="M12 4l-1.5 1.5a2.12 2.12 0 0 0 0 3c.8.8 2.2.8 3 0L12 4z"/></symbol>
+<symbol id="ic-graduation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><line x1="22" y1="10" x2="22" y2="16"/></symbol>
+<symbol id="ic-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
 <symbol id="ic-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></symbol>
-<symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
-<symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
-<symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
-<symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
-<symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-<symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
-<symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11l2 2 4-4"/><line x1="9" y1="17" x2="15" y2="17"/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+<symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11l2 2 4-4"/><line x1="9" y1="17" x2="15" y2="17"/></symbol>
 <symbol id="ic-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 3 7"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="6" y1="10" x2="6" y2="17"/><line x1="10" y1="10" x2="10" y2="17"/><line x1="14" y1="10" x2="14" y2="17"/><line x1="18" y1="10" x2="18" y2="17"/></symbol>
 <!-- شعارات المنصات الرسمية (Simple Icons، رخصة CC0): مصمتة بلون النص، بخلاف بقية الأيقونات المخطّطة -->
 <symbol id="ic-brand-x" viewBox="0 0 24 24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
@@ -1447,7 +1821,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <!-- SETTINGS PAGE -->
 <div class="page" id="pg-settings">
 <div class="settings-wrap container">
-<div class="sec-header" style="text-align:right;margin-bottom:var(--s8);">
+<div class="sec-header" style="text-align:start;margin-bottom:var(--s8);">
 <h1 class="sec-title anim">إعدادات إمكانية الوصول</h1>
 <p class="sec-sub anim" style="margin-bottom:0">اضبط وصال بما يناسبك، وتُطبَّق التغييرات فوراً</p>
 </div>
@@ -1580,11 +1954,11 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 </div>
 <div class="card dash-stat glass anim admin-only blk" style="transition-delay:.5s">
 <div class="dash-stat-icon" style="background:rgba(62,158,237,.1);color:var(--blue)"><svg class="ico ico-lg"><use href="#ic-clock"/></svg></div>
-<div><div class="dash-stat-num" id="stTtfb">0</div><div class="dash-stat-label">مللي‌ثانية لأول كلمة (٧ أيام)</div></div>
+<div><div class="dash-stat-num" id="stTtfb">0</div><div class="dash-stat-label">مللي‌ثانية لأول كلمة (7 أيام)</div></div>
 </div>
 <div class="card dash-stat glass anim admin-only blk" style="transition-delay:.6s">
 <div class="dash-stat-icon" style="background:rgba(129,79,195,.1);color:var(--secondary)"><svg class="ico ico-lg"><use href="#ic-zap"/></svg></div>
-<div><div class="dash-stat-num" id="stTotal">0</div><div class="dash-stat-label">مللي‌ثانية لاكتمال الرد (٧ أيام)</div></div>
+<div><div class="dash-stat-num" id="stTotal">0</div><div class="dash-stat-label">مللي‌ثانية لاكتمال الرد (7 أيام)</div></div>
 </div>
 </div>
 <div class="card glass anim super-only blk diag-card" id="chatDiag">
@@ -1857,7 +2231,7 @@ code{background:rgba(80,57,168,.08);padding:1px 6px;border-radius:6px}
 <div class="tbl-head"><h3>إرسال دعوات</h3><span id="svyQuota" style="color:var(--muted);font-size:var(--f-sm)"></span></div>
 <form onsubmit="sendSurveyInvites(event)" style="padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
 <div class="form-group"><label for="svyCampaign">اسم الحملة</label><input class="form-input" id="svyCampaign" maxlength="80" required placeholder="مثال: جمعيات ذوي الإعاقة، سبتمبر" autocomplete="off"></div>
-<div class="form-group"><label for="svyEmails">البريد الإلكتروني للمدعوين</label><textarea class="form-input" id="svyEmails" rows="3" required placeholder="بريد في كل سطر أو مفصولة بفواصل، وبحد أقصى ٥٠ بريداً في الدفعة"></textarea></div>
+<div class="form-group"><label for="svyEmails">البريد الإلكتروني للمدعوين</label><textarea class="form-input" id="svyEmails" rows="3" required placeholder="بريد في كل سطر أو مفصولة بفواصل، وبحد أقصى 50 بريداً في الدفعة"></textarea></div>
 <div><button class="btn btn-md btn-primary" id="svySendBtn" type="submit"><svg class="ico"><use href="#ic-send"/></svg> إرسال الدعوات</button></div>
 </form>
 </div>
@@ -2346,8 +2720,9 @@ const pages=['home','chat','settings','dashboard','resources','about','contact',
 
 function go(p){
 if(!pages.includes(p))return;
+if(_curPage&&_curPage!==p)document.body.classList.add('nav-moved');
 _curPage=p;
-document.body.classList.toggle('in-dash',p==='dashboard');
+document.body.classList.toggle('in-dash',p==='dashboard');navFit();
 if(p!=='dashboard')closeSidebar(true);
 document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
 document.getElementById('pg-'+p).classList.add('active');
@@ -2385,11 +2760,22 @@ nav.classList.toggle('scrolled',window.scrollY>40);
 }
 },{passive:true});
 
+// الشريط العلوي: إن لم تتسع له الشاشة بعد تكبير الخط تنتقل روابطه إلى القائمة
+function navFit(){
+const r=document.documentElement,n=document.querySelector('#nav .nav-inner');if(!n)return;
+r.classList.remove('nav-tight','nav-tighter');
+const over=()=>n.scrollWidth>n.clientWidth+1;
+if(over())r.classList.add('nav-tight');
+if(over())r.classList.add('nav-tighter');
+}
+addEventListener('resize',navFit);
 // Font size: يُحفظ ويُطبَّق قبل أول رسم (السكربت الصغير أعلى الصفحة)، ويُعلَن لقارئ الشاشة عند تغييره
 function setFS(v,quiet){
 _fs=Math.max(80,Math.min(150,v));
 document.documentElement.style.setProperty('--f-scale',_fs);
+document.documentElement.classList.toggle('fs-big',_fs>120);
 if(!quiet)LS.set('fs',_fs);
+navFit();
 const d=document.getElementById('fsVal');
 if(d)d.textContent=String(_fs).replace(/\d/g,d=>'0123456789'[d])+'%';
 const live=document.getElementById('a11yLive');
@@ -2652,7 +3038,7 @@ inp.value=text;autoResize(inp);_dictated=true;
 setStreamStatus('كتبنا سؤالك في خانة الرسالة. راجعه ثم أرسله.');
 }
 function dictateBrowser(SR,btn){
-_rec=new SR();_rec.lang='ar-SA';_rec.continuous=false;_rec.interimResults=false;
+_rec=new SR();_rec.lang=LANG==='en'?'en-US':'ar-SA';_rec.continuous=false;_rec.interimResults=false;
 _rec.onresult=e=>dictated(e.results[0][0].transcript);
 _rec.onerror=e=>{
   if(e.error==='not-allowed')toast('اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، ثم حاول مرة أخرى.','err');
@@ -2723,10 +3109,30 @@ resApply();
 
 // Intersection Observer for .anim — عناصر الواجهة الرئيسية (.hero-seq) يظهرها heroIntro() بترتيبها
 function initAnims(){
+/* العنصر ظاهر قبل أن يصل إليه التمرير، وتبدأ حركته مع أول بكسل يدخل الشاشة،
+   والإخوة بينهم 50 جزءاً من الألف وست درجات على الأكثر */
 const obs=new IntersectionObserver((entries)=>{
-entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
-},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+const n=new Map();
+entries.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,k=n.get(t.parentElement)||0;n.set(t.parentElement,k+1);
+t.style.transitionDelay='';t.style.animationDelay=Math.min(k,5)*50+'ms';t.classList.add('in');obs.unobserve(t);});
+});
 document.querySelectorAll('.anim:not(.in):not(.hero-seq)').forEach(el=>obs.observe(el));
+}
+/* المؤشر المنزلق تحت الخيار المختار في أزرار الاختيار المتجاورة */
+function segInit(){
+  if(!window.ResizeObserver)return;
+  document.querySelectorAll('.chat-mode-btns,.setting-btns').forEach(box=>{
+    const i=document.createElement('i');i.className='seg-i';i.setAttribute('aria-hidden','true');
+    const put=()=>{
+      const on=box.querySelector('button.on');
+      if(on&&on.offsetWidth){i.style.width=on.offsetWidth+'px';i.style.transform='translateX('+on.offsetLeft+'px)';}
+      box.classList.toggle('seg',!!(on&&on.offsetWidth));
+    };
+    box.appendChild(i);
+    const ro=new ResizeObserver(put),mo=new MutationObserver(put);
+    box.querySelectorAll('button').forEach(b=>{ro.observe(b);mo.observe(b,{attributes:true,attributeFilter:['class']});});
+    put();
+  });
 }
 
 // Escape key
@@ -2794,11 +3200,11 @@ function applyA11y(){
   const sr=g('voiceSrcRow');
   if(sr){sr.hidden=!VOICE.srv;[...g('voiceSrcBtns').children].forEach((b,i)=>b.classList.toggle('on',(A11Y.voiceSrc!=='device')===(i===0)));}
 }
-function setVoice(v,btn){A11Y.voice=v;saveA11y();speakText('مرحباً، أنا صوت وصال');}
-function setVoiceSrc(v){A11Y.voiceSrc=v;saveA11y();speakText('مرحباً، أنا صوت وصال');}
+function setVoice(v,btn){A11Y.voice=v;saveA11y();speakText(ui('مرحباً، أنا صوت وصال'));}
+function setVoiceSrc(v){A11Y.voiceSrc=v;saveA11y();speakText(ui('مرحباً، أنا صوت وصال'));}
 function setReadMode(v,btn){A11Y.readMode=v;saveA11y();}
-function pickVoice(){
-  try{const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));
+function pickVoice(ln){
+  try{const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(ln||'ar'));
   if(!vs.length)return null;
   const f=vs.find(v=>/female|zariyah|salma|hoda|laila|amira|farah/i.test(v.name));
   const m=vs.find(v=>/male|naayf|hamed|majed|tarik|fahad/i.test(v.name));
@@ -2819,13 +3225,13 @@ function resApply(){
 function resAsk(el){
   const card=el.closest('.res-card,.res-featured');
   const t=card?(card.querySelector('h4,h3')||{textContent:''}).textContent.trim():'';
-  if(t)askText('اشرح لي بالتفصيل: '+t+'، مع الخطوات والجهات المسؤولة');
+  if(t)askText(LANG==='en'?'Explain in detail: '+t+', with the steps and the responsible bodies':'اشرح لي بالتفصيل: '+t+'، مع الخطوات والجهات المسؤولة');
 }
 
 
 /* ---------- أرقام عربية ---------- */
 function ar(n){return String(n).replace(/\d/g,d=>'0123456789'[d]);}
-function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'});}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'});}
 function fmtWhen(ts){
   const diff=Date.now()-ts;
   if(diff<6e4)return 'الآن';
@@ -2983,8 +3389,10 @@ function clearMsgs(){['loginErr','loginOk','regErr','regOk'].forEach(i=>showMsg(
 function btnLoad(id,on,label){
   const b=document.getElementById(id);if(!b)return;
   b.disabled=on;
-  if(on){b.dataset.html=b.innerHTML;b.innerHTML='<span class="spin"></span> '+(label||'لحظة...');}
-  else if(b.dataset.html){b.innerHTML=b.dataset.html;}
+  b.setAttribute('aria-busy',on);
+  // عناصر الزر نفسها تعود كما كانت، فتبقى ترجمتها قابلة للتبديل
+  if(on){if(!b._kids)b._kids=[...b.childNodes];b.innerHTML='<span class="spin"></span> '+(label||'لحظة...');}
+  else if(b._kids){b.replaceChildren(...b._kids);b._kids=null;}
 }
 
 function nPhone(p){p=p.replace(/[\s\-()]/g,'');if(/^\+9665\d{8}$/.test(p))return '0'+p.slice(4);if(/^9665\d{8}$/.test(p))return '0'+p.slice(3);return p;}
@@ -3068,7 +3476,7 @@ function doLogout(){sessionEnded('manual');}
 function syncAuthUI(){
   const guest=document.querySelectorAll('.nav-guest'),user=document.getElementById('navUser');
   guest.forEach(e=>e.classList.toggle('off',!!USER));
-  document.getElementById('nav')?.classList.toggle('nav-signed',!!USER);   // أضيق الشاشات: رمز الشعار وحده
+  document.getElementById('nav')?.classList.toggle('nav-signed',!!USER);setTimeout(navFit);   // أضيق الشاشات: رمز الشعار وحده
   if(user){user.classList.toggle('on',!!USER);
     if(USER){
       paintAvatars();
@@ -3107,7 +3515,7 @@ const AVATAR_MAX_BYTES=20*1024*1024,AVATAR_SIZE=512;
 let _avatarBusy=false;
 function paintAvatarEl(el,alt){
   if(!el||!USER)return;
-  const initial=(USER.name||'م').trim().charAt(0);
+  const initial=(userShown()||(LANG==='en'?'W':'م')).trim().charAt(0).toUpperCase();
   el.textContent='';
   if(!USER.avatar){el.textContent=initial;return;}
   const i=document.createElement('img');i.alt=alt||'';
@@ -3255,7 +3663,7 @@ function askText(t){go('chat');setTimeout(()=>{const i=document.getElementById('
 function askQuestion(t){const i=document.getElementById('chatInput');if(i)i.value=t;send();}
 
 /* ---------- الرد الفوري المتدفق (chat-stream.php) ----------
-   fetch+getReader لا EventSource: نحتاج إرسال جسم POST (السؤال + آخر ٦ أدوار
+   fetch+getReader لا EventSource: نحتاج إرسال جسم POST (السؤال + آخر 6 أدوار
    من السجل) لا معامِلات رابط — EventSource لا يرسل جسماً أصلاً. */
 function streamReply(txt,qEl){
   const p=streamReplyRun(txt,qEl);
@@ -3629,8 +4037,9 @@ function voiceFellBack(){
 function speakDevice(s,next){
   if(!('speechSynthesis' in window)){next();return;}
   const u=new SpeechSynthesisUtterance(s);
-  u.lang='ar-SA';u.rate=A11Y.rate||1;
-  const v=pickVoice();if(v)u.voice=v;
+  const ln=ANY_AR.test(s)?'ar':'en';
+  u.lang=ln==='ar'?'ar-SA':'en-US';u.rate=A11Y.rate||1;
+  const v=pickVoice(ln);if(v)u.voice=v;
   u.onend=u.onerror=next;
   window.speechSynthesis.speak(u);
 }
@@ -3696,6 +4105,7 @@ function isSmallTalkOnly(t){
   return new RegExp('^(?:(?:'+SMALL_TALK_WORDS+')(?: |$))+$').test(t);
 }
 function smallTalk(raw){
+  if(!ANY_AR.test(raw)){const e=smallTalkEn(raw);if(e)return e;}
   const t=normAr(raw), w=t?t.split(' ').length:0, short=w<=5;
   if(!isSmallTalkOnly(t))return null;
   if(/سلام عليكم|^سلام$|^السلام$/.test(t))
@@ -3740,7 +4150,44 @@ const KB=[
 {k:['لغه الاشاره','لغة الاشارة','لغة الإشارة','الصم','ترجمه اشاره','ترجمة إشارة','ضعاف السمع'],a:'وصال حالياً لا يوفر ترجمة بلغة الإشارة، ونعمل على إضافتها بالتعاون مع مختصين ومترجمين معتمدين، لأن جودة لغة الإشارة لا تُرتجل.\n\nإلى ذلك الحين، خدمات الصم وضعاف السمع تقدمها جهات متخصصة مثل الجمعيات المرخصة لخدمة الصم في مناطق المملكة، وتجدها عبر المركز الوطني لتنمية القطاع غير الربحي، إضافة إلى خدمات الترجمة الفورية التي توفرها بعض الجهات الحكومية في فروعها.\n\nتحب أدلّك على أقرب الجمعيات المتخصصة؟',src:{n:'هيئة رعاية الأشخاص ذوي الإعاقة',u:'apd.gov.sa'}},
 {k:['وصول شامل','تهيئه المباني','تهيئة المباني','منحدرات','كود البناء','مبنى مهيا','مبنى مهيأ'],a:'الوصول الشامل حق نظامي: كود البناء السعودي واشتراطات الجهات البلدية تلزم المرافق العامة بتوفير منحدرات ومداخل ومواقف ودورات مياه مهيأة، وتتابع هيئة رعاية الأشخاص ذوي الإعاقة سياسات التهيئة والتمكين.\n\nلو صادفت مرفقاً عاماً غير مهيأ، تقدر تبلّغ عبر منصة بلدي أو قنوات الجهة المشغّلة للمرفق.',src:{n:'هيئة رعاية الأشخاص ذوي الإعاقة',u:'apd.gov.sa'}}
 ];
+/* النسخة الإنجليزية من الردود المحلية وقاعدة المعرفة أعلاه، بالترتيب نفسه: تعمل حين
+   يُكتب السؤال بحروف لاتينية ولا يصل رد من الخادم */
+const KB_EN=[
+{k:/disability card|proof of disability|(get|issue|apply).* card/,a:'The disability card is an official document issued by the Ministry of Human Resources and Social Development. It opens the way to dedicated services and facilities.\n\nGeneral steps:\n• Sign in to the ministry\'s online platform with your National Access account\n• Submit a request for the card and attach the medical report that states the type and degree of disability\n• Follow the status of the request on the same platform until it is approved\n\nBody: Ministry of Human Resources and Social Development.\nWould you like me to explain one of these steps?',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/comprehensive rehabilitation|rehabilitation allowance/,a:'The comprehensive rehabilitation allowance is monthly financial support paid by the Ministry of Human Resources and Social Development to eligible people with disabilities, according to the type and degree of disability.\n\nGeneral steps:\n• Apply on the ministry\'s online platform with your National Access account\n• Attach the medical report and bank account details\n• Follow the status of the request until it is approved and paid\n\nThe amount depends on the assessment of the case, and the final reference is the official service page.',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/financial|allowance|pension|social security/,a:'Financial support for people with disabilities in the Kingdom comes through more than one channel:\n\n• The financial allowance for people with disabilities from the Ministry of Human Resources and Social Development, paid according to the type and degree of disability and the eligibility conditions\n• The developed social security programme for eligible families\n• Support for devices and services through rehabilitation centres\n\nYou apply online on the ministry\'s platforms. Amounts and conditions are updated regularly, so it is always more accurate to check the official platform or call the beneficiary service centre.\nWould you like me to explain the general eligibility conditions?',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/sign language|deaf|hard of hearing/,a:'Wesal does not offer sign language translation at present. We are working on adding it with specialists and certified interpreters, because the quality of sign language cannot be improvised.\n\nUntil then, services for deaf and hard of hearing people are offered by specialised bodies, such as the licensed associations that serve deaf people across the Kingdom. You can find them through the National Center for Non-Profit Sector, in addition to the interpreting services that some government bodies offer in their branches.\n\nWould you like me to guide you to the nearest specialised associations?',src:{n:'Authority for the Care of Persons with Disabilities',u:'apd.gov.sa'}},
+{k:/building|ramp|accessible place|universal access/,a:'Universal access is a legal right. The Saudi Building Code and municipal requirements oblige public facilities to provide ramps, entrances, parking and accessible toilets, and the Authority for the Care of Persons with Disabilities follows up accessibility and empowerment policies.\n\nIf you come across a public facility that is not accessible, you can report it on the Balady platform or through the channels of the body that runs the facility.',src:{n:'Authority for the Care of Persons with Disabilities',u:'apd.gov.sa'}},
+{k:/\b(work|job|employ\w*|dismissal|discriminat\w*)\b/,a:'You have clear rights at work, guaranteed by the Saudi Labour Law and the Law on the Rights of Persons with Disabilities:\n\n• Protection from discrimination in hiring, pay and promotion because of disability\n• Your right to suitable adjustments to the workplace and its tools\n• Programmes that support employment, such as Tawafuq from the Human Resources Development Fund (HADAF) and the Taqat platform\n• Establishments are encouraged to employ people with disabilities under Nitaqat\n\nIf you face discrimination, you can file a complaint with the Ministry of Human Resources through its official channels.\nWould you like details about the Tawafuq programme?',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/educat|school|universit|scholarship|study/,a:'Education is a right guaranteed to you at every stage:\n\n• General education: inclusion schools and programmes and special education classes through the Ministry of Education\n• Universities: dedicated centres for students with disabilities that provide adjustments, assistive technology and adapted exams\n• Scholarships and support programmes announced by universities and donors\n\nStart by contacting the education department in your region or the disability centre at the university you want.\nTell me your stage of study and I will guide you more precisely.',src:{n:'Ministry of Education',u:'moe.gov.sa'}},
+{k:/assistive|screen reader|braille|technolog/,a:'Assistive technology is chosen according to the type of need:\n\n• Visual disability: screen readers (VoiceOver and TalkBack are built into phones), magnifiers and braille displays\n• Hearing disability: hearing aids, live transcription apps and sign language interpreting services\n• Physical disability: alternative controls, voice dictation and eye tracking devices\n• Learning difficulties: apps for reading aloud and organising tasks\n\nTell me the type of disability and the device you use, and I will suggest specific tools you can start with today.',src:{n:'Authority for the Care of Persons with Disabilities',u:'apd.gov.sa'}},
+{k:/health|treatment|rehabilitat|hospital|wheelchair|hearing aid|medical insurance/,a:'Health and rehabilitation services are available through more than one path:\n\n• Diagnosis and assessment: from health centres and government hospitals\n• Medical rehabilitation: rehabilitation departments and centres in hospitals\n• Comprehensive rehabilitation centres: care and services for people with eligible disabilities\n• Prosthetic and assistive devices: provided by health bodies and rehabilitation centres according to the assessment\n\nThe easiest place to start is an assessment appointment at your health centre, which will refer you to the right body.\nWhich type of service are you looking for exactly?',src:{n:'Ministry of Health',u:'moh.gov.sa'}},
+{k:/travel|flight|airport|airline/,a:'There are facilities that help you when you travel:\n\n• National carriers offer special discounts for people with disabilities (and often for a companion). You activate them by proving the disability when booking or through customer service\n• Airports offer free assistance: reception, wheelchairs and priority in procedures. Ask the carrier for it 48 hours before your trip\n• Special seats and equipment on board as needed\n\nRates and details change with the policy of each carrier, so confirm them through its official channels before booking.\nAre you planning to travel inside the Kingdom or abroad?',src:{n:'General Authority of Civil Aviation',u:'gaca.gov.sa'}},
+{k:/parking/,a:'Parking for people with disabilities is a legal right:\n\n• It is reserved in public and commercial facilities with clear signs, at the closest point to the entrances\n• Using it requires the parking card or permit issued on the basis of proof of disability\n• Parking there without a permit is a traffic violation punishable by law\n\nIssuing and details are through the traffic authorities and the disability card.\nWould you like the steps for getting a parking permit?',src:{n:'Unified National Platform',u:'my.gov.sa'}},
+{k:/association|organi[sz]ation|community|volunteer/,a:'Many bodies offer community support:\n\n• Specialised associations for almost every type of disability (physical, visual, hearing, autism, Down syndrome and others) that offer programmes, services and family support\n• King Salman Center for Disability Research: a research and knowledge reference in the field of disability\n• Authority for the Care of Persons with Disabilities: the body responsible for regulation and follow-up\n\nTell me your city and the type of support you need, and I will guide you to the nearest suitable body.',src:{n:'National Center for Non-Profit Sector',u:'ncnp.gov.sa'}},
+{k:/priority|queue/,a:'One of your important and simple rights: priority in completing transactions.\n\nGovernment and service bodies are required to give people with disabilities priority in service and to provide accessible counters. Showing the disability card is usually enough, and some bodies offer dedicated lanes or counters.\n\nIf a body does not comply, document the situation and send your remark through its channels or the official reporting platforms.\nHas something specific happened to you that you would like to know how to handle?',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/\blaws?\b|regulation|my rights|what rights/,a:'The legal framework for your rights in the Kingdom is based on:\n\n• The Disability Welfare Law: the first foundation of rights and services\n• The Law on the Rights of Persons with Disabilities: the more recent one, which strengthens protection from discrimination and widens rights in education, work, health and access\n• The Authority for the Care of Persons with Disabilities: responsible for regulation and follow-up\n\nIn short, you have written and binding legal rights, and there are official complaint channels for any violation.\nWould you like me to detail your rights in one field, such as work, education or health?',src:{n:'Ministry of Human Resources and Social Development',u:'hrsd.gov.sa'}},
+{k:/housing|mortgage|home loan/,a:'For housing, there are government support programmes that may give priority or facilities to families that include people with disabilities, and their criteria change regularly.\n\nIt is more accurate to check the current criteria and your case directly on the platform of the Ministry of Municipalities and Housing and the Sakani programme, and to have your disability card ready among your documents.\n\nWould you like me to prepare a list of the documents usually needed for support requests?',src:{n:'Sakani programme (Ministry of Municipalities and Housing)',u:'sakani.sa'}},
+{k:/wesal|platform|website/,a:'Wesal is a Saudi platform powered by artificial intelligence, and this is what it offers you:\n\n• Answers to your questions about rights, services and assistive technologies in clear language\n• An interface that adapts to you: reading aloud, high contrast and larger text from the accessibility settings page\n• A free account with a question balance that renews automatically every 6 hours\n\nAsk me anything about your needs, or browse the guide for ready topics.',src:{n:'Wesal team',u:'wesalinnovation.sa'}}
+];
+function smallTalkEn(raw){
+  const t=raw.toLowerCase().replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!t||t.split(' ').length>6)return null;
+  if(/^(hi|hello|hey|good (morning|afternoon|evening)|salam|assalamu alaikum)( there| wesal)?$/.test(t))return 'Hello, and welcome to Wesal.\nHow can I help you today? Ask me about your rights, the services available to you, or assistive technologies.';
+  if(/^(thanks|thank you|many thanks|thank you (so|very) much|thanks a lot)( wesal)?$/.test(t))return 'You are welcome.\nIf another question comes to mind, I am here.';
+  if(/^(bye|goodbye|see you|good night)( wesal)?$/.test(t))return 'Goodbye, and take care.\nWhenever you need information, Wesal is here for you.';
+  if(/^(who are you|what are you|introduce yourself)$/.test(t))return 'I am Wesal, an AI assistant for people with disabilities in the Kingdom.\nI answer questions about your rights, the services and support available to you, and assistive technologies, with information from official Saudi sources.\nWhat would you like to know?';
+  return null;
+}
+function localAnswerEn(q){
+  const t=q.toLowerCase();
+  if(/chat ?gpt|\bgpt|gemini|claude|\bapi\b|which model|what model/.test(t))
+    return {a:'I am Wesal, an AI assistant built to serve people with disabilities in the Kingdom. I rely on a knowledge base from official Saudi bodies, most notably the Ministry of Human Resources, the Authority for the Care of Persons with Disabilities and the King Salman Center for Disability Research.\n\nI do not share the details of the technical setup, but I will gladly help you with any question about rights, services and assistive technologies. Where would you like to start?',src:{n:'Wesal team',u:'wesalinnovation.sa'}};
+  for(const e of KB_EN)if(e.k.test(t))return {a:e.a,src:e.src};
+  return {a:'I would like to check a little before I answer, so that the answer is useful to you.\n\nWhich side is your question about?\n• Your rights and the laws\n• Services and procedures: disability card, financial support, education, health\n• Assistive technologies\n• Employment and work\n\nPlease write your question again in one clear sentence, such as “How do I get a disability card?”, and I will give you a full answer.',src:null};
+}
 function localAnswer(q){
+  if(!ANY_AR.test(q))return localAnswerEn(q);
   const t=normAr(q);
   const greet=smallTalk(q); if(greet)return {a:greet,src:null};
   if(/اي نموذج|شات جي|chatgpt|gpt|gemini|جيميناي|api|كلود|claude|مبني علي/.test(t))
@@ -3833,12 +4280,13 @@ function openDashTab(name){
   if(_curPage!=='dashboard')go('dashboard');
   dashTab(name);
 }
-/* نص يُعيَّن ديناميكياً ثم يُترجَم فوراً إن كانت الواجهة إنجليزية — يمسح ذاكرة
-   الترجمة السابقة للعنصر حتى لا يُستعاد نص قديم عند الرجوع للعربية. */
-function setTxt(el,v){if(!el)return;el.textContent=v;delete el.dataset.arT;if(LANG==='en')swapTextNodes(el,TXT,true);}
+/* نص يُعيَّن ديناميكياً ثم يُترجَم فوراً إن كانت الواجهة إنجليزية */
+function setTxt(el,v){if(!el)return;el.textContent=v;trTree(el);}
+/* الاسم المعروض بلغة الواجهة إن كتبه صاحبه بالحروف الإنجليزية أيضاً */
+function userShown(){return USER?((LANG==='en'&&USER.name_en)||USER.name||''):'';}
 function paintDashHello(){
   const hello=document.getElementById('dashHello'),sub=document.getElementById('dashSubline');
-  if(USER){hello.textContent=(LANG==='en'?'Welcome, ':'مرحباً ')+(USER.name||'').split(' ')[0];delete hello.dataset.arT;
+  if(USER){hello.textContent=(LANG==='en'?'Welcome, ':'مرحباً ')+userShown().split(' ')[0];
     setTxt(sub,USER.role==='admin'?'دخلت بصفة مدير النظام. تدير المستخدمين والرسائل والطلبات وسجل العمليات من القائمة الجانبية.':(USER.role==='mod'?'دخلت بصفة مشرف. تتابع المستخدمين والرسائل والاستبيانات من القائمة الجانبية.':(USER.role==='reviewer'?'دخلت بصفة مراجع محتوى. تصلك بلاغات دقة المعلومات في قسم تذاكر الدعم.':'هنا تجد محادثاتك ورصيدك وإعداداتك.')));
   }else{setTxt(hello,'مرحباً بك في وصال');setTxt(sub,'أنشئ حساباً مجانياً لنحفظ محادثاتك وتحصل على رصيد أكبر.');}
   const hr=document.getElementById('dashHeroRole');
@@ -3852,7 +4300,6 @@ function paintDashTitle(){
   const t=document.getElementById('dashTitle'),b=document.querySelector('.dash-tab.on .sb-label');
   if(!t||!b)return;
   t.textContent=b.textContent.trim();
-  delete t.dataset.arT;
 }
 /* المجموعة التي لا يملك المستخدم أي تبويب فيها تختفي بعنوانها، والتبويب
    النشط إن سُحبت صلاحيته (خروج مثلاً) يرجع للنظرة العامة. */
@@ -4046,7 +4493,7 @@ function renderUsers(){
   rows.forEach(u=>{
     const me=USER&&u.id===USER.id, susp=u.status==='suspended';
     const tr=document.createElement('tr');
-    if(susp)tr.style.opacity='.6';
+    if(susp)tr.style.background='var(--surface-alt)';
     tr.innerHTML='<td><b class="c-n" style="color:var(--ink)"></b><br><span class="c-e" dir="ltr" style="color:var(--muted);font-size:var(--f-xs)"></span></td>'
       +'<td class="c-ph" dir="ltr" style="text-align:right"></td>'
       +'<td class="c-role"></td><td class="c-st"></td>'
@@ -4061,7 +4508,7 @@ function renderUsers(){
     if(manage&&!me){
       const sel=document.createElement('select');
       sel.className='form-input';
-      sel.style.cssText='min-height:34px;padding:4px 26px 4px 10px;width:auto;font-size:var(--f-xs)';
+      sel.classList.add('sel-sm');
       sel.setAttribute('aria-label','صلاحية '+(u.name||u.email||''));
       ALL_ROLES.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=roleLabel(v);sel.appendChild(o);});
       sel.value=effRole(u);
@@ -4616,6 +5063,8 @@ function closeNotifPanel(){
   if(p)p.classList.remove('open');
   document.getElementById('notifBtn')?.setAttribute('aria-expanded','false');
 }
+/* إشعارات نصها كلام كتبه صاحب التذكرة أو المعالج، فلا يُترجم */
+const NOTIF_WRITTEN=/^(ticket_(reply|escalated|resolved|reopened)|company_)/;
 async function loadNotifList(){
   const list=document.getElementById('notifList');
   const res=await api('notifications.php',{action:'list'});
@@ -4626,7 +5075,14 @@ async function loadNotifList(){
   notifs.forEach(n=>{
     const btn=document.createElement('button');btn.type='button';btn.className='notif-item'+(n.read?'':' unread');
     const b=document.createElement('b');b.textContent=n.title;btn.appendChild(b);
-    if(n.body){const p=document.createElement('p');p.textContent=n.body;btn.appendChild(p);}
+    if(n.body){
+      const p=document.createElement('p'),i=/^company_/.test(n.type)?n.body.lastIndexOf(' | '):-1;
+      if(i>0){   // اسم صاحب الطلب كما كتبه، ثم الخدمة أو النوع
+        const w=document.createElement('span');w.dataset.u='';w.textContent=n.body.slice(0,i);
+        const d=document.createElement('span');d.textContent=n.body.slice(i+3);p.append(w,' | ',d);
+      }else{p.textContent=n.body;if(NOTIF_WRITTEN.test(n.type))p.dataset.u='';}
+      btn.appendChild(p);
+    }
     const time=document.createElement('time');time.textContent=fmtWhen(n.t);btn.appendChild(time);
     btn.onclick=()=>notifClick(n);
     list.appendChild(btn);
@@ -4728,37 +5184,163 @@ const PH={
 'اسأل عن حقوقك أو خدماتك...':'Ask about your rights or services…','اكتب سؤالك هنا...':'Type your question here…','ابحث في الدليل...':'Search the guide…',
 'ابحث بالاسم أو البريد':'Search by name or email'
 };
-function swapTextNodes(el,map,toEn){
-  el.childNodes.forEach(function(n){
-    if(n.nodeType!==3)return;
-    var cur=n.nodeValue, key=cur.trim();
-    if(!key)return;
-    if(toEn){
-      if(map[key]!==undefined){ if(!el.dataset.arT)el.dataset.arT=key; n.nodeValue=cur.replace(key,map[key]); }
-    }else{
-      if(el.dataset.arT&&map[el.dataset.arT]!==undefined){ n.nodeValue=cur.replace(map[el.dataset.arT],el.dataset.arT); }
-    }
-  });
+/* النصوص المركّبة من جزء ثابت واسم أو رقم أو موعد: النمط على النص كاملًا، والبديل
+   يأخذ ما التقطه النمط. لا تُطبَّق على ما يكتبه الناس (TR_USER) حتى لا تغيّره. */
+function trWhen(s){
+  s=s.trim();
+  if(s==='الآن')return 'now';
+  let m;
+  if(m=/^(?:بعد )?(?:(\d+) ساعة و)?(\d+) دقيقة$/.exec(s))return (m[1]?m[1]+' h ':'')+m[2]+' min';
+  if(m=/^قبل (\d+) (دقيقة|ساعة|يوم)$/.exec(s))return m[1]+' '+({'دقيقة':'min','ساعة':'h'}[m[2]]||(m[1]==='1'?'day':'days'))+' ago';
+  if(s==='يوم واحد')return '1 day';
+  if(s==='يومان')return '2 days';
+  if(m=/^(\d+) (?:أيام|يوماً)$/.exec(s))return m[1]+' days';
+  if(m=/^(\d+) (?:دقائق|دقيقة)$/.exec(s))return m[1]+' minutes';
+  if(s==='دقيقة واحدة')return '1 minute';
+  if(s==='دقيقتين')return '2 minutes';
+  return trStr(s,true)||s;
 }
+const trLabel=s=>trStr(s,true)||s;
+const TRP=[
+ [/^س(\d+)$/,a=>'Q'+a],
+ [/^(قبل \d+ (?:دقيقة|ساعة|يوم)|\d+ (?:أيام|يوماً)|يوم واحد|يومان)$/,a=>trWhen(a)],
+ [/^(بعد (?:\d+ ساعة و)?\d+ دقيقة)$/,a=>'in '+trWhen(a)],
+ [/^يتجدّد (.+)$/,a=>a==='الآن'?'Renews now':'Renews in '+trWhen(a)],
+ [/^تجربة موسّعة من دعوتك، أسئلتك فيها بلا حد وتنتهي (.+)$/,a=>'Extended trial from your invitation: unlimited questions, ends '+(a==='الآن'?'now':'in '+trWhen(a))],
+ [/^انتهى رصيد أسئلتك لهذه الفترة، ويتجدّد تلقائياً (.+)\. إذا احتجت .+$/,a=>'Your question balance for this period is finished. It renews automatically '+(a==='الآن'?'now':'in '+trWhen(a))+'.\n\nIf you need a larger balance for research or for an organisation, write to us from the contact page.'],
+ [/^حجم الخط (\d+%?)$/,a=>'Text size '+a],
+ [/^سجّلنا خروجك تلقائياً بعد (.+) دون نشاط، حفاظاً على خصوصية حسابك\. سجّل دخولك للمتابعة\.$/,a=>'We signed you out automatically after '+(a==='مدة'?'a while':trWhen(a))+' without activity, to protect your account. Sign in to continue.'],
+ [/^أهلاً بعودتك، (.*)$/,a=>'Welcome back, '+a],
+ [/^لم يصل رد سليم من الخادم \(رمز (.+?)\)\. .+$/,a=>'The server did not send a valid reply (code '+a+'). Try again shortly, and if the problem continues, send a support request.'],
+ [/^وصلنا طلبك برقم (.+?)، وسنرد عليك على (.+) في أقرب وقت\.$/,(a,b)=>'We received your request, number '+a+'. We will reply to '+b+' as soon as possible.'],
+ [/^وصلتنا رسالتك\. نرد عليك على (.+) خلال يوم عمل واحد\.$/,a=>'We received your message. We will reply to '+a+' within one working day.'],
+ [/^(.+) \((أنت|ضيف)\)$/,(a,b)=>a+(b==='أنت'?' (you)':' (guest)')],
+ [/^صلاحية (.+)$/,a=>'Role of '+a],
+ [/^موجود الآن: (\d+) من (\d+) حسابات تجريبية\.$/,(a,b)=>'Existing now: '+a+' of '+b+' demo accounts.'],
+ [/^نسخ بيانات (.+)$/,a=>'Copy the details of '+trLabel(a)],
+ [/^نُسخت بيانات (.+?)\.?$/,a=>'Copied the details of '+trLabel(a)+'.'],
+ [/^إعادة تعيين كلمة مرور: (.+)$/,a=>'Reset the password of '+a],
+ [/^كلمة المرور المؤقتة لـ ?(.+)$/,a=>'Temporary password for '+a],
+ [/^رابط تعيين كلمة المرور لـ ?(.+)$/,a=>'Password link for '+a],
+ [/^رصيد الأسئلة لـ ?(.+?):?$/,a=>'Question balance for '+a+':'],
+ [/^صار رصيده (.+) سؤالاً\.$/,a=>'Their balance is now '+a+' questions.'],
+ [/^إيقاف حساب (.+)؟ لن يتمكن .+$/,a=>'Suspend the account of '+a+'?\n\nThey will not be able to sign in, and their current session ends immediately.'],
+ [/^حذف حساب (.+) نهائياً؟ .+$/,a=>'Permanently delete the account of '+a+'?\n\nThe account, its tickets and photo are deleted. Its chats remain in the statistics without anything that identifies the person. This cannot be undone.'],
+ [/^تأكيد أخير: حذف (.*) نهائياً؟$/,a=>'Final confirmation: permanently delete '+a+'?'],
+ [/^أصبحت صلاحيته: (.+?)\.?$/,a=>'Their role is now: '+trLabel(a)+'.'],
+ [/^أُرسلت الدعوة إلى بريده(?:، وهي صالحة حتى (.+?))?\.$/,a=>'The invitation has been sent to their email'+(a?', and is valid until '+a:'')+'.'],
+ [/^رابط الدعوة صالح (.+) من إرساله، .+$/,a=>'The invitation link is valid for '+trWhen(a)+' from sending. The invited person fills in the remaining details.'],
+ [/^إعادة إرسال الدعوة إلى (.+)؟ يصله رابط جديد صالح (.+)، ويتوقف الرابط السابق\.$/,(a,b)=>'Send the invitation to '+a+' again?\n\nThey receive a new link valid for '+trWhen(b)+', and the previous link stops working.'],
+ [/^جُدّدت الدعوة حتى (.+)، لكن تعذّر إرسال البريد الآن\.$/,a=>'The invitation was renewed until '+a+', but the email could not be sent now.'],
+ [/^أُعيد إرسال الدعوة، وهي صالحة حتى (.+)\.$/,a=>'The invitation has been sent again, and is valid until '+a+'.'],
+ [/^حذف دعوة (.+)؟ يتوقف .+$/,a=>'Delete the invitation of '+a+'?\n\nIts link stops working immediately, and you can invite them again whenever you like.'],
+ [/^(من|البريد|النوع|المصدر): (.+)$/,(a,b)=>({'من':'From','البريد':'Email','النوع':'Type','المصدر':'Source'}[a])+': '+(trStr(b)||b)],
+ [/^(نسخ البريد|إعادة تعيين كلمة المرور|تعديل الرصيد|إعادة تفعيل الحساب|إيقاف الحساب|حذف الحساب نهائياً|إعادة إرسال الدعوة|حذف الدعوة): (.*)$/,(a,b)=>trLabel(a)+': '+b],
+ [/^(.+) \((معالج|قائد فريق|تنفيذي)\)$/,(a,b)=>a+' ('+trLabel(b)+')'],
+ [/^أُرسلت (\d+) دعوة(?:، وتخطّينا (\d+) مكررة)?(?:، وتعذّر الإرسال إلى (\d+))?\.$/,(a,b,c)=>'Invitations sent: '+a+(b?'. Duplicates skipped: '+b:'')+(c?'. Could not be sent: '+c:'')+'.'],
+ [/^المتبقي من حصة اليوم: (\d+) دعوة$/,a=>'Invitations left today: '+a],
+ [/^دعوة أُرسلت(?: \(متبقٍ اليوم (\d+)\))?$/,a=>'Invitations sent'+(a?' ('+a+' left today)':'')],
+ [/^فتحوا الرابط \((\d+)\)$/,a=>'Opened the link ('+a+')'],
+ [/^أكملوا عبر الدعوة \((\d+)\)$/,a=>'Completed through the invitation ('+a+')'],
+ [/^المتوسط: (.+) من (.+) \((\d+) إجابة\)$/,(a,b,c)=>'Average: '+a+' of '+b+' (answers: '+c+')'],
+ [/^(\d+) إجابة نصية، .+$/,a=>'Text answers: '+a+'. You will find them in the responses table below.'],
+ [/^قاعدة المعرفة: الصفحات (.+)، والجهات (.+)\. منها تأتي مصادر الإجابات\.$/,(a,b)=>'Knowledge base: '+a+' pages from '+b+' bodies. The sources of the answers come from it.'],
+ [/^صفحات كل جهة: (.+)$/,a=>'Pages per body: '+a.split('، ').map(x=>x.replace(/^(.+?)( \d+)$/,(m,n,c)=>trLabel(n)+c)).join(', ')],
+ [/^الرد المباشر \(7 أيام\): نجح (\d+)، وتعطّل (\d+)\.$/,(a,b)=>'Streaming (7 days): '+a+' succeeded, '+b+' failed.'],
+ [/^الرد المباشر \(7 أيام\): نجح (\d+)، وتعطّل (\d+) فأُجيب دفعة واحدة\. أكثر الأسباب (.+)، بعد انتظار (\d+) ثانية في المتوسط\.$/,(a,b,c,d)=>'Streaming (7 days): '+a+' succeeded, '+b+' failed and were answered in one piece. Most frequent cause: '+trLabel(c)+', after '+d+' seconds on average.'],
+ [/^لم يرد مزوّد النموذج \(7 أيام\): (\d+)(، .+|\.)$/,(a,b)=>'No reply from the model provider (7 days): '+a+(b==='.'?'.':'. The page used its ready answers for these.')],
+ [/^أهلاً (.*)، اختر كلمة مرور جديدة لحساب (.*)\.$/,(a,b)=>'Welcome'+(a?' '+a:'')+', choose a new password for the account '+b+'.'],
+ [/^تمت دعوتك للانضمام إلى وصال بصفة (.+)\. أكمل بياناتك لإنشاء حسابك\.$/,a=>'You have been invited to join Wesal as: '+trLabel(a)+'. Complete your details to create your account.'],
+ [/^لا يمكنك أن .+ حسابك بنفسك، فاطلب ذلك من مدير نظام آخر\.$/,()=>'You cannot do this to your own account. Ask another system admin.'],
+ [/^بلغت سقف دعوات اليوم \((\d+)\)\. أكمل غداً\.$/,a=>'You have reached today\'s invitation limit ('+a+'). Continue tomorrow.'],
+ [/^المتبقي من سقف اليوم (\d+) دعوة فقط\. .+$/,a=>'Only '+a+' invitations are left today. Shorten the list or continue tomorrow.'],
+ /* إشعارات المنصة: العنوان من الخادم ومعه رقم التذكرة */
+ [/^رد جديد على (\S+)$/,a=>'New reply on '+a],
+ [/^بدأ العمل على (\S+)$/,a=>'Work has started on '+a],
+ [/^تحديث على (\S+)$/,a=>'Update on '+a],
+ [/^أُحيلت إليك (\S+)$/,a=>a+' has been escalated to you'],
+ [/^حُلّت (\S+)$/,a=>a+' has been resolved'],
+ [/^أُعيدت (\S+) للفتح$/,a=>a+' has been reopened'],
+ [/^أُغلقت (\S+)$/,a=>a+' has been closed'],
+ [/^تذكير أخير: (\S+)$/,a=>'Last reminder: '+a],
+ [/^تذكير: (\S+)$/,a=>'Reminder: '+a],
+ [/^(\S+): اقتربت من تجاوز موعد اتفاقية مستوى الخدمة$/,a=>a+': close to missing its service level deadline'],
+ [/^أولوية: (.+)$/,a=>'Priority: '+trLabel(a)],
+ [/^(طلب خدمة|حجز استشارة|رسالة تواصل) جديدة? (WSL-\S+)$/,(a,b)=>({'طلب خدمة':'New service request ','حجز استشارة':'New consultation booking ','رسالة تواصل':'New contact message '})[a]+b],
+ [/^تذكرة جديدة \((.+)\)$/,a=>'New ticket ('+trLabel(a)+')'],
+ /* رقم التذكرة ثم عنوانها: العنوان الذي كتبه الناس يبقى كما كتبوه */
+ [/^((?:WSL|TK|WS)-\S+): (.+)$/,(a,b)=>{const m=/^تذكرة جديدة \((.+)\)$/.exec(b);return a+': '+(m?'New ticket ('+trLabel(m[1])+')':trLabel(b));}]
+];
+const ANY_AR=/[\u0600-\u06ff]/,TR_ATTRS=['aria-label','title','placeholder','alt'];
+/* محرر صفحة الهبوط أداة عربية ثابتة، وأمثلة حقل السؤال تأتي بلغتها من المستند،
+   و data-u نص كتبه شخص (رد أو سبب أو اسم) فيبقى كما كتبه */
+const TR_SKIP='.lpe,.hero-ph,[data-u],script,style';
+/* نصوص صفحة الهبوط لها لغتاها في مستندها، فلا نترجمها إلا قبل وصوله */
+const TR_LP='[data-lp],[data-lpf],[data-lp-ph],[data-lp-list]';
+/* ما يكتبه الناس: تُترجم فيه النصوص المعروفة وحدها كنوع الطلب ورسالة الترحيب */
+const TR_USER='.msg-bubble,.tk-entry p,.notif-item p,.c-m,.c-s,.c-n,.saved-card';
+const TR_MEM=new WeakMap();
+function trStr(s,exact){
+  const k=String(s).replace(/\s+/g,' ').trim();
+  if(TXT[k]!==undefined)return TXT[k];
+  if(PH[k]!==undefined)return PH[k];
+  if(!exact)for(const [re,f] of TRP){const m=re.exec(k);if(m)return f(...m.slice(1));}
+  return null;
+}
+/* نص يُعرض خارج الصفحة، كنوافذ التأكيد في المتصفح */
+function ui(s){return LANG==='en'?(trStr(s)||s):s;}
+['confirm','alert','prompt'].forEach(n=>{const f=window[n].bind(window);window[n]=(s,...a)=>f(ui(s),...a);});
+function trSkipped(el){return !el||el.closest(TR_SKIP)||(LP&&el.closest(TR_LP));}
+function trNode(n){
+  const cur=n.nodeValue,p=n.parentElement;
+  if(!ANY_AR.test(cur)||trSkipped(p))return;
+  // ما كتبناه نحن لا يُترجم ثانية: المراقب يسمع كتابتنا أيضاً، ولولا هذا لدار بلا نهاية
+  const was=TR_MEM.get(n);if(was&&was.en===cur)return;
+  const k=cur.trim();
+  const v=k==='و'?(p.closest('.check-row')?' and ':p.matches('.msg-avatar')?'W':null):trStr(k,!!p.closest(TR_USER));
+  if(v===null)return;
+  // القيمة المرسلة إلى الخادم تبقى عربية، ويتغير النص الظاهر وحده
+  if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',k);
+  const out=cur.replace(k,()=>v);if(out===cur)return;
+  TR_MEM.set(n,{ar:cur,en:out});n.nodeValue=out;
+}
+function trAttr(el,a){
+  const cur=el.getAttribute(a);
+  if(!cur||!ANY_AR.test(cur)||el.closest(TR_SKIP)||(a==='placeholder'&&trSkipped(el)))return;
+  const v=trStr(cur,false);if(v===null||v===cur)return;
+  const m=TR_MEM.get(el)||{};if(m[a]&&m[a].en===cur)return;m[a]={ar:cur,en:v};TR_MEM.set(el,m);el.setAttribute(a,v);
+}
+function trWalk(root,node,attr){
+  if(root.nodeType===3)return node(root);
+  if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode())node(w.currentNode);
+  const each=el=>TR_ATTRS.forEach(a=>{if(el.hasAttribute(a))attr(el,a);});
+  each(root);root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(each);
+}
+function trTree(root){if(LANG==='en'&&root)trWalk(root,trNode,trAttr);}
+/* كل ما تضيفه الصفحة بعد التبديل (جداول، تنبيهات، ردود الخادم) يُترجم قبل أن يُرسم */
+const TR_OBS=new MutationObserver(l=>{
+  if(LANG!=='en')return;
+  for(const m of l){
+    if(m.type==='characterData')trNode(m.target);
+    else if(m.type==='attributes')trAttr(m.target,m.attributeName);
+    else m.addedNodes.forEach(n=>trWalk(n,trNode,trAttr));
+  }
+});
 function translateAll(l){
-  var toEn=(l==='en');
-  document.querySelectorAll('h1,h2,h3,h4,h5,p,span,button,a,label,option,summary,th,b,strong,div.sec-label,div.saved-date').forEach(function(el){
-    var hasElemChild=false;
-    el.childNodes.forEach(function(n){if(n.nodeType===1&&n.tagName!=='SVG'&&n.tagName!=='USE'&&n.tagName!=='BR')hasElemChild=true;});
-    var direct=false;
-    el.childNodes.forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim())direct=true;});
-    if(!direct)return;
-    if(el.hasAttribute('data-lp')||el.hasAttribute('data-lpf'))return;   // نصوص صفحة الهبوط لها لغتاها في المستند
-    if(el.classList.contains('hero-ph'))return;   // وكذلك أمثلة حقل السؤال المتحركة (hero.examples)
-    if(el.closest('.lpe'))return;   // محرر صفحة الهبوط أداة عربية ثابتة — الترجمة الجزئية تخلط لغتين في نفس الشاشة
-    swapTextNodes(el,TXT,toEn);
-  });
-  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(inp){
-    var cur=inp.getAttribute('placeholder');
-    if(toEn){ if(PH[cur]!==undefined){ if(!inp.dataset.arP)inp.dataset.arP=cur; inp.setAttribute('placeholder',PH[cur]); } }
-    else if(inp.dataset.arP){ inp.setAttribute('placeholder',inp.dataset.arP); }
-  });
+  if(l==='en'){
+    trWalk(document.body,trNode,trAttr);
+    TR_OBS.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TR_ATTRS});
+  }else{
+    TR_OBS.disconnect();
+    trWalk(document.body,n=>{const m=TR_MEM.get(n);if(m&&m.en===n.nodeValue)n.nodeValue=m.ar;},
+      (el,a)=>{const m=TR_MEM.get(el);if(m&&m[a]&&m[a].en===el.getAttribute(a))el.setAttribute(a,m[a].ar);});
+  }
 }
+/* عنوان الصفحة ووصفها بلغة الواجهة */
+const PAGE_META={ar:[document.title,document.querySelector('meta[name=description]').content],
+  en:['Wesal | We understand you and make access easier','Wesal is a Saudi AI assistant that answers people with disabilities about their rights, the services available to them and assistive technologies, based on official sources, in writing or by voice.']};
 
 const I18N={
  'nav.dash':'Dashboard','nav.logout':'Sign out','nav.a11y':'Accessibility',
@@ -4800,11 +5382,14 @@ function setLang(l){
     if(l==='en'){if(!el.dataset.arPh)el.dataset.arPh=el.placeholder;if(I18N[k])el.placeholder=I18N[k];}
     else if(el.dataset.arPh){el.placeholder=el.dataset.arPh;}
   });
-  document.querySelectorAll('.lang-label').forEach(e=>e.textContent=l==='ar'?'EN':'ع');
+  document.querySelectorAll('.lang-label').forEach(e=>e.textContent=l==='ar'?'EN':'AR');
   phxStop();   // أمثلة حقل السؤال مكتوبة باللغة السابقة
-  translateAll(l);
+  translateAll(l);navFit();
+  document.title=PAGE_META[l][0];document.querySelector('meta[name=description]').content=PAGE_META[l][1];
+  if(_resCat){const c=document.querySelector('.res-chip.on');if(c)filterRes(c);}   // التصنيف المختار يُقارن بنصه الظاهر
   applyLanding();
   applySidebarState();paintDashTitle();paintHeroDate();hideSbTip();if(_curPage==='dashboard')paintDashHello();
+  if(USER)paintAvatars();
 }
 
 
@@ -5199,7 +5784,7 @@ async function loadSurveyMetrics(){
   grid.innerHTML='';qbox.innerHTML='';
   if(!r.ok||!r.metrics)return;
   const M=r.metrics;
-  const pc=v=>v==null?'-':ar(v)+'٪';
+  const pc=v=>v==null?'-':ar(v)+'%';
   grid.appendChild(expStat('ic-mail','navy',ar(M.sent),'دعوة أُرسلت'+(M.quota_left!=null?' (متبقٍ اليوم '+ar(M.quota_left)+')':'')));
   grid.appendChild(expStat('ic-eye','blue',pc(M.open_rate),'فتحوا الرابط ('+ar(M.opened)+')'));
   grid.appendChild(expStat('ic-check','purple',pc(M.completion_rate),'أكملوا عبر الدعوة ('+ar(M.completed)+')'));
@@ -5268,10 +5853,10 @@ function paintChatDiag(t){
     :'قاعدة المعرفة فارغة، فلا تظهر مصادر تحت الإجابات حتى تُعبَّأ.');
   put('diagHosts',hosts.length?'صفحات كل جهة: '+hosts.slice(0,8).map(([h,n])=>((srcEntity(h)||{}).name||h)+' '+ar(n)).join('، ')+'.':'');
   const why={network:'انقطاع الاتصال قبل أول كلمة',read:'انقطاع أثناء قراءة الرد',badjson:'رد من الخادم لم تفهمه الصفحة'}[s.fallbackTop];
-  put('diagStream','الرد المباشر (٧ أيام): نجح '+ar(s.ok||0)+'، وتعطّل '+ar(s.fallbacks||0)+(s.fallbacks
+  put('diagStream','الرد المباشر (7 أيام): نجح '+ar(s.ok||0)+'، وتعطّل '+ar(s.fallbacks||0)+(s.fallbacks
     ?' فأُجيب دفعة واحدة. أكثر الأسباب '+(why||'غير معروف')+'، بعد انتظار '+ar(Math.round((s.fallbackMs||0)/1000))+' ثانية في المتوسط.'
     :'.'));
-  put('diagProv','لم يرد مزوّد النموذج (٧ أيام): '+ar(s.noProvider||0)+(s.noProvider?'، وفيها أجابت الصفحة من إجاباتها الجاهزة.':'.'));
+  put('diagProv','لم يرد مزوّد النموذج (7 أيام): '+ar(s.noProvider||0)+(s.noProvider?'، وفيها أجابت الصفحة من إجاباتها الجاهزة.':'.'));
 }
 async function paintStats(){
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
@@ -5418,7 +6003,7 @@ function heroTitleSet(h1,t){
   else h1.textContent=t;
 }
 
-/* ظهور الواجهة: الشارة، ثم العنوان يُكتب، وبقية العناصر تبدأ عند ٦٠٪ من الكتابة
+/* ظهور الواجهة: الشارة، ثم العنوان يُكتب، وبقية العناصر تبدأ عند 60% من الكتابة
    حتى لا ينتظر الزائر ولا تنافس العنوان في بدايته، ثم أمثلة حقل السؤال.
    التتابع مربوط بتقدّم الكتابة نفسها لا بالساعة: لو تأخرت الكتابة (جهاز بطيء، أو
    صفحة فُتحت في تبويب بالخلفية فلا تُرسم) يبقى الترتيب كما هو */
@@ -5504,7 +6089,7 @@ function twTick(st,now){
     let k=st.shown;
     while(k<st.g.length&&st.times[k]<=now-st.t0)k++;
     if(k!==st.shown){st.shown=k;twPaint(st);}
-    if(k>=st.g.length*.6)heroRest();   // بقية الواجهة تبدأ عند ٦٠٪ من العنوان
+    if(k>=st.g.length*.6)heroRest();   // بقية الواجهة تبدأ عند 60% من العنوان
     if(k>=st.g.length)return twFinish(st);
     st.raf=requestAnimationFrame(t=>twTick(st,t));
   }catch(e){twCancel();heroRest();}   // أي خلل غير متوقع: العنوان كاملاً ظاهراً بدل أن يبقى مقصوصاً
@@ -5786,7 +6371,9 @@ async function doReset(){
 function reportMsg(btn){
   const msg=btn.closest('.msg');
   const txt=(msg&&msg.querySelector('.msg-bubble')?msg.querySelector('.msg-bubble').innerText:'').slice(0,300);
-  const quote='بلاغ عن إجابة من «محادثة مع وصال»:\n«'+txt+(txt.length>=300?'…':'')+'»'+srcText(msg)+'\n\nالخطأ الذي لاحظته: ';
+  const cutTxt=txt+(txt.length>=300?'…':'');
+  const quote=LANG==='en'?'Report about an answer from “Chat with Wesal”:\n“'+cutTxt+'”'+srcText(msg)+'\n\nThe mistake I noticed: '
+    :'بلاغ عن إجابة من «محادثة مع وصال»:\n«'+cutTxt+'»'+srcText(msg)+'\n\nالخطأ الذي لاحظته: ';
   if(USER){
     go('dashboard');
     setTimeout(()=>{
@@ -5866,16 +6453,405 @@ Object.assign(TXT,{
  'رصيدك':'Your balance','هنا تجد محادثاتك ورصيدك وإعداداتك.':'Here you will find your chats, balance and settings.','مدير النظام':'System admin','مراجع محتوى':'Content reviewer','مرحباً بك في وصال':'Welcome to Wesal',
  'محادثة إجمالاً':'Total chats','سؤال اليوم':'Questions today','طلب دعم مفتوح':'Open tickets',
  'محادثة محفوظة':'Saved chats','سؤال طرحته':'Questions asked','رصيد متبقٍ':'Balance left',
- 'مللي‌ثانية لأول كلمة (٧ أيام)':'ms to first word (7 days)','مللي‌ثانية لاكتمال الرد (٧ أيام)':'ms to full answer (7 days)',
+ 'مللي‌ثانية لأول كلمة (7 أيام)':'ms to first word (7 days)','مللي‌ثانية لاكتمال الرد (7 أيام)':'ms to full answer (7 days)',
  'دخلت بصفة مدير النظام. تدير المستخدمين والرسائل والطلبات وسجل العمليات من القائمة الجانبية.':'You are signed in as system admin. Manage users, messages, tickets and the audit log from the side menu.',
  'دخلت بصفة مشرف. تتابع المستخدمين والرسائل والاستبيانات من القائمة الجانبية.':'You are signed in as moderator. Follow users, messages and surveys from the side menu.',
  'دخلت بصفة مراجع محتوى. تصلك بلاغات دقة المعلومات في قسم تذاكر الدعم.':'You are signed in as content reviewer. Accuracy reports reach you under Support tickets.',
  'أنشئ حساباً مجانياً لنحفظ محادثاتك وتحصل على رصيد أكبر.':'Create a free account so we can save your chats and give you a bigger balance.'
 });
 
+/* بقية الواجهة: كل نص ظاهر في صفحات المساعد ولوحة التحكم ورسائل الخادم */
+Object.assign(TXT,{
+ 'تخطي إلى المحتوى الرئيسي':'Skip to main content','أ-':'A-','أ':'A','أ+':'A+','الإشعارات':'Notifications','تعليم الكل مقروءاً':'Mark all as read','مساحة العمل':'Workspace',
+ 'ما حقوق الأشخاص ذوي الإعاقة في العمل؟':'What are the rights of people with disabilities at work?','كيف أحصل على بطاقة إثبات الإعاقة؟':'How do I get a disability card?',
+ 'ما الخدمات التعليمية المتاحة؟':'Which education services are available?','كيف أتقدّم بطلب دعم مالي؟':'How do I apply for financial support?','ما التقنيات المساعدة المتاحة؟':'Which assistive technologies are available?',
+ 'حقوقي في التأمين الصحي':'My rights in health insurance','حقوق التوظيف للأشخاص ذوي الإعاقة':'Employment rights of people with disabilities','الدعم المالي المتاح':'Available financial support',
+ 'تجربة مجانية. أنشئ حساباً لتحصل على رصيد أكبر':'Free trial. Create an account to get a larger balance',
+ 'أهلاً بك، أنا وصال. اسألني عن حقوقك، أو الخدمات المتاحة لك، أو التقنيات اللي تسهّل يومك. اكتب بالطريقة اللي تريحك، بالفصحى أو بالعامية، ولو باختصار. أجيبك من المصادر الرسمية وأذكر لك الجهة المختصة، وإذا ما كانت الإجابة واضحة قل لي «بسّطها» وأعيدها لك بشكل أسهل. كيف أقدر أساعدك اليوم؟':'Welcome, I am Wesal. Ask me about your rights, the services available to you, or technologies that make your day easier. Write in whatever way suits you, even briefly. I answer from official sources and name the responsible body. If an answer is not clear, tell me “simplify it” and I will say it again more simply. How can I help you today?',
+ 'ما حقوقي في العمل؟':'What are my rights at work?','الخدمات الصحية المتاحة':'Available health services','التقنيات المساعدة':'Assistive technologies','الدعم المالي':'Financial support',
+ 'إجابات وصال إرشادية وقد تحتوي أخطاء. تحقّق من الجهة الرسمية المختصة، وأبلغنا عن أي خطأ من زر البلاغ أسفل الإجابة.':'Wesal\'s answers are for guidance and may contain mistakes. Check with the responsible official body, and report any mistake with the report button below the answer.',
+ 'توقيت القراءة الصوتية':'When to read aloud','بعد الاكتمال':'After the answer is complete','أثناء الكتابة':'While it is being written','مرحباً بك':'Welcome','تشخيص المحادثة':'Chat diagnostics',
+ 'كلما أكملت ملفك الشخصي، جاءت إجابات وصال أقرب إلى احتياجك.':'The more complete your profile is, the closer Wesal\'s answers are to your needs.',
+ 'فرص التعليم والمنح المخصصة للأشخاص ذوي الإعاقة في المملكة':'Education opportunities and scholarships for people with disabilities in the Kingdom',
+ 'الخدمات المتاحة في المطارات ووسائل النقل':'Services available at airports and on public transport','مراكز الإرشاد والدعم للأفراد وأسرهم':'Guidance and support centres for individuals and their families',
+ 'بياناتك الأساسية':'Your basic details','الاسم (عربي)':'Name (Arabic)','رقم الجوال':'Mobile number','تاريخ الميلاد':'Date of birth',
+ 'هذه البيانات مقفلة حفاظاً على دقة سجلك، ولتعديلها أرسل «طلب دعم فني» من أسفل الصفحة.':'These details are locked to keep your record accurate. To change them, send a “support request” from the bottom of this page.',
+ 'خصّص تجربتك':'Personalise your experience','نوع الإعاقة':'Type of disability','(اختياري)':'(optional)','أفضّل عدم الذكر':'Prefer not to say','حركية':'Physical','بصرية':'Visual',
+ 'أخرى (سيتوسع الدعم تدريجياً)':'Other (support will expand gradually)',
+ 'النسخة التجريبية تركّز على الإعاقة الحركية والبصرية، وبقية الفئات ضمن خارطة الطريق.':'The beta focuses on physical and visual disabilities. Other categories are on our roadmap.',
+ 'نستخدمه لتخصيص الإجابات والتقنيات المساعدة المقترحة لك، ولا يظهر لأي مستخدم آخر.':'We use it to tailor the answers and assistive technologies we suggest to you. No other user can see it.','نبذة عنك':'About you',
+ 'إجابات مبسّطة ومباشرة':'Simple, direct answers','إجابات مفصّلة مع المصادر':'Detailed answers with sources','أفضّل القراءة الصوتية':'I prefer audio','أفضّل النصوص القصيرة والصور':'I prefer short texts and images',
+ 'حفظ التخصيص':'Save preferences',
+ 'يتجدّد رصيد الأسئلة تلقائياً كل 6 ساعات، وإذا احتجت رصيداً أكبر فأرسل طلب دعم من النموذج أسفل الصفحة.':'Your question balance renews automatically every 6 hours. If you need a larger balance, send a support request using the form at the bottom of the page.',
+ 'طلب دعم فني / تعديل بيانات':'Support request / change of details',
+ 'اختر نوع الطلب واكتب التفاصيل، وسيرد عليك فريق وصال على بريدك المسجّل.':'Choose the request type and write the details. The Wesal team will reply to your registered email.',
+ 'من هنا تدير بياناتك بنفسك دون الحاجة إلى مراسلتنا.':'Manage your data here yourself, without having to write to us.',
+ 'أسمح باستخدام محادثاتي دون ما يدل على هويتي لتحسين دقة وصال، ويمكنني إيقاف ذلك في أي وقت':'I allow my chats to be used, without anything that identifies me, to make Wesal more accurate. I can stop this at any time',
+ 'نوع الطلب':'Request type','اختر نوع الطلب':'Choose the request type','تعديل الاسم':'Change my name','تعديل رقم الجوال':'Change my mobile number','تعديل البريد الإلكتروني':'Change my email',
+ 'تعديل تاريخ الميلاد':'Change my date of birth','مشكلة في الرصيد أو الأسئلة':'Problem with my balance or questions','مشكلة تقنية في المنصة':'Technical problem on the platform',
+ 'بلاغ عن معلومة غير دقيقة':'Report of inaccurate information','صعوبة وصول':'Accessibility difficulty','حذف الحساب':'Delete my account','أخرى':'Other','تفاصيل الطلب':'Request details','إرسال الطلب':'Send request',
+ 'طلباتك السابقة':'Your previous requests','المستخدمون المسجّلون':'Registered users','تصدير CSV':'Export CSV','دعوة':'Invite','الاسم الكامل بالعربية':'Full name in Arabic',
+ 'ثلاثة أسماء على الأقل، كما في الهوية.':'At least three names, as on the ID.','الدور':'Role','إرسال الدعوة':'Send invitation','إلغاء':'Cancel',
+ 'رابط الدعوة صالح 15 يوماً من إرساله، ويكمل المدعو بقية بياناته بنفسه.':'The invitation link is valid for 15 days from sending. The invited person fills in the remaining details.','المستخدم':'User','الصلاحية':'Role',
+ 'الحالة':'Status','الرصيد':'Balance','الأسئلة':'Questions','التسجيل':'Registered','إجراءات':'Actions','الدعوات المرسلة':'Sent invitations','المدعو':'Invited person','تاريخ الإرسال':'Sent on','صالحة حتى':'Valid until',
+ 'المتبقي':'Time left','لا توجد دعوات بعد.':'No invitations yet.','الحسابات التجريبية':'Demo accounts','أنشئ أو جدّد':'Create or renew','احذفها كلها':'Delete all of them',
+ 'أربعة حسابات فعلية في قاعدة البيانات (مدير نظام، ومشرف، ومراجع محتوى، ومستفيد) لتجربة كل دور بنفسك، ومعها رسائل تواصل وتذاكر دعم للأمثلة حتى لا تظهر اللوحات فارغة. تُولَّد كلمات المرور عشوائياً وتُعرض':'Four real accounts in the database (system admin, moderator, content reviewer and user) so you can try each role yourself, with sample contact messages and support tickets so the boards are not empty. Passwords are generated randomly and shown',
+ 'مرة واحدة':'once only','عند الإنشاء، وإذا فقدت إحداها فأعد الإنشاء لتتولد كلمات جديدة.':'when created. If you lose one, create the accounts again to generate new passwords.','رسائل نموذج التواصل':'Contact form messages',
+ 'تحديث':'Refresh','المُرسِل':'Sender','التاريخ':'Date','كل الحالات':'All statuses','جديدة':'New','قيد المعالجة':'In progress','بانتظار صاحب التذكرة':'Waiting for the requester','مُحالة':'Escalated','تم الحل':'Resolved',
+ 'مغلقة':'Closed','أُعيد فتحها':'Reopened','تذاكري فقط':'My tickets only','المرجع':'Reference','الأولوية':'Priority','المُسنَد إليه':'Assigned to','الموعد':'Due',
+ 'تُسجَّل هنا تلقائياً عمليات الدخول وتغيير الصلاحيات والدعوات والتصدير، ضمن ضوابط الوصول إلى البيانات.':'Sign-ins, role changes, invitations and exports are recorded here automatically, as part of our data access controls.',
+ 'لا توجد عمليات مسجّلة بعد.':'No recorded operations yet.','+ استبيان جديد':'+ New survey',
+ 'أنشئ ما تحتاجه من استبيانات وحرّر أسئلتها. لكل استبيان رابط عام يستطيع أي شخص تعبئته، ويمكنك أيضاً إرسال دعوات شخصية بالبريد ومتابعة حالتها.':'Create the surveys you need and edit their questions. Each survey has a public link that anyone can answer, and you can also send personal invitations by email and follow their status.',
+ 'العنوان':'Title','الردود':'Responses','الرابط العام':'Public link','لا توجد استبيانات بعد. أنشئ أول استبيان من الزر أعلاه.':'No surveys yet. Create your first survey with the button above.',
+ '→ الرجوع لقائمة الاستبيانات':'← Back to the survey list','عنوان الاستبيان':'Survey title','وصف مختصر (يظهر أعلى صفحة الاستبيان)':'Short description (shown at the top of the survey page)',
+ 'رسالة الشكر (تظهر بعد الإرسال)':'Thank-you message (shown after sending)','+ سؤال جديد':'+ New question','حفظ':'Save','نشر الاستبيان':'Publish survey','أرشفة':'Archive',
+ 'رابط واحد تشاركه في واتساب أو في مجموعة أو منشور، ويستطيع أي شخص فتحه وتعبئة الاستبانة دون دعوة شخصية.':'One link to share on WhatsApp, in a group or in a post. Anyone can open it and answer the survey without a personal invitation.',
+ 'فعّل الرابط العام':'Turn on the public link','نسخ':'Copy','تجديد الرمز':'Renew the code','إرسال دعوات':'Send invitations','اسم الحملة':'Campaign name','البريد الإلكتروني للمدعوين':'Emails of the people to invite',
+ 'إرسال الدعوات':'Send invitations','مؤشرات وتحليل الأسئلة':'Metrics and question analysis','الدعوات المُرسلة':'Sent invitations','البريد':'Email','الحملة':'Campaign','أُرسلت':'Sent','فُتحت':'Opened','أكملت':'Completed',
+ 'الرابط':'Link','لا توجد دعوات بعد. أرسل أول دفعة من النموذج أعلاه.':'No invitations yet. Send the first batch from the form above.','لا توجد ردود بعد.':'No responses yet.',
+ 'دليل حقوق الأشخاص ذوي الإعاقة في المملكة':'Guide to the rights of people with disabilities in the Kingdom',
+ 'يشرح بلغة مبسّطة الأنظمة واللوائح التي تكفل حقوق الأشخاص ذوي الإعاقة في المملكة، والإجراءات والخدمات المتاحة لهم.':'Explains in plain language the laws and regulations that guarantee the rights of people with disabilities in the Kingdom, and the procedures and services available to them.',
+ 'نظام حقوق الأشخاص ذوي الإعاقة':'Law on the Rights of Persons with Disabilities',
+ 'شرح مبسّط لنظام حقوق الأشخاص ذوي الإعاقة والأنظمة واللوائح ذات العلاقة':'A plain explanation of the Law on the Rights of Persons with Disabilities and the related laws and regulations','دليل إرشادي':'Guide',
+ 'البرامج التعليمية والمنح':'Education programmes and scholarships','البرامج التعليمية والمنح الدراسية وفرص التدريب المتاحة لك':'Education programmes, scholarships and training opportunities available to you','تعليم':'Education',
+ 'الأجهزة والتطبيقات المساعدة وكيف تختار ما يناسب احتياجك':'Assistive devices and apps, and how to choose what suits your needs','تقنية':'Technology','فرص العمل والتأهيل المهني':'Jobs and vocational rehabilitation',
+ 'معلومات عن برامج التوظيف والتأهيل المهني وحقوق العمل':'Information on employment programmes, vocational rehabilitation and rights at work','الخدمات الصحية والتأهيلية':'Health and rehabilitation services',
+ 'دليل المراكز والخدمات الصحية والتأهيلية المتخصصة':'A guide to specialised health and rehabilitation centres and services','صحة':'Health','الجمعيات والمنظمات الداعمة':'Supporting associations and organisations',
+ 'قائمة بالجمعيات والمراكز التي تقدم الدعم والمساندة':'A list of associations and centres that offer support and assistance','مجتمع':'Community','عن منصة وصال':'About Wesal',
+ 'بدأنا وصال لأن الوصول إلى معلومة صحيحة عن الحقوق والخدمات ما زال صعباً على كثير من الأشخاص ذوي الإعاقة.':'We started Wesal because reaching correct information about rights and services is still hard for many people with disabilities.',
+ 'نختصر عليك الطريق إلى المعلومة':'We shorten your way to information',
+ 'المعلومات عن حقوق الأشخاص ذوي الإعاقة والخدمات المقدّمة لهم موزعة على مواقع جهات متعددة، والوصول إليها يحتاج أحياناً إلى خبرة بالإجراءات. يجمع وصال هذه المعلومات من مصادرها الرسمية، ويجيبك عن سؤالك مباشرة.':'Information on the rights of people with disabilities and the services offered to them is spread over the websites of many bodies, and reaching it sometimes takes experience with procedures. Wesal gathers this information from its official sources and answers your question directly.',
+ 'صمّمنا المنصة لتعمل مع قارئ الشاشة ولوحة المفاتيح والإدخال الصوتي، ولتتيح لك تكبير الخط والتباين العالي والاستماع إلى الإجابات، ويفهم وصال أسئلتك بالفصحى أو باللهجة.':'We designed the platform to work with screen readers, the keyboard and voice input, and to let you enlarge text, use high contrast and listen to answers. Wesal understands your questions in formal Arabic or in dialect.',
+ 'الشمولية':'Inclusion',
+ 'نصمّم كل صفحة لتعمل مع اختلاف القدرات، ونضيف الفئات تدريجياً حتى نخدم كل فئة كما ينبغي.':'We design every page to work across different abilities, and we add categories gradually so that we serve each one properly.',
+ 'الموثوقية':'Reliability','نعتمد على المصادر الرسمية، ونقول بوضوح عندما لا نملك إجابة مؤكدة.':'We rely on official sources, and we say clearly when we do not have a confirmed answer.',
+ 'نختبر الواجهة بلوحة المفاتيح وقارئ الشاشة قبل إطلاق أي تحديث.':'We test the interface with the keyboard and a screen reader before releasing any update.','الابتكار':'Innovation',
+ 'نجرّب الجديد في تقنيات الذكاء الاصطناعي، ونعتمد منه ما يثبت فائدته لمستخدمينا.':'We try out new artificial intelligence techniques and adopt those that prove useful to our users.','فهم السؤال':'Understanding the question',
+ 'يحدد وصال موضوع سؤالك وما تحتاج معرفته، حتى لو كتبته باللهجة أو باختصار.':'Wesal identifies the topic of your question and what you need to know, even if you wrote it in dialect or briefly.',
+ 'البحث في المصادر':'Searching the sources',
+ 'يبحث في قاعدة معرفية مبنية من مصادر الجهات الرسمية السعودية، ومنها وزارة الموارد البشرية والتنمية الاجتماعية وهيئة رعاية الأشخاص ذوي الإعاقة ومركز الملك سلمان لأبحاث الإعاقة.':'It searches a knowledge base built from the sources of official Saudi bodies, including the Ministry of Human Resources and Social Development, the Authority for the Care of Persons with Disabilities and the King Salman Center for Disability Research.',
+ 'صياغة الإجابة':'Writing the answer',
+ 'يكتب الإجابة بجمل قصيرة تبدأ بالخلاصة، وبالأسلوب الذي تختاره: مبسّط أو مفصّل.':'It writes the answer in short sentences that start with the main point, in the style you choose: simple or detailed.',
+ 'اختر الموضوع':'Choose a subject','استفسار عام':'General enquiry','اقتراح لتحسين المنصة':'Suggestion to improve the platform','مشكلة في الوصول أو الاستخدام':'Problem with access or use','خطأ في معلومة':'Mistake in information',
+ 'شراكة أو تعاون':'Partnership or cooperation','الإعلام والصحافة':'Media and press',
+ 'إذا واجهت مشكلة في الاستخدام، فاذكر نوع جهازك ومتصفحك إن أمكن ليسهل علينا حلها.':'If you had a problem using the platform, mention your device and browser if you can, so it is easier for us to solve.',
+ 'أوافق على تواصلكم معي عبر البريد الإلكتروني بخصوص هذه الرسالة.':'I agree that you may contact me by email about this message.',
+ 'نرد عادةً خلال يوم عمل واحد، وللحالات العاجلة اتصل بنا على الرقم الظاهر في هذه الصفحة.':'We usually reply within one working day. For urgent cases, call us on the number shown on this page.',
+ 'الأحد إلى الخميس، 8 صباحاً إلى 6 مساءً':'Sunday to Thursday, 8 am to 6 pm','نسيت كلمة المرور؟':'Forgot your password?','الاسم الكامل (عربي)':'Full name (Arabic)',
+ 'الاسم والجوال من الدعوة. إن كان فيهما خطأ فاطلب من الجهة التي دعتك تصحيحهما.':'The name and mobile number come from the invitation. If either is wrong, ask the organisation that invited you to correct it.',
+ 'الاسم الأول (عربي)':'First name (Arabic)','الاسم الأخير (عربي)':'Last name (Arabic)','أوافق على':'I agree to the','الخاصة بمنصة وصال.':'of the Wesal platform.','آخر تحديث: 26 سبتمبر 2026':'Last updated: 26 September 2026',
+ 'توضّح هذه السياسة البيانات التي نجمعها في منصة وصال، وسبب جمعها، وطريقة حمايتها، وحقوقك فيها.':'This policy explains the data we collect on the Wesal platform, why we collect it, how we protect it, and your rights over it.',
+ 'البيانات التي نجمعها':'The data we collect','بيانات الحساب:':'Account data:',
+ 'الاسم بالعربية والإنجليزية، والبريد الإلكتروني، ورقم الجوال، وتاريخ الميلاد. نحتاجها لإنشاء حسابك والتواصل معك.':'Your name in Arabic and English, email, mobile number and date of birth. We need them to create your account and contact you.',
+ 'بيانات اختيارية تضيفها بنفسك:':'Optional data you add yourself:',
+ 'المدينة، ونوع الإعاقة، والاهتمامات، والنبذة، والصورة الشخصية. نستخدمها لتخصيص الإجابات لك فقط.':'City, type of disability, interests, about you, and profile photo. We use them only to tailor answers to you.',
+ 'المحادثات:':'Chats:',
+ 'أسئلتك وإجابات وصال. نحفظ نصها دون ربطه بحسابك لنحسّن دقة المساعد، ويمكنك إيقاف ذلك من صفحة حسابك. أما قائمة محادثاتك المحفوظة فتبقى في متصفحك على جهازك، ولا تظهر لمن يدخل بحساب آخر على الجهاز نفسه.':'Your questions and Wesal\'s answers. We keep their text without linking it to your account, to make the assistant more accurate, and you can stop this from your account page. Your list of saved chats stays in your browser on your device, and is not shown to anyone who signs in with another account on the same device.',
+ 'بيانات تقنية:':'Technical data:',
+ 'عنوان IP الذي تتصل منه، ونستخدمه لحماية المنصة من إساءة الاستخدام، وتطبيق حدود الأسئلة، وتوثيق عمليات الدخول.':'The IP address you connect from. We use it to protect the platform from misuse, apply question limits and record sign-ins.',
+ 'كيف نستخدم بياناتك':'How we use your data','تشغيل حسابك وتقديم إجابات تناسب احتياجك.':'To run your account and give answers that suit your needs.',
+ 'تحسين دقة وصال ومحتواه المعرفي.':'To improve Wesal\'s accuracy and knowledge content.','التواصل معك عند الحاجة بخصوص حسابك أو رسائلك.':'To contact you when needed about your account or messages.',
+ 'معالجة الأسئلة بالذكاء الاصطناعي':'Processing questions with artificial intelligence',
+ 'لنولّد إجابة سؤالك، نرسل نص السؤال وآخر رسائل المحادثة إلى مزوّد تقني متخصص في معالجة اللغة، ولا نرسل معه اسمك أو بريدك أو بيانات ملفك الشخصي.':'To generate the answer to your question, we send the text of the question and the latest messages of the chat to a technical provider specialised in language processing. We do not send your name, your email or your profile data with it.',
+ 'القراءة الصوتية والأسئلة بالصوت':'Reading aloud and asking by voice',
+ 'إذا اخترت «صوت سعودي» في إعدادات الوصول، نرسل نص الإجابة التي تستمع إليها إلى مزوّد تقني يحوّله إلى كلام، ولا نرسل معه اسمك أو بريدك أو بيانات ملفك الشخصي. ونحفظ الصوت الناتج على خوادمنا دون ربطه بك، لنعيد استخدامه إذا تكررت العبارة نفسها. وإذا اخترت «صوت الجهاز» يقرأ متصفحك الإجابة بالأصوات المتوفرة فيه، ولا نرسل نصها إلى مزوّد الصوت.':'If you choose “Saudi voice” in the accessibility settings, we send the text of the answer you listen to to a technical provider that turns it into speech. We do not send your name, your email or your profile data with it. We keep the resulting audio on our servers without linking it to you, so we can reuse it if the same phrase comes up again. If you choose “Device voice”, your browser reads the answer with the voices it has, and we do not send its text to the voice provider.',
+ 'وحين تسأل بصوتك، يحوّل متصفحك كلامك إلى نص بخدمة التعرّف على الكلام التي يوفّرها، ولا يمر تسجيلك بخوادمنا. وفي المتصفحات التي لا توفّر هذه الخدمة، نرسل تسجيل سؤالك إلى مزوّد تقني يحوّله إلى نص، ولا نحفظ التسجيل على خوادمنا. وفي الحالتين يظهر لك النص في خانة الرسالة لتراجعه قبل إرساله.':'When you ask by voice, your browser turns your speech into text with the speech recognition service it provides, and your recording does not pass through our servers. In browsers without this service, we send the recording of your question to a technical provider that turns it into text, and we do not keep the recording on our servers. In both cases the text appears in the message box so you can review it before sending.',
+ 'ما لا نفعله':'What we do not do','لا نبيع بياناتك ولا نشاركها مع معلنين.':'We do not sell your data or share it with advertisers.',
+ 'لا نُظهر معلوماتك الشخصية، ومنها نوع الإعاقة، لأي مستخدم آخر.':'We do not show your personal information, including the type of disability, to any other user.',
+ 'لا نطلب منك بيانات لا تحتاجها الخدمة.':'We do not ask you for data the service does not need.','كيف نحمي بياناتك':'How we protect your data','تشفير الاتصال:':'Encrypted connection:',
+ 'يمر اتصالك بالمنصة عبر قناة مشفّرة (HTTPS).':'Your connection to the platform goes through an encrypted channel (HTTPS).','حماية كلمات المرور:':'Password protection:',
+ 'لا نخزّن كلمة مرورك نصاً، بل نخزّن بصمة مشفّرة لا يمكن استرجاع كلمة المرور منها، فلا يستطيع أحد الاطلاع عليها، ولا حتى فريقنا.':'We do not store your password as text. We store an encrypted fingerprint from which the password cannot be recovered, so no one can see it, not even our team.',
+ 'صلاحيات حسب الدور:':'Permissions by role:',
+ 'في المنصة أربعة أدوار (مستفيد، ومراجع محتوى، ومشرف، ومدير النظام)، ولا يرى كل دور إلا ما يحتاجه لعمله.':'The platform has four roles (user, content reviewer, moderator and system admin), and each role sees only what it needs for its work.',
+ 'سجل العمليات:':'Audit log:','نوثّق عمليات الدخول وتغيير الصلاحيات وتصدير البيانات في سجل يراجعه مدير النظام.':'We record sign-ins, role changes and data exports in a log reviewed by the system admin.',
+ 'الحد الأدنى من البيانات:':'Minimum data:','لا نجمع إلا ما تحتاجه الخدمة.':'We collect only what the service needs.','الخروج التلقائي:':'Automatic sign-out:',
+ 'إذا مرّت 30 دقيقة دون أي نشاط منك سجّلنا خروجك تلقائياً، وننبّهك قبل ذلك بدقيقتين لتبقى متصلاً إن أردت. والمدة 15 دقيقة لحسابات فريق المنصة ولأصحاب الأدوار في مساحة العمل.':'If 30 minutes pass without any activity from you, we sign you out automatically. We warn you two minutes before, so you can stay signed in if you want. The time is 15 minutes for the accounts of the platform team and for people with workspace roles.',
+ 'مدة الاحتفاظ':'How long we keep data',
+ 'نحتفظ ببياناتك ما دام حسابك قائماً. وعند حذف حسابك نحذف بياناتك الشخصية من أنظمتنا التشغيلية خلال 30 يوماً على الأكثر، وتبقى المحادثات في الإحصاءات دون ما يدل على هويتك.':'We keep your data for as long as your account exists. When you delete your account, we delete your personal data from our operating systems within 30 days at most, and chats remain in the statistics without anything that identifies you.',
+ 'حقوقك':'Your rights',
+ 'يحق لك في أي وقت تعديل بيانات ملفك الشخصي، وطلب تعديل بياناتك الأساسية عبر طلب دعم فني، وتنزيل نسخة من بياناتك، ومسح محادثاتك، وحذف حسابك نهائياً بنفسك من «لوحة التحكم ← حسابي ← بياناتك وخصوصيتك». وإذا احتجت مساعدة فراسلنا من صفحة':'At any time you may edit your profile, ask to change your basic details through a support request, download a copy of your data, clear your chats, and permanently delete your account yourself from “Dashboard → My account → Your data & privacy”. If you need help, write to us from the page',
+ '، ونرد خلال 7 أيام عمل.':', and we will reply within 7 working days.','لأي استفسار عن خصوصيتك:':'For any question about your privacy:','آخر تحديث: 24 سبتمبر 2026':'Last updated: 24 September 2026',
+ 'باستخدامك منصة وصال فإنك توافق على هذه الشروط.':'By using the Wesal platform you agree to these terms.','1. طبيعة الخدمة':'1. Nature of the service',
+ 'وصال مساعد ذكاء اصطناعي يقدّم معلومات عامة عن حقوق الأشخاص ذوي الإعاقة والخدمات المقدّمة لهم في المملكة العربية السعودية. المعلومات إرشادية، والأنظمة والخدمات قد تتغيّر، لذلك يبقى المرجع النهائي هو الجهات الرسمية.':'Wesal is an artificial intelligence assistant that gives general information about the rights of people with disabilities and the services offered to them in the Kingdom of Saudi Arabia. The information is for guidance, and laws and services may change, so the final reference remains the official bodies.',
+ '2. ليس بديلاً عن المختصين':'2. Not a replacement for specialists',
+ 'إجابات وصال لا تُغني عن الاستشارة الطبية أو القانونية أو المالية المتخصصة، وقبل أي قرار مهم راجع الجهة المختصة أو مستشاراً مؤهلاً.':'Wesal\'s answers do not replace specialised medical, legal or financial advice. Before any important decision, consult the responsible body or a qualified adviser.',
+ '3. حسابك ورصيدك':'3. Your account and balance','أنت مسؤول عن سرية بيانات دخولك وعن كل ما يتم عبر حسابك.':'You are responsible for keeping your sign-in details secret and for everything done through your account.',
+ 'سجّل ببيانات صحيحة تخصّك، ولكل شخص حساب واحد.':'Register with correct details that belong to you. Each person has one account.',
+ 'يتجدّد رصيد الأسئلة تلقائياً كل 6 ساعات، ويحق لنا تعديل آلية الرصيد بما يضمن عدالة الاستخدام للجميع.':'The question balance renews automatically every 6 hours. We may change how the balance works to keep use fair for everyone.',
+ '4. الاستخدام المقبول':'4. Acceptable use',
+ 'يُمنع استخدام المنصة في أي نشاط مخالف للأنظمة، أو محاولة تعطيلها أو استغلال ثغراتها، أو إساءة استخدام المساعد بمحتوى مسيء. ويحق لنا تقييد أي حساب يخالف ذلك أو إيقافه.':'You may not use the platform for any unlawful activity, try to disrupt it or exploit its vulnerabilities, or misuse the assistant with abusive content. We may restrict or suspend any account that does so.',
+ '5. الملكية الفكرية':'5. Intellectual property',
+ 'اسم منصة وصال وشعارها وتصميمها وهويتها البصرية ملك لشركة وصال الابتكار لتقنية المعلومات، ولا يجوز استخدامها دون إذن كتابي.':'The name, logo, design and visual identity of the Wesal platform belong to Wesal Innovation for Information Technology, and may not be used without written permission.',
+ '6. حدود المسؤولية':'6. Limits of liability',
+ 'نبذل جهدنا لضمان دقة المعلومات واستمرارية الخدمة، لكننا لا نضمن خلوّها من الانقطاع أو الخطأ، ولا نتحمّل مسؤولية قرارات تُتخذ اعتماداً على إجابات المساعد وحدها.':'We do our best to keep the information accurate and the service running, but we do not guarantee that it is free of interruption or error, and we are not responsible for decisions taken on the basis of the assistant\'s answers alone.',
+ '7. التعديلات':'7. Changes',
+ 'قد نحدّث هذه الشروط، وسننشر أي تعديل جوهري في هذه الصفحة مع تاريخه. واستمرارك في الاستخدام بعد التعديل يعني موافقتك عليه.':'We may update these terms. We will publish any material change on this page with its date. If you continue to use the platform after the change, you agree to it.',
+ 'إجابات عن أكثر الأسئلة التي تصلنا':'Answers to the questions we receive most','ما منصة وصال؟':'What is Wesal?',
+ 'وصال منصة سعودية تعمل بالذكاء الاصطناعي، مخصّصة للأشخاص ذوي الإعاقة وأسرهم. تجيب عن أسئلتك حول حقوقك، والخدمات والدعم المتاح لك، والتقنيات المساعدة، بلغة واضحة وبالأسلوب الذي يناسبك.':'Wesal is a Saudi platform powered by artificial intelligence for people with disabilities and their families. It answers your questions about your rights, the services and support available to you, and assistive technologies, in clear language and in the style that suits you.',
+ 'لماذا تركّز النسخة الحالية على الإعاقة الحركية والبصرية؟':'Why does the current version focus on physical and visual disabilities?',
+ 'قررنا أن نتقن خدمة فئتين أولاً بدل أن نعد الجميع بخدمة ناقصة. قدرات المنصة الحالية من نص وصوت وواجهة مُيسّرة تخدم الإعاقة الحركية والبصرية بشكل كامل، أما الإعاقة السمعية فتحتاج إلى دعم لغة الإشارة، وهو غير متوفر حالياً ونعمل على إضافته بالتعاون مع مختصين، ثم نتوسع لبقية الفئات تدريجياً.':'We decided to serve two categories well first, instead of promising everyone an incomplete service. The current capabilities of text, voice and an accessible interface fully serve physical and visual disabilities. Hearing disabilities need sign language support, which is not available yet. We are working on adding it with specialists, and then we will expand gradually to the other categories.',
+ 'هل يمكن أن يخطئ وصال؟ وكيف تتعاملون مع ذلك؟':'Can Wesal make mistakes? How do you deal with that?',
+ 'نعم، فأي نظام ذكاء اصطناعي قد يخطئ. لذلك نحصر إجابات وصال في قاعدة معرفية من المصادر الرسمية، ونضع زر «أبلغ عن خطأ» تحت كل إجابة ليراجعها الفريق، ويراجع فريقنا الطبي المحتوى الصحي في الدليل قبل نشره. وتبقى الإجابات إرشادية، والمرجع النهائي هو الجهة الرسمية.':'Yes, any artificial intelligence system can make mistakes. That is why we limit Wesal\'s answers to a knowledge base of official sources, and place a “Report an issue” button under every answer so that the team reviews it. Our medical team reviews the health content in the guide before it is published. The answers remain guidance, and the final reference is the official body.',
+ 'هل الاستخدام مجاني؟':'Is it free to use?',
+ 'نعم. يمكنك التجربة فوراً دون حساب بعدد محدود من الأسئلة، وبعد التسجيل المجاني تحصل على رصيد أكبر يتجدد تلقائياً كل 6 ساعات.':'Yes. You can try it straight away without an account, with a limited number of questions. After free registration you get a larger balance that renews automatically every 6 hours.',
+ 'من أين يستقي وصال معلوماته؟':'Where does Wesal get its information?',
+ 'من الأنظمة والخدمات الرسمية السعودية ومصادر موثوقة في مجال الإعاقة، ومن أبرزها مكتبة أبحاث مركز الملك سلمان لأبحاث الإعاقة. ومع ذلك تبقى الإجابات إرشادية، والمرجع النهائي هو الجهة الرسمية.':'From official Saudi laws and services and trusted sources in the field of disability, most notably the research library of the King Salman Center for Disability Research. Even so, the answers are guidance, and the final reference is the official body.',
+ 'هل بياناتي ومحادثاتي خاصة؟':'Are my data and chats private?',
+ 'نعم. لا نبيع بياناتك ولا نشاركها مع أي جهة إعلانية، ولا تظهر معلومات ملفك، ومنها نوع الإعاقة إن أضفته، لأي مستخدم آخر. وتجد التفاصيل كاملة في سياسة الخصوصية.':'Yes. We do not sell your data or share it with any advertiser, and your profile information, including the type of disability if you add it, is not shown to any other user. You will find the full details in the privacy policy.',
+ 'كيف أخصّص طريقة العرض أو القراءة الصوتية؟':'How do I adjust the display or the audio?',
+ 'من زر إمكانية الوصول (أيقونة الشخص) في أي صفحة، أو من صفحة إعدادات الوصول، يمكنك ضبط حجم الخط والتباين العالي والوضع الداكن وتقليل الحركة والقراءة الصوتية، وتُطبَّق التغييرات فوراً.':'From the accessibility button (the person icon) on any page, or from the accessibility settings page, you can set the text size, high contrast, dark mode, reduced motion and reading aloud. Changes apply immediately.',
+ 'وجدت معلومة غير دقيقة، كيف أبلغ عنها؟':'I found inaccurate information. How do I report it?',
+ 'شكراً لتنبيهنا. اضغط زر «أبلغ عن خطأ» أسفل الإجابة في المحادثة، أو أرسل التفاصيل من صفحة تواصل معنا واختر موضوع «خطأ في معلومة»، وسيراجعها فريقنا ويصححها.':'Thank you for telling us. Press the “Report an issue” button below the answer in the chat, or send the details from the contact page with the subject “Mistake in information”. Our team will review it and correct it.',
+ 'هل تدعم المنصة اللغة الإنجليزية؟':'Does the platform support English?',
+ 'يمكنك تحويل الواجهة إلى الإنجليزية من زر اللغة أعلى الصفحة، والعربية هي اللغة الأساسية للمنصة.':'You can switch the interface to English with the language button at the top of the page. Arabic is the main language of the platform.',
+ 'رجوع لتسجيل الدخول':'Back to sign in','اكتب بريدك المسجّل ونرسل لك رابط تعيين كلمة مرور جديدة.':'Enter your registered email and we will send you a link to set a new password.','أرسل رابط التعيين':'Send the link',
+ 'تذكّرت كلمة المرور؟':'Remembered your password?','سجّل دخولك':'Sign in','تعيين كلمة مرور جديدة':'Set a new password','جارٍ التحقق من الرابط...':'Checking the link...','كلمة المرور الجديدة':'New password',
+ 'استخدم 8 أحرف فأكثر، ويفضّل خلط الحروف والأرقام.':'Use 8 characters or more, preferably mixing letters and numbers.','تأكيد كلمة المرور':'Confirm password','تعيين كلمة المرور':'Set password',
+ 'اطلب رابطاً جديداً':'Request a new link',
+ 'وصال مساعد ذكي سعودي يجيب الأشخاص ذوي الإعاقة وأسرهم عن حقوقهم والخدمات المتاحة لهم، استناداً إلى مصادر رسمية.':'Wesal is a Saudi AI assistant that answers people with disabilities and their families about their rights and the services available to them, based on official sources.',
+ 'الحساب والسياسات':'Account and policies','المقر: أبها، المملكة العربية السعودية':'Head office: Abha, Saudi Arabia','جميع الحقوق محفوظة لشركة وصال الابتكار لتقنية المعلومات © 2026':'All rights reserved, Wesal Innovation © 2026',
+ 'التنقل الرئيسي':'Main navigation','وصال - الصفحة الرئيسية':'Wesal, home page','شعار وصال':'Wesal logo','فتح قائمة لوحة التحكم':'Open the dashboard menu','تغيير اللغة / Change language':'Change language to Arabic',
+ 'قائمة حسابي':'My account menu','وصال':'Wesal','إغلاق القائمة':'Close menu','القسم الرئيسي':'Main section','البحث الصوتي':'Voice search','إرسال السؤال':'Send the question','مصادرنا الرسمية':'Our official sources',
+ 'التزامنا بحماية بياناتك':'How we protect your data','دعوة للعمل':'Call to action','القراءة الصوتية':'Read aloud','الإعدادات':'Settings','سجل المحادثة مع وصال':'Your chat with Wesal','قراءة صوتية':'Read aloud',
+ 'اكتب سؤالك':'Write your question','تسجيل صوتي':'Voice recording','إرسال':'Send','قائمة لوحة التحكم':'Dashboard menu','أقسام لوحة التحكم':'Dashboard sections','مثال: الرياض':'Example: Riyadh',
+ 'مثال: التوظيف، التعليم، التقنيات المساعدة':'Example: employment, education, assistive technology','اكتب ما يساعدنا على فهم احتياجك':'Write anything that helps us understand your needs',
+ 'مثال: أرغب بتعديل اسمي الأخير إلى (الحربي) لوجود خطأ إملائي عند التسجيل.':'Example: please correct my last name, it was misspelled at registration.','مثال: محمد عبدالله العتيبي':'Example: the full name in Arabic',
+ 'تفاصيل التذكرة':'Ticket details','إغلاق':'Close','مثال: تجربة المنصة':'Example: platform experience','مثال: جمعيات ذوي الإعاقة، سبتمبر':'Example: disability associations, September',
+ 'بريد في كل سطر أو مفصولة بفواصل، وبحد أقصى 50 بريداً في الدفعة':'One email per line or separated by commas, up to 50 emails per batch','البحث في الدليل':'Search the guide','نموذج التواصل':'Contact form',
+ 'اسمك الكامل':'Your full name','اكتب رسالتك بالتفصيل':'Write your message in detail','تقييم':'Rating','نجمة واحدة':'One star','نجمتان':'Two stars','ثلاث نجوم':'Three stars','أربع نجوم':'Four stars','خمس نجوم':'Five stars',
+ 'إظهار كلمة المرور':'Show password','مثال: أحمد':'In Arabic letters','مثال: العتيبي':'In Arabic letters','8 أحرف فيها حرف ورقم':'Letters and numbers','أعد كتابة كلمة المرور':'Repeat the password',
+ '8 أحرف فأكثر':'8 characters or more','أعد كتابتها':'Enter it again','راسل فريق وصال عبر واتساب':'Message the Wesal team on WhatsApp','حساب وصال في إنستقرام':'Wesal on Instagram','حساب وصال في لينكد إن':'Wesal on LinkedIn',
+ 'حساب وصال في إكس':'Wesal on X','مركز الملك سلمان لأبحاث الإعاقة':'King Salman Center for Disability Research','هاكاثون الذكاء الاصطناعي للأشخاص ذوي الإعاقة':'AI Hackathon for People with Disabilities',
+ 'عام الذكاء الاصطناعي 2026':'Year of Artificial Intelligence 2026','الوضع الفاتح':'Light mode','اختر عدد النجوم أولاً.':'Choose the number of stars first.','زائر':'Visitor','تقييم التجربة':'Experience rating',
+ 'شكراً لتقييمك.':'Thank you for your rating.','تعديل السؤال':'Edit the question','تعديل':'Edit','هيئة حقوق الإنسان':'Human Rights Commission','بنك التنمية الاجتماعية':'Social Development Bank','فريق وصال':'Wesal team',
+ '، يفتح في نافذة جديدة':'(opens in a new tab)','مصادر هذه الإجابة':'Sources for this answer','مصدر هذه الإجابة':'Source for this answer','،':',','أبلغ عن خطأ في هذه الإجابة':'Report a mistake in this answer',
+ 'إعادة توليد الرد':'Generate the answer again','إعادة توليد':'Generate again','إيقاف القراءة':'Stop reading',
+ 'متصفحك لا يدعم الإدخال الصوتي، ويمكنك كتابة سؤالك بدلاً من ذلك.':'Your browser does not support voice input. You can type your question instead.',
+ 'كتبنا سؤالك في خانة الرسالة. راجعه ثم أرسله.':'We wrote your question in the message box. Review it, then send it.',
+ 'اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، ثم حاول مرة أخرى.':'Allow the site to use the microphone in your browser settings, then try again.',
+ 'لم يتمكن متصفحك من تحويل صوتك إلى نص. اضغط الميكروفون مرة أخرى وتكلّم.':'Your browser could not turn your voice into text. Press the microphone again and speak.',
+ 'لم يتمكن متصفحك من تحويل صوتك إلى نص، ويمكنك كتابة سؤالك.':'Your browser could not turn your voice into text. You can type your question.',
+ 'تعذّر التسجيل في متصفحك، ويمكنك كتابة سؤالك.':'Your browser could not record. You can type your question.','نحوّل صوتك إلى نص…':'Turning your voice into text…',
+ 'تعذّر تحويل صوتك إلى نص. حاول مرة أخرى، أو اكتب سؤالك.':'We could not turn your voice into text. Try again, or type your question.',
+ 'نسجّل سؤالك الآن. اضغط الميكروفون مرة أخرى حين تنتهي.':'We are recording your question. Press the microphone again when you finish.','مرحباً، أنا صوت وصال':'Hello, I am the voice of Wesal','الآن':'Now',
+ 'بقيت 30 ثانية على تسجيل خروجك.':'30 seconds left before you are signed out.','تم تسجيل خروجك.':'You have been signed out.',
+ 'انتهت جلستك لأنها بلغت أقصى مدة مسموحة. سجّل دخولك للمتابعة.':'Your session ended because it reached the longest time allowed. Sign in to continue.','انتهت جلستك. سجّل دخولك للمتابعة.':'Your session ended. Sign in to continue.',
+ 'إخفاء كلمة المرور':'Hide password','كلمة المرور قصيرة، أضف حروفاً أكثر.':'The password is short, add more characters.','مقبولة، وتصبح أقوى إذا أضفت أرقاماً.':'Acceptable, and stronger if you add numbers.','جيدة.':'Good.',
+ 'قوية.':'Strong.','لحظة...':'One moment...','اكتب اسمك الأول بالحروف العربية فقط.':'Enter your first name in Arabic letters only.','اكتب اسمك الأخير بالحروف العربية فقط.':'Enter your last name in Arabic letters only.',
+ 'اكتب اسمك الأول بالحروف الإنجليزية فقط (First name).':'Enter your first name in English letters only.','اكتب اسمك الأخير بالحروف الإنجليزية فقط (Last name).':'Enter your last name in English letters only.',
+ 'البريد الإلكتروني غير صحيح. تأكد من كتابته.':'The email address is not correct. Check how you typed it.',
+ 'رقم الجوال مطلوب، واكتبه بالصيغة 05XXXXXXXX أو +9665XXXXXXXX.':'Mobile number is required. Write it as 05XXXXXXXX or +9665XXXXXXXX.','اكتب تاريخ ميلادك.':'Enter your date of birth.',
+ 'تاريخ الميلاد غير صحيح.':'The date of birth is not correct.','راجع تاريخ الميلاد، يبدو أنه غير صحيح.':'Check the date of birth, it does not look correct.',
+ 'يجب أن تتكون كلمة المرور من 8 أحرف أو أكثر.':'The password must be 8 characters or more.','يجب أن تحتوي كلمة المرور على حرف ورقم على الأقل.':'The password must contain at least one letter and one number.',
+ 'كلمتا المرور غير متطابقتين.':'The two passwords do not match.','يلزم الموافقة على شروط الاستخدام وسياسة الخصوصية.':'You need to agree to the terms of use and privacy policy.','جارٍ إنشاء الحساب':'Creating your account',
+ 'تم إنشاء حسابك. أهلاً بك في وصال':'Your account is ready. Welcome to Wesal','تعذّر الاتصال بالخادم. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.':'We could not reach the server. Check your internet connection and try again.',
+ 'تعذّر إنشاء الحساب. حاول مرة أخرى.':'We could not create the account. Try again.','اكتب بريداً إلكترونياً صحيحاً.':'Enter a correct email address.','اكتب كلمة المرور.':'Enter your password.','جارٍ الدخول':'Signing in',
+ 'البريد أو كلمة المرور غير صحيحة.':'The email or password is not correct.','كلمة مرورك مؤقتة، فغيّرها الآن من ملفك الشخصي.':'Your password is temporary. Change it now from your profile.','صورتك':'Your photo',
+ 'رفض الخادم الصورة لكبر حجمها. جرّب صورة أصغر.':'The server refused the photo because it is too large. Try a smaller one.','سجّل دخولك أولاً.':'Sign in first.',
+ 'الملف المختار ليس صورة. اختر صورة بصيغة JPG أو PNG أو WebP.':'The file you chose is not an image. Choose a JPG, PNG or WebP image.',
+ 'حجم الصورة أكبر من 20 ميجابايت. اختر صورة أصغر.':'The image is larger than 20 MB. Choose a smaller one.',
+ 'متصفحك لا يفتح صور HEIC (صيغة صور الآيفون). حوّلها إلى JPG، أو ارفعها من الجوال مباشرة.':'Your browser cannot open HEIC images (the iPhone photo format). Convert it to JPG, or upload it directly from your phone.',
+ 'تعذّر فتح الصورة، فقد تكون تالفة أو بصيغة غير مدعومة. جرّب صورة JPG أو PNG.':'We could not open the image. It may be damaged or in an unsupported format. Try a JPG or PNG image.','تم تحديث صورتك.':'Your photo has been updated.',
+ 'تعذّر رفع الصورة.':'We could not upload the photo.','إزالة صورتك الشخصية؟':'Remove your profile photo?','أُزيلت صورتك.':'Your photo has been removed.','تعذّر إزالة الصورة.':'We could not remove the photo.',
+ 'اقتربت من إكمال ملفك. أضف ما تبقى لتصلك إجابات أنسب لك.':'Your profile is almost complete. Add what is left to get answers that suit you better.',
+ 'انتهت أسئلتك التجريبية. أنشئ حساباً مجانياً لتكمل.':'Your trial questions are finished. Create a free account to continue.','وصال يكتب…':'Wesal is writing…','انتهى الرد.':'The answer is complete.',
+ 'انقطع الاتصال قبل اكتمال الرد.':'The connection dropped before the answer was complete.','توقف الرد.':'The answer was stopped.','(لم يصل رد، حاول مرة أخرى)':'(No answer arrived, try again)','إيقاف':'Stop',
+ 'انتهى رصيد أسئلتك لهذه الفترة.':'Your question balance for this period is finished.','عدّل سؤالك':'Edit your question','إلغاء التعديل':'Cancel the edit','إرسال التعديل':'Send the edit',
+ 'الصوت السعودي غير متاح الآن، فنكمل القراءة بصوت جهازك.':'The Saudi voice is not available now, so we will keep reading with your device voice.',
+ 'لا توجد محادثات محفوظة بعد. اطرح سؤالك الأول وسنحفظه لك هنا.':'No saved chats yet. Ask your first question and we will save it for you here.','ليست لديك صلاحية لهذا القسم.':'You do not have permission for this section.',
+ 'توسيع القائمة':'Expand menu','تصغير القائمة':'Collapse menu','تعذّر الحفظ.':'We could not save.','تم حفظ تخصيصك.':'Your preferences have been saved.','اختر نوع الطلب أولاً.':'Choose the request type first.',
+ 'اكتب تفاصيل الطلب (10 أحرف على الأقل).':'Write the request details (at least 10 characters).','جارٍ الإرسال':'Sending',
+ 'لم يصلنا طلبك، ويبدو أن الاتصال منقطع. نصّك ما زال في الصفحة، فأعد الإرسال بعد عودة الاتصال.':'Your request did not reach us, and the connection seems to be lost. Your text is still on the page. Send it again when the connection is back.',
+ 'تعذّر إرسال الطلب.':'We could not send the request.','تم إرسال طلبك.':'Your request has been sent.','تعذّر تحميل طلباتك الآن. حدّث الصفحة بعد قليل.':'We could not load your requests now. Reload the page shortly.',
+ 'لم ترسل أي طلب بعد.':'You have not sent any request yet.','المدير التنفيذي':'Chief executive officer','مدير المشاريع':'Project manager','المدير المالي':'Finance manager','المدير الطبي':'Medical director',
+ 'عضو الفريق':'Team member','العميل':'Client','مدير الموارد البشرية':'HR manager','مدير علاقات العملاء':'Customer relations manager','لا يوجد مستخدمون مطابقون.':'No matching users.','موقوف':'Suspended','نشط':'Active',
+ 'نسخ البريد':'Copy email','تم نسخ البريد.':'Email copied.','إعادة تعيين كلمة المرور':'Reset password','تعديل الرصيد':'Change balance','إعادة تفعيل الحساب':'Reactivate account','إيقاف الحساب':'Suspend account',
+ 'لا توجد حسابات تجريبية حالياً.':'There are no demo accounts now.',
+ 'إنشاء الحسابات التجريبية الأربعة؟ إذا كانت موجودة فستتجدّد كلمات مرورها، ولن تعمل الكلمات القديمة بعد ذلك.':'Create the four demo accounts?\n\nIf they already exist, their passwords will be renewed and the old ones will stop working.',
+ 'جارٍ الإنشاء':'Creating','تعذّر إنشاء الحسابات التجريبية.':'We could not create the demo accounts.','أُنشئت الحسابات التجريبية. انسخ كلمات المرور الآن.':'The demo accounts have been created. Copy the passwords now.',
+ 'حذف كل الحسابات التجريبية وبيانات الأمثلة؟ لن تتأثر أي حسابات أو رسائل حقيقية.':'Delete all demo accounts and sample data?\n\nNo real accounts or messages will be affected.','جارٍ الحذف':'Deleting',
+ 'تعذّر الحذف.':'We could not delete.','حُذفت الحسابات التجريبية.':'The demo accounts have been deleted.','بيانات الدخول (تُعرض هذه المرة فقط)':'Sign-in details (shown this time only)','كلمة المرور':'Password',
+ 'نسخ البريد وكلمة المرور':'Copy email and password','انسخ الكل':'Copy all','نُسخت بيانات الحسابات الأربعة.':'The details of the four accounts have been copied.','إخفاء':'Hide','نُسخ.':'Copied.',
+ 'اختر طريقة التسليم:':'Choose how to deliver it:','أرسل رابطاً لبريده':'Send a link to their email','ولّد كلمة مرور مؤقتة':'Generate a temporary password','تعذّر إعادة التعيين.':'We could not reset the password.',
+ 'تمت إعادة التعيين.':'The password has been reset.','اكتب رقماً صحيحاً (صفر فأكثر).':'Enter a valid number (zero or more).','تعذّر تعديل الرصيد.':'We could not change the balance.',
+ 'تعذّر تغيير الحالة.':'We could not change the status.','أُوقف الحساب.':'The account has been suspended.','أُعيد تفعيل الحساب.':'The account has been reactivated.',
+ 'حُذف الحساب نهائياً.':'The account has been permanently deleted.','ليست لديك صلاحية تعديل الأدوار.':'You do not have permission to change roles.',
+ 'تعذّر الاتصال بالخادم، ولم تتغير الصلاحية.':'We could not reach the server, and the role did not change.','تعذّر تعديل الصلاحية.':'We could not change the role.',
+ 'ليست لديك صلاحية إرسال الدعوات.':'You do not have permission to send invitations.','اكتب اسم المدعو الكامل بالحروف العربية، ثلاثة أسماء على الأقل.':'Enter the invited person\'s full name in Arabic letters, at least three names.',
+ 'اكتب جوال المدعو بالصيغة 05XXXXXXXX.':'Enter the invited person\'s mobile number as 05XXXXXXXX.','ليست لديك صلاحية دعوة أحد بأي دور.':'You do not have permission to invite anyone in any role.',
+ 'سُجّلت الدعوة لكن تعذّر إرسال البريد الآن. أعد إرسالها من الجدول لاحقاً.':'The invitation was recorded, but the email could not be sent now. Send it again later from the table.',
+ 'تعذّر الاتصال بالخادم، ولم تُرسل الدعوة.':'We could not reach the server, and the invitation was not sent.','تعذّر إرسال الدعوة.':'We could not send the invitation.','بانتظار القبول':'Waiting for acceptance','مقبولة':'Accepted',
+ 'منتهية':'Expired','ملغاة':'Cancelled','أقل من يوم':'Less than a day','تعذّر تحميل الدعوات. حدّث الصفحة بعد قليل.':'We could not load the invitations. Reload the page shortly.','إعادة إرسال الدعوة':'Send the invitation again',
+ 'حذف الدعوة':'Delete the invitation','تعذّر إعادة إرسال الدعوة.':'We could not send the invitation again.','تعذّر الاتصال بالخادم، ولم تُحذف الدعوة.':'We could not reach the server, and the invitation was not deleted.',
+ 'تعذّر حذف الدعوة.':'We could not delete the invitation.','حُذفت الدعوة.':'The invitation has been deleted.','التصدير متاح لمدير النظام فقط.':'Only the system admin can export.','عدد الأسئلة':'Number of questions',
+ 'تاريخ التسجيل':'Registration date','النوع':'Type','تم تصدير الملف.':'The file has been exported.','تعذّر تحميل الرسائل. اضغط تحديث بعد قليل.':'We could not load the messages. Press refresh shortly.',
+ 'لا توجد رسائل بعد.':'No messages yet.','مقروءة':'Read','رد بالبريد':'Reply by email','تم تحديث القائمة.':'The list has been refreshed.','حرجة':'Critical','عالية':'High','عادية':'Normal','منخفضة':'Low',
+ 'تعذّر تحميل الطابور. اضغط تحديث بعد قليل.':'We could not load the queue. Press refresh shortly.','لا توجد تذاكر مطابقة.':'No matching tickets.','مفتوحة الآن':'Open now','تجاوزت موعدها':'Overdue',
+ 'بانتظار العميل':'Waiting for the customer','تم تحديث الطابور.':'The queue has been refreshed.','تعذّر فتح التذكرة.':'We could not open the ticket.','المصدر':'Source','النظام':'System','داخلي':'Internal','عام':'Public',
+ 'استلم التذكرة':'Take the ticket','بانتظار تأكيد صاحب التذكرة أو الإغلاق التلقائي خلال أسبوع.':'Waiting for the requester to confirm, or for automatic closing within a week.','التذكرة مغلقة.':'The ticket is closed.',
+ 'اكتب ردّك أو ملاحظتك...':'Write your reply or note...','رد عام (يراه صاحب التذكرة)':'Public reply (the requester sees it)','ملاحظة داخلية':'Internal note',
+ 'اطلب معلومة (ينتظر العميل)':'Ask for information (waits for the customer)','إحالة':'Escalate','تعذّر الاستلام.':'We could not assign the ticket to you.','استلمت التذكرة.':'You have taken the ticket.',
+ 'اكتب نصّاً أولاً.':'Write some text first.','تعذّر الإرسال.':'We could not send it.','أُرسل.':'Sent.','اكتب ما تحتاج معرفته من صاحب التذكرة أولاً.':'Write what you need to know from the requester first.',
+ 'تعذّر التنفيذ.':'We could not complete the action.','أصبحت التذكرة بانتظار رد صاحبها.':'The ticket is now waiting for the requester\'s reply.',
+ 'اكتب ملخّص الحل في مربع النص أولاً (5 أحرف على الأقل).':'Write the solution summary in the text box first (at least 5 characters).','تعذّر الحل.':'We could not mark it as resolved.',
+ 'تم وسمها كمحلولة.':'It has been marked as resolved.','معالج':'Agent','قائد فريق':'Team lead','تنفيذي':'Executive','اختر المُحال إليه':'Choose who to escalate to','سبب الإحالة (إلزامي)':'Reason for escalating (required)',
+ 'أظهر سبب الإحالة لصاحب التذكرة':'Show the reason to the requester','تأكيد الإحالة':'Confirm escalation','اختر المُحال إليه.':'Choose who to escalate to.','اكتب سبب الإحالة.':'Write the reason for escalating.',
+ 'تعذّرت الإحالة.':'We could not escalate.','أُحيلت التذكرة.':'The ticket has been escalated.','تعذّر التحميل.':'We could not load this.','لا إشعارات بعد.':'No notifications yet.','اكتب اسمك كاملاً.':'Enter your full name.',
+ 'اكتب بريداً إلكترونياً صحيحاً لنتمكن من الرد عليك.':'Enter a correct email address so that we can reply to you.','اختر موضوع الرسالة.':'Choose the subject of the message.',
+ 'اكتب رسالتك بتفصيل أكثر (10 أحرف على الأقل).':'Write your message in more detail (at least 10 characters).','نحتاج موافقتك على التواصل معك بخصوص رسالتك.':'We need your consent to contact you about your message.',
+ 'لم تصلنا رسالتك، ويبدو أن الاتصال منقطع. نصّك ما زال في الصفحة، فأعد الإرسال بعد عودة الاتصال.':'Your message did not reach us, and the connection seems to be lost. Your text is still on the page. Send it again when the connection is back.',
+ 'تعذّر إرسال رسالتك. حاول مرة أخرى.':'We could not send your message. Try again.','تم إرسال رسالتك. شكراً لك.':'Your message has been sent. Thank you.','تسجيل دخول':'Sign-in','تسجيل خروج':'Sign-out',
+ 'خروج تلقائي':'Automatic sign-out','تغيير صلاحية':'Role change','تغيير حالة حساب':'Account status change','إلغاء دعوة':'Invitation cancelled','إعادة إرسال دعوة':'Invitation sent again','إعادة تعيين كلمة مرور':'Password reset',
+ 'تغيير كلمة مرور':'Password change','طلب إعادة تعيين':'Reset request','تعيين كلمة مرور':'Password set','تعديل رصيد':'Balance change','تعديل محتوى الصفحة':'Page content edit','ترجيع محتوى':'Content reverted',
+ 'نشر محتوى صفحة الهبوط':'Landing page content published','تجاهل مسودة صفحة الهبوط':'Landing page draft discarded','حذف حساب ذاتي':'Account deleted by its owner','طلب دعم':'Support request','تصدير بيانات':'Data export',
+ 'دعوة نسخة تجريبية':'Beta invitation',
+ 'بعد تجربتك لوصال، يهمنا رأيك لنحدد ما نطوّره بعد ذلك. الاستبانة قصيرة وتستغرق أقل من دقيقة.':'Now that you have tried Wesal, your opinion helps us decide what to build next. The survey is short and takes less than a minute.',
+ 'شاركنا رأيك الآن':'Share your opinion now','اختيار فردي':'Single choice','اختيار متعدد':'Multiple choice','مقياس رقمي':'Numeric scale','نص قصير':'Short text','نص طويل':'Long text','مسودة':'Draft','منشور':'Published',
+ 'مؤرشف':'Archived','تعذّر الوصول إلى الخادم. حدّث الصفحة بعد قليل.':'We could not reach the server. Reload the page shortly.','مفعّل':'On','تعذّر تحميل الاستبيان.':'We could not load the survey.',
+ 'إيقاف النشر (إرجاع لمسودة)':'Stop publishing (back to draft)','س':'Q','رفع السؤال':'Move question up','خفض السؤال':'Move question down','حذف السؤال':'Delete question',
+ 'يجب أن يبقى سؤال واحد على الأقل.':'At least one question must remain.','نص السؤال':'Question text','تلميح توضيحي (اختياري)':'Help text (optional)','إلزامي (لا يمكن تخطيه)':'Required (cannot be skipped)','نص الخيار':'Option text',
+ 'حذف الخيار':'Delete option','يجب أن يبقى خياران على الأقل.':'At least two options must remain.','تفاصيل إضافية':'More details',
+ 'يفتح سؤال متابعة نصي عند اختيار هذا الخيار':'Opens a text follow-up question when this option is chosen','عنوان سؤال المتابعة':'Follow-up question title','+ أضف خياراً':'+ Add an option','من (رقم)':'From (number)',
+ 'إلى (رقم)':'To (number)','تسمية أدنى قيمة':'Label of the lowest value','تسمية أعلى قيمة':'Label of the highest value','نص إرشادي داخل الحقل (اختياري)':'Placeholder text inside the field (optional)','أقصى طول':'Maximum length',
+ 'اكتب عنوان الاستبيان أولاً.':'Enter the survey title first.','أضف سؤالاً واحداً على الأقل.':'Add at least one question.','اكتب نصاً لكل سؤال.':'Write text for every question.',
+ 'يحتاج كل سؤال اختيار إلى خيارين على الأقل، ولكل خيار نص.':'Every choice question needs at least two options, and every option needs text.','جارٍ الحفظ':'Saving','تعذّر حفظ الاستبيان.':'We could not save the survey.',
+ 'تم الحفظ.':'Saved.','احفظ الاستبيان أولاً.':'Save the survey first.','تعذّر تنفيذ العملية.':'We could not complete the action.','نُشر الاستبيان.':'The survey has been published.','أُرجع لمسودة.':'The survey is a draft again.',
+ 'أرشفة هذا الاستبيان؟ يتوقف عن استقبال ردود جديدة، وتبقى نتائجه محفوظة.':'Archive this survey? It will stop accepting new responses, and its results will be kept.','تعذّر الأرشفة.':'We could not archive it.',
+ 'أُرشف الاستبيان.':'The survey has been archived.','تعذّر تحديث الرابط العام.':'We could not update the public link.','تجدّد الرمز، ولم يعد الرابط القديم يعمل.':'The code has been renewed, and the old link no longer works.',
+ 'فُعِّل الرابط العام.':'The public link is on.','أُوقف الرابط العام.':'The public link is off.','نُسخ الرابط.':'Link copied.','حدّد الرابط وانسخه يدوياً.':'Select the link and copy it by hand.',
+ 'احفظ وانشر الاستبيان أولاً.':'Save and publish the survey first.','اكتب اسم الحملة وبريد مدعو واحد على الأقل.':'Enter the campaign name and at least one email.','تعذّر إرسال الدعوات.':'We could not send the invitations.',
+ 'نسخ رابط الدعوة':'Copy the invitation link','نُسخ رابط الدعوة.':'Invitation link copied.','تعذّر النسخ.':'We could not copy.','المُجيب':'Respondent','إجمالي الردود (مع الرابط العام)':'Total responses (with the public link)',
+ 'جرّبوا المساعد':'Tried the assistant','لا إجابات بعد.':'No answers yet.','قاعدة المعرفة فارغة، فلا تظهر مصادر تحت الإجابات حتى تُعبَّأ.':'The knowledge base is empty, so no sources appear under answers until it is filled.',
+ 'انقطاع الاتصال قبل أول كلمة':'the connection dropped before the first word','انقطاع أثناء قراءة الرد':'the connection dropped while reading the answer',
+ 'رد من الخادم لم تفهمه الصفحة':'a server response the page did not understand','غير معروف':'unknown',
+ 'معاينة المسودة. يرى الزوار النسخة المنشورة حتى تضغط «نشر»':'Draft preview. Visitors see the published version until you press “Publish”',
+ 'تعذّر تحميل المحرر. تأكد من اتصالك ثم افتح التبويب مرة أخرى.':'We could not load the editor. Check your connection, then open the tab again.',
+ 'تعذّر الاتصال بالخادم. تأكد من اتصالك وحاول مرة أخرى.':'We could not reach the server. Check your connection and try again.',
+ 'إذا كان البريد مسجّلاً لدينا فسيصلك الرابط خلال دقائق.':'If the email is registered with us, the link will reach you within minutes.','الرابط لم يعد صالحاً.':'The link is no longer valid.',
+ 'انتهت صلاحية الرابط أو استُخدم من قبل.':'The link has expired or has already been used.','جارٍ التعيين':'Setting the password','تعذّر تعيين كلمة المرور.':'We could not set the password.',
+ 'تم تعيين كلمة المرور. سجّل دخولك الآن.':'The password has been set. Sign in now.','اكتب ما لاحظته ثم أرسل البلاغ، وسيراجعه فريقنا.':'Write what you noticed, then send the report. Our team will review it.',
+ 'اكتب ما لاحظته ثم أرسله، وسيراجعه فريقنا.':'Write what you noticed, then send it. Our team will review it.','تعذّر تجهيز نسخة بياناتك الآن. حاول بعد قليل.':'We could not prepare a copy of your data now. Try again shortly.',
+ 'نُزّلت نسخة كاملة من بياناتك.':'A full copy of your data has been downloaded.','هل تريد مسح كل محادثاتك؟ لا يمكن استرجاعها بعد المسح.':'Clear all your chats? They cannot be recovered afterwards.',
+ 'مُسحت محادثاتك كلها.':'All your chats have been cleared.',
+ 'حذف الحساب نهائي: يُحذف حسابك وتذاكرك وصورتك، وتبقى محادثاتك في الإحصاءات دون ما يدل على هويتك، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟':'Deleting the account is permanent: your account, tickets and photo are deleted, and your chats remain in the statistics without anything that identifies you. This cannot be undone. Continue?',
+ 'اكتب كلمة مرورك لتأكيد الحذف النهائي:':'Enter your password to confirm the permanent deletion:','اكتب كلمة المرور لتأكيد الحذف.':'Enter your password to confirm the deletion.',
+ 'تعذّر حذف الحساب.':'We could not delete the account.','حُذف حسابك وبياناتك الشخصية نهائياً من أنظمتنا.':'Your account and personal data have been permanently deleted from our systems.',
+ 'تعذّر حفظ التفضيل.':'We could not save the preference.','شكراً لك. ستساعد محادثاتك في تحسين وصال دون ما يدل على هويتك.':'Thank you. Your chats will help improve Wesal without anything that identifies you.',
+ 'أوقفنا ذلك، ولن نحفظ نص أسئلتك وإجاباتها.':'We have stopped it, and we will not keep the text of your questions and answers.',
+ 'أهلاً بك في وصال. تجربتك الموسّعة جاهزة، فاسأل المساعد بلا حد لمدة يومين، ثم شاركنا رأيك في الاستبانة.':'Welcome to Wesal. Your extended trial is ready: ask the assistant without limits for two days, then tell us what you think in the survey.',
+ 'رابط الدعوة غير صالح أو انتهت صلاحيته، ويمكنك تصفّح وصال وتجربته كزائر.':'The invitation link is not valid or has expired. You can browse and try Wesal as a visitor.',
+ 'أهلاً بك، تمت دعوتك لتجربة وصال. أكمل تسجيلك.':'Welcome, you have been invited to try Wesal. Complete your registration.','رابط الدعوة غير صالح.':'The invitation link is not valid.',
+ 'أجب عن سؤال واحد على الأقل قبل الإرسال.':'Answer at least one question before sending.','أضف خيارين على الأقل لكل سؤال اختيار.':'Add at least two options to every choice question.',
+ 'أضف سؤالاً واحداً على الأقل قبل النشر.':'Add at least one question before publishing.','اختر كلمة مرور مختلفة عن الحالية.':'Choose a password different from the current one.',
+ 'اختر مُعالجاً فعلياً لإحالة التذكرة إليه.':'Choose an actual agent to escalate the ticket to.','اختر نوع الطلب من القائمة.':'Choose the request type from the list.',
+ 'اكتب اسم الحملة أولاً، فبه تُجمع نتائجها لاحقاً.':'Enter the campaign name first. Its results are grouped under it later.','اكتب اسمك كاملاً حتى نعرف من نخاطب.':'Enter your full name so we know who we are writing to.',
+ 'اكتب بريداً إلكترونياً صحيحاً، فعليه نرسل لك رابط المتابعة.':'Enter a correct email address. We send the tracking link to it.','اكتب بريداً واحداً صحيحاً على الأقل.':'Enter at least one correct email address.',
+ 'اكتب ردك أولاً.':'Write your reply first.','اكتب رسالتك بتفصيل أكثر.':'Write your message in more detail.','اكتب رصيداً بين صفر و100000.':'Enter a balance between 0 and 100000.','اكتب سؤالك أولاً.':'Write your question first.',
+ 'اكتب سبب الإحالة قبل تأكيدها.':'Write the reason for escalating before confirming it.','اكتب كلمة مرورك الحالية لتأكيد الحذف.':'Enter your current password to confirm the deletion.',
+ 'اكتب ما تحتاج معرفته من صاحب التذكرة.':'Write what you need to know from the requester.','اكتب ملخّص الحل، فلا يُغلق طلب دون توضيح لصاحبه.':'Write the solution summary. No request is closed without an explanation to its owner.',
+ 'اكتب نصاً لكل خيار.':'Write text for every option.','اكتب نصّ الرد أو الملاحظة.':'Write the text of the reply or note.','الاستبيان غير موجود.':'The survey does not exist.','التذكرة غير موجودة.':'The ticket does not exist.',
+ 'التسجيل أطول من المسموح. سجّل سؤالك في دقيقة أو أقل.':'The recording is longer than allowed. Record your question in a minute or less.',
+ 'التسجيل قصير جداً. اضغط الميكروفون وتكلّم، ثم اضغطه مرة أخرى.':'The recording is too short. Press the microphone and speak, then press it again.',
+ 'التقييم متاح بعد إغلاق التذكرة فقط.':'You can rate only after the ticket is closed.','التقييم من 1 إلى 5.':'The rating is from 1 to 5.',
+ 'الدعوة غير موجودة، ولعلها حُذفت.':'The invitation does not exist, it may have been deleted.','الصوت السعودي غير متاح الآن.':'The Saudi voice is not available now.','الصورة غير صالحة.':'The image is not valid.',
+ 'المستخدم غير موجود.':'The user does not exist.','النص أطول من المسموح للقراءة دفعة واحدة.':'The text is longer than can be read aloud at once.',
+ 'انتهت صلاحية الرابط أو استُخدم من قبل. اطلب رابطاً جديداً.':'The link has expired or has already been used. Request a new one.','انشر الاستبيان أولاً قبل إرسال دعوات له.':'Publish the survey before sending invitations to it.',
+ 'بلغت حد التسجيلات الصوتية لهذا اليوم، ويمكنك كتابة سؤالك.':'You have reached today\'s limit for voice recordings. You can type your question.',
+ 'بلغت حد القراءة بالصوت السعودي لهذا اليوم.':'You have reached today\'s limit for the Saudi voice.','تحويل الصوت إلى نص غير متاح الآن.':'Turning voice into text is not available now.',
+ 'تعذّر تجهيز مجلد الصور على الخادم. أبلغنا بطلب دعم فني.':'The photo folder could not be prepared on the server. Tell us with a support request.','تعذّر حفظ الصورة. حاول مرة أخرى.':'We could not save the photo. Try again.',
+ 'حجم الصورة كبير، والحد الأقصى 2.5 ميجابايت.':'The photo is too large. The limit is 2.5 MB.','حدود المقياس غير صحيحة.':'The scale limits are not correct.',
+ 'حسابك موقوف حالياً. راسلنا من صفحة «تواصل معنا» لنراجع الأمر معك.':'Your account is suspended. Write to us from the contact page and we will review it with you.',
+ 'خمسون بريداً كحد أقصى في الدفعة الواحدة.':'Fifty emails at most in one batch.','دور غير معروف.':'Unknown role.','رابط إعادة التعيين غير صالح.':'The reset link is not valid.',
+ 'رابط الدعوة غير صالح أو استُخدم من قبل.':'The invitation link is not valid or has already been used.','رابط المتابعة غير صحيح أو انتهت صلاحيته.':'The tracking link is not correct or has expired.',
+ 'رابط المتابعة غير صحيح.':'The tracking link is not correct.','سجّل دخولك أو استخدم رابط المتابعة.':'Sign in or use the tracking link.','صيغة التسجيل غير مدعومة.':'The recording format is not supported.',
+ 'طلب غير مسموح.':'This request is not allowed.','طلب غير معروف.':'Unknown request.','قُبلت هذه الدعوة وأصبح لصاحبها حساب، فلا تُعدَّل.':'This invitation was accepted and its owner now has an account, so it cannot be changed.',
+ 'كلمة المرور الحالية غير صحيحة.':'The current password is not correct.',
+ 'لا تُحال التذكرة إلى مستوى أدنى، ويمكنك إعادتها إلى الطابور العام إن لزم.':'A ticket cannot be escalated to a lower level. You can return it to the general queue if needed.',
+ 'لا يمكن حذف آخر حساب مدير نظام في المنصة. عيّن مديراً آخر أولاً.':'The last system admin account on the platform cannot be deleted. Appoint another admin first.','لا يوجد نص للقراءة.':'There is no text to read.',
+ 'لم نسمع كلاماً واضحاً في التسجيل. حاول مرة أخرى.':'We did not hear clear speech in the recording. Try again.','ليست لديك صلاحية على تذاكر الدعم.':'You do not have permission for support tickets.',
+ 'ليست لديك صلاحية على هذه التذكرة.':'You do not have permission for this ticket.','ليست لديك صلاحية على هذه الدعوة.':'You do not have permission for this invitation.',
+ 'ليست لديك صلاحية لهذا الإجراء.':'You do not have permission for this action.','مجلد الصور على الخادم غير قابل للكتابة. أبلغنا بطلب دعم فني.':'The photo folder on the server is not writable. Tell us with a support request.',
+ 'مضى أكثر من 14 يوماً على إغلاقها. افتح تذكرة جديدة وسنربطها بهذه التذكرة.':'More than 14 days have passed since it was closed. Open a new ticket and we will link it to this one.',
+ 'نقبل صور JPG أو PNG أو WebP فقط.':'We accept JPG, PNG or WebP images only.','نوع سؤال غير معروف.':'Unknown question type.',
+ 'هذا آخر مدير نظام نشط في المنصة، فعيّن مديراً آخر قبل تغيير صلاحيته أو إيقافه.':'This is the last active system admin on the platform. Appoint another admin before changing their role or suspending them.',
+ 'هذا الاستبيان غير متاح حالياً.':'This survey is not available now.','هذا البريد مسجّل في المنصة أصلاً.':'This email is already registered on the platform.',
+ 'هذا البريد مسجّل في المنصة الآن، فلا حاجة للدعوة. احذفها.':'This email is now registered on the platform, so the invitation is not needed. Delete it.',
+ 'هذا الجوال في دعوة أخرى بانتظار القبول. احذفها أولاً أو استخدم جوالاً آخر.':'This mobile number is in another invitation waiting for acceptance. Delete that one first or use another number.',
+ 'هذا الجوال مسجّل في المنصة لحساب آخر.':'This mobile number is registered on the platform for another account.','هذا القسم لمدير النظام والمشرف فقط.':'This section is for the system admin and moderators only.',
+ 'هذه التذكرة ليست بانتظار إسناد.':'This ticket is not waiting for assignment.','هذه التذكرة ليست مغلقة.':'This ticket is not closed.',
+ 'هذه التذكرة مغلقة. افتح تذكرة جديدة وسنربطها بها.':'This ticket is closed. Open a new ticket and we will link it to this one.',
+ 'هذه الدعوة مرسلة إلى بريد إلكتروني آخر. سجّل بالبريد الذي وصلته الدعوة.':'This invitation was sent to another email address. Register with the email that received it.',
+ 'يوجد حساب مسجّل برقم الجوال هذا. سجّل دخولك أو استخدم رقماً آخر.':'There is an account registered with this mobile number. Sign in or use another number.',
+ 'يوجد حساب مسجّل بهذا البريد الإلكتروني. سجّل دخولك أو استخدم بريداً آخر.':'There is an account registered with this email address. Sign in or use another email.',
+ 'تجاوزت الحد اليومي للأسئلة من هذا الاتصال. حاول مرة أخرى غداً.':'You have passed the daily question limit for this connection. Try again tomorrow.',
+ 'وصلت المنصة إلى حدها اليومي من الأسئلة. حاول بعد قليل، ونعتذر عن الانتظار.':'The platform has reached its daily question limit. Try again shortly, and we are sorry for the wait.',
+ 'انتهى رصيد أسئلتك لهذه الفترة، ويتجدّد تلقائياً بعد قليل.':'Your question balance for this period is finished. It renews automatically shortly.',
+ 'انتهت أسئلتك التجريبية. أنشئ حساباً مجانياً لتكمل، ويتجدّد رصيدك كل ٦ ساعات.':'Your trial questions are finished. Create a free account to continue, with a balance that renews every 6 hours.',
+ 'انقطع الاتصال بالمزوّد قبل اكتمال الرد.':'The connection to the provider dropped before the answer was complete.','وصلتنا رسالتك. نرد عليك خلال يوم عمل واحد.':'We received your message. We will reply within one working day.',
+ 'سلّم كلمة المرور المؤقتة للمستخدم عبر قناة موثوقة. سيُطالَب بتغييرها عند أول دخول.':'Give the temporary password to the user through a trusted channel. They will be asked to change it at first sign-in.',
+ 'تُعرض كلمات المرور هذه المرة فقط، فانسخها الآن. وإذا فقدتها فأعد الإنشاء لتتولد كلمات جديدة.':'The passwords are shown this time only, so copy them now. If you lose them, create the accounts again to generate new ones.',
+ 'طلبات كثيرة في وقت قصير. انتظر دقيقة وحاول مرة أخرى.':'Too many requests in a short time. Wait a minute and try again.','غير مصرّح لك بالوصول لهذه البيانات.':'You are not allowed to access this data.',
+ 'جارٍ تحميل المحرر…':'Loading the editor…','وزارة الموارد البشرية والتنمية الاجتماعية':'Ministry of Human Resources and Social Development','هيئة رعاية الأشخاص ذوي الإعاقة':'Authority for the Care of Persons with Disabilities',
+ 'وزارة الصحة':'Ministry of Health','وزارة التعليم':'Ministry of Education','صندوق تنمية الموارد البشرية (هدف)':'Human Resources Development Fund (HADAF)','المنصة الوطنية الموحدة':'Unified National Platform',
+ 'إذا كان البريد مسجّلاً لدينا فسيصلك رابط إعادة التعيين خلال دقائق. وإن لم يصل فتحقق من مجلد الرسائل غير المرغوب فيها.':'If the email is registered with us, the reset link will reach you within minutes. If it does not arrive, check your spam folder.',
+ 'استلم فريقنا طلبك.':'Our team has received your request.','أُحيلت تذكرتك إلى فريق مختصّ.':'Your ticket has been passed to a specialist team.',
+ 'أُغلقت تلقائياً لعدم الرد خلال 10 أيام من طلب معلومات إضافية.':'Closed automatically because there was no reply within 10 days of our request for more information.',
+ 'ستُغلق تلقائياً خلال يومين إن لم يصل ردّك.':'It will close automatically within two days if we do not receive your reply.','رجاءً أرسل ردّك حتى نُكمل معالجة طلبك.':'Please send your reply so we can continue with your request.',
+ 'أُغلقت تلقائياً لعدم وجود اعتراض على الحل.':'Closed automatically because there was no objection to the solution.','حجم الخط':'Font size'
+});
+
+/* نصوص صفحة الهبوط الافتراضية (api/landing-schema.php): تظهر بالإنجليزية ولو تعذّر الوصول إلى api/content.php */
+Object.assign(TXT,{
+ 'نفهمك ونسهّل وصولك':'We understand you and make access easier',
+ 'اسأل بأسلوبك عن حقوقك والخدمات المتاحة لك والتقنيات المساعدة، كتابةً أو بصوتك. يجيبك وصال بلغة واضحة من مصادر سعودية رسمية، ويمكنك قراءة الإجابة أو الاستماع إليها. تركّز النسخة التجريبية حالياً على الإعاقة الحركية والبصرية.':'Ask in your own words about your rights, the services available to you and assistive technology, by typing or speaking. Wesal answers in clear language from official Saudi sources, and you can read the answer or listen to it. The beta currently focuses on physical and visual disabilities.',
+ 'متاح في أي وقت':'Available anytime',
+ 'ما التقنيات المساعدة للإعاقة البصرية؟':'What assistive tech helps with visual disabilities?',
+ 'يعمل وصال مع قارئ الشاشة ولوحة المفاتيح، ويتيح لك السؤال بصوتك والاستماع إلى الإجابة وضبط طريقة العرض.':'Wesal works with screen readers and keyboards, and lets you ask by voice, listen to answers and adjust how the page looks.',
+ 'اكتب سؤالك كما تقوله عادةً، ويبدأ وصال بالخلاصة ثم الخطوات والجهة المسؤولة، ويمكنك طلب التفصيل متى شئت.':'Ask the way you normally would. Wesal starts with the short answer, then the steps and the responsible authority, and you can ask for more detail at any time.',
+ 'انطق سؤالك بدل كتابته، واستمع إلى الإجابة بالسرعة التي تناسبك.':'Say your question instead of typing it, and listen to the answer at the speed that suits you.',
+ 'كبّر الخط، وفعّل التباين العالي أو الوضع الداكن، وخفّف الحركة من إعدادات الوصول.':'Enlarge the text, switch on high contrast or dark mode, and reduce motion from the accessibility settings.',
+ 'يستند وصال إلى أنظمة الجهات الرسمية السعودية وخدماتها، وإذا لاحظت معلومة غير دقيقة فأبلغنا من الزر أسفل الإجابة.':'Wesal draws on the regulations and services of official Saudi bodies. If something looks wrong, report it with the button under the answer.',
+ 'أدلة مختصرة في الحقوق والتعليم والصحة والتوظيف والتقنيات المساعدة، ويمكنك سؤال وصال عن أي دليل منها مباشرة.':'Short guides on rights, education, health, employment and assistive technology, and you can ask Wesal about any of them directly.',
+ 'لا إعلانات في وصال ولا نبيع بياناتك، ويمكنك تنزيل نسخة منها أو حذفها في أي وقت من حسابك.':'There are no ads on Wesal and we never sell your data. You can download a copy or delete it at any time from your account.',
+ 'اسأل سؤالك':'Ask your question',
+ 'اكتب سؤالك أو انطقه بالعربية، بالفصحى أو بلهجتك.':'Type or say your question in Arabic, in formal Arabic or your own dialect.',
+ 'وصال يبحث لك':'Wesal searches for you',
+ 'يبحث وصال في قاعدته المعرفية المبنية من مصادر رسمية عن المعلومات المرتبطة بسؤالك.':'Wesal searches its knowledge base, built from official sources, for information related to your question.',
+ 'احصل على الإجابة':'Get your answer',
+ 'تصلك إجابة مختصرة تبدأ بالخلاصة، ويمكنك طلب التفصيل أو الاستماع إليها.':'You get a short answer that starts with the key point, and you can ask for more detail or listen to it.',
+ 'بُنيت قاعدة وصال المعرفية من الأنظمة والخدمات المنشورة لدى الجهات الرسمية السعودية. إجابات وصال إرشادية، والمرجع النهائي هو الجهة الرسمية نفسها.':'Wesal\'s knowledge base is built from the published regulations and services of official Saudi bodies. Wesal\'s answers are for guidance, and the official body itself is always the final reference.',
+ 'الشعارات ملك لجهاتها، ونعرضها هنا للتعريف بمصادر المعلومات فقط.':'Logos belong to their respective bodies and appear here only to identify the sources of information.',
+ 'بطاقة إثبات الإعاقة والإعانات والتأهيل':'Disability card, allowances, rehabilitation',
+ 'التمكين والسياسات والمبادرات':'Empowerment, policies and initiatives',
+ 'الأبحاث والمكتبة العلمية':'Research and scientific library',
+ 'التعليم الشامل والدمج':'Inclusive education and integration',
+ 'التوظيف والتمكين المهني':'Employment and career empowerment',
+ 'الخدمات الحكومية الإلكترونية':'Government e-services',
+ 'يصل اتصالك بالمنصة مشفّراً، ولا نخزّن كلمة مرورك بصيغة يمكن قراءتها، ولا يطّلع على البيانات من فريقنا إلا من يحتاج إليها في عمله.':'Your connection is encrypted, your password is never stored in readable form, and only team members who need the data for their work can access it.',
+ 'من صفحة حسابك تستطيع تنزيل نسخة من بياناتك، أو مسح محادثاتك، أو حذف حسابك نهائياً، دون الحاجة إلى مراسلتنا.':'From your account page you can download a copy of your data, clear your chats or delete your account permanently, without having to contact us.',
+ 'لا نبيع بياناتك ولا نشاركها مع معلنين، وتوضّح سياسة الخصوصية ما نجمعه وسبب جمعه ومدة الاحتفاظ به.':'We never sell your data or share it with advertisers, and our privacy policy explains what we collect, why, and how long we keep it',
+ 'هل لديك سؤال عن حقوقك أو خدماتك؟':'Have a question about your rights or services?',
+ 'اسأل وصال الآن مجاناً، ولا تحتاج إلى حساب لتبدأ.':'Ask Wesal now for free. You do not need an account to start.',
+ 'ابدأ المحادثة':'Start a chat',
+ /* أنواع الطلبات وأولوياتها كما يكتبها الخادم في الإشعارات */
+ 'فرصة عمل أو شراكة':'Job or partnership opportunity',
+ 'تطوير المنتجات الرقمية':'Digital product development',
+ 'الاستشارات في التحول الرقمي':'Digital transformation consulting',
+ 'التدريب التقني':'Technical training',
+ 'استفسار':'Inquiry',
+ 'شكوى':'Complaint',
+ 'اقتراح':'Suggestion',
+ 'طلب رعاية':'Sponsorship request',
+ 'طلب خدمة':'Service request',
+ 'أولوية: حرجة':'Priority: Critical',
+ 'أولوية: عالية':'Priority: High',
+ 'أولوية: عادية':'Priority: Normal',
+ 'أولوية: منخفضة':'Priority: Low'
+});
+
 // ================= Init =================
 document.addEventListener('DOMContentLoaded',async()=>{
-initAnims();
+initAnims();segInit();
 if(LP_PREVIEW){heroIntro();return lpPreviewBoot();}
 applyC(LS.get('contrast',null)??deviceContrast());
 setFS(LS.get('fs',100),true);

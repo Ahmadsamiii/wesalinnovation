@@ -58,34 +58,36 @@ main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-dire
 .sym{position:absolute;bottom:-8%;left:50%;width:min(78vw,760px);height:auto;transform:translateX(-50%);opacity:.16;pointer-events:none;user-select:none}
 
 header,.stage{position:relative}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,3vw,32px) clamp(16px,4vw,56px)}
-.brand img{display:block;height:80px;width:auto}
-.langbox{position:relative;width:160px}
-.lang{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--white);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1160px;min-height:70px;margin-inline:auto;padding:6px clamp(18px,3vw,40px)}
+@media (max-width:900px){header{min-height:66px}}
+.brand{flex:none}
+.brand img{display:block;width:160px;height:auto}
+.langbox{position:relative;width:136px}
+.lang{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--white);font:inherit;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background var(--t1)}
 .lang:hover{background:rgba(255,255,255,.18)}
-.lang svg{width:20px;height:20px;flex:none}
-.lang .chev{width:16px;height:16px;transition:transform .2s}
-.lang[aria-expanded="true"],.lang[aria-expanded="true"]:hover{border-radius:22px 22px 0 0;border-bottom-color:transparent;background:rgba(32,19,79,.78)}
+.lang svg{width:18px;height:18px;flex:none}
+.lang .chev{width:15px;height:15px;transition:transform .2s}
+.lang[aria-expanded="true"],.lang[aria-expanded="true"]:hover{border-radius:12px 12px 0 0;border-bottom-color:transparent;background:rgba(32,19,79,.78)}
 .lang[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.pop{position:absolute;top:100%;left:0;right:0;z-index:5;padding:4px 8px 8px;border-radius:0 0 22px 22px;border:1px solid rgba(255,255,255,.28);border-top:0;background:rgba(32,19,79,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(10,6,36,.5);display:flex;flex-direction:column;gap:4px;transform-origin:24px 0;animation:ws-pop .22s cubic-bezier(.2,.8,.2,1)}
+.pop{position:absolute;top:100%;left:0;right:0;z-index:5;padding:4px 6px 6px;border-radius:0 0 12px 12px;border:1px solid rgba(255,255,255,.28);border-top:0;background:rgba(32,19,79,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 16px 36px rgba(10,6,36,.45);display:flex;flex-direction:column;gap:2px;transform-origin:24px 0;animation:ws-pop var(--t2) var(--ease)}
 html[dir="ltr"] .pop{transform-origin:calc(100% - 24px) 0}
 .pop[hidden]{display:none}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--white);font:inherit;font-weight:500;font-size:1rem;cursor:pointer;text-align:start}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--white);font:inherit;font-weight:500;font-size:14.5px;cursor:pointer;text-align:start}
 .opt:hover{background:rgba(255,255,255,.12)}
 .opt[aria-pressed="true"]{background:rgba(255,255,255,.16);font-weight:700}
 .opt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
 .opt[aria-pressed="true"] svg{visibility:visible}
-@keyframes ws-pop{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:none}}
+@keyframes ws-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 
-.stage{flex:1;display:grid;place-items:center;padding:16px clamp(16px,4vw,56px) clamp(32px,6vw,72px)}
-.card{width:100%;max-width:720px;padding:clamp(28px,5vw,56px) clamp(22px,5vw,56px);border-radius:32px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(10,6,36,.45);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
-.card .mark{width:64px;height:auto;display:block}
-h1{font-size:clamp(26px,4.6vw,42px);font-weight:900;line-height:1.5}
-.sub{font-size:clamp(20px,3.2vw,30px);font-weight:700;line-height:1.6;background:linear-gradient(90deg,#cdb8ff,#8fa8f8,#52bdf9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:var(--white);text-decoration:none;font-weight:500;font-size:1rem;transition:background .2s,transform .2s}
-.pill:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
-.pill svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.stage{flex:1;display:grid;place-items:center;padding:12px clamp(18px,4vw,40px) clamp(40px,8vh,84px)}
+.card{width:100%;max-width:520px;padding:32px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 20px 48px rgba(10,6,36,.38);text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.card .mark{width:50px;height:auto;display:block}
+h1{font-size:26px;font-weight:900;line-height:1.45;text-wrap:balance}
+.sub{margin-top:4px;font-size:17px;font-weight:700;line-height:1.6;background:linear-gradient(90deg,#cdb8ff,#8fa8f8,#52bdf9);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:var(--white);text-decoration:none;font-weight:700;font-size:15px}
+.pill:hover{background:rgba(255,255,255,.2)}
+.pill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .pill bdi{unicode-bidi:isolate}
 
 /* لغتان في الصفحة: تظهر إحداهما بحسب lang على html */
@@ -95,11 +97,10 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
 .ch{visibility:hidden}
 .ch.on{visibility:visible}
 .w{display:inline-block;white-space:nowrap}
-.caret{display:inline-block;position:relative;width:0;height:.9em;vertical-align:-.1em;animation:ws-caret 1s steps(1) infinite}
+.caret{display:inline-block;position:relative;width:0;height:.9em;vertical-align:-.1em;animation:ws-caret 1s steps(1) 6 forwards}
 .caret::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:3px;width:3px;border-radius:2px;background:#8fa8f8}
-@keyframes ws-caret{50%{opacity:0}}
-.pills.late{animation:ws-fade .6s ease backwards}
-@keyframes ws-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ws-caret{50%,100%{opacity:0}}
+.pills.late{animation:m-rise var(--t3) var(--ease) backwards}
 @media (prefers-reduced-motion:reduce){
   .ch{visibility:visible}
   .caret,.pills.late{animation:none!important}
@@ -107,12 +108,38 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
   .pop{animation:none}
   .caret{display:none}
 }
+@media (max-width:640px){h1{font-size:21px}.sub{font-size:15px}.card{padding:24px 16px;border-radius:18px}}
 @media (max-width:520px){
-  .brand img{height:60px}
-  .lang{padding:0 14px;gap:6px}
-  .langbox{width:148px}
+  .langbox{width:128px}
+  .lang{padding:0 11px;gap:6px}
+  .pills{width:100%}
   .pill{width:100%;justify-content:center}
 }
+/* أضيق من أن يتسع للشعار الأفقي بحده الأدنى (160 بكسل) مع زر اللغة: الزر بأيقونته وحدها */
+@media (max-width:339px){
+  .langbox{width:104px}
+  .lang>svg:first-child{display:none}
+}
+
+/* ===== الحركة: لغة واحدة لكل صفحات وصال =====
+   انتقال وشفافية فقط، ومرة واحدة. النص ظاهر بلا سكربت، وتقليل الحركة والطباعة يلغيانها. */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t1:160ms;--t2:240ms;--t3:480ms}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}
+@keyframes m-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes m-pop{from{opacity:0;transform:scale(.97)}}
+@keyframes m-tick{from{stroke-dashoffset:1}}
+@media (prefers-reduced-motion:no-preference){
+.card{animation:m-rise var(--t3) var(--ease) backwards}
+.pill,.lang{transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t1),border-color var(--t1),color var(--t1),opacity var(--t1)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.pill:hover:not([disabled]),.lang:hover:not([disabled]){transform:translateY(-2px)}
+.pill:hover{box-shadow:0 8px 18px -8px rgba(10,6,36,.6)}
+}
+@media (prefers-reduced-motion:no-preference){.pill:active:not([disabled]),.lang:active:not([disabled]){transform:scale(.98);transition-duration:var(--t1)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -122,12 +149,12 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
   <img class="sym" src="/assets/hello-mark-white.png" alt="" width="1130" height="814" decoding="async">
 
   <header>
-    <a class="brand" href="/" aria-label="Wesal Innovation"><img src="/assets/logo-horizontal-white.png" alt="Wesal Innovation for Information Technology" width="242" height="80"></a>
+    <a class="brand" href="/" aria-label="Wesal Innovation"><img src="/assets/logo-horizontal-white.png" alt="Wesal Innovation for Information Technology" width="774" height="256"></a>
     <div class="langbox" id="langbox">
       <button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
         <span id="lang-t" translate="no">English</span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="pop" id="pop" hidden>
         <button class="opt" type="button" data-l="ar" aria-pressed="false"><span id="o-ar" translate="no">العربية</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
@@ -215,6 +242,7 @@ html[lang="ar"] [lang="en"],html[lang="en"] [lang="ar"]{display:none}
   function show(lang,animate){
     d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
     document.title=lang==="ar"?"وصال | قريبًا":"Wesal | Coming soon";
+    document.querySelector('meta[name="description"]').content=lang==="ar"?"شكرًا لزيارتك منصة وصال. ستكون المنصة متاحة قريبًا..":"Thank you for visiting the Wesal platform. The platform will be available soon..";
     var b=document.getElementById("lang"),bt=document.getElementById("lang-t");
     var A=lang==="ar";
     bt.textContent=A?"العربية":"English";

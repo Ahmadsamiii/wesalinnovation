@@ -523,6 +523,40 @@ const texts = h => JSON.stringify(h.map(x => x.text));
     }
   });
 
+  /* نص يعرف نمطه المترجم ويبقى كما هو (رد عميل يبدأ برقم تذكرة) كان يكتبه المترجم على
+     نفسه، ويسمعه مراقب الصفحة، فتتجمد الصفحة الإنجليزية. الكتابة هنا مباشرة وفي الإشعارات */
+  await scenario('ترجمة الواجهة: لا تجمّد ولا ترجمة لكلام الناس', async () => {
+    const page = await open({ lang: 'en' });
+    const raw = 'TK-1: ما زالت المشكلة قائمة';
+    page.evaluate(raw => {
+      const d = document.createElement('div'); d.id = 'loopT'; d.title = raw; d.textContent = raw; document.body.appendChild(d);
+      d.setAttribute('aria-label', raw); d.firstChild.nodeValue = raw + ' ';
+    }, raw).catch(() => {});
+    const alive = await Promise.race([page.evaluate(() => new Promise(r => setTimeout(() => r(true), 50))), new Promise(r => setTimeout(() => r(false), 4000))]);
+    check('نص لا يتغير بالترجمة لا يجمّد الصفحة', alive);
+    if (!alive) { open_pages.clear(); return; }   // صفحة مجمّدة لا تُغلق وحدها، ويغلقها المتصفح في النهاية
+    const got = await page.evaluate(async raw => {
+      const N = (type, title, body) => ({ id: 1, type, title, body, link: '', read: true, t: Date.now() });
+      api = async () => ({ ok: true, notifications: [
+        N('ticket_reply', 'رد جديد على WSL-2026-00012', raw),
+        N('ticket_reply', 'رد جديد على WSL-2026-00013', 'الصحة'),
+        N('ticket_new', 'WSL-2026-00014: تذكرة جديدة (مشكلة تقنية في المنصة)', 'أولوية: عالية'),
+        N('ticket_status', 'بدأ العمل على WSL-2026-00012', 'استلم فريقنا طلبك.'),
+        N('company_request', 'طلب خدمة جديد WSL-R-2026-0007', 'اسم تجريبي | التدريب التقني'),
+        N('company_consult', 'حجز استشارة جديد WSL-K-2026-0002', ''),
+        N('company_contact', 'رسالة تواصل جديد WSL-C-2026-0003', 'اسم تجريبي | شكوى')] });
+      await loadNotifList();
+      await new Promise(r => setTimeout(r, 100));
+      return [...document.querySelectorAll('#notifList .notif-item')].map(b => [b.querySelector('b').textContent, (b.querySelector('p') || {}).textContent || '']);
+    }, raw);
+    const want = [['New reply on WSL-2026-00012', raw], ['New reply on WSL-2026-00013', 'الصحة'],
+      ['WSL-2026-00014: New ticket (Technical problem on the platform)', 'Priority: High'],
+      ['Work has started on WSL-2026-00012', 'Our team has received your request.'],
+      ['New service request WSL-R-2026-0007', 'اسم تجريبي | Technical training'],
+      ['New consultation booking WSL-K-2026-0002', ''], ['New contact message WSL-C-2026-0003', 'اسم تجريبي | Complaint']];
+    want.forEach((w, i) => check(w[0], JSON.stringify(got[i]) === JSON.stringify(w), JSON.stringify(got[i])));
+  });
+
   await browser.close();
   console.log(`\n${passed} نجح، ${failed} فشل`);
   process.exit(failed ? 1 : 0);
