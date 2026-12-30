@@ -279,6 +279,11 @@ build() {
     (cd "$release" && run_composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress) \
         || die "فشل composer install، والإصدار الحالي لم يُمس."
     "$PHP" "$release/artisan" --version >/dev/null || die "الإصدار الجديد لا يقلع، والإصدار الحالي لم يُمس."
+    # الصفحات والمسارات تُجهَّز داخل الإصدار الجديد والبوابة تعمل بالإصدار السابق.
+    local step
+    for step in config:cache route:cache view:cache event:cache; do
+        "$PHP" "$release/artisan" "$step" --no-interaction >/dev/null || die "فشل $step، والإصدار الحالي لم يُمس."
+    done
     set_handler
     ok "الإصدار جاهز: ${release##*/}"
 }
@@ -301,19 +306,30 @@ point_current() {
     mv -Tf "$BASE/current.new" "$CURRENT"
 }
 
+# البوابة لا تُغلق إلا لترحيل لا يعمل معه الإصدار السابق. والترحيل الذي يضيف ولا
+# يغيّر يُكتب فيه: «نشر بلا إغلاق». وما لم يُكتب فيه ذلك يُغلق البوابة أثناء تنفيذه.
+needs_closing() {
+    local pending file
+    pending="$("$PHP" "$release/artisan" migrate:status --pending --no-interaction --no-ansi)" \
+        || die "تعذرت قراءة حالة الترحيلات، والإصدار الحالي لم يُمس."
+    for file in "$release"/database/migrations/*.php; do
+        case "$pending" in
+          *"$(basename "$file" .php)"*) grep -q '^// نشر بلا إغلاق' "$file" || return 0 ;;
+        esac
+    done
+    return 1
+}
+
 switch_release() {
     say "٤/٥ الترحيل والتبديل"
-    local step
     previous="$(readlink "$CURRENT" 2>/dev/null || true)"
-    if [ -n "$previous" ] && "$PHP" "$CURRENT/artisan" down --retry=15 >/dev/null; then
+    if [ -n "$previous" ] && needs_closing; then
+        "$PHP" "$CURRENT/artisan" down --retry=15 >/dev/null || die "تعذر إغلاق البوابة قبل الترحيل، والإصدار الحالي لم يُمس."
         IN_MAINTENANCE=1
+        ok "البوابة مغلقة مؤقتًا أثناء تغيير قاعدة البيانات"
     fi
     "$PHP" "$release/artisan" migrate --force --no-interaction \
         || die "فشل الترحيل، والإصدار السابق ما زال الحالي. نسخة القاعدة في $BACKUPS"
-    "$PHP" "$release/artisan" view:clear >/dev/null
-    for step in config:cache route:cache view:cache event:cache; do
-        "$PHP" "$release/artisan" "$step" --no-interaction >/dev/null || die "فشل $step، والإصدار السابق ما زال الحالي."
-    done
     # قبل التبديل: انقطاع أثناءه لا يحذف إصدارًا صار هو الحالي.
     SWITCHED=1
     point_current "$release"

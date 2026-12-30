@@ -11,6 +11,30 @@
 .button.pay:hover{background:var(--pay2)}
 .button:is(.save,.upload-go,.pay){min-height:44px;padding:5px 18px;font-size:14px;border-radius:11px}
 
+/* مراحل العقد والمشروع: تُمرَّر أفقيًا حين يضيق العرض، والمرحلة الحالية ظاهرة. */
+.track{list-style:none;margin:0 -8px;padding:6px 8px 2px;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:1 0 92px;min-width:0;position:relative;text-align:center;font-size:13px;font-weight:500;line-height:1.5;color:var(--muted);padding:0 5px}
+.track li::before{content:"";position:absolute;top:13px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line2)}
+.track li:first-child::before{display:none}
+.track i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--line2);font-style:normal;font-size:13px;font-weight:700}
+.track i .icon{width:15px;height:15px;stroke-width:3}
+.track .done i{background:var(--solid);border-color:var(--solid);color:#fff}
+.track .done::before,.track .now::before{background:var(--solid)}
+.track .done{color:var(--ink)}
+.track .now{color:var(--ink);font-weight:900}
+.track .now i{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.track small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+
+/* بطاقة الخطوة الحالية أعلى المشروع. */
+.next{gap:18px}
+.next.mine{border-color:var(--accent)}
+.next-now{display:flex;align-items:center;gap:14px}
+.next-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.next-text h2{font-size:20px;line-height:1.5}
+.next-eye{font-size:13px;font-weight:700;color:var(--accent)}
+.next.mine .ph-icon{background:var(--solid);color:#fff}
+
 /* رأس البطاقة. */
 .ph{display:flex;align-items:center;gap:12px}
 .ph-icon,.item-mark,.zone-icon{flex:none;display:inline-flex;align-items:center;justify-content:center}
@@ -174,6 +198,11 @@
 .task-form .input{min-height:44px;width:auto;min-width:128px}
 
 @media (max-width:760px){
+  .track li{flex:1 0 84px;font-size:12.5px}
+  .next .track li{flex:1 1 0;font-size:12px}
+  .next-now{flex-wrap:wrap}
+  .next-text{flex:1 1 calc(100% - 60px)}
+  .next-now>.button{flex:1 1 100%}
   .ph-icon{width:38px;height:38px}
   .ph:has(.ph-end .state){flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
   .ph:has(.ph-end .state) .ph-end{order:1;flex:1 1 100%;padding-inline-start:50px}

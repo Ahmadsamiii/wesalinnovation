@@ -36,6 +36,7 @@ return [
         'digit' => 'Digit :number',
         'backup_label' => 'Backup code',
         'code_label' => 'Verification code',
+        'auto' => 'The code is sent automatically after the last digit.',
         'other' => 'Another way',
         'resend' => 'Send again',
         'resent' => 'A new code was sent.',

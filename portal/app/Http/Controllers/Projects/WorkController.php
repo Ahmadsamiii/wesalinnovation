@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 /** عمل مدير المشروع: مراحل المشروع، وحالات المهام، والمطلوب من العميل، والسداد. */
 class WorkController extends ProjectBaseController
@@ -52,6 +53,24 @@ class WorkController extends ProjectBaseController
         }
 
         return $this->done('projects.show', $project);
+    }
+
+    /** تسجيل توقيع العقد بالخطأ يُتراجع عنه قبل تحديد موعد الانطلاق. */
+    public function undoContract(Request $request, Project $project): RedirectResponse
+    {
+        $this->role($request, $project, 'manager');
+        $user = $request->user();
+        abort_unless(Access::isAdmin($user), 403);
+
+        $undone = DB::transaction(function () use ($project, $user): bool {
+            $moved = Project::whereKey($project->id)->where('status', 'contract_signed')->whereNull('kickoff_date')->update(['status' => 'awaiting_contract']);
+            throw_if($moved === 1 && ! Flow::undoManual(Contract::of($project), $user), ConflictHttpException::class);
+
+            return $moved === 1;
+        });
+
+        return $undone ? $this->done('projects.show', $project)
+            : redirect()->route('projects.show', $project)->with('error', __('projects.manage.stale'));
     }
 
     public function kickoff(Request $request, Project $project): RedirectResponse

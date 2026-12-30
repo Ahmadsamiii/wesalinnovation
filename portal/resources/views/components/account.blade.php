@@ -1,7 +1,7 @@
 {{-- زر الحساب: الصورة والاسم والصفة، وفي قائمته اللغة والخروج. --}}
 @props(['user'])
 @php($title = $user->displayTitle())
-<details class="me">
+<details class="me" data-tour="account">
     <summary title="{{ __('portal.side.account') }}">
         <span class="avatar" aria-hidden="true">{{ mb_substr($user->displayName(), 0, 1) }}</span>
         <span class="me-text">
@@ -22,6 +22,7 @@
                 <li><a href="{{ route('language', $code) }}" @if ($code === app()->getLocale()) aria-current="true" @endif><x-icon name="check" /><span>{{ $name }}</span></a></li>
             @endforeach
         </ul>
+        <a class="menu-tour" href="{{ App\Support\Tour::url($user) }}" data-tour-replay><x-icon name="route" /><span>{{ __('guide.tour.replay') }}</span></a>
         <form method="post" action="{{ route('logout') }}">@csrf<button><x-icon name="exit" /><span>{{ __('portal.sign_out') }}</span></button></form>
     </div>
 </details>

@@ -3,6 +3,8 @@
 namespace App\Support\Projects;
 
 use App\Models\Project;
+use App\Models\ProjectEvent;
+use Illuminate\Database\Eloquent\Collection;
 
 /** أرقام النظرة العامة: نسبة الإنجاز، والمرحلة الحالية، ويوم العمل، وما ينتظر القرار، وآخر التحديثات. */
 class Overview
@@ -27,8 +29,22 @@ class Overview
             'phase' => $phases->first(fn ($phase): bool => $unfinished->has($phase->id)),
             'day' => self::day($project),
             'waiting' => $project->gates()->where('status', 'open')->orderBy('due_on')->get(),
-            'updates' => $project->events()->whereIn('type', self::PUBLIC_EVENTS)->orderByDesc('id')->limit(8)->get(),
+            'updates' => self::updates($project),
         ];
+    }
+
+    /**
+     * ما سُجّل توقيعه بالخطأ ثم تُراجع عنه لا يُعرض توقيعًا.
+     *
+     * @return Collection<int, ProjectEvent>
+     */
+    private static function updates(Project $project): Collection
+    {
+        $undone = (int) $project->events()->where('type', 'contract_manual_undone')->max('id');
+
+        return $project->events()->whereIn('type', self::PUBLIC_EVENTS)
+            ->where(fn ($query) => $query->where('type', '!=', 'contract_signed')->orWhere('id', '>', $undone))
+            ->orderByDesc('id')->limit(8)->get();
     }
 
     /** يوم العمل من الانطلاق، ولا يبدأ العد قبل اجتماعه. */

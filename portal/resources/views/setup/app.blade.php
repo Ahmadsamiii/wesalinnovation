@@ -13,7 +13,7 @@
         <form class="stack" method="post" action="{{ route('setup.app.verify') }}">
             @csrf
             <x-code-boxes />
-            <button class="button primary wide">{{ __('portal.confirm') }}</button>
+            <button class="button primary wide"><span>{{ __('portal.confirm') }}</span><x-icon name="next" /></button>
         </form>
         <div class="row"><a class="link" href="{{ route('setup.methods') }}">{{ __('portal.back') }}</a></div>
     </div>

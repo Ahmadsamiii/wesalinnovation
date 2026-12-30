@@ -7,7 +7,7 @@
         <form method="post" action="{{ route('contract.code.confirm', $project) }}">
             @csrf
             <x-code-boxes />
-            <button class="button primary"><x-icon name="check" /><span>{{ $t('confirm') }}</span></button>
+            <button class="button primary"><span>{{ $t('confirm') }}</span><x-icon name="next" /></button>
         </form>
         <div class="row between">
             <a class="lk" href="{{ route('contract.sign', $project) }}"><x-icon name="back" /><span>{{ $t('back') }}</span></a>

@@ -14,7 +14,7 @@
             <p class="side-title" id="side-{{ $at }}">{{ $group['title'] }}</p>
             <ul aria-labelledby="side-{{ $at }}">
                 @foreach ($group['items'] as $item)
-                    <li><a href="{{ $item['url'] }}" data-tip="{{ $item['label'] }}" @if ($item['current']) aria-current="page" @endif><x-icon :name="$item['icon']" /><span>{{ $item['label'] }}</span></a></li>
+                    <li><a href="{{ $item['url'] }}" @isset($item['key']) data-tour="nav-{{ $item['key'] }}" @endisset data-tip="{{ $item['label'] }}" @if ($item['current']) aria-current="page" @endif><x-icon :name="$item['icon']" /><span>{{ $item['label'] }}</span></a></li>
                 @endforeach
             </ul>
         @endforeach

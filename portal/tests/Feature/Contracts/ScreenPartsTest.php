@@ -43,7 +43,7 @@ class ScreenPartsTest extends ContractTestCase
         $this->reach('request');
         $button = '<a class="button %s auto" href="'.$this->to('show').'"><svg class="icon"';
         $this->on($this->pm)->get(route('home'))->assertSee(sprintf($button, 'primary'), false);
-        $this->get(route('projects.show', $this->project))->assertSee('<a class="button primary" href="'.$this->to('show').'"><svg class="icon"', false);
+        $this->get(route('projects.show', $this->project))->assertSee('<a class="button primary" href="'.$this->to('show').'"><span>'.__('contracts.server.task_action.request'), false);
 
         $second = Contract::of($this->newProject('TESTOFF2'));
         $second->update(['step' => 'request', 'step_since' => now()]);

@@ -195,7 +195,7 @@ class RemindersTest extends ContractTestCase
         $this->get($first)->assertDontSee('name="password"', false);
         $this->get($second)->assertOk()->assertSee('name="password"', false);
         $this->post($second, $this->activation())->assertRedirect(route('home'));
-        $this->followingRedirects()->get(route('home'))->assertSee(__('contracts.server.task.client_sign'));
+        $this->followingRedirects()->get(route('home'))->assertSee(__('guide.mine.contract.client_sign.title'));
     }
 
     public function test_the_manager_hears_of_a_delay_even_when_the_mails_failed(): void

@@ -102,7 +102,7 @@ class MailsTest extends ContractTestCase
         $mail = Mail::sent(ContractMail::class)->sole();
         $this->assertSame(['data', 'owner@example.sa'], [$mail->key, $mail->recipient->email]);
         // من له مشروع واحد تفتح له صفحته، وفيها ما ينتظره.
-        $this->followingRedirects()->get(route('home'))->assertOk()->assertSee(__('contracts.server.task.details'));
+        $this->followingRedirects()->get(route('home'))->assertOk()->assertSee(__('guide.mine.contract.details.title'));
     }
 
     public function test_an_active_owner_added_by_the_manager_is_asked_at_once(): void

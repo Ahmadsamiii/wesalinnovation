@@ -4,7 +4,7 @@
     @push('head')
         <link rel="stylesheet" href="{{ asset('css/contract.css') }}">
     @endpush
-    <section class="page" aria-labelledby="tasks-title">
+    <section class="page" data-tour="tasks" aria-labelledby="tasks-title">
         <div class="panel">
             <x-panel-head icon="contract" id="tasks-title" :title="__('contracts.ui.tasks.title')" :count="$waiting->count()" />
             <ul class="cards">

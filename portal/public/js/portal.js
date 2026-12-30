@@ -11,9 +11,29 @@
         return value.replace(/[٠-٩]/g, function (c) { return ARABIC.indexOf(c); }).replace(/\D/g, '');
     }
 
+    /* الرمز يُرسل وحده بعد آخر رقم. ومن ضغط الزر بعده لا يرسله مرة ثانية. */
+    function autoSend(form) {
+        form.addEventListener('submit', function (event) {
+            if (form.querySelector('.busy')) { event.preventDefault(); }
+        });
+        // الرجوع إلى الصفحة يبدأ برمز فارغ.
+        window.addEventListener('pageshow', function (event) { if (event.persisted) { form.reset(); } });
+
+        return function () { if (!form.querySelector('.busy')) { form.requestSubmit(); } };
+    }
+
+    /* الرمز الاحتياطي في خانة واحدة. */
+    function wholeCode(input) {
+        var send = autoSend(input.form);
+        input.addEventListener('input', function () {
+            if (latinDigits(input.value).length === Number(input.dataset.length)) { send(); }
+        });
+    }
+
     /* خانات الرمز: تنتقل وحدها، وتقبل لصق الرمز كاملًا. */
     function codeBoxes(group) {
         var boxes = all('input', group);
+        var send = autoSend(group.form);
 
         function fill(from, text) {
             var start = text.length >= boxes.length ? 0 : from;
@@ -27,7 +47,9 @@
             box.addEventListener('input', function () {
                 var digits = latinDigits(box.value);
                 box.value = '';
-                if (digits) { fill(index, digits); }
+                if (!digits) { return; }
+                fill(index, digits);
+                if (boxes.every(function (one) { return one.value; })) { send(); }
             });
             box.addEventListener('keydown', function (event) {
                 if (event.key === 'Backspace' && !box.value && index) {
@@ -315,6 +337,7 @@
 
     all('[data-clock]').forEach(clock);
     all('.six').forEach(codeBoxes);
+    all('[data-length]').forEach(wholeCode);
     passwordFields();
     copyAndDownload();
     offlineGuard();

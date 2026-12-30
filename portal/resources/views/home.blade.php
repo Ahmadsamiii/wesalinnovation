@@ -7,13 +7,15 @@
     </section>
     @includeIf('contracts._tasks')
     @if ($projects->isNotEmpty())
-        <section class="page" aria-labelledby="projects-title">
+        <section class="page" data-tour="projects" aria-labelledby="projects-title">
             <h2 id="projects-title">{{ __('projects.mine') }}</h2>
             <ul class="systems">
                 @foreach ($projects as $project)
+                    @php($step = App\Support\Projects\NextStep::of($project, $user, App\Support\ProjectAccess::role($user, $project)))
                     <li>
                         <span class="system-icon"><x-icon name="system-projects" /></span>
                         <h3><a href="{{ route('projects.show', $project) }}">{{ $project->displayName() }}</a></h3>
+                        @if ($step)<p>{{ __($step['mine'] ? 'guide.now' : 'guide.waiting') }}: {{ $step['title'] }}</p>@endif
                         <div class="tags"><span class="tag">{{ __('projects.status.'.$project->status) }}</span></div>
                     </li>
                 @endforeach
@@ -21,7 +23,7 @@
         </section>
     @endif
     @if ($systems !== [])
-    <section class="page" aria-labelledby="systems-title">
+    <section class="page" data-tour="systems" aria-labelledby="systems-title">
         <h2 id="systems-title">{{ __('portal.home.systems') }}</h2>
         <ul class="systems">
             @foreach ($systems as $system => $role)
@@ -43,4 +45,5 @@
         </ul>
     </section>
     @endif
+    <x-tour :user="$user" name="home" />
 </x-shell>

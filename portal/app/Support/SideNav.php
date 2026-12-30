@@ -13,7 +13,7 @@ use Illuminate\Support\Collection;
 /**
  * القائمة الجانبية: لكل صفحة مجموعاتها، ولكل بند أيقونته ورابطه.
  *
- * @phpstan-type Item array{url: string, label: string, icon: string, current: bool, count?: int}
+ * @phpstan-type Item array{url: string, label: string, icon: string, current: bool, count?: int, key?: string}
  * @phpstan-type Group array{title: string, items: list<Item>}
  */
 class SideNav
@@ -37,7 +37,7 @@ class SideNav
     {
         $names = ['show', ...($project->contract === null ? [] : ['contract']), 'roadmap', 'deliverables', 'approvals', 'needs', 'files', ...($role === 'viewer' ? [] : ['people'])];
 
-        $items = array_map(fn (string $name): array => self::item(
+        $items = array_map(fn (string $name): array => ['key' => $name] + self::item(
             route($name === 'contract' ? 'contract.show' : 'projects.'.$name, $project),
             __($name === 'contract' ? 'contracts.ui.tab' : 'projects.tabs.'.$name),
             self::PROJECT_ICONS[$name], $name === $tab), $names);

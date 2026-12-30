@@ -10,14 +10,14 @@
         <form class="stack" method="post" action="{{ route('two-factor.verify') }}">
             @csrf
             @if ($method->value === 'backup')
-                <label class="vh" for="backup-code">{{ __('portal.two_factor.backup_label') }}</label>
-                <input class="input code" id="backup-code" name="code" type="text" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="12" autofocus
+                <label class="vh" for="backup-code">{{ __('portal.two_factor.backup_label') }}. {{ __('portal.two_factor.auto') }}</label>
+                <input class="input code" id="backup-code" name="code" type="text" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="12" data-length="8" autofocus
                        @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
                 <x-error field="code" id="code-error" />
             @else
                 <x-code-boxes />
             @endif
-            <button class="button primary wide">{{ __('portal.confirm') }}</button>
+            <button class="button primary wide"><span>{{ __('portal.confirm') }}</span><x-icon name="next" /></button>
         </form>
         <div class="row between">
             @if ($user->needsSetup() || $user->isClient())

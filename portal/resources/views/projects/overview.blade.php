@@ -3,8 +3,6 @@
     <script src="{{ asset('js/countdown.js') }}" defer></script>
 @endpush
 @php
-    $contract = App\Support\Contracts\Tasks::for($user)->firstWhere('contract_id', $project->contract?->id);
-    $idle = ! $contract && $waiting->isEmpty();
     $updateIcons = [
         'approved' => 'approve', 'contract_details_sent' => 'send', 'contract_shared' => 'contract', 'contract_client_approved' => 'contract',
         'contract_client_signed' => 'pen', 'contract_signed' => 'contract', 'kickoff_set' => 'cal', 'file_uploaded' => 'up', 'gate_opened' => 'flag',
@@ -13,27 +11,7 @@
     ];
 @endphp
 <x-project :project="$project" :user="$user" :role="$role" tab="show">
-    {{-- ما ينتظر قرارًا يتقدم. وحين لا ينتظر شيء يتقدم الملخص. --}}
-    <section @class(['panel', 'after' => $idle]) aria-labelledby="waiting-title">
-        <x-panel-head icon="flag" id="waiting-title" :title="__('projects.show.waiting')" />
-        @if ($contract)
-            <ul class="cards">
-                <li class="item hot">
-                    <span class="item-mark"><x-icon name="contract" /></span>
-                    <div class="item-body"><strong>{{ __('contracts.ui.overview.row') }}</strong><p class="muted">{{ $contract['title'] }}</p></div>
-                    <div class="item-end"><a class="button primary" href="{{ $contract['url'] }}"><x-icon name="doc" /><span>{{ $contract['action'] }}</span></a></div>
-                </li>
-            </ul>
-        @endif
-        @foreach ($waiting as $gate)
-            <x-countdown :window="App\Support\Projects\ReplyWindow::of($project, $gate)" :small="$role !== 'owner'" :name="$gate->text('name')">
-                <a class="button" href="{{ route('projects.approvals', $project) }}"><x-icon :name="$role === 'owner' ? 'app' : 'eye'" /><span>{{ __($role === 'owner' ? 'projects.window.open_page' : 'projects.show.view') }}</span></a>
-            </x-countdown>
-        @endforeach
-        @if ($idle)
-            <p class="calm"><x-icon name="check" /><span>{{ __('projects.show.nothing_waiting') }}</span></p>
-        @endif
-    </section>
+    @include('projects._next')
     <section class="panel" aria-labelledby="summary-title">
         <x-panel-head icon="overview" id="summary-title" :title="__('projects.show.summary')" />
         <label class="meter">{{ __('projects.show.progress', ['percent' => $progress]) }}
@@ -47,7 +25,8 @@
         </dl>
     </section>
     <div class="board">
-        @if ($manages)
+        {{-- أثناء العقد لا إجراء هنا إلا لمدير النظام، فلا تظهر لوحة فارغة. --}}
+        @if ($manages && ($project->status !== 'awaiting_contract' || App\Support\Access::isAdmin($user)))
             @include('projects._manage')
         @endif
         <section class="panel" aria-labelledby="updates-title">
@@ -59,4 +38,5 @@
             </ul>
         </section>
     </div>
+    <x-tour :user="$user" :name="$role" />
 </x-project>

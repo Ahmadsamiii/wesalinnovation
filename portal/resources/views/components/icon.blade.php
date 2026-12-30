@@ -41,6 +41,7 @@
     @case('note')<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M12 8v5M9.500 10.500h5"/>@break
     @case('down')<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>@break
     @case('back')<path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 5 5v1"/>@break
+    @case('next')<path d="M4 12h16M14 6l6 6-6 6"/>@break
     @case('undo')<path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-4"/>@break
     @case('trash')<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>@break
     @case('pen')<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.500 6.500l4 4"/>@break

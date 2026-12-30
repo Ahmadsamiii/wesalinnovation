@@ -44,6 +44,7 @@ class User extends Authenticatable
             'two_factor_setup_at' => 'datetime',
             'activated_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'tours' => 'array',
         ];
     }
 

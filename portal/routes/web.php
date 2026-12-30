@@ -17,6 +17,7 @@ use App\Http\Controllers\Projects\WorkController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\ThemeController;
+use App\Http\Controllers\TourController;
 use App\Http\Controllers\TwoFactorController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +58,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::post('/session/ping', [SessionController::class, 'ping'])->name('session.ping');
     Route::post('/session/expire', [SessionController::class, 'expire'])->name('session.expire');
+    Route::post('/tour', TourController::class)->name('tour');
 
     Route::controller(SetupController::class)->prefix('setup')->name('setup.')->middleware('throttle:forms')
         ->group(function () {
@@ -112,6 +114,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/gates/{gate}/open', [GateController::class, 'open'])->name('gates.open');
             Route::post('/gates/{gate}/decide', [GateController::class, 'decide'])->name('gates.decide');
             Route::post('/advance', [WorkController::class, 'advance'])->name('advance');
+            Route::post('/contract/undo', [WorkController::class, 'undoContract'])->name('contract.undo');
             Route::post('/kickoff', [WorkController::class, 'kickoff'])->name('kickoff');
             Route::post('/tasks/{task}', [WorkController::class, 'task'])->name('tasks.update');
             Route::post('/needs/{need}/done', [WorkController::class, 'need'])->name('needs.done');

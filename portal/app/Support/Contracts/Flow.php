@@ -193,10 +193,36 @@ class Flow
         $contract = Contract::whereKey($contract->id)->lockForUpdate()->sole();
 
         if (! $contract->isDone()) {
+            $from = $contract->step;
             $contract->update(['effective_at' => now()]);
             self::enter($contract, 'done');
-            self::log($contract, 'manual', $by, ['role' => 'admin']);
+            self::log($contract, 'manual', $by, ['role' => 'admin', 'from' => $from]);
         }
+    }
+
+    /** الخطوة التي سُجّل العقد عندها موقّعًا خارج البوابة. وما لا خطوة محفوظة له لا يُتراجع عنه. */
+    public static function before(Contract $contract): ?string
+    {
+        $record = $contract->isOutside() ? $contract->project->events()->where('type', 'contract_manual')->latest('id')->first() : null;
+
+        return $record?->meta['from'] ?? null;
+    }
+
+    /** التراجع عن تسجيل خاطئ: يعود العقد إلى الخطوة التي كان فيها. ما وُقّع في البوابة لا يُتراجع عنه. */
+    public static function undoManual(Contract $contract, User $by): bool
+    {
+        $contract = Contract::whereKey($contract->id)->lockForUpdate()->sole();
+        $from = self::before($contract);
+
+        if ($from === null) {
+            return false;
+        }
+
+        $contract->update(['effective_at' => null]);
+        self::enter($contract, $from);
+        self::log($contract, 'manual_undone', $by, ['role' => 'admin']);
+
+        return true;
     }
 
     /**

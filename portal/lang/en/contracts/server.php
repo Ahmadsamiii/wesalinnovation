@@ -131,6 +131,7 @@ return [
         'ceo_notes' => 'Notes from the CEO. Count: :count', 'client_notes' => 'Notes from the client. Count: :count',
         'client_approved' => 'Draft approved by the client, version :version', 'client_signed' => 'Client signed the contract',
         'company_signed' => 'CEO signed, and the contract is in effect', 'manual' => 'A contract signed outside the portal was recorded',
+        'manual_undone' => 'The recorded signature was undone, and the contract returned to its previous step',
     ],
 
     'notice' => [
