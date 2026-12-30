@@ -69,6 +69,7 @@ class ActivationController extends Controller
         Audit::record(AuditAction::Activated, $user);
         SignIn::complete($user);
         // بعد التفعيل يصل المالك طلب بيانات الجهة لإعداد العقد.
+        ContractMails::restart($user);
         ContractMails::details($user);
 
         return redirect()->route($user->isClient() ? 'home' : 'setup.methods');

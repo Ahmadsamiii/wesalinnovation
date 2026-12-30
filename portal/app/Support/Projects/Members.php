@@ -86,11 +86,16 @@ class Members
 
         $user ??= ApprovalIntake::client($email, $contact);
         self::reactivate($user);
+        $standing = $project->members()->where('user_id', $user->id)->where('role', MemberRole::Owner)->whereNull('stopped_at')->exists();
         $project->members()->updateOrCreate(['user_id' => $user->id], [
             'role' => MemberRole::Owner, 'invited_by' => null, 'stopped_at' => null, 'stopped_by' => null,
         ]);
         $project->events()->create(['user_id' => $by->id, 'type' => 'member_admitted', 'meta' => ['member' => $user->id]]);
         self::welcome($project, $user);
+
+        if (! $standing) {
+            ContractMails::restart($user, $project);
+        }
 
         // من لم يفعّل حسابه تصله بعد التفعيل.
         if ($user->isActive()) {
@@ -163,6 +168,7 @@ class Members
         self::reactivate($person);
         self::readmit($member, $project, $by);
         self::welcome($project, $person);
+        ContractMails::restart($person, $project);
     }
 
     private static function readmit(ProjectMember $member, Project $project, User $by): void
@@ -200,6 +206,14 @@ class Members
             ProjectMember::where('project_id', $member->project_id)->where('invited_by', $member->user_id)
                 ->whereNull('stopped_at')->get()->each(fn (ProjectMember $invitee) => self::end($invitee, $by));
         });
+
+        // من بقي مالكًا ولم يفعّل حسابه يُعد تأخره من الآن، لا من مدة من سبقه.
+        $next = $member->role !== MemberRole::Owner ? null : User::where('status', UserStatus::Invited)->whereIn('id', ProjectMember::where('project_id', $member->project_id)
+            ->where('role', MemberRole::Owner)->whereNull('stopped_at')->select('user_id'))->first();
+
+        if ($next !== null) {
+            ContractMails::restart($next, Project::findOrFail($member->project_id));
+        }
     }
 
     private static function end(ProjectMember $member, User $by): void

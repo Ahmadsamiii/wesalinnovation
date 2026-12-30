@@ -7,6 +7,8 @@ use App\Mail\ContractMail;
 use App\Mail\PortalMail;
 use App\Mail\ReminderMail;
 use App\Models\Contract;
+use App\Models\Notice;
+use App\Support\Projects\Members;
 use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\Mail;
 
@@ -111,6 +113,76 @@ class RemindersTest extends ContractTestCase
         $this->approve($this->ceo);
         $this->get(route('home'));
         $this->assertSame(['nobody '.$this->pm->email], Mail::sent(ContractMail::class)->map(fn (ContractMail $mail): string => $mail->key.' '.$mail->recipient->email)->all());
+    }
+
+    public function test_an_owner_who_did_not_activate_gets_three_different_reminders_then_the_manager_is_told(): void
+    {
+        $this->owner->forceFill(['status' => 'invited', 'password' => null])->save();
+        $sent = [];
+
+        foreach (['2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-18'] as $day) {
+            $sent[$day] = $this->remindOn($day);
+        }
+
+        $this->assertSame([
+            '2027-01-04' => ['r_activate_1 '.$this->owner->email], '2027-01-06' => ['r_activate_2 '.$this->owner->email],
+            '2027-01-10' => ['r_activate_3 '.$this->owner->email], '2027-01-13' => ['late '.$this->pm->email],
+        ], array_filter($sent));
+        $this->assertSame(0, Notice::where('user_id', $this->owner->id)->count());
+    }
+
+    public function test_a_replaced_owner_gets_their_own_three_reminders_and_the_first_gets_no_more(): void
+    {
+        $this->owner->forceFill(['status' => 'invited', 'password' => null, 'activation_reminders' => 3])->save();
+        $this->contract()->update(['reminders_sent' => 5, 'reminded_on' => '2027-01-03', 'late_notified_at' => now()]);
+        Members::own($this->project, 'second@example.sa', ['name' => 'خالد'], $this->pm);
+        $sent = [];
+
+        foreach (['2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14'] as $day) {
+            $sent[$day] = $this->remindOn($day);
+        }
+
+        $this->assertSame([
+            '2027-01-04' => ['r_activate_1 second@example.sa'], '2027-01-06' => ['r_activate_2 second@example.sa'],
+            '2027-01-10' => ['r_activate_3 second@example.sa'], '2027-01-13' => ['late '.$this->pm->email],
+        ], array_filter($sent));
+    }
+
+    public function test_the_manager_hears_again_when_an_active_owner_is_stopped_after_adding_another(): void
+    {
+        $this->contract()->update(['reminders_sent' => 5, 'reminded_on' => '2027-01-03', 'late_notified_at' => now()]);
+        Members::own($this->project, 'second@example.sa', ['name' => 'خالد'], $this->pm);
+        $this->assertSame(5, $this->contract()->reminders_sent);
+        Members::stop($this->project->members()->where('user_id', $this->owner->id)->sole(), $this->pm);
+        $sent = [];
+
+        foreach (['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13'] as $day) {
+            $sent[$day] = $this->remindOn($day);
+        }
+
+        $this->assertSame(['late '.$this->pm->email], $sent['2027-01-13']);
+        $this->assertCount(4, array_filter($sent));
+    }
+
+    public function test_an_owner_of_two_projects_gets_three_activation_reminders_in_all(): void
+    {
+        $this->owner->forceFill(['status' => 'invited', 'password' => null])->save();
+        $this->travelTo(now()->parse('2027-01-04 09:00', 'Asia/Riyadh'));
+        $this->newProject('SECONDOF');
+        $sent = collect(['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-10', '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14'])
+            ->flatMap(fn (string $day): array => $this->remindOn($day))->filter(fn (string $line): bool => str_contains($line, $this->owner->email));
+
+        $this->assertSame(['r_activate_1', 'r_activate_2', 'r_activate_3'], $sent->map(fn (string $line): string => strtok($line, ' '))->values()->all());
+    }
+
+    public function test_activation_reminders_stop_once_the_account_is_active(): void
+    {
+        $this->owner->forceFill(['status' => 'invited', 'password' => null])->save();
+        $this->remindOn('2027-01-04');
+        $mail = Mail::sent(ContractMail::class)->sole();
+        $mail->assertSeeInHtml('يحل محل الرابط السابق')->assertSeeInHtml($mail->activation);
+        $this->post($mail->activation, $this->activation())->assertRedirect(route('home'));
+        $this->assertSame(['r_details '.$this->owner->email], $this->remindOn('2027-01-06'));
     }
 
     public function test_an_invited_signatory_gets_a_fresh_activation_link(): void

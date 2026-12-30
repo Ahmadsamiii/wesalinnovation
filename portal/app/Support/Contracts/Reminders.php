@@ -37,6 +37,7 @@ class Reminders
         // لا رسائل في الإجازات.
         if (WorkingDays::count($today, $today) > 0) {
             (new self)->remind($today);
+            ActivationReminders::run($today);
         }
     }
 
@@ -76,7 +77,10 @@ class Reminders
         $holders = ContractAccess::waiting($contract, $this->roster);
         $holders = $holders->isEmpty() ? ContractAccess::rescuers($contract, $this->roster) : $holders;
 
-        foreach ($holders as $user) {
+        // من لم يفعّل حسابه لا يستطيع كتابة البيانات، وله تذكير بالتفعيل.
+        $able = $contract->step === 'details' ? $holders->reject(ActivationReminders::awaits(...)) : $holders;
+
+        foreach ($able as $user) {
             $this->add($user, 'due', $contract);
         }
 

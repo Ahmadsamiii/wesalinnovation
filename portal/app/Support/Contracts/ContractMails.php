@@ -74,14 +74,30 @@ class ContractMails
     /** بعد أن يفعّل المالك حسابه، أو فور الاعتماد إن كان مفعّلًا: طلب بيانات الجهة. */
     public static function details(User $owner, ?Project $project = null): void
     {
-        $contracts = Contract::where('step', 'details')->with('project')
-            ->when($project !== null, fn ($query) => $query->where('project_id', $project->id))
-            ->whereHas('project.members', fn ($members) => $members->where('user_id', $owner->id)->where('role', 'owner')->whereNull('stopped_at'))
-            ->get();
-
-        foreach ($contracts as $contract) {
+        foreach (self::awaitingDetails($owner, $project) as $contract) {
             self::toAll($contract, 'data', collect([$owner]));
         }
+    }
+
+    /** يعدّ التأخر من جديد لمالك انضم أو فعّل حسابه الآن، ما لم يكن معه مالك آخر مفعّل يُذكَّر قبله. */
+    public static function restart(User $owner, ?Project $project = null): void
+    {
+        foreach (self::awaitingDetails($owner, $project) as $contract) {
+            if (! ContractAccess::owners($contract)->contains(fn (User $user): bool => $user->id !== $owner->id && $user->isActive())) {
+                Flow::enter($contract, 'details');
+            }
+        }
+    }
+
+    /**
+     * @return Collection<int, Contract>
+     */
+    private static function awaitingDetails(User $owner, ?Project $project): Collection
+    {
+        return Contract::where('step', 'details')->with('project')
+            ->when($project !== null, fn ($query) => $query->where('project_id', $project->id))
+            ->whereHas('project.members', fn ($members) => $members->where('user_id', $owner->id)->where('role', 'owner')->whereNull('stopped_at'))
+            ->get()->toBase();
     }
 
     public static function mail(Contract $contract, string $key, User $user): ContractMail

@@ -73,13 +73,19 @@ class ContractMail extends PortalMail
         return $this->activation === null;
     }
 
-    public function notice(): array
+    /** تذكير التفعيل لا يُحفظ إشعارًا: لا يُقرأ إلا بعد التفعيل. */
+    public function notice(): ?array
     {
-        return [
+        return $this->isActivation() ? null : [
             'kind' => 'contract', 'project' => $this->contract->project_id, 'title' => $this->lines()[0],
             'place' => $this->contract->project->displayName(), 'action' => __('contract_mail.action.'.$this->key),
             'path' => self::page($this->contract, $this->key, false), 'once' => $this->once(),
         ];
+    }
+
+    private function isActivation(): bool
+    {
+        return str_starts_with($this->key, 'r_activate_');
     }
 
     /** خبر التأخر يُعاد حتى يصل بريده، وهو حدث واحد لكل خطوة. */
@@ -98,7 +104,7 @@ class ContractMail extends PortalMail
             'facts' => ContractFacts::of($this->contract, $this->key, $this->recipient),
             'actionUrl' => $this->activation ?? $this->url,
             'actionLabel' => __($this->activation === null ? 'contract_mail.action.'.$this->key : 'contract_mail.action.activate'),
-            'note' => $this->activation === null ? null : __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
+            'note' => $this->activation === null ? null : __($this->isActivation() ? 'contract_mail.fresh_link' : 'projects.mail.link_life', ['hours' => config('portal.invite_hours')]),
         ];
     }
 

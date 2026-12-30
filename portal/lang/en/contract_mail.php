@@ -31,6 +31,19 @@ return [
             'A PDF copy of the signed contract for :project is attached, and the same copy is in the account. Next, the kickoff meeting is scheduled.',
         ],
         'r_details' => ['Reminder: the contract for :project is waiting for the entity details.', 'Preparation of the contract for :project starts once the entity and signatory details are complete.'],
+        'r_activate_1' => [
+            'Reminder: the account for :project is waiting to be activated.',
+            'This is a reminder to set the password from the button below. After that, the entity details can be completed and preparation of the contract starts.',
+        ],
+        'r_activate_2' => [
+            'Second reminder: activating the account is the next step for the :project contract.',
+            'This is a reminder that the offer is approved. After activation, the entity details are entered from the account, and it helps to have the following ready:',
+        ],
+        'r_activate_3' => [
+            'Final reminder: the account for :project has not been activated yet.',
+            'This is the last reminder about this, and preparation of the contract cannot start before activation.',
+            'If activation is not possible, or the entity representative needs to change, the project manager can be contacted directly.',
+        ],
         'r_request' => ['Reminder: the contract for :project is waiting to be requested.', 'The entity details for the :project contract have arrived. Review them, then request the contract.'],
         'r_drafting' => ['Reminder: the contract request for :project is waiting to be drafted.', 'The data for :project is already filled into the right template. The articles need to be reviewed, then the draft sent.'],
         'r_pm_review' => ['Reminder: the contract draft for :project is waiting for review.', 'Read the contract draft for :project, then approve it or write notes on it.'],
@@ -45,10 +58,13 @@ return [
         'data' => 'Complete the details', 'returned' => 'Update the details', 'change_requested' => 'Open the contract page', 'request' => 'Open the entity details',
         'drafting' => 'Open the contract request', 'notes' => 'Open the notes', 'pm_review' => 'Review the draft', 'ceo_approval' => 'Open the draft',
         'draft' => 'Review the contract draft', 'approved' => 'Follow the contract', 'sign' => 'Open the signing page', 'ceo_sign' => 'Open the signing page',
-        'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details', 'r_request' => 'Open the entity details',
+        'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details',
+        'r_activate_1' => 'Activate the account', 'r_activate_2' => 'Activate the account', 'r_activate_3' => 'Activate the account', 'r_request' => 'Open the entity details',
         'r_drafting' => 'Open the contract request', 'r_pm_review' => 'Review the draft', 'r_ceo_approval' => 'Open the draft', 'r_client_review' => 'Review the contract draft',
         'r_client_sign' => 'Open the signing page', 'r_ceo_sign' => 'Open the signing page', 'late' => 'Open the contract track', 'activate' => 'Activate the account',
     ],
+
+    'fresh_link' => 'The link works for :hours hours and only once, and replaces the previous link.',
 
     'code' => [
         'subject' => 'Code to sign the :project contract',
@@ -65,6 +81,7 @@ return [
     'fact' => [
         'note' => 'Note', 'requested_on' => 'Requested on', 'pm_note' => 'Project manager note', 'notes' => 'Number of notes', 'version' => 'Version',
         'value' => 'Contract value', 'approved_version' => 'Approved version', 'approved_by' => 'Approved by', 'time' => 'Time', 'username' => 'Username',
+        'manager' => 'Project manager', 'manager_phone' => 'Manager mobile',
         'client' => 'Client', 'signed_for_client' => 'Signed for the client', 'number' => 'Contract number', 'effective' => 'Effective date', 'sent_on' => 'Sent on',
         'client_signed_on' => 'Client signed on', 'step' => 'Current step', 'waiting_on' => 'Waiting on', 'entity' => 'Entity', 'signatory' => 'Signatory',
     ],

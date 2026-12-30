@@ -6,6 +6,9 @@ return [
 
     'client_reminder_days' => 2,
     'staff_reminder_days' => 1,
+    // من لم يفعّل حسابه: أول تذكير بعد يوم عمل، قبل أن ينتهي رابطه، ثم كل يومي عمل. ولكل تذكير نص، فلا يزيد العدد بلا نص له.
+    'activation_first_days' => 1,
+    'activation_reminders' => 3,
     // بعد هذا العدد من التذكيرات يُبلَّغ مدير المشروع مرة واحدة.
     'late_after' => 3,
 

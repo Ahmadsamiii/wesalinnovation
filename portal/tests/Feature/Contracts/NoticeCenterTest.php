@@ -75,7 +75,10 @@ class NoticeCenterTest extends ContractTestCase
 
     public function test_every_contract_step_reads_in_both_languages(): void
     {
-        foreach (array_keys(__('contract_mail.lines')) as $key) {
+        // تذكير التفعيل لا يُحفظ إشعارًا.
+        $keys = array_filter(array_keys(__('contract_mail.lines')), fn (string $key): bool => ! str_starts_with($key, 'r_activate_'));
+
+        foreach ($keys as $key) {
             SafeMail::send('a@example.sa', (new ContractMail($this->project->contract, $key, 'https://example.sa'))->greet($this->pm), 'ar', $this->pm->id);
             $notice = Notices::of($this->pm)->latest('id')->firstOrFail();
             $this->assertNoArabic($notice->title_en.$notice->place_en.$notice->action_en, $key);
