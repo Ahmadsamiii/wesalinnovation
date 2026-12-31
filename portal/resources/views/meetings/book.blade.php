@@ -78,7 +78,7 @@
                             @include('meetings.guest', ['i' => 0])
                         </div>
                     @endif
-                    <button class="button primary"><x-icon name="check" /><span>{{ __('meetings.confirm') }}</span></button>
+                    <button class="button primary"><span>{{ __('meetings.confirm') }}</span><x-icon name="next" /></button>
                 </form>
             </section>
         @endif
