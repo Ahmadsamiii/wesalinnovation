@@ -58,7 +58,7 @@ return [
         ],
         'ended' => [
             'The services contract for :project was ended early.',
-            'The project is closed in the service provider account from today. The contract stays readable for <b>:read_days days</b>, so keep a copy of it. For questions, <b>contact the project manager</b>.',
+            'Work under this contract ended today. The contract stays readable for <b>:read_days days</b>, so keep a copy of it. For questions, <b>contact the project manager</b>.',
         ],
         'r_draft' => [
             'Reminder: the services contract for :project is waiting for changes.',

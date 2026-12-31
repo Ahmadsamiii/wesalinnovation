@@ -162,6 +162,7 @@ return [
         'approval.mail_failed' => $approval('mail_failed', 'check'),
         'approval.company_email' => $approval('approved', 'why.company_email'),
         'approval.suspended_account' => $approval('approved', 'why.suspended_account'),
+        'approval.provider_account' => $approval('approved', 'why.provider_account'),
         'project.added' => $project('added', 'members', false),
         'project.phase_started' => $project('phase_started', 'owner'),
         'project.deliverable' => $project('deliverable', 'owner'),

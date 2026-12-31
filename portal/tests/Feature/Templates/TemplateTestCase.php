@@ -108,7 +108,7 @@ abstract class TemplateTestCase extends ContractTestCase
             $mails['project.'.$key] = new ProjectNoticeMail($this->project, $key, $gate);
         }
 
-        foreach (['approved', 'second', 'mail_failed', 'company_email', 'suspended_account'] as $event) {
+        foreach (['approved', 'second', 'mail_failed', 'company_email', 'suspended_account', 'provider_account'] as $event) {
             $mails['manager.'.$event] = new ManagerNoticeMail($approval, $event);
         }
 

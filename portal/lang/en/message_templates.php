@@ -86,6 +86,7 @@ return [
         'mail_failed' => ['Owner email failed', 'After every attempt to email the owner fails.'],
         'company_email' => ['Approval from a company address', 'When the approval comes from a company address with no account.'],
         'suspended_account' => ['Approval from a stopped account', 'When the approval comes from a stopped account.'],
+        'provider_account' => ['Approval from a service provider account', 'When the approval comes from a service provider account.'],
     ],
 
     'project' => [
