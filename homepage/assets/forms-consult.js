@@ -29,17 +29,23 @@
   function loadSlots() {
     if (!st.dur) { render(); return Promise.resolve(); }
     var dur = st.dur, need = months.filter(function (o) { return !st.cache[ck(dur, o)]; });
-    if (!need.length) { st.state = 'ok'; render(); return Promise.resolve(); }
+    if (!need.length) { st.state = 'ok'; toAvail(); render(); return Promise.resolve(); }
     st.state = 'load'; render();
     return Promise.all(need.map(function (o) {
       return WF.api('GET', { action: 'slots', dur: dur, month: ym(o), lang: WF.lang }).then(function (r) {
         if (!r.ok) throw { kind: 'server' };
         st.cache[ck(dur, o)] = r.data.days || {};
       });
-    })).then(function () { if (dur === st.dur) { st.state = 'ok'; render(); } }, function () { if (dur === st.dur) { st.state = 'err'; render(); } });
+    })).then(function () { if (dur === st.dur) { st.state = 'ok'; toAvail(); render(); } }, function () { if (dur === st.dur) { st.state = 'err'; render(); } });
   }
   function daysOf(o) { return st.cache[ck(st.dur, o)] || {}; }
-  function anyAvail() { return months.some(function (o) { var d = daysOf(o); return Object.keys(d).some(function (k) { return d[k] && d[k].length; }); }); }
+  function hasAvail(o) { var d = daysOf(o); return Object.keys(d).some(function (k) { return d[k] && d[k].length; }); }
+  function anyAvail() { return months.some(hasAvail); }
+  // آخر الشهر قد لا يبقى فيه يوم متاح: يفتح التقويم على أول شهر فيه موعد
+  function toAvail() {
+    if (st.date || hasAvail(months[st.month])) return;
+    for (var i = 0; i < months.length; i++) if (hasAvail(months[i])) { st.month = i; st.focusDate = ''; return; }
+  }
 
   /* ---------- رسم التقويم ---------- */
   function render() { renderCal(); renderSlots(); }

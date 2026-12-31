@@ -418,3 +418,10 @@ html[dir=rtl] .wf-a4 .lg{right:64px;left:auto}html[dir=ltr] .wf-a4 .lg{left:64px
 .wf-sum .v,.wf-sum .k{min-width:0;overflow-wrap:anywhere}
 @media (max-width:420px){.wf-sum .v[dir=ltr]{font-size:14px}}
 html[dir=rtl] .wf-a4 .qr{left:64px;right:auto}html[dir=ltr] .wf-a4 .qr{right:64px;left:auto}
+
+/* الشاشات العريضة: بعرض الصفحة الرئيسية نفسه، فلا يبقى فراغ كبير على الجانبين */
+@media (min-width:1320px){
+  .wf-head>div,.wf-main{max-width:min(91vw,2300px)}
+  .wf-main{gap:28px}
+  .wf-aside{flex-basis:27%}
+}

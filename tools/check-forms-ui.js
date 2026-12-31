@@ -283,7 +283,7 @@ async function requestFlow(br, tag, lang) {
   ok('النجاح: المرجع من الواجهة، QR، رابط تتبع صحيح', /^WSL-R-2026-\d{4}$/.test(ref) && !!(await pg.$('#wf-done .wf-qr-fr svg')) && new RegExp(`^${lang === 'en' ? '/en' : ''}/track/\\?ref=${ref}&t=[0-9a-f]{32}$`).test(href), href);
   ok('المسودة مُسحت وفُصل التركيز على العنوان', await pg.evaluate(() => { try { return !Object.keys(sessionStorage).some(k => k.indexOf('wf:') === 0); } catch (e) { return true; } }) && (await pg.evaluate(() => document.activeElement.tagName)) === 'H1');
   ok('لا أخطاء JS', !errs.length, errs[0]);
-  T[lang].ref = ref; T[lang].href = href; await pg.locator('#wf-done .wf-qr-fr').screenshot({ path: path.join(require('os').tmpdir(), `wf-qr-${lang}.png`) });
+  T[lang].ref = ref; T[lang].href = href; await pg.locator('#wf-done .wf-qr-fr').screenshot({ path: path.join(require('os').tmpdir(), `wf-qr-${lang}.png`), animations: 'disabled' /* بعد اكتمال الظهور */ });
   if (process.env.SHOTS) await pg.screenshot({ path: path.join(process.env.SHOTS, `${tag}-request-done-${lang}.png`) });
   await ctx.close();
 }
@@ -298,7 +298,9 @@ async function consultFlow(br, tag, lang) {
   await chk(pg, 'input[name=dur][value=m]'); await pg.waitForSelector('.wf-day.ok');
   const mths = await pg.$$eval('#cal strong', e => e.length), okDays = await pg.$$eval('.wf-day.ok', e => e.length), dis = await pg.$$eval('.wf-day:not(.ok)', e => e.every(x => x.getAttribute('aria-disabled') === 'true'));
   ok('التقويم يعرض الأيام المتاحة فقط من slots (غيرها aria-disabled)', mths === 1 && okDays > 0 && dis, okDays);
-  await pg.click('[data-m="1"]'); ok('التنقل إلى الشهر الثاني', await pg.isVisible('.wf-day')); await pg.click('[data-m="-1"]');
+  // في آخر الشهر يفتح التقويم على الشهر الثاني مباشرة، فنبدأ التنقل بالزر المتاح
+  const go = (await pg.$('[data-m="1"]:not([disabled])')) ? 1 : -1;
+  await pg.click(`[data-m="${go}"]`); ok('التنقل إلى الشهر الثاني', await pg.isVisible('.wf-day')); await pg.click(`[data-m="${-go}"]`);
   const first = await pg.$eval('.wf-day.ok', e => e.getAttribute('data-d')); await pg.focus(`[data-d="${first}"]`);
   await pg.keyboard.press(lang === 'ar' ? 'ArrowLeft' : 'ArrowRight'); const nx = await pg.evaluate(() => document.activeElement.getAttribute('data-d'));
   ok('لوحة المفاتيح: سهم اليوم التالي (يراعي اتجاه RTL)', nx > first, `${first} → ${nx}`);
