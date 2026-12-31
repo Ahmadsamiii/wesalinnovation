@@ -61,6 +61,10 @@ class DraftController extends ContractBaseController
 
     public function edit(Request $request, Project $project): View|RedirectResponse
     {
+        if ($request->boolean('dropped')) {
+            session()->now('notice', __('contracts.server.notice.part_dropped'));
+        }
+
         $contract = $this->contract($request, $project);
         $version = $contract->current();
 
@@ -93,6 +97,11 @@ class DraftController extends ContractBaseController
         $data = $this->part($request);
         $loaded = Drafts::save($contract, $request->user(), $this->seen($request), $data);
 
+        if ($data['drop'] ?? false) {
+            return $request->expectsJson() ? response()->json(['saved' => true, 'loaded' => $loaded])
+                : redirect()->route('contract.draft', $project)->with('notice', __('contracts.server.notice.part_dropped'));
+        }
+
         return $request->expectsJson() ? response()->json(['saved' => true, 'loaded' => $loaded])
             : redirect()->route('contract.draft', [$project, 'part' => $data['part']])->with('notice', __('contracts.server.notice.part'));
     }
@@ -116,8 +125,17 @@ class DraftController extends ContractBaseController
         $user = $request->user();
         $reason = $request->validate(['reason' => ['nullable', 'string', 'max:1000']])['reason'] ?? null;
 
+        $dropped = $request->boolean('dropped');
+
         if ($request->filled('part')) {
-            Drafts::save($contract, $user, $this->seen($request), $this->part($request));
+            $data = $this->part($request);
+            Drafts::save($contract, $user, $this->seen($request), $data);
+            $dropped = $dropped || ($data['drop'] ?? false);
+        }
+
+        if ($dropped) {
+            // المادة المحذوفة لا يعود الرفض إلى صفحتها، والمتصفح لا يرسل صفحة المصدر.
+            $request->headers->set('referer', route('contract.draft', $project));
         }
 
         return $this->toContract(Flow::sendDraft($contract, $user, $this->seen($request), $reason), 'sent');
@@ -138,7 +156,7 @@ class DraftController extends ContractBaseController
             'blocks' => ['nullable', 'array', 'max:400'], 'blocks.*' => ['nullable', 'string'],
             'cells' => ['nullable', 'array', 'max:20'], 'cells.*' => ['array', 'max:400'], 'cells.*.*' => ['array', 'max:20'],
             'cells.*.*.*' => ['nullable', 'string'],
-            'add' => ['nullable', 'string'], 'remove' => ['nullable', 'array', 'max:400'], 'remove.*' => ['string', 'max:8'],
+            'drop' => ['nullable', 'boolean'], 'add' => ['nullable', 'string'], 'remove' => ['nullable', 'array', 'max:400'], 'remove.*' => ['string', 'max:8'],
         ]);
     }
 

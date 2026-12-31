@@ -33,10 +33,12 @@
     const removals = function () {
         return all('[name="remove[]"]:checked', form).map(function (box) { return box.value; }).filter(function (id) { return !gone.includes(id); });
     };
+    let removedPart = false;
+    const dropped = function () { return !removedPart && Boolean(form.elements.drop && form.elements.drop.checked); };
     const added = function () { return form.elements.add && !joined ? form.elements.add.value.trim() : ''; };
     const removed = function () { return gone.concat(removals()).map(function (id) { return 'blocks[' + id + ']'; }); };
     /* البند الجديد والحذف يغيران ترقيم المادة، فلا يُحفظان تلقائيًا، بل بزر الحفظ أو عند المغادرة. */
-    const structural = function () { return removals().length > 0 || added() !== ''; };
+    const structural = function () { return removals().length > 0 || added() !== '' || dropped(); };
     const pending = function () { return dirty || structural(); };
 
     function values() {
@@ -58,10 +60,11 @@
 
     function payload(whole) {
         const data = new FormData(form);
-        ['reason', 'add', 'remove[]'].concat(removed()).forEach(function (name) { data.delete(name); });
+        ['reason', 'add', 'drop', 'remove[]'].concat(removed()).forEach(function (name) { data.delete(name); });
 
         if (whole) {
             if (added()) { data.set('add', added()); }
+            if (dropped()) { data.set('drop', '1'); }
             removals().forEach(function (id) { data.append('remove[]', id); });
         }
 
@@ -85,15 +88,20 @@
         clearTimeout(timer);
         while (running) { await running; }
         if (!(whole ? pending() : dirty)) { return true; }
-        if (emptied()) { return refuse(error.dataset.empty); }
+        /* المادة المعلّمة للحذف لا تُحفظ تلقائيًا، فنصها الفارغ يُرفض. تُحذف بزر الحفظ. */
+        if (!whole && dropped()) { return true; }
+        if (!dropped() && emptied()) { return refuse(error.dataset.empty); }
         dirty = false;
         status.textContent = status.dataset.saving;
         const [add, ids] = whole ? [added() !== '', removals()] : [false, []];
+        const dropping = whole && dropped();
         const sent = request('POST', form.dataset.save, payload(whole));
         lock(add, ids, true);
+        if (dropping) { form.elements.drop.disabled = true; }
         running = sent.then(function (reply) {
             loaded.value = reply.loaded;
             joined = joined || add;
+            removedPart = removedPart || dropping;
             gone = gone.concat(ids);
             status.textContent = pending() ? '' : status.dataset.done;
             show(error, '');
@@ -103,6 +111,7 @@
         }, function (problem) {
             dirty = true;
             lock(add, ids, false);
+            if (dropping) { form.elements.drop.disabled = false; }
             // يلزم تحديث الصفحة لعرض النص الجديد، وما كُتب محفوظ في التبويب.
             if (problem.status === 409) { form.dataset.left = '1'; }
 
@@ -119,7 +128,7 @@
         if (field.name === 'remove[]') { must(field.value, field.checked); }
         if (isText(field)) { dirty = true; }
         remember();
-        show(error, emptied() ? error.dataset.empty : '');
+        show(error, !dropped() && emptied() ? error.dataset.empty : '');
         if (!isText(field)) { return; }
         status.textContent = '';
         clearTimeout(timer);
@@ -162,8 +171,12 @@
         if (sends && !running && !pending()) { without(true); return; }
         event.preventDefault();
         const moved = structural();
+        const dropping = dropped();
         if (!await save(true)) { error.scrollIntoView({ block: 'center' }); return; }
+        // مادة حُذفت: لا يعود الرفض إلى صفحتها.
+        if (sends && dropping) { form.insertAdjacentHTML('beforeend', '<input type="hidden" name="dropped" value="1">'); }
         if (sends) { form.requestSubmit(button); return; }
+        if (dropping) { kept.drop(key); go(form.dataset.here.split('?')[0] + '?dropped=1'); return; }
         if (moved) { kept.set(key + '.saved', true); go(form.dataset.here); return; }
         status.textContent = status.dataset.done;
     }
@@ -228,6 +241,7 @@
         without(false);
         delete form.dataset.left;
     });
+    if (location.search.includes('dropped=')) { history.replaceState(null, '', location.pathname); }
     if (addButton) { addButton.addEventListener('click', function () { openAdd(true); }); }
     once(form);
     openAdd();
