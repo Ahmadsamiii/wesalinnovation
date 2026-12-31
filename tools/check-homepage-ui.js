@@ -130,8 +130,12 @@ const contrastOf = (page, selectors) => page.evaluate(sels => {
       check('واحدة تبقى مفتوحة دائمًا (aria-disabled على المفتوحة)', (await st()).join() === 'falseh,truev,falseh' && (await page.getAttribute('#sb1', 'aria-disabled')) === 'true');
       const cards = await page.$$eval('#sp0 .item', n => n.length);
       check('الخدمة الأولى بتسع بطاقات', cards === 9, String(cards));
-      await page.click('.hero-board .gc[data-svc="2"]');
-      check('بطاقة البطل تفتح الخدمة المقابلة', (await st()).join() === 'falseh,falseh,truev', (await st()).join());
+      const hx = await page.evaluate(() => {
+        const box = q => document.querySelector(q).getBoundingClientRect(), img = document.querySelector('.hx-pic img');
+        return { text: document.querySelector('.hx-sr').textContent, seen: box('.hx-sr').width, title: box('.hx-ti').width, pic: img.complete && img.naturalWidth > 0, cards: document.querySelectorAll('.hx .gc, .mlist').length };
+      });
+      check('عنوان البطل مرسوم مرة واحدة ونصه لقارئ الشاشة', hx.text.length > 10 && hx.seen <= 1 && hx.title > 200, JSON.stringify(hx));
+      check('صورة البطل محمّلة، ولا بطاقات خدمات فيه', hx.pic && hx.cards === 0, JSON.stringify(hx));
       const fa = () => page.$$eval('.faqbtn', bs => bs.map(b => b.getAttribute('aria-expanded') + (document.getElementById(b.getAttribute('aria-controls')).hidden ? 'h' : 'v')));
       const a0 = await fa();
       check('السؤال الأول مفتوح والباقي مغلق', a0[0] === 'truev' && a0.slice(1).every(x => x === 'falseh'), a0.join());
@@ -257,7 +261,7 @@ const contrastOf = (page, selectors) => page.evaluate(sels => {
   }
 
   console.log('\nالوضع الداكن والفاتح (تباين النصوص الرئيسية):');
-  const SEL = ['.about p', '.about h2', '.step-s', '.step-t', '.ans', '.faqbtn', '.navl', '.mlist-h', '.lead', '.row-s', '.it-s', '.cta-tx p', '.fl', '.fc li span', '.mo-btn'];
+  const SEL = ['.about p', '.about h2', '.step-s', '.step-t', '.ans', '.faqbtn', '.navl', '.lead', '.row-s', '.it-s', '.cta-tx p', '.fl', '.fc li span', '.mo-btn'];
   for (const scheme of ['light', 'dark']) {
     for (const [code, P] of Object.entries(PAGES)) {
       const { ctx, page } = await open(browser, P, { colorScheme: scheme, reducedMotion: 'reduce' });

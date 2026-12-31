@@ -119,9 +119,6 @@
     });
   }
   svcBtns.forEach(function (b, i) { b.addEventListener('click', function () { openService(i); }); });
-  $$('[data-svc]').forEach(function (a) {
-    a.addEventListener('click', function () { openService(+a.getAttribute('data-svc')); });
-  });
   /* FAQ: any number open; arrow keys, Home and End move between questions */
   var faqBtns = $$('.faqbtn');
   faqBtns.forEach(function (b, i) {
