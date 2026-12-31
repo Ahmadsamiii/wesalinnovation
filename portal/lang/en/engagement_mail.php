@@ -40,21 +40,25 @@ return [
         ],
         'ending' => [
             'The services contract for :project ends soon.',
-            'It ends on <b>:date</b>, and the project closes in the service provider account the next day. If the service needs to continue, <b>create a new contract</b> from the project team page.',
+            'It ends on <b>:ends_on</b>, and the project closes in the service provider account the next day. If the service needs to continue, <b>create a new contract</b> from the project team page.',
             'If the actual launch date has not been recorded yet, recording it on the contract page <b>updates the end date</b>.',
         ],
         'ending_delivery' => [
             'The services contract for :project ends soon.',
-            'It ends on <b>:date</b>, and the project closes in the service provider account the next day.',
+            'It ends on <b>:ends_on</b>, and the project closes in the service provider account the next day.',
             'If a deliverable is still under review, or something needed from the company or the client was late, <b>record a new end date</b> on the contract page.',
         ],
         'ending_person' => [
             'The services contract for :project ends soon.',
-            'It ends on <b>:date</b>, and the project closes in the account the next day. The contract stays readable for <b>:days days</b> after that, so keep a copy of it.',
+            'It ends on <b>:ends_on</b>, and the project closes in the account the next day. The contract stays readable for <b>:read_days days</b> after that, so keep a copy of it.',
         ],
         'extended' => [
             'The end date of the services contract for :project was moved.',
-            'The contract now ends on <b>:date</b>, and the project stays open in the account until that day.',
+            'The contract now ends on <b>:ends_on</b>, and the project stays open in the account until that day.',
+        ],
+        'ended' => [
+            'The services contract for :project was ended early.',
+            'The project is closed in the service provider account from today. The contract stays readable for <b>:read_days days</b>, so keep a copy of it. For questions, <b>contact the project manager</b>.',
         ],
         'r_draft' => [
             'Reminder: the services contract for :project is waiting for changes.',
@@ -80,7 +84,7 @@ return [
 
     'action' => [
         'legal' => 'Open the contract', 'ceo' => 'Open the contract', 'vacant' => 'Open the contract', 'returned' => 'Open the contract', 'sign' => 'Open the contract',
-        'signed' => 'Open the contract', 'copy' => 'Open the contract', 'cancelled' => 'Open the contract', 'ending' => 'Open the contract', 'ending_person' => 'Open the contract', 'extended' => 'Open the contract',
+        'signed' => 'Open the contract', 'copy' => 'Open the contract', 'cancelled' => 'Open the contract', 'ending' => 'Open the contract', 'ending_person' => 'Open the contract', 'extended' => 'Open the contract', 'ended' => 'Open the contract',
         'r_draft' => 'Open the contract', 'r_legal' => 'Open the contract', 'r_ceo' => 'Open the contract', 'r_sign' => 'Open the contract', 'late' => 'Open the contract',
         'activate' => 'Activate the account',
     ],

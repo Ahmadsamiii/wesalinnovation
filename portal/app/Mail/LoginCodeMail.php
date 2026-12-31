@@ -13,6 +13,16 @@ class LoginCodeMail extends PortalMail
         return new Envelope(subject: __('portal.mail.code_subject'));
     }
 
+    public function template(): string
+    {
+        return 'account.code';
+    }
+
+    protected function words(): array
+    {
+        return ['minutes' => config('portal.code_minutes')];
+    }
+
     public function copied(): bool
     {
         return false;

@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
 use App\Support\Roles\RoleTitles;
+use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Facades\Log;
@@ -66,7 +67,27 @@ class ContractMail extends PortalMail
     {
         $words = [':project' => $this->contract->project->mailName()] + ContractFacts::signing($this->contract, $this->recipient);
 
-        return array_map(fn (string $line): string => Project::tidy(strtr(RoleTitles::fit($line, $this->contract->project->manager), $words)), __('contract_mail.lines.'.$this->key));
+        $lines = __('contract_mail.lines.'.$this->key);
+
+        return array_map(fn (string $line, int $place): string => MessageScope::isWritten('contract_mail.lines.'.$this->key.'.'.$place)
+            ? $line : Project::tidy(strtr(RoleTitles::fit($line, $this->contract->project->manager), $words)), $lines, array_keys($lines));
+    }
+
+    public function template(): string
+    {
+        return 'contract.'.$this->key;
+    }
+
+    protected function words(): array
+    {
+        [$project, $entity, $as] = array_values(ContractFacts::signing($this->contract, $this->recipient));
+
+        return ['project' => $project, 'entity' => $entity, 'as' => trim($as), 'hours' => config('portal.invite_hours')] + ContractFacts::common($this->contract);
+    }
+
+    protected function holders(): array
+    {
+        return [$this->contract->project->manager, null];
     }
 
     public function copied(): bool

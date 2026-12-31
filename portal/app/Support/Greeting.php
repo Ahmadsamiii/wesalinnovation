@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Enums\Honorific;
 use App\Models\User;
+use App\Support\Templates\MessageScope;
 
 /**
  * سطر المخاطبة في الرسائل: «سعادة م. الاسم الكامل» في الرسمية، و«صباح الخير م. الاسم
@@ -25,6 +26,8 @@ class Greeting
         'fadl' => '/^فضيلة\s+(?:الشيخ\s+)?/u',
         'sheikh' => '/^(?:الشيخة?|Sheikha?)[\s\/]+/u',
     ];
+
+    private const PROFESSIONAL = [Honorific::Professor, Honorific::Doctor, Honorific::Engineer, Honorific::Teacher];
 
     /** أسماء أولى من كلمتين. */
     private const COMPOUND = ['عبد', 'أبو', 'ابو', 'Abd', 'Abdul', 'Abu'];
@@ -51,11 +54,15 @@ class Greeting
     public static function daily(User $user): string
     {
         [$title, $name] = self::parts($user);
-        $key = now('Asia/Riyadh')->hour < 12 ? 'portal.mail.morning' : 'portal.mail.evening';
+        $hour = now('Asia/Riyadh')->hour;
+        $key = $hour < 12 ? 'portal.mail.morning' : 'portal.mail.evening';
 
         if ($name === '') {
             return self::unnamed($user, $key.'_unnamed');
         }
+
+        // للإنجليزية تحية للعصر تُعدَّل وحدها في القالب العام.
+        $key = app()->getLocale() === 'en' && $hour >= 12 && $hour < 17 ? 'portal.mail.afternoon' : $key;
 
         return __($key, ['name' => trim($title.' '.(self::standsAlone($user) ? $name : self::first($name)))]);
     }
@@ -132,6 +139,11 @@ class Greeting
     private static function title(User $user): string
     {
         $honorific = $user->honorific ?? Honorific::Teacher;
+
+        // اللقب المهني يُترك إن أُوقف ذكره في القالب العام. ولقب المقام يبقى.
+        if (in_array($honorific, self::PROFESSIONAL, true) && MessageScope::current()?->general('honorific') === false) {
+            return '';
+        }
 
         // الإنجليزية لا لقب محايد لها: من لم يُعرف جنسه يُخاطب باسمه.
         if ($honorific === Honorific::Teacher && $user->gender === null && app()->getLocale() === 'en') {

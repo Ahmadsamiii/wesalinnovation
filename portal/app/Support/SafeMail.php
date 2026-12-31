@@ -2,9 +2,16 @@
 
 namespace App\Support;
 
+use App\Enums\MessageChannel;
 use App\Mail\PortalMail;
 use App\Models\User;
 use App\Support\Notices\Notices;
+use App\Support\Templates\Catalog;
+use App\Support\Templates\GeneralTemplate;
+use App\Support\Templates\MessageRef;
+use App\Support\Templates\Overrides;
+use App\Support\Templates\Switches;
+use Closure;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -16,48 +23,73 @@ use Throwable;
  */
 class SafeMail
 {
+    private const ALONE = ['cc' => [], 'bcc' => []];
+
     public static function send(string $to, Mailable $mail, string $locale, ?int $userId = null): bool
     {
         Notices::keep($mail, $userId);
-        $copy = self::copy($to, $mail);
+
+        // الموقوف من «قوالب الرسائل» يُعد مُرسلًا، فلا تعيده مهام المحاولة. ويبقى إشعاره.
+        if (self::isStopped($mail)) {
+            return true;
+        }
+
+        $copies = self::copies($to, $mail);
+        $send = fn (array $cc, array $bcc) => Mail::to($to)->cc($cc)->bcc($bcc)->locale($locale)->send(clone $mail);
+        $about = ['user' => $userId, 'mail' => $mail::class];
 
         // خادم البريد يرفض الرسالة كلها إن رفض عنوان النسخة، فتُعاد لصاحبها وحده.
-        return self::attempt($to, $copy, $mail, $locale, $userId)
-            || ($copy !== [] && self::attempt($to, [], $mail, $locale, $userId));
+        return self::attempt(fn () => $send($copies['cc'], $copies['bcc']), $about + ['copied' => $copies !== self::ALONE])
+            || ($copies !== self::ALONE && self::attempt(fn () => $send([], []), $about + ['copied' => false]));
+    }
+
+    /** ما فيه رمز أو رابط حساب لا يتوقف، ولو أُوقف قالبه. */
+    private static function isStopped(Mailable $mail): bool
+    {
+        return $mail instanceof PortalMail && $mail->copied() && ! Switches::sends(MessageChannel::Mail, $mail->template());
     }
 
     /**
-     * @param  list<string>  $copy
+     * @param  Closure(): mixed  $send
+     * @param  array<string, mixed>  $about
      */
-    private static function attempt(string $to, array $copy, Mailable $mail, string $locale, ?int $userId): bool
+    private static function attempt(Closure $send, array $about): bool
     {
         try {
-            // الإرسال يكتب العناوين في الرسالة، فتُرسل نسخة منها لتبقى صالحة للإعادة.
-            Mail::to($to)->cc($copy)->locale($locale)->send(clone $mail);
+            $send();
 
             return true;
         } catch (Throwable $error) {
-            Log::warning('Mail failed', ['user' => $userId, 'mail' => $mail::class, 'copied' => $copy !== [], 'error' => $error::class]);
+            Log::warning('Mail failed', $about + ['error' => $error::class]);
 
             return false;
         }
     }
 
     /**
-     * نسخة لمتابع رسائل الشركة، ما لم تكن الرسالة له أو فيها ما يفتح حساب غيره.
+     * نسخة لمتابع رسائل الشركة ولعناوين قالبها، ما لم تكن الرسالة له أو فيها ما يفتح حساب غيره.
      *
-     * @return list<string>
+     * @return array{cc: list<string>, bcc: list<string>}
      */
-    private static function copy(string $to, Mailable $mail): array
+    private static function copies(string $to, Mailable $mail): array
     {
-        $copy = config('portal.copy_to');
-
-        if (blank($copy) || ! $mail instanceof PortalMail || ! $mail->copied()) {
-            return [];
+        if (! $mail instanceof PortalMail || ! $mail->copied()) {
+            return self::ALONE;
         }
 
-        $own = [mb_strtolower($copy), mb_strtolower((string) User::where('email', $copy)->first()?->inbox())];
+        $template = $mail->template();
+        $own = $template === null || Catalog::isLocked($template) ? [] : Overrides::of(new MessageRef(MessageChannel::Mail, $template));
+        $others = fn (array $emails): array => array_values(array_filter(array_unique($emails), fn (string $email): bool => ! self::reaches($email, $to)));
+        $cc = $others([...GeneralTemplate::copies(), ...$own['cc'] ?? []]);
 
-        return in_array(mb_strtolower($to), $own, true) ? [] : [$copy];
+        return ['cc' => $cc, 'bcc' => array_values(array_diff($others($own['bcc'] ?? []), $cc))];
+    }
+
+    /** هل تصل الرسالة إلى صاحب هذا البريد أصلًا؟ */
+    private static function reaches(string $email, string $to): bool
+    {
+        $own = [mb_strtolower($email), mb_strtolower((string) User::where('email', $email)->first()?->inbox())];
+
+        return in_array(mb_strtolower($to), $own, true);
     }
 }

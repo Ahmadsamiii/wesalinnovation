@@ -19,6 +19,21 @@ class EngagementCodeMail extends LoginCodeMail
         return new Envelope(subject: $this->say('subject'));
     }
 
+    public function template(): string
+    {
+        return 'engagement.sign_code';
+    }
+
+    protected function words(): array
+    {
+        return ['project' => $this->engagement->project->mailName(), 'minutes' => config('portal.code_minutes')];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->engagement->project->manager, null];
+    }
+
     protected function body(): array
     {
         return ['title' => $this->say('subject'), 'lines' => [$this->say('line')], 'code' => $this->code, 'footer' => $this->say('ignore')];
@@ -26,6 +41,6 @@ class EngagementCodeMail extends LoginCodeMail
 
     private function say(string $key): string
     {
-        return Project::tidy(__('engagement_mail.code.'.$key, ['project' => $this->engagement->project->mailName(), 'minutes' => config('portal.code_minutes')]));
+        return Project::tidy(__('engagement_mail.code.'.$key, $this->words()));
     }
 }

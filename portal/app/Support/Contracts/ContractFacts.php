@@ -4,6 +4,7 @@ namespace App\Support\Contracts;
 
 use App\Enums\PortalSystem;
 use App\Models\Contract;
+use App\Models\Project;
 use App\Models\ProjectPhase;
 use App\Models\RoleAssignment;
 use App\Models\User;
@@ -16,12 +17,12 @@ use Carbon\CarbonInterface;
 class ContractFacts
 {
     /**
-     * @return list<array{string, string}>
+     * @return list<array{string, string, string}> اسم البيان وقيمته ومفتاحه في قالب الرسالة
      */
     public static function of(Contract $contract, string $key, ?User $recipient): array
     {
         $facts = match ($key) {
-            'data' => __('contract_mail.data_facts'),
+            'data', 'r_activate_2' => self::needed(),
             'returned', 'change_requested' => [self::fact('note', $contract->details?->note)],
             'request' => self::details($contract),
             'drafting' => [...self::brief($contract), self::fact('requested_on', self::day($contract)), self::fact('pm_note', $contract->request_note)],
@@ -35,7 +36,6 @@ class ContractFacts
             'r_drafting' => [self::fact('requested_on', self::day($contract))],
             'r_ceo_sign' => [...self::brief($contract), self::fact('client_signed_on', self::day($contract))],
             'r_activate_1' => [self::fact('username', $recipient?->email), self::fact('manager', $contract->project->text('manager_name'))],
-            'r_activate_2' => __('contract_mail.data_facts'),
             'r_activate_3' => [self::fact('manager', $contract->project->text('manager_name')),
                 self::fact('manager_phone', $contract->project->manager_phone), self::fact('username', $recipient?->email)],
             'late' => [self::fact('step', self::waiting($contract)),
@@ -45,7 +45,7 @@ class ContractFacts
         };
 
         return array_values(array_map(
-            fn (array $fact): array => [RoleTitles::fit($fact[0], $contract->project->manager), $fact[1]],
+            fn (array $fact): array => [RoleTitles::fit($fact[0], $contract->project->manager), $fact[1], $fact[2]],
             array_filter($facts, fn (array $fact): bool => filled($fact[1])),
         ));
     }
@@ -69,13 +69,13 @@ class ContractFacts
         return [
             ...$signed,
             [__('contracts.server.summary.amount'), Values::money($project->total_halalas, $locale)],
-            [__('contracts.server.summary.days'), trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days])],
+            [__('contracts.server.summary.days'), self::duration($project)],
             [__('contracts.server.summary.offer'), $project->offer_code],
         ];
     }
 
     /**
-     * @return list<array{string, ?string}>
+     * @return list<array{string, ?string, string}>
      */
     private static function details(Contract $contract): array
     {
@@ -88,7 +88,7 @@ class ContractFacts
     }
 
     /**
-     * @return list<array{string, ?string}>
+     * @return list<array{string, ?string, string}>
      */
     private static function approval(Contract $contract): array
     {
@@ -97,24 +97,24 @@ class ContractFacts
         return [
             self::fact('approved_version', (string) $contract->shared()?->sharedNumber()),
             self::fact('approved_by', $event?->user?->displayName()),
-            self::fact('time', $event === null ? null : self::time($event->created_at)),
+            self::fact('time', $event === null ? null : self::time($event->created_at), 'approved_at'),
         ];
     }
 
     /**
      * الجهة والمشروع وملخصه، لمن يصوغ العقد أو يراجعه أو يعتمده أو يوقّعه من الشركة.
      *
-     * @return list<array{string, ?string}>
+     * @return list<array{string, ?string, string}>
      */
     private static function brief(Contract $contract): array
     {
         $project = $contract->project;
 
         return [
-            self::fact('client', $project->client->text('name')),
+            self::fact('client', $project->client->text('name'), 'entity'),
             self::fact('project', $project->displayName()),
             self::fact('summary', self::scope($contract)),
-            self::fact('days', trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days])),
+            self::fact('days', self::duration($project)),
             self::fact('value', Values::money($project->total_halalas, app()->getLocale())),
         ];
     }
@@ -155,9 +155,42 @@ class ContractFacts
         return RoleTitles::fit(__('contracts.server.waiting.'.($step ?? $contract->step)), $contract->project->manager);
     }
 
-    private static function fact(string $label, ?string $value): array
+    /**
+     * @return array{string, ?string, string}
+     */
+    private static function fact(string $label, ?string $value, ?string $key = null): array
     {
-        return [__('contract_mail.fact.'.$label), Readable::text($value)];
+        return [__('contract_mail.fact.'.$label), Readable::text($value), $key ?? $label];
+    }
+
+    /**
+     * ما يلزم تجهيزه قبل كتابة بيانات الجهة.
+     *
+     * @return list<array{string, string, string}>
+     */
+    private static function needed(): array
+    {
+        return array_map(fn (array $fact, string $key): array => [...$fact, $key], __('contract_mail.data_facts'), ['entity_data', 'signatory_data', 'attachment_data']);
+    }
+
+    /**
+     * ما يجوز ذكره في نص أي رسالة عقد.
+     *
+     * @return array<string, ?string>
+     */
+    public static function common(Contract $contract): array
+    {
+        $project = $contract->project;
+
+        return [
+            'value' => Values::money($project->total_halalas, app()->getLocale()), 'days' => self::duration($project),
+            'manager' => Readable::text($project->text('manager_name')), 'manager_phone' => $project->manager_phone,
+        ];
+    }
+
+    private static function duration(Project $project): string
+    {
+        return trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days]);
     }
 
     private static function day(Contract $contract): ?string

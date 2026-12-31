@@ -7,6 +7,7 @@ use App\Support\Meetings\CalendarFile;
 use App\Support\Meetings\MeetingOffer;
 use App\Support\Readable;
 use App\Support\Roles\RoleTitles;
+use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -31,6 +32,16 @@ class MeetingMail extends PortalMail
         $title = __('meetings.mail.calendar', ['with' => $this->forManager ? $this->meeting->text('organisation') : __('portal.company')]);
 
         return [Attachment::fromData(fn (): string => CalendarFile::of($this->meeting, $title), 'meeting.ics')->withMime('text/calendar; charset=utf-8; method='.CalendarFile::method($this->meeting))];
+    }
+
+    public function template(): string
+    {
+        return 'meeting.'.($this->forManager ? 'manager_' : 'guest_').$this->event;
+    }
+
+    protected function holders(): array
+    {
+        return [$this->meeting->manager, null];
     }
 
     public function notice(): ?array
@@ -58,7 +69,7 @@ class MeetingMail extends PortalMail
 
     private function fit(string $key): string
     {
-        return RoleTitles::fit(__($key), $this->meeting->manager);
+        return MessageScope::isWritten($key) ? __($key) : RoleTitles::fit(__($key), $this->meeting->manager);
     }
 
     private function title(): string
@@ -67,28 +78,28 @@ class MeetingMail extends PortalMail
     }
 
     /**
-     * @return list<array{string, ?string}>
+     * @return list<array{string, ?string, string}>
      */
     private function facts(): array
     {
         $meeting = $this->meeting;
         $facts = [
-            [__('meetings.fact.day'), $meeting->day()],
-            [__('meetings.fact.time'), $meeting->hours()],
-            [__('meetings.fact.length'), __('meetings.length')],
-            [__('meetings.fact.organisation'), $meeting->text('organisation')],
-            [__('meetings.fact.project'), Readable::text($meeting->text('project'))],
+            [__('meetings.fact.day'), $meeting->day(), 'day'],
+            [__('meetings.fact.time'), $meeting->hours(), 'time'],
+            [__('meetings.fact.length'), __('meetings.length'), 'length'],
+            [__('meetings.fact.organisation'), $meeting->text('organisation'), 'organisation'],
+            [__('meetings.fact.project'), Readable::text($meeting->text('project')), 'project'],
         ];
 
         if (! $this->forManager) {
-            return [...$facts, [$this->fit('meetings.fact.manager'), $meeting->manager->displayName()]];
+            return [...$facts, [$this->fit('meetings.fact.manager'), $meeting->manager->displayName(), 'manager']];
         }
 
         return [
             ...$facts,
-            [__('meetings.fact.name'), Readable::text($meeting->contact_name)],
-            [__('meetings.fact.email'), $meeting->contact_email],
-            [__('meetings.fact.phone'), $meeting->contact_phone],
+            [__('meetings.fact.name'), Readable::text($meeting->contact_name), 'contact'],
+            [__('meetings.fact.email'), $meeting->contact_email, 'email'],
+            [__('meetings.fact.phone'), $meeting->contact_phone, 'phone'],
         ];
     }
 

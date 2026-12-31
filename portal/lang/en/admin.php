@@ -7,6 +7,7 @@ return [
     'tabs' => [
         'users' => 'Employees',
         'roles' => 'Roles and backups',
+        'templates' => 'Message templates',
         'log' => 'Change log',
         'invite' => 'Invite an employee',
     ],

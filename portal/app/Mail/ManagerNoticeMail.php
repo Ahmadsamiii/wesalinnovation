@@ -6,6 +6,7 @@ use App\Models\OfferApproval;
 use App\Models\Project;
 use App\Support\Readable;
 use App\Support\Roles\RoleTitles;
+use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Mailables\Envelope;
 
 /** تنبيه مدير المشروع: اعتماد جديد، أو اعتماد ثانٍ، أو تعذّر بريد المالك. */
@@ -23,9 +24,25 @@ class ManagerNoticeMail extends PortalMail
     {
         $key = in_array($this->event, ['second', 'mail_failed'], true) ? $this->event : 'approved';
 
-        return Project::tidy(str_replace(
-            ':project', $this->approval->project->mailName(), RoleTitles::fit(__('projects.notice.'.$key), null, $this->approval->user),
-        ));
+        $title = __('projects.notice.'.$key);
+
+        return MessageScope::isWritten('projects.notice.'.$key) ? $title
+            : Project::tidy(str_replace(':project', $this->approval->project->mailName(), RoleTitles::fit($title, null, $this->approval->user)));
+    }
+
+    public function template(): string
+    {
+        return 'approval.'.$this->event;
+    }
+
+    protected function words(): array
+    {
+        return ['project' => $this->approval->project->mailName()];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->approval->project->manager, $this->approval->user];
     }
 
     public function notice(): array
@@ -45,10 +62,10 @@ class ManagerNoticeMail extends PortalMail
             'title' => $this->title(),
             'lines' => [$check ? Project::tidy(__('projects.notice.check', ['project' => $this->approval->project->mailName()])) : __('projects.notice.why.'.$this->event)],
             'facts' => [
-                [__('projects.notice.approver'), Readable::text($this->approval->approver_name)],
-                [__('projects.notice.email'), $this->approval->approver_email],
-                [__('projects.notice.phone'), $this->approval->approver_phone],
-                [__('projects.mail.ref'), $this->approval->ref],
+                [__('projects.notice.approver'), Readable::text($this->approval->approver_name), 'approver'],
+                [__('projects.notice.email'), $this->approval->approver_email, 'email'],
+                [__('projects.notice.phone'), $this->approval->approver_phone, 'phone'],
+                [__('projects.mail.ref'), $this->approval->ref, 'ref'],
             ],
             'actionUrl' => route('projects.people', $this->approval->project_id),
             'actionLabel' => __('projects.notice.action'),

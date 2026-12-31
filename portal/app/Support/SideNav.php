@@ -28,7 +28,7 @@ class SideNav
     /** ما يقرؤه مقدم الخدمة من المشروع. لا عقد ولا اعتمادات ولا وثائق ولا حسابات. */
     private const TEAM_TABS = ['show', 'roadmap', 'deliverables', 'needs'];
 
-    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'log' => 'history', 'invite' => 'invite'];
+    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'templates' => 'template', 'log' => 'history', 'invite' => 'invite'];
 
     private const LEGAL_ICONS = ['requests' => 'inbox', 'all' => 'contract', 'engagements' => 'user', 'templates' => 'template'];
 
@@ -71,8 +71,8 @@ class SideNav
     /** @return list<Group> */
     public static function admin(User $user, string $tab): array
     {
-        $names = Access::isAdmin($user) ? ['users', 'roles', 'log'] : ['invite'];
-        $items = array_map(fn (string $name): array => self::item(route('admin.'.$name), __('admin.tabs.'.$name), self::ADMIN_ICONS[$name], $name === $tab), $names);
+        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'log'] : ['invite'];
+        $items = array_map(fn (string $name): array => self::item(route($name === 'templates' ? 'templates.index' : 'admin.'.$name), __('admin.tabs.'.$name), self::ADMIN_ICONS[$name], $name === $tab), $names);
 
         return [['title' => __('admin.title'), 'items' => $items]];
     }

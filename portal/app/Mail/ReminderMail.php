@@ -30,6 +30,16 @@ class ReminderMail extends PortalMail
         return new Envelope(subject: $this->title());
     }
 
+    public function template(): string
+    {
+        return 'contracts.'.$this->key;
+    }
+
+    protected function words(): array
+    {
+        return ['count' => $this->contracts->count() + $this->late->count()];
+    }
+
     public function copied(): bool
     {
         return $this->activation === null;
@@ -71,7 +81,7 @@ class ReminderMail extends PortalMail
 
     private function title(): string
     {
-        return __('contract_mail.grouped.'.$this->key, ['count' => $this->contracts->count() + $this->late->count()]);
+        return __('contract_mail.grouped.'.$this->key, $this->words());
     }
 
     /** الخطوة المتأخرة ومن هي عنده. */

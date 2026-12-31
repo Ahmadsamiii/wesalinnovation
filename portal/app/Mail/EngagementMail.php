@@ -7,7 +7,9 @@ use App\Models\Engagement;
 use App\Models\Project;
 use App\Support\Engagements\EngagementFacts;
 use App\Support\Engagements\EngagementFiles;
+use App\Support\Readable;
 use App\Support\Roles\RoleTitles;
+use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Facades\Log;
@@ -86,13 +88,39 @@ class EngagementMail extends PortalMail
      */
     private function lines(): array
     {
-        $words = [':project' => $this->engagement->project->mailName(), ':date' => (string) EngagementFacts::day($this->engagement->ends_on),
-            ':days' => (string) config('engagements.read_days')];
+        $words = [':project' => $this->engagement->project->mailName(), ':ends_on' => (string) EngagementFacts::day($this->engagement->ends_on),
+            ':read_days' => (string) config('engagements.read_days')];
+        $lines = __('engagement_mail.lines.'.$this->wording());
 
-        return array_map(
-            fn (string $line): string => Project::tidy(strtr(RoleTitles::fit($line, $this->engagement->project->manager), $words)),
-            __('engagement_mail.lines.'.$this->key.(! $this->engagement->hasSupport() && in_array($this->key, self::DELIVERY, true) ? '_delivery' : '')),
-        );
+        return array_map(fn (string $line, int $place): string => MessageScope::isWritten('engagement_mail.lines.'.$this->wording().'.'.$place)
+            ? $line : Project::tidy(strtr(RoleTitles::fit($line, $this->engagement->project->manager), $words)), $lines, array_keys($lines));
+    }
+
+    /** مفتاح نصها في ملف اللغة: لعقد التنفيذ وحده نص آخر في بعضها. */
+    private function wording(): string
+    {
+        return $this->key.(! $this->engagement->hasSupport() && in_array($this->key, self::DELIVERY, true) ? '_delivery' : '');
+    }
+
+    /** مفتاحها في config/message_templates.php. */
+    public function template(): string
+    {
+        return 'engagement.'.$this->wording();
+    }
+
+    protected function words(): array
+    {
+        $project = $this->engagement->project;
+
+        return [
+            'project' => $project->mailName(), 'provider' => $this->engagement->displayName(), 'manager' => Readable::text($project->text('manager_name')),
+            'manager_phone' => $project->manager_phone, 'ends_on' => EngagementFacts::day($this->engagement->ends_on), 'read_days' => config('engagements.read_days'),
+        ];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->engagement->project->manager, null];
     }
 
     protected function body(): array

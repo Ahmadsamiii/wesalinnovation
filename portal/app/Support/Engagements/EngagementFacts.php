@@ -97,7 +97,7 @@ class EngagementFacts
     /**
      * بيانات رسالة العقد. لا تُذكر فيها القيمة أبدًا.
      *
-     * @return list<array{string, string}>
+     * @return list<array{string, string, string}> اسم البيان وقيمته ومفتاحه في قالب الرسالة
      */
     public static function mail(Engagement $engagement, string $key, ?User $recipient): array
     {
@@ -110,6 +110,7 @@ class EngagementFacts
             'signed' => [['number', $engagement->number], ['provider', $engagement->displayName()], ['starts_on', self::day($engagement->starts_on)], ['ends_on', self::day($engagement->ends_on)]],
             'copy' => [['number', $engagement->number], ['effective', $engagement->effective_at === null ? null : self::date($engagement->effective_at)], ['starts_on', self::day($engagement->starts_on)], ['ends_on', self::day($engagement->ends_on)]],
             'cancelled' => [['manager', Readable::text($engagement->project->text('manager_name'))], ['manager_phone', $engagement->project->manager_phone]],
+            'ended' => [['number', $engagement->number], ['manager', Readable::text($engagement->project->text('manager_name'))], ['manager_phone', $engagement->project->manager_phone]],
             'ending' => [['number', $engagement->number], ['provider', $engagement->displayName()]],
             'ending_person' => [['number', $engagement->number]],
             'extended' => [['number', $engagement->number], ['ends_on', self::day($engagement->ends_on)]],
@@ -117,7 +118,7 @@ class EngagementFacts
             default => [],
         };
 
-        return array_map(fn (array $fact): array => [self::fit($fact[0], $engagement), $fact[1]], self::labelled($facts));
+        return array_map(fn (array $fact): array => [self::fit($fact[0], $engagement), $fact[1], $fact[2]], self::labelled($facts, true));
     }
 
     /** آخر يوم يقرأ فيه مقدم الخدمة عقده بعد نهايته، أو لا شيء ما دام العقد قائمًا. */
@@ -170,12 +171,13 @@ class EngagementFacts
 
     /**
      * @param  list<array{string, ?string}>  $rows
-     * @return list<array{string, string}>
+     * @param  bool  $keyed  مع كل بيان مفتاحه في قالب الرسالة
+     * @return list<array{string, string}|array{string, string, string}>
      */
-    private static function labelled(array $rows): array
+    private static function labelled(array $rows, bool $keyed = false): array
     {
         return array_values(array_map(
-            fn (array $row): array => [__('engagements.server.facts.'.$row[0]), $row[1]],
+            fn (array $row): array => [__('engagements.server.facts.'.$row[0]), $row[1], ...($keyed ? [$row[0]] : [])],
             array_filter($rows, fn (array $row): bool => filled($row[1])),
         ));
     }

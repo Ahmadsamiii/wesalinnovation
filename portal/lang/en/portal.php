@@ -251,6 +251,7 @@ return [
         'evening_unnamed' => 'Good evening,',
         'morning' => 'Good morning :name,',
         'evening' => 'Good evening :name,',
+        'afternoon' => 'Good evening :name,',
         'signoff' => ['m' => 'Thank you,', 'f' => 'Thank you,', 'x' => 'Thank you,'],
         // الإنجليزية لا تفرّق.
         'titles' => [

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Intake;
 
+use App\Enums\MessageChannel;
 use App\Enums\UserStatus;
 use App\Mail\ProjectNoticeMail;
 use App\Models\Holiday;
@@ -10,6 +11,7 @@ use App\Models\ProjectGate;
 use App\Models\User;
 use App\Support\Projects\Gates;
 use App\Support\Projects\ReplyWindow;
+use App\Support\Templates\Switches;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 
@@ -69,6 +71,26 @@ class ReplyWindowTest extends IntakeTestCase
         $user->forceFill(['locale' => $locale])->save();
 
         return $this->signedIn($user)->withUnencryptedCookie('portal_locale', $locale)->get(route($name, $this->project))->assertOk()->getContent();
+    }
+
+    /** الصمت لا يُحتسب موافقة على من لم يصله خبر الفتح، ولو أوقفته الشركة بنفسها. */
+    public function test_a_point_whose_mail_and_notice_are_stopped_is_never_approved_by_silence(): void
+    {
+        foreach ([MessageChannel::Mail, MessageChannel::Notice] as $channel) {
+            Switches::set($this->manager, $channel, 'project.gate_opened', false);
+        }
+
+        Gates::announce($this->project, $this->gate());
+        $this->assertSame([null, null], [$this->gate()->notified_at, $this->gate()->notified_to]);
+        $this->at('2027-02-01 10:00');
+        $this->artisan('portal:gates')->assertSuccessful();
+        $this->assertSame('open', $this->gate()->status);
+
+        // يعود الإشعار وحده، فيصل الخبر وتبدأ المهلة من يومه.
+        Switches::set($this->manager, MessageChannel::Notice, 'project.gate_opened', true);
+        $this->artisan('portal:gates')->assertSuccessful();
+        $this->assertSame([$this->owner->id], $this->gate()->notified_to);
+        $this->assertGreaterThan('2027-02-01', $this->gate()->due_on->toDateString());
     }
 
     public function test_the_clock_runs_to_the_end_of_the_last_day_and_days_off_are_named(): void

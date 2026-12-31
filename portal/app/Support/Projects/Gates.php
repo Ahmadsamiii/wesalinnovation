@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\ProjectDeliverable;
 use App\Models\ProjectGate;
 use App\Models\User;
+use App\Support\Templates\Switches;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Collection as SupportCollection;
@@ -116,7 +117,8 @@ class Gates
     {
         // الموعد في الرسالة هو الموعد الذي يُحفظ بعد وصولها.
         $gate->due_on = self::window();
-        $reached = Notify::now($project, 'gate_opened', $gate);
+        // ما أُوقف بريده وإشعاره معًا من «قوالب الرسائل» لا يصل إلى أحد، فلا تبدأ به مهلة.
+        $reached = Switches::reaches('project.gate_opened') ? Notify::now($project, 'gate_opened', $gate) : [];
 
         if ($reached === []) {
             self::hold($gate);

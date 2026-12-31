@@ -142,13 +142,16 @@ class EngagementFlow
     /** إنهاء عقد نافذ: يُغلق المشروع لصاحبه من فوره، ويبقى له أن يقرأ عقده أيامًا. */
     public static function end(Engagement $engagement, User $by, string $reason): Engagement
     {
-        return self::run($engagement, ['done'], [], function (Engagement $locked) use ($by, $reason): void {
+        $ended = self::run($engagement, ['done'], [], function (Engagement $locked) use ($by, $reason): void {
             self::mustRun($by, $locked, 'end');
             self::note($locked, $by, 'end', $reason);
             EngagementLog::write($locked, 'ended', $by);
             $locked->update(['ended_at' => now(), 'ended_by' => $by->id, 'end_reason' => $reason]);
             EngagementAccounts::refresh($locked, $by);
         });
+        EngagementMails::ended($ended);
+
+        return $ended;
     }
 
     /** تاريخ الإطلاق الفعلي: منه تبدأ مدة الدعم، وبها ينتهي العقد والوصول. */

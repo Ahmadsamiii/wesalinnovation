@@ -50,6 +50,12 @@ class EngagementMails
         self::toAll($engagement, 'ending_person', self::person($engagement));
     }
 
+    /** أنهاه مدير المشروع قبل موعده: يُبلَّغ مقدم الخدمة، وسبب الإنهاء لا يصله. */
+    public static function ended(Engagement $engagement): void
+    {
+        self::toAll($engagement, 'ended', self::person($engagement));
+    }
+
     /** سُجل تاريخ نهاية أبعد: يُبلَّغ مقدم الخدمة. */
     public static function extended(Engagement $engagement): void
     {

@@ -1,4 +1,6 @@
-{!! __('portal.mail.salam') !!}
+@if ($salam !== '')
+{!! $salam !!}
+@endif
 @if ($greeting)
 {!! $greeting !!}
 @endif
@@ -51,6 +53,6 @@
 {!! $signer !!}
 
 {!! $rights !!}
-@foreach (config('portal.links') as $name => $url)
+@foreach ($links as $name => $url)
 {!! __('portal.mail.links.'.$name) !!}: {!! preg_replace('/^(mailto|tel):/', '', $url) !!}
 @endforeach
