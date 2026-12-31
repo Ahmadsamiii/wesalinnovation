@@ -6,6 +6,7 @@ use App\Models\Project;
 use App\Models\ProjectGate;
 use App\Models\ProjectTask;
 use App\Support\Projects\ReplyWindow;
+use App\Support\Readable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailables\Envelope;
 
@@ -28,6 +29,24 @@ class ProjectNoticeMail extends PortalMail
     public function envelope(): Envelope
     {
         return new Envelope(subject: $this->title());
+    }
+
+    public function template(): string
+    {
+        return 'project.'.$this->key;
+    }
+
+    protected function words(): array
+    {
+        return [
+            'item' => $this->item !== null && method_exists($this->item, 'text') ? $this->item->text('name') : '',
+            'project' => $this->project->mailName(), 'manager' => Readable::text($this->project->text('manager_name')),
+        ];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->project->manager, null];
     }
 
     protected function body(): array
@@ -85,8 +104,6 @@ class ProjectNoticeMail extends PortalMail
 
     private function say(string $part): string
     {
-        $item = $this->item !== null && method_exists($this->item, 'text') ? $this->item->text('name') : '';
-
-        return Project::tidy(__('projects.'.$part.'.'.$this->key, ['item' => $item, 'project' => $this->project->mailName()]));
+        return Project::tidy(__('projects.'.$part.'.'.$this->key, $this->words()));
     }
 }

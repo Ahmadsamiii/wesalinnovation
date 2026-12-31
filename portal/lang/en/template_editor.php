@@ -1,0 +1,116 @@
+<?php
+
+return [
+    'all' => ['mail' => 'All emails', 'notice' => 'All notifications', 'sms' => 'All text messages', 'whatsapp' => 'All WhatsApp messages'],
+    'reaches' => 'Sent to: :name',
+    'sending' => 'Sending',
+    'view' => 'View',
+    'edit' => 'Edit',
+    'comma' => ', ',
+    'empty' => 'Empty',
+
+    'save' => 'Save draft',
+    'saved' => 'The draft was saved.',
+    'saving' => 'Saving the draft.',
+    'unsaved' => 'The change is saved once typing stops.',
+    'failed' => 'The draft could not be saved. Your text stays here, and saving is tried again automatically.',
+    'back_again' => 'The text written before the session ended is back.',
+    'stale' => 'Another change to this message was published after this draft was started. The published text appears below each field. Check it before publishing the draft.',
+    'copied' => 'The change was copied to a draft of the “:variant” version.',
+    'reset' => 'Restore this field',
+
+    'published' => '{0} No changes waiting to be published.|{1} 1 change published.|[2,*] :count changes published.',
+    'discarded' => '{0} There are no drafts.|{1} The draft was discarded.|[2,*] The drafts were discarded.',
+    'restored' => ['one' => 'The original text was restored.', 'all' => 'The original texts were restored.'],
+
+    'versions' => [
+        'label' => 'Message versions',
+        'draft' => ', has a draft',
+        'edited' => ', has a published change',
+        'changed' => '{1} 1 of 4 versions changed. The others keep the original text.|{2} 2 of 4 versions changed. The others keep the original text.|{3} 3 of 4 versions changed. The other keeps the original text.|{4} All 4 versions changed.',
+        'copy' => 'Copy the change to: :variant',
+    ],
+
+    'text' => ['message' => 'Message text', 'notice' => 'Notification text', 'about' => 'Changes apply to this version only.'],
+    'lines' => 'Each line here is a paragraph in the message.',
+    'add_variable' => 'Add a variable:',
+    'bold' => 'Bold',
+    'bold_about' => 'A word between two asterisks arrives in bold.',
+    'original_text' => 'Original:',
+    'published_text' => 'Published now:',
+    'shown' => 'Shown',
+    'hidden' => 'Not shown',
+    'optional' => 'Optional. It does not appear when left empty.',
+    'button_note' => 'Button and note',
+    'note_only' => 'Note',
+
+    'facts' => ['add' => 'Add a detail', 'name' => 'Detail name', 'drop' => 'Delete'],
+
+    'options' => [
+        'title' => 'Sending options',
+        'when' => 'Sending time',
+        'to' => 'Recipient',
+        'copies' => 'Added to the general copy: :emails',
+        'alone' => 'This message reaches its owner only and is never copied.',
+        'general' => 'The greeting, closing and contact details come from the general template.',
+        'open_general' => 'Open the general template',
+    ],
+
+    'salam' => ['ar' => 'Peace be upon you (Arabic design)', 'en' => 'Peace be upon you', 'none' => 'No first line', 'about' => 'A ready design in the brand typeface, chosen from the list.'],
+    'general' => [
+        'greeting' => 'Greeting',
+        'around' => 'Around the button',
+        'closing' => 'Closing',
+        'contacts' => 'Contact details in the footer',
+        'every' => 'The same in every version. An empty one hides its icon.',
+        'sender' => 'Sender',
+        'no_copy' => 'The same in every version. Codes, passwords and activation invitations are never copied.',
+    ],
+
+    'preview' => [
+        'title' => 'Preview',
+        'about' => 'As it arrives, with sample details.',
+        'notice' => 'As it appears on the notifications page.',
+        'frame' => 'Message preview',
+        'size' => 'Preview width',
+        'phone' => 'Phone',
+        'desk' => 'Desktop',
+        'now' => 'Now',
+        'yesterday' => 'Yesterday',
+        'letters' => '{1} 1 character.|[2,*] :count characters.',
+        'parts' => '{1} Counted as 1 message.|[2,*] Counted as :count messages.',
+    ],
+    'mail' => ['from' => 'From', 'to' => 'To', 'cc' => 'Cc', 'bcc' => 'Bcc', 'subject' => 'Subject'],
+
+    'test' => [
+        'button' => 'Send a test to my email',
+        'later' => 'Test after connecting a provider',
+        'subject' => 'Test: :subject',
+        'sent' => 'The test was sent to your email.',
+        'failed' => 'The test could not be sent. Try again shortly.',
+    ],
+
+    'restore' => [
+        'button' => 'Restore original text',
+        'ask' => 'Restore the original text?',
+        'about' => 'All 4 versions return to their original text as soon as you confirm, and their drafts are deleted.',
+        'rest' => 'Published copy addresses stay as they are.',
+    ],
+
+    'history' => [
+        'about' => 'Every change, stop and restart, who did it and when.',
+        'template' => 'Message',
+        'every' => 'All messages',
+        'by' => 'Changed by',
+        'anyone' => 'Everyone',
+        'show' => 'Show',
+        'before' => 'Before:',
+        'after' => 'After:',
+        'none' => 'No changes yet.',
+        'revert' => 'Restore the previous text',
+        'ask' => 'Restore the previous text?',
+        'ask_about' => 'The text used before this change is published as soon as you confirm, and the next messages use it.',
+        'reverted' => 'The previous text was restored and published.',
+        'same' => 'This is already the published text.',
+    ],
+];

@@ -34,4 +34,8 @@ enum AuditAction: string
     case AccountRestored = 'account_restored';
     case ContractTemplateSaved = 'contract_template_saved';
     case ContractTemplateAdded = 'contract_template_added';
+    case MessagesPublished = 'messages_published';
+    case MessagesRestored = 'messages_restored';
+    case MessagesStopped = 'messages_stopped';
+    case MessagesStarted = 'messages_started';
 }

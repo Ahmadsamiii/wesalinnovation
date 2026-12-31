@@ -55,6 +55,11 @@
     @case('save')<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>@break
     @case('search')<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>@break
     @case('stop')<circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/>@break
+    @case('chat')<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9.500h8M8 12.500h5"/>@break
+    @case('whatsapp')<path d="M3.500 20.500l1.300-4.200A8.700 8.700 0 1 1 8 19.400z"/><path d="M9 8.300c-.300 3.700 3 7 6.700 6.700l.800-1.900-2.200-1.100-.900.900a5 5 0 0 1-2.300-2.300l.900-.900-1.100-2.200z"/>@break
+    @case('lock')<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8.500 10.500V7.500a3.500 3.500 0 0 1 7 0v3M12 14.500v2"/>@break
+    @case('plug')<path d="M9 3v5M15 3v5M6.500 8h11v3.500a5.500 5.500 0 0 1-11 0zM12 17v4"/>@break
+    @case('tune')<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>@break
     @case('system-attendance')<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>@break
     @case('system-projects')<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v10M12 7v6M16 7v8"/>@break
     @case('system-it')<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>@break

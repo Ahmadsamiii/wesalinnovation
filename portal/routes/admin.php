@@ -3,6 +3,9 @@
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\TemplateController;
+use App\Http\Controllers\Admin\TemplatesController;
+use App\Http\Controllers\Admin\TemplateSwitchController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Middleware\RequireSystemAdmin;
 use Illuminate\Support\Facades\Route;
@@ -26,3 +29,29 @@ Route::prefix('/admin')->name('admin.')->group(function () {
         });
     });
 });
+
+/*
+ * قوالب الرسائل. {channel} قناة من MessageChannel (وغيرها 404)، و{template} مفتاح القالب أو general للقالب العام في البريد،
+ * و{variant} نسخة من MessageVariant. وما كان {template} فيه اختياريًا يشمل القناة كلها حين يغيب.
+ */
+Route::middleware(RequireSystemAdmin::class)->prefix('/admin/templates')->name('templates.')
+    ->where(['template' => '[a-z_]+(\.[a-z0-9_]+)?', 'variant' => 'ar-m|ar-f|en-m|en-f|all', 'change' => '[0-9]+'])->group(function () {
+        Route::get('/general/{variant?}', [TemplateController::class, 'general'])->name('general');
+        Route::get('/{channel}/history', [TemplateController::class, 'history'])->name('history');
+        Route::get('/{channel}/edit/{template}/{variant?}', [TemplateController::class, 'show'])->name('show');
+        Route::get('/{channel}/edit/{template}/{variant}/preview', [TemplateController::class, 'preview'])->name('preview');
+        // الحفظ التلقائي أثناء الكتابة يتكرر أكثر من بقية الطلبات، والتجربة ترسل بريدًا فعليًا.
+        Route::post('/{channel}/edit/{template}/{variant}/draft', [TemplateController::class, 'draft'])->middleware('throttle:120,1,templates-draft')->name('draft');
+        Route::post('/{channel}/edit/{template}/{variant}/test', [TemplateController::class, 'test'])->middleware('throttle:5,10,templates-test')->name('test');
+
+        Route::middleware('throttle:forms')->group(function () {
+            Route::post('/history/{change}/restore', [TemplateController::class, 'revert'])->name('version.restore');
+            Route::post('/{channel}/publish/{template?}', [TemplateController::class, 'publish'])->name('publish');
+            Route::post('/{channel}/discard/{template?}', [TemplateController::class, 'discard'])->name('discard');
+            Route::post('/{channel}/restore/{template?}', [TemplateController::class, 'restore'])->name('restore');
+            Route::post('/{channel}/switch', [TemplateSwitchController::class, 'channel'])->name('channel');
+            Route::post('/{channel}/switch/{template}', [TemplateSwitchController::class, 'template'])->name('toggle');
+        });
+
+        Route::get('/{channel?}', [TemplatesController::class, 'index'])->name('index');
+    });

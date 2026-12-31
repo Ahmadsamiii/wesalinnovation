@@ -13,6 +13,16 @@ class PasswordResetMail extends PortalMail
         return new Envelope(subject: __('portal.mail.reset_subject'));
     }
 
+    public function template(): string
+    {
+        return 'account.reset';
+    }
+
+    protected function words(): array
+    {
+        return ['minutes' => config('portal.reset_minutes')];
+    }
+
     public function copied(): bool
     {
         return false;

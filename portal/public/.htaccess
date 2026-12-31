@@ -6,6 +6,9 @@
     Header always set X-Frame-Options "DENY"
     Header always set Referrer-Policy "no-referrer"
     Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()"
+    # معاينة قالب البريد وحدها داخل إطار من البوابة نفسها، بلا سكربت (مطابقة لـ SecurityHeaders::PREVIEW).
+    Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox allow-same-origin" env=PORTAL_PREVIEW
+    Header always set X-Frame-Options "SAMEORIGIN" env=PORTAL_PREVIEW
 </IfModule>
 
 # أسماء الأنماط والسكربت ثابتة بين الإصدارات، فيسأل المتصفح عنها كل مرة.
@@ -30,6 +33,10 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !=https
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # يُقرأ العنوان كما طُلب، فلا يضيع بعد التحويل إلى index.php.
+    RewriteCond %{THE_REQUEST} \s[^\s?]*/admin/templates/mail/edit/[a-z0-9_.]+/(ar|en)-[mf]/preview[\s?]
+    RewriteRule ^ - [E=PORTAL_PREVIEW:1]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

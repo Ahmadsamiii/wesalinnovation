@@ -12,12 +12,14 @@ final class MailText
     /** النص كله يُهرَّب أولًا، فلا يمر من بيانات المستخدمين أي وسم آخر. */
     public static function html(string $line): HtmlString
     {
-        return new HtmlString((string) preg_replace(self::PAIR, '<strong style="font-weight:700">$1</strong>', e($line)));
+        $html = (string) preg_replace(self::PAIR, '<strong style="font-weight:700">$1</strong>', e($line));
+
+        return new HtmlString(str_replace(Riyal::SIGN, (string) Riyal::mail(Riyal::SIGN), $html));
     }
 
     /** للنسخة النصية، ولكل موضع لا يقبل التنسيق. */
     public static function plain(string $line): string
     {
-        return str_replace(['<b>', '</b>'], '', $line);
+        return Riyal::words(str_replace(['<b>', '</b>'], '', $line));
     }
 }

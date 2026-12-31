@@ -3,14 +3,23 @@
 namespace App\Providers;
 
 use App\Http\Controllers\Meetings\MeetController;
+use App\Support\Templates\MessageTranslator;
+use App\Support\Templates\Overrides;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->scoped(Overrides::class);
+        $this->app->extend('translator', fn (Translator $translator): MessageTranslator => MessageTranslator::over($translator));
+    }
+
     public function boot(): void
     {
         // الروابط المرسلة بالبريد تُبنى من APP_URL، لا من ترويسة Host التي يكتبها الطالب.

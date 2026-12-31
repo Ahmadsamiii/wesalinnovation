@@ -6,7 +6,6 @@
     $sans = "font-family:'Thmanyah Sans',Tahoma,'Segoe UI',Arial,sans-serif";
     $serif = "font-family:'Thmanyah Serif Display','Thmanyah Sans',Tahoma,'Segoe UI',Arial,sans-serif";
     $text = $sans.';font-size:15px;line-height:1.9;color:#20134f;text-align:'.$side;
-    $salam = __('portal.mail.salam');
     $darkRules = [
         '.bg' => 'background:#191919!important',
         '.card' => 'background:#212121!important',
@@ -22,8 +21,8 @@
         '.dark-only' => 'display:block!important;max-height:none!important;overflow:visible!important',
     ];
     // المقاس صريح لأن Outlook لا يحسبه من الصورة.
-    $signImage = $lang === 'en' ? 'signoff-en' : 'signoff-ar'.($look === 'f' ? '-f' : '');
-    [$signWidth, $signHeight] = ['signoff-en' => [129, 42], 'signoff-ar' => [122, 44], 'signoff-ar-f' => [122, 44]][$signImage];
+    $signFile = $lang === 'en' ? 'signoff-en' : 'signoff-ar'.($look === 'f' ? '-f' : '');
+    [$signWidth, $signHeight] = ['signoff-en' => [129, 42], 'signoff-ar' => [122, 44], 'signoff-ar-f' => [122, 44]][$signFile];
     [$salamWidth, $salamHeight] = $lang === 'en' ? [232, 48] : [328, 42];
 @endphp
 <!doctype html>
@@ -92,10 +91,12 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <!--<![endif]-->
 </td></tr>
 <tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:28px 40px 0;text-align:{{ $side }}">
+@if ($salam !== '')
 <img class="light-only" src="{{ asset('images/mail/salam-'.$lang.'.png') }}" width="{{ $salamWidth }}" height="{{ $salamHeight }}" alt="{{ $salam }}" style="display:inline-block;width:{{ $salamWidth }}px;max-width:100%;height:auto;{{ $serif }};font-size:19px;color:#814fc3">
 <!--[if !mso]><!-->
 <div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/salam-'.$lang.'-dark.png') }}" width="{{ $salamWidth }}" height="{{ $salamHeight }}" alt="{{ $salam }}" style="display:inline-block;width:{{ $salamWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
 <!--<![endif]-->
+@endif
 @if ($greeting)
 <p class="ink" style="margin:6px 0 0;{{ $serif }};font-size:21px;font-weight:700;line-height:1.7;color:#20134f;text-align:{{ $side }}">{{ $greeting }}</p>
 @endif
@@ -127,7 +128,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 </table>
 @endif
 @if ($actionUrl)
-<p class="ink" style="margin:18px 0 0;{{ $sans }};font-size:15px;font-weight:700;line-height:1.8;color:#20134f;text-align:center">{{ __('portal.mail.press.'.$look) }}</p>
+<p class="ink" style="margin:18px 0 0;{{ $sans }};font-size:15px;font-weight:700;line-height:1.8;color:#20134f;text-align:center">{{ $press }}</p>
 <p class="accent" style="margin:0 0 6px;font-size:14px;line-height:1.4;color:#5039a8;text-align:center">&#9660;</p>
 <table role="presentation" class="button" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 14px">
 <tr><td class="button-cell" align="center" bgcolor="#5039a8" style="background:#5039a8;border-radius:40px;box-shadow:0 6px 16px rgba(80,57,168,.35);mso-padding-alt:16px 56px"><a href="{{ $actionUrl }}" style="display:inline-block;padding:16px 56px;{{ $sans }};font-size:17px;font-weight:700;line-height:1.6;color:#ffffff;text-decoration:none;text-align:center">{{ $actionLabel }}</a></td></tr>
@@ -137,7 +138,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <p class="muted" style="margin:0 0 10px;{{ $sans }};font-size:13px;line-height:1.8;color:#5b5680;text-align:center">{{ $note }}</p>
 @endif
 @if ($actionUrl)
-<p class="muted" style="margin:14px 0 4px;{{ $sans }};font-size:12px;line-height:1.8;color:#5b5680;text-align:{{ $side }}">{{ __('portal.mail.link_hint') }}</p>
+<p class="muted" style="margin:14px 0 4px;{{ $sans }};font-size:12px;line-height:1.8;color:#5b5680;text-align:{{ $side }}">{{ $linkHint }}</p>
 <p dir="ltr" style="margin:0 0 12px;{{ $sans }};font-size:12px;line-height:1.7;word-break:break-all;text-align:left"><a class="accent" href="{{ $actionUrl }}" style="color:#5039a8">{{ $actionUrl }}</a></p>
 @endif
 @if (! empty($secondUrl))
@@ -148,10 +149,14 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 @endif
 </td></tr>
 <tr><td class="pad" dir="{{ $dir }}" align="{{ $side }}" style="padding:22px 40px 0;text-align:{{ $side }}">
-<img class="light-only" src="{{ asset('images/mail/'.$signImage.'.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $serif }};font-size:16px;color:#814fc3">
+@if ($signImage)
+<img class="light-only" src="{{ asset('images/mail/'.$signFile.'.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $serif }};font-size:16px;color:#814fc3">
 <!--[if !mso]><!-->
-<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/'.$signImage.'-dark.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
+<div class="dark-only" style="display:none;max-height:0;overflow:hidden;mso-hide:all"><img src="{{ asset('images/mail/'.$signFile.'-dark.png') }}" width="{{ $signWidth }}" height="{{ $signHeight }}" alt="{{ $signoff }}" style="display:inline-block;width:{{ $signWidth }}px;max-width:100%;height:auto;{{ $sans }};font-size:14px;color:#f3f3f3"></div>
 <!--<![endif]-->
+@else
+<p class="accent" style="margin:0 0 4px;{{ $serif }};font-size:18px;font-weight:700;line-height:1.8;color:#814fc3;text-align:{{ $side }}">{{ $signoff }}</p>
+@endif
 <p class="ink" style="margin:0;{{ $sans }};font-size:14px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }}">{{ $signer }}</p>
 </td></tr>
 <tr><td style="padding:6px 0 0;line-height:0;font-size:0"><img src="{{ \App\Support\PublicImage::url('images/mail/wave.png') }}" width="600" height="90" alt="" style="display:block;width:100%;height:auto"></td></tr>
@@ -164,7 +169,7 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <tr><td align="center" style="padding:10px 12px 0">
 <table role="presentation" cellpadding="0" cellspacing="0" align="center" dir="ltr" style="margin:0 auto">
 <tr>
-@foreach (config('portal.links') as $name => $url)
+@foreach ($links as $name => $url)
 <td style="padding:0 5px"><a href="{{ $url }}" style="text-decoration:none"><img src="{{ asset('images/mail/icon-'.$name.'.png') }}" width="32" height="32" alt="{{ __('portal.mail.links.'.$name) }}" style="display:block;width:32px;height:32px;{{ $sans }};font-size:9px;color:#5039a8"></a></td>
 @endforeach
 </tr>

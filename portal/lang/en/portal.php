@@ -61,8 +61,6 @@ return [
         'methods_hint' => 'Choose at least one method. You can choose both.',
         'step' => 'Step :step of 5',
         'language' => 'Preferred display language',
-        'dark' => 'Switch to dark mode',
-        'light' => 'Switch to light mode',
         'arabic' => 'Arabic',
         'english' => 'English',
         'gender' => 'Gender',
@@ -139,6 +137,8 @@ return [
     'riyal' => 'SAR',
 
     'side' => [
+        'dark' => 'Switch to dark mode',
+        'light' => 'Switch to light mode',
         'main' => 'Main menu',
         'open' => 'Open the menu',
         'close' => 'Close the menu',
@@ -251,6 +251,7 @@ return [
         'evening_unnamed' => 'Good evening,',
         'morning' => 'Good morning :name,',
         'evening' => 'Good evening :name,',
+        'afternoon' => 'Good evening :name,',
         'signoff' => ['m' => 'Thank you,', 'f' => 'Thank you,', 'x' => 'Thank you,'],
         // الإنجليزية لا تفرّق.
         'titles' => [

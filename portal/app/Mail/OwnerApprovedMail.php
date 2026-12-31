@@ -46,6 +46,27 @@ class OwnerApprovedMail extends PortalMail
         return [Attachment::fromData(fn () => $pdf, $name)->withMime('application/pdf')];
     }
 
+    public function template(): string
+    {
+        return $this->activationUrl === null ? 'owner.approved' : 'owner.activation';
+    }
+
+    /** الإشعار بلا رابط تفعيل، فقالبه واحد. */
+    public function noticeTemplate(): string
+    {
+        return 'owner.approved';
+    }
+
+    protected function words(): array
+    {
+        return ['project' => $this->approval->project->mailName(), 'hours' => config('portal.invite_hours')];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->approval->project->manager, $this->approval->user];
+    }
+
     public function copied(): bool
     {
         return $this->activationUrl === null;
@@ -85,7 +106,7 @@ class OwnerApprovedMail extends PortalMail
     }
 
     /**
-     * @return list<array{string, ?string}>
+     * @return list<array{string, ?string, string}>
      */
     private function facts(): array
     {
@@ -93,15 +114,15 @@ class OwnerApprovedMail extends PortalMail
         $date = $this->approval->approved_at->timezone('Asia/Riyadh')->locale(app()->getLocale())->isoFormat('D MMMM YYYY');
 
         return [
-            [__('projects.mail.ref'), $this->approval->ref],
-            [__('projects.mail.date'), $date],
-            [__('projects.mail.total'), __('projects.mail.amount', ['amount' => number_format($project->total_halalas / 100)])],
-            [__('projects.mail.duration'), __('projects.mail.days', ['days' => trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days])])],
-            [RoleTitles::fit(__('projects.mail.manager'), $project->manager), Readable::text($project->text('manager_name'))],
-            [RoleTitles::fit(__('projects.mail.manager_phone'), $project->manager), $project->manager_phone],
-            [__('projects.mail.system'), route('home')],
-            [__('projects.mail.username'), $this->approval->user->email],
-            [__('projects.mail.role'), RoleTitles::fit(__('projects.mail.owner'), null, $this->approval->user)],
+            [__('projects.mail.ref'), $this->approval->ref, 'ref'],
+            [__('projects.mail.date'), $date, 'approved_on'],
+            [__('projects.mail.total'), __('projects.mail.amount', ['amount' => number_format($project->total_halalas / 100)]), 'total'],
+            [__('projects.mail.duration'), __('projects.mail.days', ['days' => trans_choice('contracts.server.text.working_days', $project->duration_days, ['days' => $project->duration_days])]), 'duration'],
+            [RoleTitles::fit(__('projects.mail.manager'), $project->manager), Readable::text($project->text('manager_name')), 'manager'],
+            [RoleTitles::fit(__('projects.mail.manager_phone'), $project->manager), $project->manager_phone, 'manager_phone'],
+            [__('projects.mail.system'), route('home'), 'system'],
+            [__('projects.mail.username'), $this->approval->user->email, 'username'],
+            [__('projects.mail.role'), RoleTitles::fit(__('projects.mail.owner'), null, $this->approval->user), 'role'],
         ];
     }
 }

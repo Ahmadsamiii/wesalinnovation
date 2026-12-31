@@ -2,6 +2,7 @@
 
 namespace App\Support\Notices;
 
+use App\Enums\MessageChannel;
 use App\Enums\UserStatus;
 use App\Mail\PortalMail;
 use App\Models\Notice;
@@ -9,6 +10,8 @@ use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
 use App\Support\ProjectAccess;
+use App\Support\Templates\MessageScope;
+use App\Support\Templates\Switches;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Mail\Mailable;
@@ -89,23 +92,37 @@ class Notices
             ->get()->each(self::trim(...));
     }
 
+    /**
+     * نص الإشعار بلغة الصفحة، بعد تعديله في «قوالب الرسائل».
+     *
+     * @return array{kind: string, project: ?int, title: string, place: ?string, action: string, path: string, once: ?string}|null
+     */
+    public static function text(PortalMail $mail): ?array
+    {
+        return MessageScope::run($mail, MessageChannel::Notice, function () use ($mail): ?array {
+            $notice = $mail->notice();
+
+            return $notice === null ? null : MessageScope::current()->placed(['title' => rtrim($notice['title'], '.')] + $notice);
+        });
+    }
+
     private function write(PortalMail $mail, int $userId): void
     {
-        $arabic = $this->withLocale('ar', fn (): ?array => $mail->notice());
+        $arabic = $this->withLocale('ar', fn (): ?array => self::text($mail));
 
-        if ($arabic === null) {
+        if ($arabic === null || ! Switches::sends(MessageChannel::Notice, $mail->noticeTemplate())) {
             return;
         }
 
-        $english = $this->withLocale('en', fn (): array => $mail->notice());
+        $english = $this->withLocale('en', fn (): array => self::text($mail));
 
         // الرسالة قد تُعاد حتى تصل، والحدث واحد: القيد الفريد يمنع تكراره.
         Notice::insertOrIgnore([
             'user_id' => $userId,
             'project_id' => $arabic['project'],
             'kind' => $arabic['kind'],
-            'title' => rtrim($arabic['title'], '.'),
-            'title_en' => rtrim($english['title'], '.'),
+            'title' => $arabic['title'],
+            'title_en' => $english['title'],
             'place' => $arabic['place'],
             'place_en' => $english['place'],
             'action' => $arabic['action'],

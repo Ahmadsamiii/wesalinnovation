@@ -19,6 +19,21 @@ class SignCodeMail extends LoginCodeMail
         return new Envelope(subject: $this->say('subject'));
     }
 
+    public function template(): string
+    {
+        return 'contract.sign_code';
+    }
+
+    protected function words(): array
+    {
+        return ['project' => $this->contract->project->mailName(), 'minutes' => config('portal.code_minutes')];
+    }
+
+    protected function holders(): array
+    {
+        return [$this->contract->project->manager, null];
+    }
+
     protected function body(): array
     {
         return [
@@ -31,8 +46,6 @@ class SignCodeMail extends LoginCodeMail
 
     private function say(string $key): string
     {
-        return Project::tidy(__('contract_mail.code.'.$key, [
-            'project' => $this->contract->project->mailName(), 'minutes' => config('portal.code_minutes'),
-        ]));
+        return Project::tidy(__('contract_mail.code.'.$key, $this->words()));
     }
 }
