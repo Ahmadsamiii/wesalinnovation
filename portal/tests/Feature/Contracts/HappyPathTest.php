@@ -37,7 +37,7 @@ class HappyPathTest extends ContractTestCase
         $this->assertSame('contract_signed', $this->project->fresh()->status);
         $this->assertSame([
             'contract_details_sent', 'contract_requested', 'contract_draft_created', 'contract_draft_sent', 'contract_pm_approved', 'contract_ceo_approved', 'contract_shared',
-            'contract_client_approved', 'contract_client_signed', 'contract_company_signed', 'contract_signed',
+            'contract_client_opened', 'contract_client_approved', 'contract_client_signed', 'contract_company_signed', 'contract_signed',
         ], $this->logged());
         $pdf = Storage::disk('local')->get($contract->signed_path);
         $this->assertStringStartsWith('%PDF-', $pdf);
@@ -48,7 +48,7 @@ class HappyPathTest extends ContractTestCase
         $this->get($this->to('show'))->assertOk()->assertViewIs('contracts.status')->assertViewHas('download', true)
             ->assertViewHas('track', fn (array $track): bool => array_column($track['steps'], 'state') === ['done', 'done', 'done', 'done', 'done', 'now'])
             ->assertViewHas('log', fn (array $log): bool => count($log) === 5 && $log[1]['person'] === null);
-        $this->on($this->pm)->get($this->to('show'))->assertViewHas('log', fn (array $log): bool => count($log) === 9)
+        $this->on($this->pm)->get($this->to('show'))->assertViewHas('log', fn (array $log): bool => count($log) === 10)
             ->assertViewHas('track', fn (array $track): bool => array_column($track['steps'], 'state') === array_fill(0, 9, 'done'));
     }
 

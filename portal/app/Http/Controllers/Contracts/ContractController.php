@@ -15,6 +15,7 @@ use App\Support\Contracts\Document;
 use App\Support\Contracts\Flow;
 use App\Support\Contracts\NextStep;
 use App\Support\Contracts\Notes;
+use App\Support\Contracts\Opened;
 use App\Support\Contracts\Readiness;
 use App\Support\Contracts\Values;
 use Illuminate\Contracts\View\View;
@@ -143,6 +144,10 @@ class ContractController extends ContractBaseController
     {
         $version = $contract->current();
         $internal = $mode !== 'client';
+
+        if (! $internal) {
+            Opened::record($contract, $user, (string) $version->sharedNumber());
+        }
 
         return $this->page('review', 'review_'.$mode, $contract, [
             'document' => $version->document, 'mode' => $mode,
