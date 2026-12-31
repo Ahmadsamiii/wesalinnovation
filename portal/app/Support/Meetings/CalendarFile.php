@@ -32,6 +32,23 @@ class CalendarFile
         return implode("\r\n", array_map(self::fold(...), $lines))."\r\n";
     }
 
+    /** رابط يفتح تقويم قوقل بالموعد جاهزًا للحفظ، بتوقيت الرياض. لا يحمل غير عنوان الاجتماع واسم المشروع. */
+    public static function google(Meeting $meeting, string $title): string
+    {
+        $stamp = fn ($time): string => $time->copy()->utc()->format('Ymd\THis\Z');
+
+        return 'https://calendar.google.com/calendar/render?'.http_build_query([
+            'action' => 'TEMPLATE', 'text' => $title, 'details' => $meeting->text('project'), 'ctz' => MeetingTime::ZONE,
+            'dates' => $stamp($meeting->starts_at).'/'.$stamp($meeting->starts_at->addMinutes(config('portal.meeting.minutes'))),
+        ], '', '&', PHP_QUERY_RFC3986);
+    }
+
+    /** عنوان الموعد في التقويم: اجتماع الانطلاق باسم مشروعه، وغيره مع الشركة. */
+    public static function title(Meeting $meeting): string
+    {
+        return $meeting->isKickoff() ? __('meetings.kickoff.calendar', ['project' => $meeting->text('project')]) : __('meetings.mail.calendar', ['with' => __('portal.company')]);
+    }
+
     /** ملف الإلغاء يحذف الموعد من التقويم. */
     public static function method(Meeting $meeting): string
     {

@@ -67,8 +67,32 @@ return [
     'cancelled' => 'Meeting cancelled.',
 
     'fact' => [
-        'day' => 'Day', 'time' => 'Time', 'length' => 'Length', 'organisation' => 'Organisation', 'project' => 'Project',
+        'day' => 'Day', 'time' => 'Time in Riyadh', 'length' => 'Length', 'organisation' => 'Organisation', 'project' => 'Project',
         'manager' => 'Project manager', 'name' => 'Name', 'email' => 'Email', 'phone' => 'Mobile',
+    ],
+
+    'google' => 'Save the meeting',
+    'kickoff' => [
+        'pick' => 'Book the kickoff meeting',
+        'pick_about' => 'The project kickoff meeting with the project manager, :manager. It lasts one hour.',
+        'hours' => 'Choose a time within official working hours, Sunday to Thursday, 9:00 AM to 5:00 PM Riyadh time.',
+        'booked' => 'The kickoff meeting is confirmed',
+        'calendar' => 'Kickoff meeting for :project',
+    ],
+    'upcoming' => ['eye' => 'Next kickoff meeting', 'owner' => 'Open the meeting', 'manager' => 'Open the meetings'],
+    'invite' => [
+        'button' => 'Invite someone', 'about' => 'They get an invitation with the time and a calendar file, then the two reminders.', 'send' => 'Send the invitation',
+        'sent' => 'The invitation was sent.', 'known' => 'This person is already invited.', 'full' => 'The invitation limit is reached.',
+    ],
+    'guests' => [
+        'title' => 'Who is joining you (optional)',
+        'add' => 'Invite someone', 'add_more' => 'Invite someone else',
+        'about' => 'Enter the name and email of each person attending. They get an invitation with the time and a calendar file, then two reminders before the meeting.',
+        'replace' => 'The people you enter here replace those invited before.',
+        'name' => 'Name', 'email' => 'Email', 'invited' => 'People invited: :count',
+        'incomplete' => 'Enter both the name and the email, or leave both empty.',
+        'same' => 'This is your own email, so there is no need to invite you.',
+        'repeated' => 'This email is entered twice.',
     ],
 
     'mail' => [
@@ -76,22 +100,37 @@ return [
             'booked' => 'Meeting confirmed: :organisation',
             'moved' => 'Meeting time changed: :organisation',
             'cancelled' => 'Meeting cancelled: :organisation',
+            'morning' => 'Reminder, meeting today: :organisation',
+            'hour' => 'Meeting starts in about an hour: :organisation',
         ],
         'organisation' => [
             'booked' => 'The meeting with the project manager takes place <b>at this time:</b>',
             'moved' => 'This is the <b>new time</b> of the meeting with the project manager:',
             'cancelled' => '<b>Another time can be chosen</b> from the button below. These are the details of the earlier meeting:',
+            'morning' => 'The meeting with the project manager is <b>today, at this time:</b>',
+            'hour' => 'The meeting with the project manager starts <b>in about an hour:</b>',
             'place' => 'The project manager will set the <b>place or link</b> and send it to you.',
         ],
         'manager' => [
             'booked' => 'These are the <b>meeting details</b> and who booked it:',
             'moved' => 'The organisation chose <b>this time</b> instead of the earlier one:',
             'cancelled' => 'This meeting is <b>no longer on the calendar</b>, and the organisation was emailed:',
+            'morning' => 'The kickoff meeting with the organisation is <b>today, at this time:</b>',
+            'hour' => 'The kickoff meeting with the organisation starts <b>in about an hour:</b>',
             'place' => 'The <b>place or link still has to be sent</b> to the organisation.',
         ],
         'attached' => 'A file is attached to <b>add the meeting to a calendar</b>.',
         'removed' => 'A file is attached to <b>remove the meeting from a calendar</b>.',
         'calendar' => 'Meeting with :with',
-        'action' => ['booked' => 'View or change the meeting', 'moved' => 'View or change the meeting', 'cancelled' => 'Choose another time'],
+        'kickoff' => [
+            'booked' => 'Kickoff meeting confirmed: :project', 'moved' => 'Kickoff meeting time changed: :project',
+            'cancelled' => 'Kickoff meeting cancelled: :project', 'invite' => 'Invitation to the kickoff meeting for :project',
+            'morning' => 'Kickoff meeting today: :project', 'hour' => 'Kickoff meeting starts in about an hour: :project',
+        ],
+        'invited' => ':name invites you to attend the kickoff meeting for :project.',
+        'platform' => 'Sign in to the platform',
+        'platform_note' => 'You can also <b>sign in to the platform</b> to follow the project, using the second button.',
+        'invited_cancelled' => '<b>This meeting was cancelled.</b> These are the details of the earlier meeting:',
+        'action' => ['booked' => 'View or change the meeting', 'moved' => 'View or change the meeting', 'cancelled' => 'Choose another time', 'morning' => 'View or change the meeting', 'hour' => 'View or change the meeting'],
     ],
 ];

@@ -192,7 +192,7 @@ class ContractAccess
      *
      * @return Collection<int, User>
      */
-    private static function members(Contract $contract, ?MemberRole $role = null): Collection
+    public static function members(Contract $contract, ?MemberRole $role = null): Collection
     {
         $project = $contract->project;
         $members = $project->relationLoaded('members') ? $project->members : $project->members()->with('user')->get();

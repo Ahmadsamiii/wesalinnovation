@@ -23,6 +23,9 @@ Schedule::call(function (): void {
     MeetingHours::where('day', '!=', MeetingHours::USUAL)->where('day', '<', now('Asia/Riyadh')->toDateString())->delete();
 })->name('prune-meetings')->daily();
 
+// تذكير اجتماع الانطلاق: صباح يومه وقبله بساعة تقريبًا.
+Schedule::command('portal:meeting-reminders')->everyFiveMinutes()->withoutOverlapping(10);
+
 Schedule::command('portal:gates')->hourly()->withoutOverlapping(30);
 
 Schedule::command('portal:contract-reminders')->dailyAt('10:00')->timezone('Asia/Riyadh')->withoutOverlapping(60);

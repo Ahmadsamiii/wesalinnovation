@@ -58,10 +58,11 @@ class HappyPathTest extends ContractTestCase
         $signer = User::where('email', 'signer@example.sa')->sole();
         $expected = [
             ['request', $this->pm], ['drafting', $this->lawyer], ['pm_review', $this->pm], ['ceo_approval', $this->ceo], ['draft', $this->owner],
-            ['sign', $signer], ['approved', $this->owner], ['ceo_sign', $this->ceo], ['signed', $this->owner], ['signed', $signer], ['signed', $this->pm], ['signed', $this->lawyer],
+            ['sign', $signer], ['approved', $this->owner], ['ceo_sign', $this->ceo], ['signed', $this->owner], ['signed', $signer], ['signed', $this->pm], ['signed', $this->lawyer], ['kickoff', $signer],
         ];
         $sent = Mail::sent(ContractMail::class)->map(fn (ContractMail $mail): string => $mail->key.' '.$mail->recipient->email);
         $this->assertSame(array_map(fn (array $pair): string => $pair[0].' '.$pair[1]->email, $expected), $sent->values()->all());
+        $this->assertStringContainsString('/kickoff/TESTOFFR?', Mail::sent(ContractMail::class)->first(fn (ContractMail $mail): bool => $mail->key === 'kickoff')->url);
     }
 
     public function test_the_draft_and_the_signed_contract_travel_with_their_mails(): void
@@ -70,7 +71,7 @@ class HappyPathTest extends ContractTestCase
         $draft = Mail::sent(ContractMail::class)->last();
         $this->assertSame('مسودة العقد، النسخة 1.pdf', $draft->attachments()[0]->as);
         $this->reach('done');
-        $signed = Mail::sent(ContractMail::class)->last();
+        $signed = Mail::sent(ContractMail::class)->first(fn (ContractMail $mail): bool => $mail->key === 'signed');
         $this->assertSame('العقد الموقّع WI-C-2027-0001.pdf', $signed->attachments()[0]->as);
         $signed->assertSeeInHtml('WI-C-2027-0001');
     }

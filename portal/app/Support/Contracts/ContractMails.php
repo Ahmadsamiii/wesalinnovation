@@ -11,6 +11,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Support\AccountLinks;
 use App\Support\Audit;
+use App\Support\Meetings\MeetingOffer;
 use App\Support\Projects\Notify;
 use App\Support\Staff\InviteRenewal;
 use Illuminate\Support\Collection;
@@ -28,6 +29,7 @@ class ContractMails
     {
         if ($contract->isDone()) {
             self::toAll($contract, 'signed', self::parties($contract)->reject(fn (User $user): bool => $user->id === $by->id));
+            self::kickoff($contract);
 
             return;
         }
@@ -44,6 +46,15 @@ class ContractMails
         // من وافق على المسودة يصله تأكيد بما وافق عليه، ومعه بقية المالكين.
         if ($contract->step === 'client_sign') {
             self::toAll($contract, 'approved', ContractAccess::owners($contract)->reject(fn (User $user): bool => $waiting->contains('id', $user->id)));
+        }
+    }
+
+    /** بعد التوقيع: المفوّض بالتوقيع يختار موعد اجتماع الانطلاق، ما لم يُحدَّد موعده. */
+    private static function kickoff(Contract $contract): void
+    {
+        if ($contract->project->kickoff_date === null && MeetingOffer::kickoff($contract->project->offer_code) !== null) {
+            $signatory = ContractAccess::members($contract)->where('id', $contract->signatory_id);
+            self::toAll($contract, 'kickoff', $signatory->isNotEmpty() ? $signatory : ContractAccess::owners($contract));
         }
     }
 

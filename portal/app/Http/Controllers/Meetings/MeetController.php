@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Meeting;
 use App\Support\Meetings\Availability;
 use App\Support\Meetings\Booking;
+use App\Support\Meetings\Guests;
 use App\Support\Meetings\MeetingOffer;
 use App\Support\Meetings\MeetingTime;
 use Illuminate\Contracts\Validation\Validator as ValidatorContract;
@@ -13,6 +14,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 /** صفحة تحديد موعد الاجتماع، يفتحها من عنده رابط العرض الموقّع بلا حساب. */
 class MeetController extends Controller
@@ -23,6 +25,9 @@ class MeetController extends Controller
     /** عدد الأيام المعروضة في المرة الواحدة. */
     private const DAYS = 10;
 
+    /** أكثر من يُدعى مع من حجز. */
+    public const GUESTS = 3;
+
     public function show(Request $request, string $offer): Response
     {
         $link = $this->link($request, $offer);
@@ -31,7 +36,7 @@ class MeetController extends Controller
             return response()->view('meetings.closed', status: 403);
         }
 
-        $current = Meeting::current($link->code);
+        $current = Meeting::current($link->code, $link->kind);
 
         if ($current !== null && ! $request->boolean('change')) {
             return response()->view('meetings.booked', ['offer' => $link, 'meeting' => $current]);
@@ -48,24 +53,50 @@ class MeetController extends Controller
             return response()->view('meetings.closed', status: 403);
         }
 
-        [$day, $hour] = [$this->text($request, 'day'), (int) $this->text($request, 'time')];
-        $typed = ['name' => $this->text($request, 'name'), 'email' => $this->text($request, 'email'), 'phone' => $this->text($request, 'phone')];
-        $validator = $this->validator($typed);
-
-        if ($validator->fails()) {
-            return redirect()->to($this->page($request, ['day' => $day, 'time' => $hour, 'change' => 1]).'#confirm')->withErrors($validator)->withInput($typed);
+        if ($request->has('invite')) {
+            return $this->invite($request, $link);
         }
 
-        if (Booking::save($link, $validator->validated() + ['phone' => null], $day, $hour) === null) {
-            return redirect()->to($this->page($request, ['day' => $day, 'change' => 1]).'#times')->with('error', __('meetings.taken'))->withInput($typed);
+        [$day, $hour] = [$this->text($request, 'day'), (int) $this->text($request, 'time')];
+        $typed = ['name' => $this->text($request, 'name'), 'email' => $this->text($request, 'email'), 'phone' => $this->text($request, 'phone')];
+        $guests = $link->isKickoff() ? $this->guests($request) : [];
+        $validator = $this->validator($typed, $guests);
+
+        if ($validator->fails()) {
+            return redirect()->to($this->page($request, ['day' => $day, 'time' => $hour, 'change' => 1]).'#confirm')->withErrors($validator)->withInput($typed + ['guests' => $guests]);
+        }
+
+        if (Booking::save($link, $validator->validated() + ['phone' => null, 'guests' => []], $day, $hour) === null) {
+            return redirect()->to($this->page($request, ['day' => $day, 'change' => 1]).'#times')->with('error', __('meetings.taken'))->withInput($typed + ['guests' => $guests]);
         }
 
         return redirect()->to($this->page($request, []));
     }
 
+    /** يدعو صاحب الحجز شخصًا إلى اجتماع الانطلاق القائم من صفحته، في أي وقت قبل الاجتماع. */
+    private function invite(Request $request, MeetingOffer $link): RedirectResponse
+    {
+        $meeting = $link->isKickoff() ? Meeting::current($link->code, 'kickoff') : null;
+        $typed = ['name' => $this->text($request, 'name'), 'email' => mb_strtolower($this->text($request, 'email'))];
+        $validator = Validator::make($typed, ['name' => ['required', 'string', 'max:60', ...Guests::NAME], 'email' => ['required', 'string', 'max:255', Guests::EMAIL]], [], ['name' => __('meetings.guests.name'), 'email' => __('meetings.guests.email')]);
+
+        if ($meeting === null || $validator->fails()) {
+            return redirect()->to($this->page($request, []))->withErrors($validator)->withInput($typed + ['invite' => 1]);
+        }
+
+        $done = Booking::invite($meeting, $meeting->contact_name, $typed['name'], $typed['email']);
+
+        return redirect()->to($this->page($request, []))->with($done === 'sent' ? 'notice' : 'error', __('meetings.invite.'.$done));
+    }
+
     private function link(Request $request, string $offer): ?MeetingOffer
     {
-        return $request->hasValidSignatureWhileIgnoring(self::CHOICES) ? MeetingOffer::find($offer) : null;
+        if (! $request->hasValidSignatureWhileIgnoring(self::CHOICES)) {
+            return null;
+        }
+
+        // اجتماع الانطلاق له مساره، ورمزه رمز عرض مشروعه نفسه.
+        return $request->route('kickoff') === true ? MeetingOffer::kickoff($offer) : MeetingOffer::find($offer);
     }
 
     /**
@@ -99,7 +130,7 @@ class MeetController extends Controller
      */
     private function open(MeetingOffer $link, ?Meeting $current): array
     {
-        $open = (new Availability($link->host))->open();
+        $open = (new Availability($link->host, $link->until()))->open();
 
         if ($current?->manager_id === $link->host->id) {
             $day = $current->start()->toDateString();
@@ -130,16 +161,46 @@ class MeetController extends Controller
     }
 
     /**
-     * @param  array{name: string, email: string, phone: string}  $typed
+     * المدعوون من الحقول، بمفتاح كل صف كما كُتب. الصف الفارغ يُترك.
+     *
+     * @return array<int, array{name: string, email: string}>
      */
-    private function validator(array $typed): ValidatorContract
+    private function guests(Request $request): array
+    {
+        $rows = [];
+
+        foreach (range(0, self::GUESTS - 1) as $i) {
+            $row = ['name' => $this->text($request, "guests.$i.name"), 'email' => mb_strtolower($this->text($request, "guests.$i.email"))];
+
+            if ($row['name'] !== '' || $row['email'] !== '') {
+                $rows[$i] = $row;
+            }
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param  array{name: string, email: string, phone: string}  $typed
+     * @param  array<int, array{name: string, email: string}>  $guests
+     */
+    private function validator(array $typed, array $guests): ValidatorContract
     {
         $phone = strtr($typed['phone'], array_combine(preg_split('//u', '٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY), range(0, 9)));
 
-        return Validator::make(['phone' => preg_replace('/[\s\-]+/', '', $phone) ?: null] + $typed, [
-            'name' => ['required', 'string', 'max:100', 'not_regex:/[\x00-\x1F<>]|:\/\//'],
-            'email' => ['required', 'string', 'max:255', 'regex:/\A[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+\z/'],
+        $email = Guests::EMAIL;
+        $name = ['string', 'max:100', ...Guests::NAME];
+
+        return Validator::make(['phone' => preg_replace('/[\s\-]+/', '', $phone) ?: null, 'guests' => $guests] + $typed, [
+            'name' => ['required', ...$name],
+            'email' => ['required', 'string', 'max:255', $email],
             'phone' => ['nullable', 'string', 'regex:/\A\+?[0-9]{8,15}\z/'],
-        ], ['phone.regex' => __('meetings.phone_error')]);
+            'guests.*.name' => ['required', ...$name, 'max:60'],
+            'guests.*.email' => ['required', 'string', 'max:255', $email, 'distinct', Rule::notIn([mb_strtolower($typed['email'])])],
+        ], [
+            'phone.regex' => __('meetings.phone_error'),
+            'guests.*.name.required' => __('meetings.guests.incomplete'), 'guests.*.email.required' => __('meetings.guests.incomplete'),
+            'guests.*.email.distinct' => __('meetings.guests.repeated'), 'guests.*.email.not_in' => __('meetings.guests.same'),
+        ], ['guests.*.name' => __('meetings.guests.name'), 'guests.*.email' => __('meetings.guests.email')]);
     }
 }

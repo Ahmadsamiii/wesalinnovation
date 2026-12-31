@@ -30,6 +30,10 @@ return [
             'Both parties have signed the contract for :project, and it is now in effect.',
             'A <b>PDF copy</b> of the signed contract for <b>:project</b> is attached, and the same copy is in the account. Next, the <b>kickoff meeting</b> is scheduled.',
         ],
+        'kickoff' => [
+            'The kickoff meeting for :project needs a date.',
+            'Choose the time from the button below, within official working hours, Sunday to Thursday, <b>9:00 AM to 5:00 PM</b> Riyadh time. The meeting lasts one hour with the project manager.',
+        ],
         'r_details' => ['Reminder: the contract for :project is waiting for the entity details.', 'Preparation of the contract for <b>:project</b> starts once the <b>entity and signatory details</b> are complete.'],
         'r_activate_1' => [
             'Reminder: the account for :project is waiting to be activated.',
@@ -61,7 +65,7 @@ return [
         'data' => 'Complete the details', 'returned' => 'Update the details', 'change_requested' => 'Open the contract page', 'request' => 'Open the entity details',
         'drafting' => 'Open the contract request', 'notes' => 'Open the notes', 'pm_review' => 'Review the draft', 'ceo_approval' => 'Open the draft',
         'draft' => 'Review the contract draft', 'approved' => 'Follow the contract', 'sign' => 'Open the signing page', 'ceo_sign' => 'Open the signing page',
-        'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details',
+        'kickoff' => 'Choose the kickoff time', 'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details',
         'r_activate_1' => 'Activate the account', 'r_activate_2' => 'Activate the account', 'r_activate_3' => 'Activate the account', 'r_request' => 'Open the entity details',
         'r_drafting' => 'Open the contract request', 'r_pm_review' => 'Review the draft', 'r_ceo_approval' => 'Open the draft', 'r_client_review' => 'Review the contract draft',
         'r_client_sign' => 'Open the signing page', 'r_ceo_sign' => 'Open the signing page', 'late' => 'Open the contract track', 'activate' => 'Activate the account',

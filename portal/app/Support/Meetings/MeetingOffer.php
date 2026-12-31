@@ -16,7 +16,7 @@ class MeetingOffer
     /**
      * @param  array{organisation: string, organisation_en: ?string, project: string, project_en: ?string}  $names
      */
-    private function __construct(public readonly string $code, public readonly User $host, public readonly array $names) {}
+    private function __construct(public readonly string $code, public readonly User $host, public readonly array $names, public readonly string $kind = 'meeting') {}
 
     /** لا شيء إن لم يُعرف العرض، أو لم يكن لمديره حساب مفعّل. */
     public static function find(string $code): ?self
@@ -33,6 +33,38 @@ class MeetingOffer
             'organisation' => $data['client']['name'], 'organisation_en' => $data['client']['name_en'] ?? null,
             'project' => $data['project']['name'], 'project_en' => $data['project']['name_en'] ?? null,
         ]);
+    }
+
+    /**
+     * اجتماع الانطلاق: لمشروع وُقِّع عقده ولم تُفتح أول نقطة اعتماد فيه، ويستقبله مديره.
+     * لا شيء إن لم يكن المشروع كذلك، أو لم يكن لمديره حساب مفعّل.
+     */
+    public static function kickoff(string $code): ?self
+    {
+        $project = Kickoff::open($code);
+        $host = $project?->manager_id === null ? null : RoleHolders::activeStaff()->find($project->manager_id);
+
+        if ($project === null || ! Kickoff::bookable($project) || $host === null || ! Hosts::all()->contains($host)) {
+            return null;
+        }
+
+        $project->load('client');
+
+        return new self($code, $host, [
+            'organisation' => $project->client?->name ?? $project->name, 'organisation_en' => $project->client?->name_en,
+            'project' => $project->name, 'project_en' => $project->name_en,
+        ], 'kickoff');
+    }
+
+    public function isKickoff(): bool
+    {
+        return $this->kind === 'kickoff';
+    }
+
+    /** آخر ساعة يمكن أن ينتهي عندها الاجتماع: دوام الشركة الرسمي لاجتماع الانطلاق. */
+    public function until(): ?int
+    {
+        return $this->isKickoff() ? config('portal.meeting.kickoff_to') : null;
     }
 
     /** مدير المشروع إن بدأ، وقبله من سيستلمه. ولا بد أن يرى مواعيده. */
@@ -56,9 +88,9 @@ class MeetingOffer
     }
 
     /** الرابط الموقّع يكفي وحده، فلا حساب لمن يحجز. */
-    public static function url(string $code): string
+    public static function url(string $code, string $kind = 'meeting'): string
     {
-        return URL::temporarySignedRoute('meet', now()->addDays(config('portal.meeting.link_days')), ['offer' => $code]);
+        return URL::temporarySignedRoute($kind === 'kickoff' ? 'kickoff' : 'meet', now()->addDays(config('portal.meeting.link_days')), ['offer' => $code]);
     }
 
     private function text(string $field): string

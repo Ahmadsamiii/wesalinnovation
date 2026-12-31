@@ -7,6 +7,7 @@ use App\Support\Templates\MessageTranslator;
 use App\Support\Templates\Overrides;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -32,8 +33,8 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('intake', fn (Request $request): Limit => Limit::perMinute(30)->by($request->ip()));
 
-        // كل حجز يرسل رسالتين، فلا يُغرق أحد بريد غيره من رابط واحد. وما لا توقيع له لا يستهلك رصيد الجهة.
-        RateLimiter::for('meet', fn (Request $request): Limit => Limit::perMinutes(10, 10)
+        // كل حجز يرسل رسالتين، ومع المدعوين أكثر، فلا يُغرق أحد بريد غيره من رابط واحد. وما لا توقيع له لا يستهلك رصيد الجهة.
+        RateLimiter::for('meet', fn (Request $request): Limit => Limit::perMinutes(10, ($request->has('invite') || array_filter(Arr::flatten((array) $request->input('guests'))) !== []) ? 4 : 10)
             ->by('meet|'.($request->hasValidSignatureWhileIgnoring(MeetController::CHOICES) ? $request->route('offer') : $request->ip())));
 
         // لكل مسار حده، فلا يستهلك مكتب كامل خلف عنوان واحد رصيدًا مشتركًا.

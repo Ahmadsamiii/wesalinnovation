@@ -11,6 +11,7 @@
     ];
 @endphp
 <x-project :project="$project" :user="$user" :role="$role" tab="show">
+    @include('meetings._upcoming')
     @include('projects._next')
     <section class="panel" aria-labelledby="summary-title">
         <x-panel-head icon="overview" id="summary-title" :title="__('projects.show.summary')" />

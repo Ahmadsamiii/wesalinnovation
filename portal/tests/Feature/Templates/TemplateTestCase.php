@@ -134,6 +134,13 @@ abstract class TemplateTestCase extends ContractTestCase
             $mails['meeting.manager.'.$event] = new MeetingMail($meeting, $event, true);
         }
 
+        foreach (['morning', 'hour'] as $event) {
+            $mails['meeting.organisation.'.$event] = new MeetingMail($meeting, $event);
+            $mails['meeting.manager.'.$event] = new MeetingMail($meeting, $event, true);
+        }
+
+        $mails['meeting.invited.booked'] = new MeetingMail($meeting, 'booked', false, 'Salma');
+
         return $mails;
     }
 

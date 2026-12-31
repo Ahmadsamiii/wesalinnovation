@@ -19,7 +19,8 @@ class Availability
     /** @var array<string, array<int, Meeting>>|null */
     private ?array $booked = null;
 
-    public function __construct(public readonly User $host) {}
+    /** @param  int|null  $until  آخر ساعة تنتهي عندها الاجتماعات، وإلا فنهاية يوم العمل المعتادة. */
+    public function __construct(public readonly User $host, private readonly ?int $until = null) {}
 
     /**
      * أيام العمل المعروضة من اليوم.
@@ -88,7 +89,7 @@ class Availability
             $day = $date->toDateString();
             $hours = array_filter(
                 array_diff($this->hours($day), array_keys($this->booked($day))),
-                fn (int $hour): bool => MeetingTime::at($day, $hour)->gte($soonest),
+                fn (int $hour): bool => MeetingTime::at($day, $hour)->gte($soonest) && ($this->until === null || $hour + (int) ceil(config('portal.meeting.minutes') / 60) <= $this->until),
             );
 
             if ($hours !== []) {

@@ -37,7 +37,7 @@ return [
 
     // اجتماعات الجهات مع مدير المشروع: الدوام بتوقيت الرياض، ومدة الاجتماع، وعدد أيام العمل المعروضة،
     // وأقل ما يسبق الاجتماع، وعمر الرابط، ومدة حفظ الموعد بعد يومه.
-    'meeting' => ['from' => 9, 'to' => 21, 'minutes' => 60, 'days' => 20, 'lead_minutes' => 60, 'link_days' => 60, 'keep_days' => 90],
+    'meeting' => ['from' => 9, 'to' => 21, 'minutes' => 60, 'days' => 20, 'lead_minutes' => 60, 'link_days' => 60, 'keep_days' => 90, 'kickoff_to' => 17],
 
     'idle_minutes' => (int) env('SESSION_IDLE_TIMEOUT', 15),
 

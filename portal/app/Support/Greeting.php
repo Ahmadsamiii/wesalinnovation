@@ -51,6 +51,14 @@ class Greeting
         return __($key, ['name' => trim($title.' '.$name)]);
     }
 
+    /** الاسم بلقبه كما يُكتب بين الناس، مثل «م. أحمد». */
+    public static function titled(User $user): string
+    {
+        [$title, $name] = self::parts($user);
+
+        return trim($title.' '.$name);
+    }
+
     public static function daily(User $user): string
     {
         [$title, $name] = self::parts($user);

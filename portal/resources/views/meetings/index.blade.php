@@ -31,6 +31,18 @@
                             <p>{{ $meeting->day() }}<br><b>{{ $meeting->hours() }}</b></p>
                             <p class="muted">{{ $meeting->contact_name }}<br><a class="link" href="mailto:{{ $meeting->contact_email }}"><bdi dir="ltr">{{ $meeting->contact_email }}</bdi></a>
                                 @if ($meeting->contact_phone)<br><a class="link" href="tel:{{ $meeting->contact_phone }}"><bdi dir="ltr">{{ $meeting->contact_phone }}</bdi></a>@endif</p>
+                            @if ($meeting->isKickoff())
+                                <details class="confirm">
+                                    <summary class="button secondary"><x-icon name="plus" /><span>{{ __('meetings.invite.button') }}</span></summary>
+                                    <form method="post" action="{{ route('meetings.invite', $meeting->id) }}">
+                                        @csrf
+                                        <p>{{ __('meetings.invite.about') }}</p>
+                                        <div class="field"><label for="invite-name-{{ $meeting->id }}">{{ __('meetings.guests.name') }}</label><input class="input" id="invite-name-{{ $meeting->id }}" name="name" type="text" maxlength="60" required></div>
+                                        <div class="field"><label for="invite-email-{{ $meeting->id }}">{{ __('meetings.guests.email') }}</label><input class="input" id="invite-email-{{ $meeting->id }}" name="email" type="email" dir="ltr" maxlength="255" required></div>
+                                        <button class="button primary"><x-icon name="check" /><span>{{ __('meetings.invite.send') }}</span></button>
+                                    </form>
+                                </details>
+                            @endif
                             <details class="confirm">
                                 <summary class="button secondary"><x-icon name="close" /><span>{{ __('meetings.cancel') }}</span></summary>
                                 <form method="post" action="{{ route('meetings.cancel', $meeting->id) }}">

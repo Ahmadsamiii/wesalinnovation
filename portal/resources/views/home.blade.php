@@ -22,6 +22,9 @@
     </section>
     @includeIf('contracts._tasks')
     @includeWhen($user->isProvider(), 'engagements._mine')
+    @foreach ($projects as $project)
+        @include('meetings._upcoming', ['role' => App\Support\ProjectAccess::role($user, $project)])
+    @endforeach
     @if ($projects->isNotEmpty())
         <section class="page" data-tour="projects" aria-labelledby="projects-title">
             <h2 id="projects-title">{{ __('projects.mine') }}</h2>

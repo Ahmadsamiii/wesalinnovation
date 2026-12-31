@@ -28,6 +28,10 @@
 
 /* بطاقة الخطوة الحالية أعلى المشروع. */
 .next-card{gap:18px}
+.mt-next{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mt-next-text{flex:1 1 220px;min-width:0}
+.mt-next-text h2{margin:0;font-size:20px}
+.mt-next-time{margin:4px 0 0;font-weight:700;color:var(--navy,inherit)}
 .next-now{display:flex;align-items:center;gap:14px}
 .next-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .next-text h2{font-size:20px;line-height:1.5}

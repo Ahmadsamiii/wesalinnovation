@@ -6,6 +6,7 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
+use App\Support\Meetings\MeetingOffer;
 use App\Support\Roles\RoleTitles;
 use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Attachment;
@@ -35,6 +36,11 @@ class ContractMail extends PortalMail
 
     public static function page(Contract $contract, string $key, bool $absolute = true): string
     {
+        // رابط اختيار موعد الانطلاق موقّع، ويفتحه المفوّض من البريد بلا دخول. وفي الإشعار يفتح صفحة العقد.
+        if ($key === 'kickoff' && $absolute) {
+            return MeetingOffer::url($contract->project->offer_code, 'kickoff');
+        }
+
         return route(in_array($key, self::SIGN, true) ? 'contract.sign' : 'contract.show', $contract->project_id, $absolute);
     }
 

@@ -31,6 +31,11 @@ Route::get('/verify', VerifyLookupController::class)->middleware('throttle:forms
 Route::get('/verify/{code}', VerifyController::class)->where('code', '[A-Za-z0-9-]{8,16}')->middleware('throttle:forms')->name('verify');
 
 // تحديد موعد الاجتماع: رابط موقّع لكل عرض، يفتحه من عنده الرابط بلا حساب.
+Route::controller(MeetController::class)->prefix('/kickoff/{offer}')->whereAlphaNumeric('offer')->group(function () {
+    Route::get('/', 'show')->middleware('throttle:forms')->defaults('kickoff', true)->name('kickoff');
+    Route::post('/', 'store')->middleware('throttle:meet')->defaults('kickoff', true)->name('kickoff.store');
+});
+
 Route::controller(MeetController::class)->prefix('/meet/{offer}')->whereAlphaNumeric('offer')->group(function () {
     Route::get('/', 'show')->middleware('throttle:forms')->name('meet');
     Route::post('/', 'store')->middleware('throttle:meet')->name('meet.store');
@@ -99,6 +104,7 @@ Route::middleware('auth')->group(function () {
         Route::controller(MeetingController::class)->prefix('/meetings')->name('meetings.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/hours', 'hours')->middleware('throttle:forms')->name('hours');
+            Route::post('/{meeting}/invite', 'invite')->whereNumber('meeting')->middleware('throttle:forms')->name('invite');
             Route::post('/{meeting}/cancel', 'cancel')->whereNumber('meeting')->middleware('throttle:forms')->name('cancel');
         });
 

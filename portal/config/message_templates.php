@@ -70,7 +70,7 @@ $meeting = fn (string $event, bool $manager): array => [
     'system' => 'projects', 'to' => $manager ? 'manager' : 'guest', 'notice' => $manager, 'place' => ['day', 'time'],
     'must' => $manager ? ['organisation'] : [], 'vars' => [], 'subject' => 'meetings.mail.title.'.$event,
     'lines' => ['meetings.mail.'.($manager ? 'manager' : 'organisation').'.'.$event],
-    'after' => $event === 'cancelled' ? ['meetings.mail.removed'] : ['meetings.mail.'.($manager ? 'manager' : 'organisation').'.place', 'meetings.mail.attached'],
+    'after' => $event === 'cancelled' ? ['meetings.mail.removed'] : ['meetings.mail.'.($manager ? 'manager' : 'organisation').'.place', ...(in_array($event, ['morning', 'hour'], true) ? [] : ['meetings.mail.attached'])],
     'action' => $manager ? ($event === 'cancelled' ? 'meetings.portal' : 'meetings.open') : 'meetings.mail.action.'.$event,
     'facts' => $facts('meetings.fact', ['day' => 'day', 'time' => 'time', 'length' => 'length', 'organisation' => 'organisation', 'project' => 'project']
         + ($manager ? ['contact' => 'name', 'email' => 'email', 'phone' => 'phone'] : ['manager' => 'manager'])),
@@ -120,6 +120,7 @@ return [
         'contract.vacant' => $contract('vacant', 'admin'),
         'contract.nobody' => $contract('nobody', 'manager', ['step' => 'step']),
         'contract.signed' => $contract('signed', 'parties', ['number' => 'number', 'effective' => 'effective']),
+        'contract.kickoff' => $contract('kickoff', 'signatory'),
         'contract.r_details' => $contract('r_details', 'owner'),
         'contract.r_activate_1' => $contract('r_activate_1', 'owner', ['username' => 'username', 'manager' => 'manager'], $activation),
         'contract.r_activate_2' => $contract('r_activate_2', 'owner', [], ['facts' => $needed] + $activation),
@@ -189,9 +190,13 @@ return [
         'meeting.guest_booked' => $meeting('booked', false),
         'meeting.guest_moved' => $meeting('moved', false),
         'meeting.guest_cancelled' => $meeting('cancelled', false),
+        'meeting.guest_morning' => $meeting('morning', false),
+        'meeting.guest_hour' => $meeting('hour', false),
         'meeting.manager_booked' => $meeting('booked', true),
         'meeting.manager_moved' => $meeting('moved', true),
         'meeting.manager_cancelled' => $meeting('cancelled', true),
+        'meeting.manager_morning' => $meeting('morning', true),
+        'meeting.manager_hour' => $meeting('hour', true),
     ],
 
     // ما يصلح رسالة قصيرة في الرسائل النصية وWhatsApp: للعميل، أو رمز، أو رابط حساب.

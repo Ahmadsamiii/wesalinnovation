@@ -1,9 +1,11 @@
 @use('App\Support\Meetings\MeetingTime')
-<x-open-page :title="__('meetings.pick')">
+@php($kind = $offer->isKickoff() ? 'kickoff.' : '')
+<x-open-page :title="__('meetings.'.$kind.'pick')">
     <div class="mt-head">
-        <h1>{{ __('meetings.pick') }}</h1>
+        <h1>{{ __('meetings.'.$kind.'pick') }}</h1>
         <p><strong>{{ $offer->organisation() }}</strong></p>
-        <p class="muted">{{ str_replace(':manager', $offer->host->displayName(), App\Support\Roles\RoleTitles::fit(__('meetings.pick_about'), $offer->host)) }}</p>
+        <p class="muted">{{ str_replace(':manager', $offer->host->displayName(), App\Support\Roles\RoleTitles::fit(__('meetings.'.$kind.'pick_about'), $offer->host)) }}</p>
+        @if ($offer->isKickoff())<p class="muted">{{ __('meetings.kickoff.hours') }}</p>@endif
     </div>
     @if ($current)
         <p class="alert alert-info"><x-icon name="cal" /><span>{{ __('meetings.changing', ['day' => $current->day(), 'hours' => $current->hours()]) }}
@@ -69,6 +71,13 @@
                             <x-error :field="$field" :id="$field.'-error'" />
                         </div>
                     @endforeach
+                    @if ($offer->isKickoff())
+                        <div class="mt-guests">
+                            <strong>{{ __('meetings.guests.title') }}</strong>
+                            <p class="muted">{{ __('meetings.guests.about') }}@if ($current) {{ __('meetings.guests.replace') }}@endif</p>
+                            @include('meetings.guest', ['i' => 0])
+                        </div>
+                    @endif
                     <button class="button primary"><x-icon name="check" /><span>{{ __('meetings.confirm') }}</span></button>
                 </form>
             </section>

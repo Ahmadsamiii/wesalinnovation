@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Meeting;
 use App\Models\MeetingHours;
 use App\Models\User;
+use App\Support\Greeting;
 use App\Support\Meetings\Availability;
 use App\Support\Meetings\Booking;
+use App\Support\Meetings\Guests;
 use App\Support\Meetings\Hosts;
 use App\Support\Meetings\MeetingTime;
 use Carbon\CarbonImmutable;
@@ -70,6 +72,20 @@ class MeetingController extends Controller
         };
 
         return redirect()->to($page)->with('notice', __('meetings.cancelled'));
+    }
+
+    /** دعوة شخص إلى اجتماع الانطلاق: من المدير أو من يديره عنه. */
+    public function invite(Request $request, Meeting $meeting): RedirectResponse
+    {
+        abort_unless(Hosts::managedBy($request->user())->contains('id', $meeting->manager_id) && $meeting->isKickoff(), 403);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:60', ...Guests::NAME],
+            'email' => ['required', 'string', 'max:255', Guests::EMAIL],
+        ]);
+
+        $done = Booking::invite($meeting, Greeting::titled($request->user()), $data['name'], $data['email']);
+
+        return redirect()->to(route('meetings.index', ['manager' => $meeting->manager_id]).'#meetings')->with($done === 'sent' ? 'notice' : 'error', __('meetings.invite.'.$done));
     }
 
     /**

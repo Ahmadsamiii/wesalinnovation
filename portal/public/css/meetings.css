@@ -45,6 +45,16 @@ html:has(.open-page){scroll-padding-top:16px}
 .mt-form .field:first-of-type,.mt-form .button{grid-column:1/-1}
 .mt-form .button{min-height:52px;font-size:16px}
 [dir=rtl] .mt-form .input[dir=ltr]{text-align:right}
+.mt-guests{grid-column:1/-1;display:grid;gap:10px;min-width:0}
+.mt-guests strong{font-size:16px;font-weight:800}
+.mt-guests p{margin:0}
+.mt-guest-add{display:grid;gap:12px;min-width:0}
+.mt-guest-add>summary{list-style:none;justify-self:start;cursor:pointer}
+.mt-guest-add>summary::-webkit-details-marker{display:none}
+.mt-guest-add[open]>summary{display:none}
+.mt-guest-form{display:grid;gap:12px}
+.mt-guest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mt-form .mt-guest .field:first-of-type{grid-column:auto}
 .mt-end{align-items:center;text-align:center;padding:34px 24px}
 .mt-end .mt-when{width:min(100%,460px)}
 .mt-end>.muted{max-width:480px}
@@ -95,7 +105,7 @@ html:has(.open-page){scroll-padding-top:16px}
   .mt-days a{min-height:92px}
   .mt-times{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
   .mt-times a{font-size:16px}
-  .mt-form{grid-template-columns:minmax(0,1fr)}
+  .mt-form,.mt-guest{grid-template-columns:minmax(0,1fr)}
   .mt-when strong{font-size:19px}
   .mt-when span{font-size:16.5px}
   .mt-end{padding:26px 16px}

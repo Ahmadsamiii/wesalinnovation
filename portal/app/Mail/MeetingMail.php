@@ -14,10 +14,19 @@ use Illuminate\Mail\Mailables\Envelope;
 /** حجز موعد الاجتماع أو تغييره أو إلغاؤه: نسخة للجهة، ونسخة لمدير المشروع فيها بيانات التواصل. */
 class MeetingMail extends PortalMail
 {
+    /** تذكيران للجهة قبل الاجتماع. */
+    public const REMINDERS = ['morning', 'hour'];
+
+    public readonly bool $invited;
+
     /**
-     * @param  'booked'|'moved'|'cancelled'  $event
+     * @param  'booked'|'moved'|'cancelled'|'morning'|'hour'  $event  الأخيران تذكيران للجهة قبل الاجتماع
+     * @param  ?string  $invitedBy  اسم من دعا هذا الشخص إلى الاجتماع، فإن وُجد فهو مدعو يصله الموعد وملف التقويم، لا رابط تغييره
      */
-    public function __construct(public readonly Meeting $meeting, public readonly string $event, public readonly bool $forManager = false) {}
+    public function __construct(public readonly Meeting $meeting, public readonly string $event, public readonly bool $forManager = false, public readonly ?string $invitedBy = null)
+    {
+        $this->invited = $invitedBy !== null;
+    }
 
     public function envelope(): Envelope
     {
@@ -29,7 +38,12 @@ class MeetingMail extends PortalMail
      */
     public function attachments(): array
     {
-        $title = __('meetings.mail.calendar', ['with' => $this->forManager ? $this->meeting->text('organisation') : __('portal.company')]);
+        if ($this->isReminder()) {
+            return [];
+        }
+
+        $title = $this->meeting->isKickoff() ? CalendarFile::title($this->meeting)
+            : __('meetings.mail.calendar', ['with' => $this->forManager ? $this->meeting->text('organisation') : __('portal.company')]);
 
         return [Attachment::fromData(fn (): string => CalendarFile::of($this->meeting, $title), 'meeting.ics')->withMime('text/calendar; charset=utf-8; method='.CalendarFile::method($this->meeting))];
     }
@@ -56,15 +70,69 @@ class MeetingMail extends PortalMail
     protected function body(): array
     {
         $side = $this->forManager ? 'manager' : 'organisation';
+        [$url, $label] = $this->action();
 
         return [
             'title' => $this->title(),
-            'lines' => [$this->fit('meetings.mail.'.$side.'.'.$this->event)],
+            'lines' => [$this->fit($this->invited && $this->event === 'cancelled' ? 'meetings.mail.invited_cancelled' : 'meetings.mail.'.$side.'.'.$this->event)],
             'facts' => $this->facts(),
-            'after' => $this->event === 'cancelled' ? [__('meetings.mail.removed')] : [$this->fit('meetings.mail.'.$side.'.place'), __('meetings.mail.attached')],
-            'actionUrl' => $this->forManager ? $this->page() : MeetingOffer::url($this->meeting->offer),
-            'actionLabel' => $this->forManager ? $this->pageName() : __('meetings.mail.action.'.$this->event),
-        ];
+            'after' => $this->after($side),
+            'actionUrl' => $url,
+            'actionLabel' => $label,
+        ] + $this->platform();
+    }
+
+    /**
+     * تذكير الجهة يحمل رابط الدخول إلى المنصة أيضًا، ولا حساب للمدعو.
+     *
+     * @return array<string, string>
+     */
+    private function platform(): array
+    {
+        if (! $this->isReminder() || $this->forManager || $this->invited) {
+            return [];
+        }
+
+        return ['secondUrl' => route('login'), 'secondLabel' => __('meetings.mail.platform')];
+    }
+
+    private function isReminder(): bool
+    {
+        return in_array($this->event, self::REMINDERS, true);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function after(string $side): array
+    {
+        if ($this->event === 'cancelled') {
+            return [__('meetings.mail.removed')];
+        }
+
+        $invited = $this->invited ? [__('meetings.mail.invited', ['name' => $this->invitedBy, 'project' => $this->meeting->text('project')])] : [];
+
+        $platform = $this->isReminder() && ! $this->forManager && ! $this->invited ? [__('meetings.mail.platform_note')] : [];
+
+        return [...$invited, $this->fit('meetings.mail.'.$side.'.place'), ...$platform, ...($this->isReminder() ? [] : [__('meetings.mail.attached')])];
+    }
+
+    /**
+     * زر الرسالة: لمن حجز رابط موعده، وللمدعو حفظه في تقويمه، وللمدير صفحة مواعيده.
+     *
+     * @return array{?string, ?string}
+     */
+    private function action(): array
+    {
+        if ($this->forManager) {
+            return [$this->page(), $this->pageName()];
+        }
+
+        if ($this->invited) {
+            return $this->event === 'cancelled' ? [null, null] : [CalendarFile::google($this->meeting, CalendarFile::title($this->meeting)), __('meetings.google')];
+        }
+
+        return [MeetingOffer::url($this->meeting->offer, $this->meeting->kind), __('meetings.mail.action.'.$this->event)];
     }
 
     private function fit(string $key): string
@@ -74,6 +142,11 @@ class MeetingMail extends PortalMail
 
     private function title(): string
     {
+        // اجتماع الانطلاق يُعرف باسم مشروعه، ومن دُعي إليه يصله عنوان الدعوة.
+        if ($this->meeting->isKickoff()) {
+            return __('meetings.mail.kickoff.'.($this->invited && $this->event === 'booked' ? 'invite' : $this->event), ['project' => Readable::text($this->meeting->text('project'))]);
+        }
+
         return __('meetings.mail.title.'.$this->event, ['organisation' => $this->meeting->text('organisation')]);
     }
 
