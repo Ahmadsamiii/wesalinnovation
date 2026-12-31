@@ -45,8 +45,8 @@ html:has(.open-page){scroll-padding-top:16px}
 .mt-form .field:first-of-type,.mt-form .button{grid-column:1/-1}
 .mt-form .button{min-height:52px;font-size:16px}
 [dir=rtl] .mt-form .input[dir=ltr]{text-align:right}
-.mt-guests{grid-column:1/-1;display:grid;gap:10px;min-width:0}
-.mt-guests strong{font-size:16px;font-weight:800}
+.mt-guests{display:grid;gap:10px;min-width:0}
+.mt-guests h2{margin:0;font-size:18px}
 .mt-guests p{margin:0}
 .mt-guest-add{display:grid;gap:12px;min-width:0}
 .mt-guest-add>summary{list-style:none;justify-self:start;cursor:pointer}

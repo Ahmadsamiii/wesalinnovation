@@ -148,10 +148,12 @@ class KickoffTest extends MeetingTestCase
     {
         $this->bookKickoff(['guests' => [['name' => 'خالد', 'email' => '']]])->assertSessionHasErrors('guests.0.email');
         $this->bookKickoff(['guests' => [['name' => 'خالد', 'email' => 'OWNER@example.org']]])->assertSessionHasErrors('guests.0.email');
-        $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'a@example.org'], ['name' => 'ب', 'email' => 'a@example.org']]])->assertSessionHasErrors('guests.1.email');
         $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'not-an-email']]])->assertSessionHasErrors('guests.0.email');
-
         $this->assertSame(0, Meeting::count());
+
+        // الحجز يقبل مدعوًا واحدًا، وما زاد يُهمل.
+        $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'a@example.org'], ['name' => 'ب', 'email' => 'b@example.org']]])->assertSessionHasNoErrors();
+        $this->assertSame(['a@example.org'], array_column(Meeting::current('TESTOFFR', 'kickoff')->guests, 'email'));
     }
 
     public function test_the_offer_meeting_has_no_invitees(): void
@@ -232,15 +234,20 @@ class KickoffTest extends MeetingTestCase
 
     public function test_a_data_fix_does_not_mail_the_invitees_again_and_a_removed_one_is_told(): void
     {
-        $guests = [['name' => 'خالد', 'email' => 'one@example.org'], ['name' => 'نورة', 'email' => 'two@example.org']];
-        $this->bookKickoff(['guests' => $guests]);
+        $guest = ['name' => 'خالد', 'email' => 'one@example.org'];
+        $this->bookKickoff(['guests' => [$guest]]);
         Mail::fake();
 
-        $this->post($this->url(['change' => 1]), ['day' => self::MONDAY, 'time' => 10, 'name' => 'سلمى الجديدة', 'email' => 'owner@example.org', 'guests' => [$guests[0], ['name' => 'فهد', 'email' => 'three@example.org']]]);
-
+        // تصحيح اسم الحاجز والمدعو نفسه: لا يصل المدعو شيء.
+        $this->post($this->url(['change' => 1]), ['day' => self::MONDAY, 'time' => 10, 'name' => 'سلمى الجديدة', 'email' => 'owner@example.org', 'guests' => [$guest]]);
+        $this->flushMail();
         Mail::assertNotSent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->hasTo('one@example.org'));
+
+        // استبدال المدعو: يُدعى الجديد ويُخبر القديم بالإلغاء.
+        $this->post($this->url(['change' => 1]), ['day' => self::MONDAY, 'time' => 10, 'name' => 'سلمى الجديدة', 'email' => 'owner@example.org', 'guests' => [['name' => 'فهد', 'email' => 'three@example.org']]]);
+        $this->flushMail();
         Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->hasTo('three@example.org') && $mail->event === 'booked');
-        Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->hasTo('two@example.org') && $mail->event === 'cancelled' && $mail->invited);
+        Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->hasTo('one@example.org') && $mail->event === 'cancelled' && $mail->invited);
     }
 
     public function test_cancelling_forgets_the_invitees_after_telling_them(): void

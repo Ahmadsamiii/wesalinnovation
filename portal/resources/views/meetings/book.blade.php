@@ -60,7 +60,7 @@
                     <small>{{ __('meetings.length') }}{{ __('meetings.comma') }}{{ __('meetings.zone') }}</small>
                 </div>
                 {{-- من يفتح الرابط لتغيير الموعد لا يرى بيانات من حجزه. --}}
-                <form class="mt-form" method="post" action="{{ $to([]) }}" novalidate>
+                <form class="mt-form" id="booking-form" method="post" action="{{ $to([]) }}" novalidate>
                     <input type="hidden" name="day" value="{{ $day }}">
                     <input type="hidden" name="time" value="{{ $start->hour }}">
                     @foreach (['name' => ['text', 'name'], 'email' => ['email', 'email'], 'phone' => ['tel', 'tel']] as $field => [$type, $auto])
@@ -71,16 +71,12 @@
                             <x-error :field="$field" :id="$field.'-error'" />
                         </div>
                     @endforeach
-                    @if ($offer->isKickoff())
-                        <div class="mt-guests">
-                            <strong>{{ __('meetings.guests.title') }}</strong>
-                            <p class="muted">{{ __('meetings.guests.about') }}@if ($current) {{ __('meetings.guests.replace') }}@endif</p>
-                            @include('meetings.guest', ['i' => 0])
-                        </div>
-                    @endif
                     <button class="button primary"><span>{{ __('meetings.confirm') }}</span><x-icon name="next" /></button>
                 </form>
             </section>
+            @if ($offer->isKickoff())
+                @include('meetings.guest')
+            @endif
         @endif
     @endif
 </x-open-page>

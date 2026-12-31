@@ -86,9 +86,9 @@ return [
     ],
     'guests' => [
         'title' => 'Who is joining you (optional)',
-        'add' => 'Invite someone', 'add_more' => 'Invite someone else',
-        'about' => 'Enter the name and email of each person attending. They get an invitation with the time and a calendar file, then two reminders before the meeting.',
-        'replace' => 'The people you enter here replace those invited before.',
+        'add' => 'Invite someone',
+        'about' => 'You can invite one person to join the meeting. They get an invitation with the time and a calendar file, then two reminders.',
+        'after' => 'The invitation is sent when you press the confirm button above.',
         'name' => 'Name', 'email' => 'Email', 'invited' => 'People invited: :count',
         'incomplete' => 'Enter both the name and the email, or leave both empty.',
         'same' => 'This is your own email, so there is no need to invite you.',

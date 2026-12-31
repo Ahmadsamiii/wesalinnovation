@@ -25,8 +25,8 @@ class MeetController extends Controller
     /** عدد الأيام المعروضة في المرة الواحدة. */
     private const DAYS = 10;
 
-    /** أكثر من يُدعى مع من حجز. */
-    public const GUESTS = 3;
+    /** من يُدعى مع من حجز من الصفحة: شخص واحد، ويُدعى غيره بعد الحجز. */
+    public const GUESTS = 1;
 
     public function show(Request $request, string $offer): Response
     {
