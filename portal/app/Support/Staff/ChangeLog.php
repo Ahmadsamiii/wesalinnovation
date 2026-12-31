@@ -18,6 +18,7 @@ class ChangeLog
         AuditAction::AccountSuspended, AuditAction::AccountRestored,
         AuditAction::MemberMoved, AuditAction::DepartmentSaved,
         AuditAction::ClientCreated, AuditAction::OwnerStopped, AuditAction::MemberRestored,
+        AuditAction::DutyFactsSaved, AuditAction::DutyRuleSaved, AuditAction::DutyRuleReviewed,
     ];
 
     /**

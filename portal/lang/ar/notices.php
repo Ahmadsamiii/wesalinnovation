@@ -18,6 +18,6 @@ return [
     'empty_unread' => 'لا إشعارات غير مقروءة.',
     'kept' => 'يُحذف كل إشعار بعد :days يومًا.',
     'contracts' => 'عرض العقود',
-    'kind' => ['project' => 'المشاريع', 'contract' => 'العقود', 'meeting' => 'المواعيد'],
+    'kind' => ['project' => 'المشاريع', 'contract' => 'العقود', 'meeting' => 'المواعيد', 'duty' => 'الالتزامات'],
     'period' => ['today' => 'اليوم', 'yesterday' => 'أمس', 'week' => 'هذا الأسبوع', 'earlier' => 'قبل ذلك'],
 ];

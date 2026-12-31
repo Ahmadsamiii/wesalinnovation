@@ -26,6 +26,7 @@ use Tests\Feature\Contracts\ContractTestCase;
 /** كل رسالة ترسلها البوابة الآن، مبنية من صنفها الفعلي ببيانات وهمية. */
 abstract class TemplateTestCase extends ContractTestCase
 {
+    use DutyMailSet;
     use EngagementMailSet;
 
     private const LINK = 'https://example.sa/activate/sample';
@@ -62,6 +63,7 @@ abstract class TemplateTestCase extends ContractTestCase
         return [
             ...$this->accountMails($contract), ...$this->contractMails($contract),
             ...$this->projectMails(), ...$this->meetingMails(), ...$this->engagementMails(self::LINK),
+            ...$this->dutyMails(),
         ];
     }
 

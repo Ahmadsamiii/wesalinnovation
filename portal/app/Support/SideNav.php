@@ -7,6 +7,7 @@ use App\Models\Engagement;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
+use App\Support\Duties\DutyAccess;
 use App\Support\Meetings\Hosts;
 use App\Support\Roles\RoleHolders;
 use Illuminate\Support\Collection;
@@ -28,7 +29,7 @@ class SideNav
     /** ما يقرؤه مقدم الخدمة من المشروع. لا عقد ولا اعتمادات ولا وثائق ولا حسابات. */
     private const TEAM_TABS = ['show', 'roadmap', 'deliverables', 'needs'];
 
-    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'templates' => 'template', 'log' => 'history', 'invite' => 'invite'];
+    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'templates' => 'template', 'duties' => 'cal', 'log' => 'history', 'invite' => 'invite'];
 
     private const LEGAL_ICONS = ['requests' => 'inbox', 'all' => 'contract', 'engagements' => 'user', 'templates' => 'template'];
 
@@ -71,10 +72,28 @@ class SideNav
     /** @return list<Group> */
     public static function admin(User $user, string $tab): array
     {
-        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'log'] : ['invite'];
+        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'duties', 'log'] : ['invite'];
         $items = array_map(fn (string $name): array => self::item(route($name === 'templates' ? 'templates.index' : 'admin.'.$name), __('admin.tabs.'.$name), self::ADMIN_ICONS[$name], $name === $tab), $names);
 
         return [['title' => __('admin.title'), 'items' => $items]];
+    }
+
+    /**
+     * الالتزامات النظامية: القائمة والتقويم والسجل، والإعدادات لمدير النظام وحده.
+     *
+     * @return list<Group>
+     */
+    public static function duties(User $user, string $tab): array
+    {
+        $names = ['list' => ['duties.index', 'list'], 'calendar' => ['duties.calendar', 'cal'], 'archive' => ['duties.archive', 'history']]
+            + (Access::isAdmin($user) ? ['settings' => ['admin.duties', 'key']] : []);
+        $items = [];
+
+        foreach ($names as $name => [$route, $icon]) {
+            $items[] = self::item(route($route), __('duties.nav_item.'.$name), $icon, $name === $tab);
+        }
+
+        return [['title' => __('duties.title'), 'items' => $items]];
     }
 
     /** @return list<Group> */
@@ -107,6 +126,8 @@ class SideNav
         if (Hosts::managedBy($user)->isNotEmpty()) {
             $main[] = self::item(route('meetings.index'), __('meetings.title'), 'cal', $tab === 'meetings');
         }
+
+        DutyAccess::allows($user) && $main[] = self::item(route('duties.index'), __('duties.title'), 'cal', $tab === 'duties');
 
         $projects = ProjectAccess::visibleTo($user)->orderByDesc('id')->limit(self::PROJECTS)->get()
             ->map(fn (Project $project): array => self::item(route('projects.show', $project), $project->displayName(), 'system-projects'))->all();

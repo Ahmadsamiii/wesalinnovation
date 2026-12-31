@@ -15,7 +15,7 @@ final class TemplateList
     public const FIRST = 6;
 
     /** ترتيب الأنظمة. وما يُبنى بعدها ينضم في آخرها. */
-    private const ORDER = ['account', 'projects', 'legal'];
+    private const ORDER = ['account', 'projects', 'legal', 'finance'];
 
     /**
      * @return array{groups: list<array{system: string, title: string, icon: string, count: int, rows: list<array<string, mixed>>}>, found: int, elsewhere: int, audiences: list<string>, states: array<string, int>}

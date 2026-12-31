@@ -80,6 +80,7 @@ Route::middleware('auth')->group(function () {
         require __DIR__.'/admin.php';
         require __DIR__.'/contracts.php';
         require __DIR__.'/engagements.php';
+        require __DIR__.'/duties.php';
 
         Route::controller(NoticeController::class)->prefix('/notices')->name('notices.')->group(function () {
             Route::get('/', 'index')->name('index');

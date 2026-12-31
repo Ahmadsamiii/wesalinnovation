@@ -38,4 +38,11 @@ enum AuditAction: string
     case MessagesRestored = 'messages_restored';
     case MessagesStopped = 'messages_stopped';
     case MessagesStarted = 'messages_started';
+    case DutyFactsSaved = 'duty_facts_saved';
+    case DutyRuleSaved = 'duty_rule_saved';
+    case DutyRuleReviewed = 'duty_rule_reviewed';
+    case DutyDone = 'duty_done';
+    case DutyReopened = 'duty_reopened';
+    case DutyEventAdded = 'duty_event_added';
+    case DutyChecked = 'duty_checked';
 }

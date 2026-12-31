@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DutySettingsController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\RoleController;
@@ -21,11 +22,20 @@ Route::prefix('/admin')->name('admin.')->group(function () {
         Route::get('/roles', [RoleController::class, 'index'])->name('roles');
         Route::get('/log', LogController::class)->name('log');
 
+        // الالتزامات النظامية: بيانات الشركة وقواعد الالتزامات.
+        Route::get('/duties', [DutySettingsController::class, 'index'])->name('duties');
+        Route::get('/duties/rules/new', [DutySettingsController::class, 'create'])->name('duties.new');
+        Route::get('/duties/rules/{rule}', [DutySettingsController::class, 'edit'])->whereNumber('rule')->name('duties.rule');
+
         Route::middleware('throttle:forms')->group(function () {
             Route::post('/users/{user}/roles', [UserController::class, 'roles'])->whereNumber('user')->name('user.roles');
             Route::post('/users/{user}/suspend', [UserController::class, 'suspend'])->whereNumber('user')->name('user.suspend');
             Route::post('/users/{user}/restore', [UserController::class, 'restore'])->whereNumber('user')->name('user.restore');
             Route::post('/roles', [RoleController::class, 'save'])->name('roles.save');
+            Route::post('/duties/facts', [DutySettingsController::class, 'facts'])->name('duties.facts');
+            Route::post('/duties/rules', [DutySettingsController::class, 'store'])->name('duties.store');
+            Route::post('/duties/rules/{rule}', [DutySettingsController::class, 'update'])->whereNumber('rule')->name('duties.update');
+            Route::post('/duties/rules/{rule}/review', [DutySettingsController::class, 'review'])->whereNumber('rule')->name('duties.review');
         });
     });
 });

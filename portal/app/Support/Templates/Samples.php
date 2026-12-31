@@ -3,8 +3,11 @@
 namespace App\Support\Templates;
 
 use App\Enums\AccountKind;
+use App\Enums\DutyKind;
+use App\Enums\DutyOwner;
 use App\Enums\Gender;
 use App\Mail\ContractMail;
+use App\Mail\DutyMail;
 use App\Mail\EngagementCodeMail;
 use App\Mail\EngagementMail;
 use App\Mail\InvitationMail;
@@ -19,6 +22,8 @@ use App\Mail\ReminderMail;
 use App\Mail\SignCodeMail;
 use App\Models\Client;
 use App\Models\Contract;
+use App\Models\DutyOccurrence;
+use App\Models\DutyRule;
 use App\Models\Engagement;
 use App\Models\Meeting;
 use App\Models\OfferApproval;
@@ -27,6 +32,7 @@ use App\Models\ProjectGate;
 use App\Models\User;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\Values;
+use App\Support\Duties\DutyText;
 use App\Support\Engagements\EngagementFacts;
 use App\Support\Meetings\MeetingTime;
 use App\Support\Projects\WorkingDays;
@@ -47,6 +53,8 @@ final class Samples
     private const DAYS = 60;
 
     private const MONTHS = 12;
+
+    private const DUTY_DAYS = 7;
 
     /**
      * قيمة كل متغير في الفهرس.
@@ -72,7 +80,7 @@ final class Samples
             'entity_data' => $text['licence'], 'signatory_data' => $text['person'], 'attachment_data' => $text['attachment'],
             'day' => MeetingTime::day(self::moment()), 'time' => MeetingTime::range(self::moment()), 'length' => __('meetings.length'),
             'system' => route('home'), 'link' => route('home'), 'minutes' => (string) config('portal.code_minutes'), 'hours' => (string) config('portal.invite_hours'),
-            'year' => (string) now('Asia/Riyadh')->year,
+            'year' => (string) now('Asia/Riyadh')->year, 'left' => DutyText::left(self::DAYS), 'due' => $later, 'duty_owner' => DutyOwner::Accountant->label(),
             'provider' => $text['provider'][$look], 'starts_on' => $date, 'launched_on' => $date, 'returned_on' => $date, 'expected_end' => $later, 'ends_on' => $later,
             'support_months' => EngagementFacts::months(self::MONTHS), 'read_days' => (string) config('engagements.read_days'),
         ] + array_filter($text, is_string(...));
@@ -92,6 +100,7 @@ final class Samples
             'owner' => new OwnerApprovedMail(self::approval($reader), $key === 'activation' ? route('home') : null),
             'approval' => new ManagerNoticeMail(self::approval($reader), $key),
             'project' => new ProjectNoticeMail(self::project(), $key, self::gate(['gate_last' => 0, 'gate_reminder' => 1][$key] ?? 3)),
+            'duty' => new DutyMail(self::duty($key), $key, 'd7'),
             'meeting' => new MeetingMail(self::meeting(), substr($key, strpos($key, '_') + 1), str_starts_with($key, 'manager_')),
         };
 
@@ -158,6 +167,19 @@ final class Samples
             'email' => self::EMAIL, 'service' => $text['service'], 'starts_on' => now('Asia/Riyadh')->toDateString(), 'days' => self::DAYS, 'support_months' => $support ? self::MONTHS : null,
             'ends_on' => now('Asia/Riyadh')->addDays(self::DAYS)->toDateString(), 'effective_at' => now(),
         ])->setRelation('project', self::project());
+    }
+
+    /** موعد التزام مخترع، قبل أيام من حلوله. فيه ما لا يخرج إلى بيانات حقيقية. */
+    private static function duty(string $key): DutyOccurrence
+    {
+        $text = __('message_templates.samples');
+        $rule = (new DutyRule)->forceFill([
+            'name' => $text['duty'], 'name_en' => $text['duty'], 'authority' => $text['authority'], 'authority_en' => $text['authority'], 'owner' => DutyOwner::Accountant, 'kind' => DutyKind::Finance,
+        ]);
+
+        return (new DutyOccurrence)->forceFill([
+            'id' => self::NOBODY, 'period' => null, 'due_on' => WorkingDays::today()->addDays($key === 'before' ? self::DUTY_DAYS : ($key === 'last' ? 1 : -self::DUTY_DAYS)),
+        ])->setRelation('rule', $rule);
     }
 
     private static function contract(): Contract

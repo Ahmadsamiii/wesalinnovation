@@ -76,6 +76,13 @@ $meeting = fn (string $event, bool $manager): array => [
         + ($manager ? ['contact' => 'name', 'email' => 'email', 'phone' => 'phone'] : ['manager' => 'manager'])),
 ];
 
+// الالتزامات النظامية: تذكير مسؤول الالتزام قبل موعده وعند تأخره، وخبر التأخر للمدير التنفيذي. لا بيانات مالية ولا شخصية في أي منها.
+$duty = fn (string $key, string $to): array => [
+    'system' => 'finance', 'to' => $to, 'place' => ['authority'], 'must' => ['duty'], 'subject' => 'duty_mail.lines.'.$key.'.0', 'lines' => ['duty_mail.lines.'.$key.'.1'],
+    'action' => 'duty_mail.action', 'note' => 'duty_mail.review', 'vars' => ['duty', 'left', 'due', 'authority', 'duty_owner'],
+    'facts' => ['authority' => 'duty_mail.fact.authority', 'due' => 'duty_mail.fact.due', 'duty_owner' => 'duty_mail.fact.owner'],
+];
+
 $account = fn (string $subject, array $lines, array $more): array => $more + $locked + [
     'system' => 'account', 'to' => 'holder', 'place' => [], 'subject' => $subject, 'lines' => $lines, 'facts' => [], 'note' => 'portal.mail.ignore',
 ];
@@ -175,6 +182,10 @@ return [
         'project.comment' => $project('comment', 'both'),
         'project.need_done' => $project('need_done', 'manager'),
         'project.invoice' => $project('invoice', 'owner', false),
+        'duty.before' => $duty('before', 'duty_owner'),
+        'duty.last' => $duty('last', 'duty_owner'),
+        'duty.late' => $duty('late', 'duty_owner'),
+        'duty.late_ceo' => $duty('late_ceo', 'ceo'),
         'meeting.guest_booked' => $meeting('booked', false),
         'meeting.guest_moved' => $meeting('moved', false),
         'meeting.guest_cancelled' => $meeting('cancelled', false),
@@ -196,7 +207,7 @@ return [
         'signer' => ['clients', 'managers'], 'parties' => ['clients', 'managers', 'specialists'], 'members' => ['clients', 'staff'], 'both' => ['clients', 'managers'],
         'manager' => ['managers'], 'ceo' => ['managers'], 'admin' => ['managers'], 'lawyer' => ['specialists'],
         'provider' => ['providers'], 'engagement_signer' => ['providers', 'managers'],
-        'step' => ['clients', 'managers', 'specialists'], 'successor' => ['managers', 'specialists'],
+        'duty_owner' => ['managers', 'specialists'], 'step' => ['clients', 'managers', 'specialists'], 'successor' => ['managers', 'specialists'],
     ],
 
     // القالب العام: حقول كل نسخة ومواضعها في ملفات اللغة.

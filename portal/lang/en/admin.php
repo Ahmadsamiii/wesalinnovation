@@ -8,6 +8,7 @@ return [
         'users' => 'Employees',
         'roles' => 'Roles and backups',
         'templates' => 'Message templates',
+        'duties' => 'Statutory duties',
         'log' => 'Change log',
         'invite' => 'Invite an employee',
     ],
@@ -153,6 +154,9 @@ return [
             'client_created' => 'Client account created',
             'owner_stopped' => 'Client access to a project stopped',
             'member_restored' => 'Client access to a project restored',
+            'duty_facts_saved' => 'Company details for duties saved',
+            'duty_rule_saved' => 'A duty rule was saved',
+            'duty_rule_reviewed' => 'The specialist review confirmation of a duty rule changed',
         ],
     ],
 ];

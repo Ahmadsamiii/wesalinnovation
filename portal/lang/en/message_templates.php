@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'systems' => ['account' => 'Account and sign-in', 'legal' => 'Contracts and legal affairs', 'projects' => 'Projects and meetings'],
+    'systems' => ['account' => 'Account and sign-in', 'legal' => 'Contracts and legal affairs', 'projects' => 'Projects and meetings', 'finance' => 'Statutory duties'],
 
     'general' => ['General template', 'Used in every email.'],
 
@@ -104,6 +104,13 @@ return [
         'invoice' => ['Invoice issued', 'When an invoice is uploaded for the client.'],
     ],
 
+    'duty' => [
+        'before' => ['Statutory duty approaching', '30 days and 7 days before the due date, for a rule a specialist has reviewed.'],
+        'last' => ['Last day before a duty is due', 'One day before the due date, or on it.'],
+        'late' => ['Duty is late', 'Once after the due date passes without its completion recorded.'],
+        'late_ceo' => ['Duty is late, to the CEO', 'Once with the late message, for information.'],
+    ],
+
     'meeting' => [
         'guest_booked' => ['Meeting confirmed, to the client', 'When a meeting is booked.'],
         'guest_moved' => ['Meeting rescheduled, to the client', 'When another time is chosen.'],
@@ -116,7 +123,7 @@ return [
     'to' => [
         'holder' => 'Account holder', 'owner' => 'Project owner', 'signatory' => 'Authorized signatory', 'guest' => 'Client representative', 'signer' => 'Person signing the contract',
         'parties' => 'Contract parties', 'members' => 'New project member', 'both' => 'Project owner or manager', 'manager' => 'Project manager', 'ceo' => 'CEO',
-        'admin' => 'System administrator', 'lawyer' => 'Lawyer', 'step' => 'Person the contract waits for', 'successor' => 'New role holder',
+        'admin' => 'System administrator', 'duty_owner' => 'The duty owner', 'lawyer' => 'Lawyer', 'step' => 'Person the contract waits for', 'successor' => 'New role holder',
         'provider' => 'Service provider', 'engagement_signer' => 'Person signing the services contract',
     ],
 
@@ -132,7 +139,7 @@ return [
         'day' => 'meeting day', 'time' => 'meeting time', 'length' => 'meeting length', 'organisation' => 'client name', 'contact' => 'client representative name',
         'minutes' => 'minutes valid', 'hours' => 'hours valid', 'name' => 'title and name', 'year' => 'year', 'code' => 'code', 'link' => 'link',
         'provider' => 'service provider name', 'service' => 'service', 'starts_on' => 'start date', 'support_months' => 'operation and support period',
-        'launched_on' => 'launch date', 'expected_end' => 'expected end date', 'ends_on' => 'end date', 'returned_on' => 'return date', 'read_days' => 'days the contract stays readable',
+        'launched_on' => 'launch date', 'expected_end' => 'expected end date', 'ends_on' => 'end date', 'returned_on' => 'return date', 'duty' => 'duty name and period', 'left' => 'days left or passed', 'due' => 'duty due date', 'authority' => 'authority', 'duty_owner' => 'duty owner', 'read_days' => 'days the contract stays readable',
     ],
 
     'fields' => [
@@ -154,7 +161,7 @@ return [
         'project' => 'Initiatives Platform', 'entity' => 'Initiatives Association', 'item' => 'Project plan', 'note' => 'A valid authorization letter needs to be attached.',
         'summary' => 'Digital platform development. Phases: analysis, design and development.', 'signatory' => 'Abdullah Mazen, General Manager', 'step' => 'Contract signature',
         'licence' => 'Licence number and national address', 'person' => 'Name, title, email and mobile', 'attachment' => 'Signing authorization letter',
-        'role' => ['m' => 'Project owner', 'f' => 'Project owner'],
+        'role' => ['m' => 'Project owner', 'f' => 'Project owner'], 'duty' => 'Zakat return', 'authority' => 'Zakat, Tax and Customs Authority',
     ],
 
     'brand' => 'Wesal Innovation',

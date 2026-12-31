@@ -28,3 +28,5 @@ Schedule::command('portal:gates')->hourly()->withoutOverlapping(30);
 Schedule::command('portal:contract-reminders')->dailyAt('10:00')->timezone('Asia/Riyadh')->withoutOverlapping(60);
 
 Schedule::command('portal:engagement-reminders')->dailyAt('10:05')->timezone('Asia/Riyadh')->withoutOverlapping(60);
+// مواعيد الالتزامات النظامية وتذكيراتها: يوميًا بعد تذكير العقود.
+Schedule::command('portal:duty-reminders')->dailyAt('10:10')->timezone('Asia/Riyadh')->withoutOverlapping(60);
