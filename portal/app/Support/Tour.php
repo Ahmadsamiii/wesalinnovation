@@ -9,6 +9,12 @@ class Tour
 {
     public const NAMES = ['home', 'manager', 'owner', 'viewer'];
 
+    /** الجولات مكتوبة لموظفي وصال وللعملاء، فلا تُعرض لمقدم الخدمة ولا زر إعادتها. */
+    public static function offered(User $user): bool
+    {
+        return ! $user->isProvider();
+    }
+
     /** تُعرض وحدها أول مرة، ومن طلب إعادتها من صفحة أخرى يصل بهذا الوسيط. */
     public static function starts(User $user, string $name): bool
     {

@@ -22,7 +22,9 @@
                 <li><a href="{{ route('language', $code) }}" @if ($code === app()->getLocale()) aria-current="true" @endif><x-icon name="check" /><span>{{ $name }}</span></a></li>
             @endforeach
         </ul>
-        <a class="menu-tour" href="{{ App\Support\Tour::url($user) }}" data-tour-replay><x-icon name="route" /><span>{{ __('guide.tour.replay') }}</span></a>
+        @if (App\Support\Tour::offered($user))
+            <a class="menu-tour" href="{{ App\Support\Tour::url($user) }}" data-tour-replay><x-icon name="route" /><span>{{ __('guide.tour.replay') }}</span></a>
+        @endif
         <form method="post" action="{{ route('logout') }}">@csrf<button><x-icon name="exit" /><span>{{ __('portal.sign_out') }}</span></button></form>
     </div>
 </details>

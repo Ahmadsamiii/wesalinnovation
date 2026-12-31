@@ -26,3 +26,5 @@ Schedule::call(function (): void {
 Schedule::command('portal:gates')->hourly()->withoutOverlapping(30);
 
 Schedule::command('portal:contract-reminders')->dailyAt('10:00')->timezone('Asia/Riyadh')->withoutOverlapping(60);
+
+Schedule::command('portal:engagement-reminders')->dailyAt('10:05')->timezone('Asia/Riyadh')->withoutOverlapping(60);

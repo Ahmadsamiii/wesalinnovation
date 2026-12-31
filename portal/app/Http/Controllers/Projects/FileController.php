@@ -72,8 +72,10 @@ class FileController extends ProjectBaseController
 
     public function download(Request $request, Project $project, ProjectFile $file): StreamedResponse
     {
-        $this->role($request, $project);
-        abort_unless($file->project_id === $project->id && Storage::disk('local')->exists($file->path), 404);
+        $role = $this->role($request, $project);
+        abort_unless($file->project_id === $project->id, 404);
+        abort_unless(ProjectFiles::readable($file, $role), 403);
+        abort_unless(Storage::disk('local')->exists($file->path), 404);
 
         return Storage::disk('local')->download($file->path, $file->original_name);
     }

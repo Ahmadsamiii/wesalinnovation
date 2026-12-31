@@ -21,17 +21,19 @@
         <p class="clock"><x-icon name="clock" /><span>{{ __('portal.home.riyadh') }}</span> <bdi data-clock="{{ $locale }}">{{ $now->locale($locale)->isoFormat(\App\Support\DayFormat::time(true)) }}</bdi></p>
     </section>
     @includeIf('contracts._tasks')
+    @includeWhen($user->isProvider(), 'engagements._mine')
     @if ($projects->isNotEmpty())
         <section class="page" data-tour="projects" aria-labelledby="projects-title">
             <h2 id="projects-title">{{ __('projects.mine') }}</h2>
             <ul class="systems">
                 @foreach ($projects as $project)
-                    @php($step = App\Support\Projects\NextStep::of($project, $user, App\Support\ProjectAccess::role($user, $project)))
+                    @php($role = App\Support\ProjectAccess::role($user, $project))
+                    @php($step = App\Support\Projects\NextStep::of($project, $user, $role))
                     <li>
                         <span class="system-icon"><x-icon name="system-projects" /></span>
                         <h3><a href="{{ route('projects.show', $project) }}">{{ $project->displayName() }}</a></h3>
                         @if ($step)<p>{{ __($step['mine'] ? 'guide.now' : 'guide.waiting') }}: {{ $step['title'] }}</p>@endif
-                        <div class="tags"><span class="tag">{{ __('projects.status.'.$project->status) }}</span></div>
+                        <div class="tags"><span class="tag">{{ $project->statusFor($role) }}</span></div>
                     </li>
                 @endforeach
             </ul>

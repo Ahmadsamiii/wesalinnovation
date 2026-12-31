@@ -22,15 +22,17 @@
                             @foreach ($files->get($item->id, collect()) as $file)
                                 <x-file :file="$file" :project="$project" version />
                             @endforeach
-                            <div class="folds">
-                                @if ($manages && App\Support\Projects\ProjectFiles::accepts($item))
-                                    <details class="fold" @if ($item->status === 'changes') open @endif>
-                                        <summary><x-icon name="up" /><span>{{ __('projects.upload.new_version') }}</span></summary>
-                                        @include('projects._upload', ['action' => route('projects.deliverables.upload', [$project, $item->id]), 'label' => __('projects.files.pick')])
-                                    </details>
-                                @endif
-                                @include('projects._comments', ['items' => $comments->get($item->id, collect()), 'field' => 'deliverable', 'id' => $item->id])
-                            </div>
+                            @if ($role !== 'team')
+                                <div class="folds">
+                                    @if ($manages && App\Support\Projects\ProjectFiles::accepts($item))
+                                        <details class="fold" @if ($item->status === 'changes') open @endif>
+                                            <summary><x-icon name="up" /><span>{{ __('projects.upload.new_version') }}</span></summary>
+                                            @include('projects._upload', ['action' => route('projects.deliverables.upload', [$project, $item->id]), 'label' => __('projects.files.pick')])
+                                        </details>
+                                    @endif
+                                    @include('projects._comments', ['items' => $comments->get($item->id, collect()), 'field' => 'deliverable', 'id' => $item->id])
+                                </div>
+                            @endif
                         </div>
                     </li>
                 @endforeach

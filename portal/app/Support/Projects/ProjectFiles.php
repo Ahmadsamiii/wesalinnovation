@@ -52,6 +52,12 @@ class ProjectFiles
         return $file;
     }
 
+    /** مقدم الخدمة يقرأ ملفات العمل وحدها: المخرجات، والمطلوب من الجهة. ولا يقرأ عقدًا ولا عرضًا ولا فاتورة. */
+    public static function readable(ProjectFile $file, string $role): bool
+    {
+        return $role !== 'team' || in_array($file->category, ['deliverable', 'need'], true);
+    }
+
     /** لا نسخة جديدة لمخرج تم اعتماده، ولا لمخرج ينتظر قرار العميل الآن. */
     public static function accepts(ProjectDeliverable $deliverable): bool
     {

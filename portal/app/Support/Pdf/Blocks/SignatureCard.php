@@ -12,7 +12,7 @@ use App\Support\Pdf\ShapedText;
 use App\Support\Pdf\TextStyle;
 use App\Support\Pdf\Theme;
 
-/** بطاقة طرف: اسم الجهة، ثم بيانات الموقّع، ثم خانة للتوقيع وخانة للختم. */
+/** بطاقة طرف: اسم الجهة، ثم بيانات الموقّع، ثم خانة للتوقيع وخانة للختم. بطاقة الفرد اسمه وتاريخ توقيعه وتوقيعه، بلا صفة ولا ختم. */
 class SignatureCard
 {
     /** مساحة الخانتين مع الفراغ فوقهما وتحتهما. */
@@ -37,6 +37,9 @@ class SignatureCard
     private const ROW_PADDING = 1.7;
 
     private const LABEL_WIDTH = 24;
+
+    /** خانة لم تُعبأ في بطاقة الفرد. */
+    private const DOTS = '....................';
 
     private const BOX_HEIGHT = 41;
 
@@ -73,6 +76,8 @@ class SignatureCard
 
     private string $sealName;
 
+    private bool $isIndividual;
+
     /** @param array<string, string> $labels */
     public function __construct(array $labels, array $party, Layout $layout)
     {
@@ -80,8 +85,10 @@ class SignatureCard
         $width = $layout->width - 2 * self::PADDING;
         $label = Theme::body()->colored(Theme::MUTED);
 
+        $this->isIndividual = $party['individual'] ?? false;
+        $blank = $this->isIndividual ? self::DOTS : $labels['blank'];
         $this->party = $type->text($party['party'], self::partyStyle());
-        $this->entity = $type->text(filled($party['entity'] ?? null) ? $party['entity'] : $labels['blank'], self::entityStyle())->balanced($width);
+        $this->entity = $type->text(filled($party['entity'] ?? null) ? $party['entity'] : $blank, self::entityStyle())->balanced($width);
         $this->captions = array_map(fn (string $key) => $type->text($labels[$key], self::captionStyle()), ['signature' => 'signature', 'seal' => 'seal']);
         $this->strokes = $party['strokes'] ?? null;
         $this->ink = isset($this->strokes['image'])
@@ -90,8 +97,8 @@ class SignatureCard
         $this->seal = $party['seal'] ?? null;
         $this->sealName = 'seal '.$party['party'];
 
-        foreach (['name', 'title', 'date'] as $key) {
-            $value = filled($party[$key] ?? null) ? $party[$key] : $labels[$key === 'date' ? 'auto' : 'blank'];
+        foreach ($this->isIndividual ? ['name', 'date'] : ['name', 'title', 'date'] as $key) {
+            $value = filled($party[$key] ?? null) ? $party[$key] : ($key === 'date' ? $labels['auto'] : $blank);
             $this->rows[] = [
                 $type->text($labels[$key], $label)->lines(self::LABEL_WIDTH),
                 $type->text($value, Theme::body()->weighing(700))->lines($width - self::LABEL_WIDTH),
@@ -146,15 +153,20 @@ class SignatureCard
 
     private function drawSigning(Canvas $canvas, Column $inner, float $top): void
     {
-        $width = ($inner->width - self::BOX_GAP) / 2;
+        $width = $this->isIndividual ? $inner->width : ($inner->width - self::BOX_GAP) / 2;
         $signature = $this->drawBox($canvas, $inner->inner(0, $width), $top + 5, 'signature');
-        $seal = $this->drawBox($canvas, $inner->inner($width + self::BOX_GAP, $width), $top + 5, 'seal');
 
         if ($this->ink !== null) {
             $canvas->image($this->inkName, $this->ink['image'], self::fitted($signature, $this->ink['ratio']));
         } elseif ($this->strokes !== null) {
             $this->drawStrokes($canvas, $signature);
         }
+
+        if ($this->isIndividual) {
+            return;
+        }
+
+        $seal = $this->drawBox($canvas, $inner->inner($width + self::BOX_GAP, $width), $top + 5, 'seal');
 
         if ($this->seal !== null) {
             $canvas->image($this->sealName, $this->seal['image'], self::fitted($seal, $this->seal['ratio']));

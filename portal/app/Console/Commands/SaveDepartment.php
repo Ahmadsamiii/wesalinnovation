@@ -41,8 +41,8 @@ class SaveDepartment extends Command
         if (($email = $this->option('manager')) !== null) {
             $manager = $email === '' ? null : User::where('email', mb_strtolower($email))->first();
 
-            if ($email !== '' && $manager === null) {
-                return $this->refuse('No account for '.$email);
+            if ($email !== '' && ! $manager?->isStaff()) {
+                return $this->refuse('No staff account for '.$email);
             }
 
             $department->manager_id = $manager?->id;

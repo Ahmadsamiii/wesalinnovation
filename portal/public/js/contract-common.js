@@ -66,5 +66,17 @@
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const glide = calm ? 'auto' : 'smooth';
 
+    /* على الجوال: زر الملاحظة في الشريط الثابت يفتح نموذجها في لوحة القرار ويقف فيه. وبلا برمجة ينقل إليها. */
+    all('[data-open-return]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            const form = document.querySelector('.decision details.ask form[action$="/return"]');
+            if (!form) { return; }
+            event.preventDefault();
+            form.closest('details').open = true;
+            form.querySelector('textarea').focus({ preventScroll: true });
+            form.scrollIntoView({ block: 'center', behavior: glide });
+        });
+    });
+
     window.Contract = { glide: glide, all: all, request: request, show: show, kept: kept, once: once };
 })();

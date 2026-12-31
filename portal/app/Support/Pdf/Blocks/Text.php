@@ -31,7 +31,8 @@ class Text extends Block
 
     private float $numberWidth = 0;
 
-    public function __construct(string $text, ?string $number, Layout $layout)
+    /** @param bool $leadsNext فقرة لا تُترك في صفحة وما بعدها في صفحة أخرى */
+    public function __construct(string $text, ?string $number, Layout $layout, private bool $leadsNext = false)
     {
         $this->style = Theme::body();
 
@@ -51,6 +52,11 @@ class Text extends Block
     public function marginBottom(): float
     {
         return $this->numberWidth > 0 ? 1.5 : 2;
+    }
+
+    public function leadsNext(): bool
+    {
+        return $this->leadsNext;
     }
 
     public function leadingHeight(): float

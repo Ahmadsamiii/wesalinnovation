@@ -85,7 +85,8 @@ class DocumentBlocks
 
         return array_filter([
             new Heading($this->label('signatures'), null, $this->layout),
-            $agreed === '' ? null : new Text($agreed, null, $this->layout),
+            // العنوان والإقرار والبطاقتان في صفحة واحدة، فلا يُوقَّع في صفحة ليس فيها ما وُقّع عليه.
+            $agreed === '' ? null : new Text($agreed, null, $this->layout, leadsNext: true),
             new Signatures(trans('contract_pdf.signature', [], $this->locale), [
                 [...$company, 'party' => $this->label('first_party'),
                     'entity' => $company['entity'] ?? config("company.{$this->locale}.name"),

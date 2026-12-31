@@ -27,7 +27,7 @@ class Suspension
             RoleChanges::lock();
             $user = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
             $reason = match (true) {
-                $user->isClient() => 'client',
+                ! $user->isStaff() => 'client',
                 $by !== null && $by->is($user) => 'self',
                 $user->status === UserStatus::Suspended => 'already',
                 RoleChanges::isLast($user, PortalSystem::Admin, 'system_admin') => 'last_admin',
@@ -54,7 +54,7 @@ class Suspension
         return DB::transaction(function () use ($user, $by): bool {
             $user = User::whereKey($user->id)->lockForUpdate()->firstOrFail();
 
-            if ($user->isClient() || $user->status !== UserStatus::Suspended) {
+            if (! $user->isStaff() || $user->status !== UserStatus::Suspended) {
                 return false;
             }
 

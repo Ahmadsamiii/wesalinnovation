@@ -65,7 +65,7 @@ class ApprovalIntake
     /**
      * صاحب بريد له حساب يُربط بالمشروع دون حساب ثانٍ، ولا يتغير شيء في حسابه.
      * وصفحة العرض لا تتحقق ممن يكتب البريد، فلا يُنشأ منها حساب على نطاق الشركة،
-     * ولا يُربط حساب موقوف. في الحالتين يُنشأ المشروع ويقرر مديره.
+     * ولا يُربط حساب موقوف، ولا حساب مقدم خدمة. وفي كلها يُنشأ المشروع ويقرر مديره.
      *
      * @param  array<string, string>  $approver
      * @return array{?User, string}
@@ -77,6 +77,10 @@ class ApprovalIntake
 
         if ($user?->status === UserStatus::Suspended) {
             return [null, 'suspended_account'];
+        }
+
+        if ($user?->isProvider()) {
+            return [null, 'provider_account'];
         }
 
         if ($user === null && CompanyEmail::isCompany($email)) {

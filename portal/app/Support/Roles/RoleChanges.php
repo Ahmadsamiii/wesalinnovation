@@ -30,7 +30,7 @@ class RoleChanges
      */
     public static function save(User $target, array $wanted, ?User $by, ?string $seen = null): RoleChangeResult
     {
-        if ($target->isClient()) {
+        if (! $target->isStaff()) {
             return RoleChangeResult::refuse('client');
         }
 

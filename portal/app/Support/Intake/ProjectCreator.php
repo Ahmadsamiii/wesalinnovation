@@ -19,7 +19,7 @@ class ProjectCreator
     {
         $manager = User::where('email', mb_strtolower($template['manager']['email']))->first();
 
-        if ($manager === null || $manager->isClient()) {
+        if (! $manager?->isStaff()) {
             throw new IntakeRefused('manager_account_missing');
         }
 

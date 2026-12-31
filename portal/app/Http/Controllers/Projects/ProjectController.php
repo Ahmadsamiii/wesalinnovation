@@ -8,12 +8,18 @@ use App\Support\Projects\Overview;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
-/** شاشات المشروع الست. يراها المالك والمطّلع ومدير المشروع، ولا تعرض قيم المهام ولا التعليقات الداخلية للعميل. */
+/**
+ * شاشات المشروع الست. يراها المالك والمطّلع ومدير المشروع، ولا تعرض قيم المهام ولا التعليقات الداخلية للعميل.
+ * ومقدم الخدمة يرى أربعًا منها: النظرة العامة ومسار المشروع والمخرجات والمطلوب، بلا مبالغ ولا تعليقات.
+ */
 class ProjectController extends ProjectBaseController
 {
+    /** الاعتمادات والوثائق فيها ما بين الشركة والعميل، فلا يفتحها مقدم الخدمة. */
+    private const PARTIES = ['manager', 'owner', 'viewer'];
+
     public function show(Request $request, Project $project): View
     {
-        return $this->page('overview', $request, $project, Overview::of($project));
+        return $this->page('overview', $request, $project, Overview::of($project, $this->role($request, $project)));
     }
 
     public function roadmap(Request $request, Project $project): View
@@ -35,7 +41,7 @@ class ProjectController extends ProjectBaseController
 
     public function approvals(Request $request, Project $project): View
     {
-        $role = $this->role($request, $project);
+        $role = $this->role($request, $project, ...self::PARTIES);
         $gates = $project->gates()->orderBy('working_day')->get();
 
         return $this->page('approvals', $request, $project, [
@@ -57,6 +63,8 @@ class ProjectController extends ProjectBaseController
 
     public function files(Request $request, Project $project): View
     {
+        $this->role($request, $project, ...self::PARTIES);
+
         return $this->page('files', $request, $project, [
             'files' => $project->files()->whereNull('project_deliverable_id')->whereNull('project_need_id')->orderByDesc('id')->get()->groupBy('category'),
             'payments' => $project->payments()->get(),
@@ -76,10 +84,15 @@ class ProjectController extends ProjectBaseController
         ]);
     }
 
-    /** التعليقات الداخلية لا تُقرأ أصلًا لغير مدير المشروع. */
+    /** التعليقات الداخلية لا تُقرأ أصلًا لغير مدير المشروع، ولا يُقرأ لمقدم الخدمة ما بين الشركة والعميل. */
     private function comments(Request $request, Project $project, string $column): mixed
     {
-        $manages = $this->role($request, $project) === 'manager';
+        $role = $this->role($request, $project);
+        $manages = $role === 'manager';
+
+        if ($role === 'team') {
+            return collect();
+        }
 
         return $project->comments()->whereNotNull($column)
             ->when(! $manages, fn ($query) => $query->where('internal', false))

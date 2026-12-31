@@ -61,8 +61,6 @@ return [
         'methods_hint' => 'Choose at least one method. You can choose both.',
         'step' => 'Step :step of 5',
         'language' => 'Preferred display language',
-        'dark' => 'Switch to dark mode',
-        'light' => 'Switch to light mode',
         'arabic' => 'Arabic',
         'english' => 'English',
         'gender' => 'Gender',
@@ -139,6 +137,8 @@ return [
     'riyal' => 'SAR',
 
     'side' => [
+        'dark' => 'Switch to dark mode',
+        'light' => 'Switch to light mode',
         'main' => 'Main menu',
         'open' => 'Open the menu',
         'close' => 'Close the menu',
@@ -266,6 +266,7 @@ return [
         'link_hint' => 'If the button does not work, copy this link into your browser:',
         'staff_invited' => 'Your account is ready. <b>Activate it and set your password</b> to start.',
         'ceo_invited' => 'Your account has been created <b>:as of Wesal Innovation</b>. It opens after you <b>activate it and set a password</b>.',
+        'provider_invited' => 'An account is ready to follow the services contract. <b>Activate it and set your password</b> to start.',
         'client_invited' => 'An account for your organisation is ready to follow the project. <b>Activate it and set your password</b> to start.',
         'code_subject' => 'Your Wesal Portal verification code',
         'code_line' => 'The code is valid for <b>:minutes minutes</b> and works once.',

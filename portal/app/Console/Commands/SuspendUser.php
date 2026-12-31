@@ -26,6 +26,10 @@ class SuspendUser extends Command
             return $this->refuse('This is a client account. Stop it from the project people screen.');
         }
 
+        if ($user->isProvider()) {
+            return $this->refuse('This is a service provider account. It opens and closes with its contract.');
+        }
+
         return $this->option('restore') ? $this->restore($user) : $this->suspend($user);
     }
 

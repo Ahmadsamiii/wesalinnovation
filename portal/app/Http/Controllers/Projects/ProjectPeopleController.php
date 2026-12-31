@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Projects;
 
+use App\Enums\MemberRole;
 use App\Models\Project;
 use App\Models\ProjectMember;
 use App\Support\Projects\Members;
@@ -9,7 +10,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
-/** حسابات العميل: يرى المدير الجميع ويوقف من ليس منهم، ويدعو المالك زملاءه للاطلاع. */
+/** حسابات العميل، وليس منها مقدمو الخدمات، فلهم صفحة فريق المشروع. يرى المدير الجميع ويوقف من ليس منهم، ويدعو المالك زملاءه للاطلاع. */
 class ProjectPeopleController extends ProjectBaseController
 {
     public function index(Request $request, Project $project): View
@@ -19,7 +20,7 @@ class ProjectPeopleController extends ProjectBaseController
 
         return view('projects.people', [
             'user' => $request->user(), 'project' => $project, 'role' => $role, 'manages' => $manages,
-            'members' => $project->members()->with('user')->orderBy('id')
+            'members' => $project->members()->ofClient()->with('user')->orderBy('id')
                 ->when(! $manages, fn ($query) => $query->where('invited_by', $request->user()->id))->get(),
             // بيانات المعتمِد لمدير المشروع وحده.
             'approvals' => $manages ? $project->approvals()->orderBy('id')->get() : collect(),
@@ -76,7 +77,7 @@ class ProjectPeopleController extends ProjectBaseController
     public function restore(Request $request, Project $project, ProjectMember $member): RedirectResponse
     {
         $this->role($request, $project, 'manager');
-        abort_unless($member->project_id === $project->id, 404);
+        abort_unless($member->project_id === $project->id && $member->role !== MemberRole::Team, 404);
         Members::restore($member, $request->user());
 
         return redirect()->route('projects.people', $project)->with('notice', __('projects.people.restored_done'));
@@ -85,8 +86,8 @@ class ProjectPeopleController extends ProjectBaseController
     public function stop(Request $request, Project $project, ProjectMember $member): RedirectResponse
     {
         $role = $this->role($request, $project, 'manager', 'owner');
-        // المالك لا يوقف إلا من دعاه هو.
-        abort_unless($member->project_id === $project->id && ($role === 'manager' || $member->invited_by === $request->user()->id), 404);
+        // المالك لا يوقف إلا من دعاه هو. ومقدم الخدمة ينتهي وصوله بإنهاء عقده، لا من هنا.
+        abort_unless($member->project_id === $project->id && $member->role !== MemberRole::Team && ($role === 'manager' || $member->invited_by === $request->user()->id), 404);
         Members::stop($member, $request->user());
 
         return redirect()->route('projects.people', $project)->with('notice', __('projects.people.stopped_done'));

@@ -178,3 +178,13 @@ f=~/wesal-backups/portal/db-<التاريخ>.sql.gz; gzip -t "$f" && php artisan
 ```sql
 DELETE FROM role_assignments WHERE system IN ('admin', 'management');
 ```
+
+والتراجع إلى إصدار أقدم من عقود مقدمي الخدمات يلزم قبله إزالة دور الفريق وحسابات مقدمي الخدمات من
+أمامه، لأنه لا يعرفهما فتتعطل صفحات المشروع والحسابات. تبقى العقود نفسها في القاعدة:
+
+```sql
+DELETE FROM project_members WHERE role = 'team';
+UPDATE users SET kind = 'client', status = 'suspended' WHERE kind = 'provider';
+```
+
+وعند العودة بعده إلى الإصدار الأحدث تُعاد الحسابات والعضويات من نسخة القاعدة المأخوذة قبل التراجع.

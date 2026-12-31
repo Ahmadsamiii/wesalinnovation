@@ -42,7 +42,7 @@ class UserController extends Controller
 
     public function show(Request $request, User $user): View
     {
-        abort_if($user->isClient(), 404);
+        abort_unless($user->isStaff(), 404);
         $held = $this->held($user);
         $only = array_filter($held, fn (string $pair): bool => $this->isOnly($user, $pair));
 
@@ -60,7 +60,7 @@ class UserController extends Controller
 
     public function roles(Request $request, User $user): RedirectResponse
     {
-        abort_if($user->isClient(), 404);
+        abort_unless($user->isStaff(), 404);
         $data = $request->validate([
             'seen' => ['present', 'nullable', 'string', 'max:2000'],
             'roles' => ['array'],
@@ -87,7 +87,7 @@ class UserController extends Controller
 
     public function suspend(Request $request, User $user): RedirectResponse
     {
-        abort_if($user->isClient(), 404);
+        abort_unless($user->isStaff(), 404);
         $reason = Suspension::suspend($user, $request->user());
 
         return redirect()->route('admin.user', $user)->with(
@@ -98,7 +98,7 @@ class UserController extends Controller
 
     public function restore(Request $request, User $user): RedirectResponse
     {
-        abort_if($user->isClient(), 404);
+        abort_unless($user->isStaff(), 404);
         $done = Suspension::restore($user, $request->user());
 
         return redirect()->route('admin.user', $user)

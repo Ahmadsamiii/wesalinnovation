@@ -208,7 +208,7 @@ mark.tmp{background:#ffe08a}
   .sidecol .editor{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   .tool-add{position:fixed;inset:auto 16px 84px;justify-content:center;min-height:48px}
   .bar{display:flex;gap:10px;align-items:center;position:fixed;z-index:25;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-  .bar .button.primary{flex:1}
+  .bar .button.primary{flex:1;padding-inline:12px}
   .bar .lk{white-space:nowrap}
   /* ومع زر الإرسال يكفي رابط النص أيقونته، ويبقى اسمه لقارئ الشاشة. */
   .bar [data-edit]:has(+ .button:not([hidden])){min-width:44px;justify-content:center;gap:0}
@@ -280,6 +280,14 @@ mark.tmp{background:#ffe08a}
 .sheet dt{font-size:13px;line-height:1.6;color:var(--muted)}
 .sheet dd{margin:0;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
 .sheet .none{font-weight:400;color:var(--muted)}
+/* رابط داخل صف: مساحة لمسه كاملة، ولا يرفع ارتفاع الصف. */
+.sheet dd .lk{margin:-9px -8px}
+.sheet dl>div:has(dd .lk){align-items:center}
+.needed{padding-inline-start:20px;line-height:1.8}
+/* عقد الخدمات: الملخص فوق نص العقد في عموده، فيبقى القرار أول الصفحة. */
+.reading{display:flex;flex-direction:column;gap:14px;min-width:0}
+.reading .sheet{display:block;columns:2 260px;column-gap:36px}
+.reading .sheet>div{break-inside:avoid;padding-bottom:16px}
 .ends{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;padding-top:14px;border-top:1px solid var(--line)}
 .ends .ask[open]{flex:1 1 100%}
 .ends .ask summary{display:inline-flex}

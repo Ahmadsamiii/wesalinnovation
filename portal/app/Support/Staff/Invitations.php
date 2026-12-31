@@ -47,7 +47,7 @@ class Invitations
     }
 
     /**
-     * دعوة جديدة لمن لم يفعّل حسابه بعد تحدّث بياناته. الحساب المفعّل وحساب العميل لا يُمسان.
+     * دعوة جديدة لمن لم يفعّل حسابه بعد تحدّث بياناته. الحساب المفعّل والحساب الخارجي لا يُمسان.
      *
      * @param  array<string, mixed>  $data  بيانات اجتازت القواعد
      */
@@ -93,7 +93,7 @@ class Invitations
      */
     private static function renewable(User $user, string $personal, ?User $by): bool
     {
-        if ($user->isClient() || $user->status !== UserStatus::Invited) {
+        if (! $user->isStaff() || $user->status !== UserStatus::Invited) {
             return false;
         }
 

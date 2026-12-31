@@ -48,10 +48,10 @@ abstract class PortalMail extends Mailable
         return true;
     }
 
-    /** الرسمية للعملاء. رسائل الحساب (الرمز والاستعادة) ليست رسمية لأحد. */
+    /** الرسمية لكل حساب خارجي: العميل ومقدم الخدمة. رسائل الحساب (الرمز والاستعادة) ليست رسمية لأحد. */
     protected function isFormal(): bool
     {
-        return (bool) $this->recipient?->isClient();
+        return $this->recipient !== null && ! $this->recipient->isStaff();
     }
 
     public function content(): Content

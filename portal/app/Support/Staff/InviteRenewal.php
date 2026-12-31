@@ -5,13 +5,14 @@ namespace App\Support\Staff;
 use App\Enums\AuditAction;
 use App\Enums\UserStatus;
 use App\Models\AuditLog;
+use App\Models\Engagement;
 use App\Models\ProjectMember;
 use App\Models\RoleAssignment;
 use App\Models\User;
 
 /**
  * من يصله رابط تفعيل جديد من غير أن يرسله إليه أحد: بطلبه من صفحة الرابط المنتهي، أو مع رسالة عقد.
- * العميل ما دام في مشروع. والموظف إن كان له دور ودعاه أحد قبل أيام، فقد يكون بريده الشخصي مكتوبًا خطأ.
+ * العميل ما دام في مشروع. ومقدم الخدمة ما دام عقده ينتظر توقيعه. والموظف إن كان له دور ودعاه أحد قبل أيام، فقد يكون بريده الشخصي مكتوبًا خطأ.
  * ومدير النظام لا يصله رابط إلا ممن يدعوه.
  */
 class InviteRenewal
@@ -28,6 +29,11 @@ class InviteRenewal
         // ومن أُعيد عقده لأنه ليس المفوّض أُوقفت عضويته، فلا يحيي رابطه بنفسه.
         if ($user->isClient()) {
             return ProjectMember::where('user_id', $user->id)->whereNull('stopped_at')->exists();
+        }
+
+        // لا عضوية لمقدم الخدمة قبل التوقيع الأخير، فالعقد الذي وصل إليه هو ما يجدد رابطه.
+        if ($user->isProvider()) {
+            return Engagement::where(['user_id' => $user->id, 'step' => 'person'])->exists();
         }
 
         $roles = RoleAssignment::where('user_id', $user->id)->pluck('role');

@@ -15,6 +15,7 @@ use App\Support\AccountLinks;
 use App\Support\Audit;
 use App\Support\CompanyEmail;
 use App\Support\Contracts\ContractMails;
+use App\Support\Engagements\EngagementTasks;
 use App\Support\NewPassword;
 use App\Support\SafeMail;
 use App\Support\SignIn;
@@ -59,7 +60,7 @@ class ActivationController extends Controller
                 'status' => UserStatus::Active,
                 'activated_at' => now(),
                 'locale' => app()->getLocale(),
-                'two_factor_primary' => $user->isClient() ? TwoFactorMethod::Mail : null,
+                'two_factor_primary' => $user->isStaff() ? null : TwoFactorMethod::Mail,
             ])->save();
 
             return true;
@@ -75,7 +76,15 @@ class ActivationController extends Controller
         ContractMails::restart($user);
         ContractMails::details($user);
 
-        return redirect()->route($user->isClient() ? 'home' : 'setup.methods');
+        return redirect()->to($this->landing($user));
+    }
+
+    /** بعد التفعيل: مقدم الخدمة إلى العقد الذي ينتظره، ومن يعمل للشركة إلى إعداد حسابه، وغيرهما إلى الرئيسية. */
+    private function landing(User $user): string
+    {
+        $waiting = $user->isProvider() ? EngagementTasks::for($user)->first() : null;
+
+        return $waiting['url'] ?? route($user->isStaff() ? 'setup.methods' : 'home');
     }
 
     /** الرابط المنتهي: يطلب صاحبه غيره ببريد حسابه. الرد واحد سواء وُجد الحساب أم لم يوجد. */

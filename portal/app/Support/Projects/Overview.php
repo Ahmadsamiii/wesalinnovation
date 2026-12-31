@@ -15,10 +15,15 @@ class Overview
         'gate_changes', 'gate_implicit', 'need_done', 'payment_paid', 'delivered', 'support', 'closed',
     ];
 
+    /** ما يظهر منه لمقدم الخدمة: سير العمل وحده، بلا عرض ولا عقد ولا سداد، ولا ملف قد يكون فاتورة. */
+    public const TEAM_EVENTS = [
+        'kickoff_set', 'gate_opened', 'gate_approved', 'gate_changes', 'gate_implicit', 'need_done', 'delivered', 'support', 'closed',
+    ];
+
     /**
      * @return array<string, mixed>
      */
-    public static function of(Project $project): array
+    public static function of(Project $project, string $role): array
     {
         $tasks = $project->tasks()->get();
         $phases = $project->phases()->orderBy('position')->get();
@@ -29,20 +34,21 @@ class Overview
             'phase' => $phases->first(fn ($phase): bool => $unfinished->has($phase->id)),
             'day' => self::day($project),
             'waiting' => $project->gates()->where('status', 'open')->orderBy('due_on')->get(),
-            'updates' => self::updates($project),
+            'updates' => self::updates($project, $role === 'team' ? self::TEAM_EVENTS : self::PUBLIC_EVENTS),
         ];
     }
 
     /**
      * ما سُجّل توقيعه بالخطأ ثم تُراجع عنه لا يُعرض توقيعًا.
      *
+     * @param  list<string>  $shown
      * @return Collection<int, ProjectEvent>
      */
-    private static function updates(Project $project): Collection
+    private static function updates(Project $project, array $shown): Collection
     {
         $undone = (int) $project->events()->where('type', 'contract_manual_undone')->max('id');
 
-        return $project->events()->whereIn('type', self::PUBLIC_EVENTS)
+        return $project->events()->whereIn('type', $shown)
             ->where(fn ($query) => $query->where('type', '!=', 'contract_signed')->orWhere('id', '>', $undone))
             ->orderByDesc('id')->limit(8)->get();
     }

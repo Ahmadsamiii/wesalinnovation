@@ -81,7 +81,7 @@ class Details
         ];
     }
 
-    /** بريد الشركة وحسابات موظفيها والحسابات الموقوفة لا توقّع عن العميل. */
+    /** بريد الشركة وحسابات موظفيها ومقدمي خدماتها والحسابات الموقوفة لا توقّع عن العميل. */
     public static function canSign(string $email): bool
     {
         $email = mb_strtolower($email);

@@ -32,6 +32,7 @@ class InvitationMail extends PortalMail
 
         return match (true) {
             $this->user->isClient() => __('portal.mail.client_invited'),
+            $this->user->isProvider() => __('portal.mail.provider_invited'),
             $ceo => __('portal.mail.ceo_invited', ['as' => __('contract_mail.as.'.($this->user->gender?->look() ?? 'x'))]),
             default => __('portal.mail.staff_invited'),
         };

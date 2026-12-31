@@ -20,7 +20,7 @@ class TableBuilder
 
     public function __construct(private Layout $layout) {}
 
-    /** @param array{head?: list<string>, rows?: list<list<string>>, widths?: ?list<?float>, bands?: ?list<int>} $table */
+    /** @param array{head?: list<string>, rows?: list<list<string>>, widths?: ?list<?float>, bands?: ?list<int>, together?: bool, whole?: bool} $table */
     public function build(array $table): Table
     {
         $head = array_values($table['head'] ?? []);
@@ -48,6 +48,8 @@ class TableBuilder
         return new Table(
             $shapedHead === null ? null : $this->row($shapedHead, $banded),
             array_map(fn (array $row, int $i) => isset($bands[$i]) ? $this->band($row, $banded) : $this->row($row, $styles), $shaped, array_keys($shaped)),
+            $table['together'] ?? false,
+            $table['whole'] ?? false,
         );
     }
 

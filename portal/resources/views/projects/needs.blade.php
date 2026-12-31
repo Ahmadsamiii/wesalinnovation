@@ -1,5 +1,5 @@
 @php([$open, $done] = $needs->partition(fn ($need) => $need->done_at === null))
-<x-project :project="$project" :user="$user" :role="$role" tab="needs">
+<x-project :project="$project" :user="$user" :role="$role" tab="needs" :title="$role === 'team' ? __('projects.tabs.client_needs') : null">
     <section class="panel" aria-labelledby="needs-title">
         <x-panel-head icon="list" id="needs-title" :title="__($open->isEmpty() ? 'projects.need.all_done' : 'projects.need.left')" :about="__('projects.need.sum', ['done' => $done->count(), 'total' => $needs->count()])" />
         <progress class="bar-line" max="{{ max(1, $needs->count()) }}" value="{{ $done->count() }}" aria-labelledby="needs-title"></progress>
@@ -14,7 +14,7 @@
                     @foreach ($files->get($need->id, collect()) as $file)
                         <x-file :file="$file" :project="$project" />
                     @endforeach
-                    @if ($role !== 'viewer' && $need->done_at === null)
+                    @if (in_array($role, ['manager', 'owner'], true) && $need->done_at === null)
                         @include('projects._upload', ['action' => route('projects.needs.upload', [$project, $need->id]), 'label' => __('projects.upload.attach')])
                         <form method="post" action="{{ route('projects.needs.done', [$project, $need->id]) }}">
                             @csrf

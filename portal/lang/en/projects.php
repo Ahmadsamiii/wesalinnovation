@@ -13,6 +13,9 @@ return [
         'needs' => 'Needed from you',
         'files' => 'Documents and reports',
         'people' => 'Organisation accounts',
+        'team' => 'Project team',
+        // العنوان نفسه لمن ليس من الجهة. الإنجليزية تخاطب الجهة في «needs».
+        'client_needs' => 'Needed from the organisation',
     ],
     'status' => [
         'awaiting_contract' => 'Approved, awaiting contract',
@@ -22,6 +25,7 @@ return [
         'delivered' => 'Delivered',
         'support' => 'Operation and support',
         'closed' => 'Closed',
+        'before_kickoff' => 'Before kickoff',
     ],
     'role' => [
         'owner' => 'Project owner',
@@ -295,6 +299,7 @@ return [
             'second' => 'No project or account was created, because the offer was approved before. Add this person from the project page if they belong to the organisation.',
             'company_email' => 'The address is on the company domain and has no account, so none was created. Staff get an invitation from Human Resources.',
             'suspended_account' => 'The address belongs to a stopped account, so it was not linked to the project.',
+            'provider_account' => 'The address belongs to a service provider account, so it was not linked to the project. Add the project owner with another address from the organisation accounts page.',
         ],
         'approved' => ':project has been approved',
         'second' => 'A second approval arrived for :project',

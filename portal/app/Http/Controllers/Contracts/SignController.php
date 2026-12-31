@@ -12,15 +12,13 @@ use App\Support\CodeInput;
 use App\Support\Contracts\ContractAccess;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\Flow;
-use App\Support\Contracts\SignatureImage;
+use App\Support\Contracts\SignatureInk;
 use App\Support\Contracts\Signing;
 use App\Support\Contracts\StepMoved;
-use App\Support\Contracts\Strokes;
 use App\Support\EmailCode;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 /** توقيع العقد: رسم التوقيع أو صورته مع الموافقة، ثم رمز البريد. */
 class SignController extends ContractBaseController
@@ -46,17 +44,14 @@ class SignController extends ContractBaseController
     public function store(Request $request, Project $project): RedirectResponse
     {
         $contract = $this->signing($request, $project);
-        $data = $request->validate([
-            'version' => ['required', 'integer'], 'seal' => ['nullable', 'string'], 'consent' => ['accepted'],
-            'strokes' => ['required_without:image', 'nullable', 'string'], 'image' => ['nullable', 'string'],
-        ], ['consent.*' => __('contracts.server.invalid.consent'), 'strokes.*' => __('contracts.server.invalid.strokes')]);
+        $data = $request->validate(['version' => ['required', 'integer'], 'seal' => ['nullable', 'string']] + SignatureInk::rules(), SignatureInk::messages());
 
         if ((int) $data['version'] !== $contract->shared_version_id) {
             throw new StepMoved;
         }
 
         Signing::sameSeal($contract, (string) ($data['seal'] ?? ''));
-        Signing::hold($contract, $contract->shared_version_id, self::ink($data));
+        Signing::hold($contract, $contract->shared_version_id, SignatureInk::read($data));
 
         return $this->send($request, $contract, null);
     }
@@ -103,20 +98,6 @@ class SignController extends ContractBaseController
         return Signing::held($contract) === null
             ? redirect()->route('contract.sign', $project)
             : $this->send($request, $contract, __('portal.two_factor.resent'));
-    }
-
-    /**
-     * التوقيع من صورته إن أُرسلت، وإلا فمن رسمه.
-     *
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
-     */
-    private static function ink(array $data): array
-    {
-        $field = filled($data['image'] ?? null) ? 'image' : 'strokes';
-        $ink = $field === 'image' ? SignatureImage::read($data['image']) : Strokes::read($data['strokes'] ?? null);
-
-        return $ink ?? throw ValidationException::withMessages([$field => __('contracts.server.invalid.'.($field === 'image' ? 'signature' : 'strokes'))]);
     }
 
     /** العقد في خطوة توقيع، وهذا المستخدم صاحبها. */

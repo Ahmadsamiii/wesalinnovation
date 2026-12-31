@@ -15,7 +15,7 @@ class ChangeRole extends Command
 {
     private const REFUSED = [
         'stale' => 'The roles changed meanwhile. Run the command again.',
-        'client' => 'This is a client account. Client accounts have no staff roles.',
+        'client' => 'This is an outside account. Outside accounts have no staff roles.',
         'last' => 'This is the only active holder of this role. Grant it to someone else first.',
         'projects' => 'This person has open projects and nobody can receive them. Grant project_manager to someone else first.',
     ];

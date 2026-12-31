@@ -12,6 +12,7 @@ class TourController extends Controller
 {
     public function __invoke(Request $request): Response
     {
+        abort_unless(Tour::offered($request->user()), 404);
         $name = $request->validate(['name' => ['required', 'string', Rule::in(Tour::NAMES)]])['name'];
         Tour::finish($request->user(), $name);
 

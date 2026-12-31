@@ -1,4 +1,5 @@
-{{-- $items تعليقات عنصر واحد، و$field اسمه في النموذج، و$id رقمه. --}}
+{{-- $items تعليقات عنصر واحد، و$field اسمه في النموذج، و$id رقمه. وهي بين الشركة والعميل، فلا تظهر لمقدم الخدمة. --}}
+@if ($role !== 'team')
 <details class="fold talk">
     <summary><x-icon name="note" /><span>{{ __('projects.comments.title', ['count' => $items->count()]) }}</span></summary>
     @if ($items->isNotEmpty())
@@ -11,7 +12,7 @@
             @endforeach
         </ul>
     @endif
-    @if ($role !== 'viewer')
+    @if (in_array($role, ['manager', 'owner'], true))
         <form class="inline-form" method="post" action="{{ route('projects.comments.store', $project) }}">
             @csrf
             <input type="hidden" name="{{ $field }}" value="{{ $id }}">
@@ -25,3 +26,4 @@
         </form>
     @endif
 </details>
+@endif

@@ -33,7 +33,7 @@ class ContractAccess
      */
     public static function capacities(User $user, Contract $contract): array
     {
-        $role = $contract->project->members()->where('user_id', $user->id)->whereNull('stopped_at')->first()?->role;
+        $role = $contract->project->members()->ofClient()->where('user_id', $user->id)->whereNull('stopped_at')->first()?->role;
         $signs = $role !== null && $contract->signatory_id === $user->id;
         $held = [
             'client' => $role === MemberRole::Owner,
@@ -41,7 +41,7 @@ class ContractAccess
             'viewer' => $role === MemberRole::Viewer && ! $signs,
         ];
 
-        if (! $user->isClient() && $user->isActive()) {
+        if ($user->isStaff() && $user->isActive()) {
             $held += [
                 'pm' => self::manager($contract)?->id === $user->id,
                 'legal' => self::lawyers($contract)->contains('id', $user->id),
@@ -71,7 +71,7 @@ class ContractAccess
     /** يفتح قائمة العقود كلها: الشؤون القانونية والمدير التنفيذي ومدير النظام. */
     public static function staff(User $user): bool
     {
-        return ! $user->isClient() && $user->isActive() && (Access::isAdmin($user)
+        return $user->isStaff() && $user->isActive() && (Access::isAdmin($user)
             || RoleHolders::acting(PortalSystem::Legal, 'lawyer')->contains('id', $user->id)
             || self::ceo()->contains('id', $user->id));
     }
@@ -143,7 +143,7 @@ class ContractAccess
         $loaded = $project->relationLoaded('manager') && $project->manager?->id === $project->manager_id;
         $manager = $loaded ? $project->manager : User::find($project->manager_id);
 
-        return $manager !== null && ! $manager->isClient() && $manager->isActive()
+        return $manager !== null && $manager->isStaff() && $manager->isActive()
             ? $manager : $roster->backup(PortalSystem::Projects, 'project_manager');
     }
 
@@ -197,7 +197,7 @@ class ContractAccess
         $project = $contract->project;
         $members = $project->relationLoaded('members') ? $project->members : $project->members()->with('user')->get();
 
-        return $members->whereNull('stopped_at')->when($role !== null, fn ($found) => $found->where('role', $role))->pluck('user')->toBase();
+        return $members->whereNull('stopped_at')->whereIn('role', $role === null ? MemberRole::client() : [$role])->pluck('user')->toBase();
     }
 
     /**

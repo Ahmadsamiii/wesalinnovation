@@ -1,0 +1,140 @@
+/* عقود الخدمات: قائمتها ونموذجها. ما عداهما من cards.css وcontract.css. */
+
+/* القائمة: السطر كله يفتح العقد. */
+.deals-list{margin-top:6px}
+.deals-list .item{position:relative}
+.deals-list strong a{color:var(--ink);text-decoration:none}
+.deals-list strong a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.deals-list .item:hover strong a{color:var(--link)}
+.deals-list strong a:focus-visible{outline:0;box-shadow:none}
+.deals-list .item:has(a:focus-visible){outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.deals-list .item-body{gap:2px}
+.deals-list .item-body>strong+p{margin-top:0}
+.deals-list .item-end{max-width:46%}
+.deals-list .item-end>p{flex:1 1 100%;text-align:end}
+.when{display:flex;align-items:flex-start;gap:7px}
+.when .icon{flex:none;width:16px;height:16px;margin-top:.3em}
+.nothing{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 12px 30px;text-align:center}
+.nothing .muted{max-width:52ch;font-size:14.5px;line-height:1.75;text-wrap:balance}
+.nothing .button.primary{align-self:center;margin-top:12px}
+
+/* ما بقي قبل الإرسال: روابط إلى حقوله. */
+.gaps{padding:0}
+.gaps summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 20px;cursor:pointer;border-radius:inherit}
+.gaps summary::-webkit-details-marker{display:none}
+.gaps summary:hover{background:var(--soft2)}
+.gaps summary .icon{flex:none;width:19px;height:19px;color:var(--accent)}
+.gaps summary .icon:last-child{margin-inline-start:auto}
+.gaps[open] summary .icon:last-child{transform:rotate(180deg)}
+.gaps ul{list-style:none;margin:0;padding:2px 20px 16px;columns:300px 3;column-gap:32px}
+.gaps li{break-inside:avoid;font-size:14px;line-height:1.6}
+.gaps a{display:block;padding:5px 0;color:var(--link)}
+.lined{white-space:pre-line;overflow-wrap:anywhere}
+.said{display:block;font-weight:500}
+
+/* النموذج. */
+.eng{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eng .panel{gap:18px;padding:20px 22px 24px}
+.eng [id^=f-]{scroll-margin-top:96px}
+.eng .grid2{gap:16px 18px;align-items:start}
+.eng .grid2.thirds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eng fieldset{border:0;margin:0;padding:0;min-width:0}
+.eng .field>[id$=-help]{display:block}
+.eng .field>[id$=-help]:not(:has(*)){display:none}
+.eng .field small.muted{display:block;font-weight:500;line-height:1.6}
+.eng .check{align-items:flex-start;min-height:0;padding:8px 0}
+.eng .panel>.check{padding:0}
+.eng .check .ok{margin-top:1px}
+.eng .check small{display:block;font-size:13.5px;line-height:1.65}
+.eng .settled{font-weight:500;margin:4px 0}
+.eng .settled .link{min-height:0;text-decoration:underline;text-underline-offset:4px}
+.eng .zone{flex:none;max-width:560px}
+.eng .grow{min-height:46px}
+.er .grow{resize:none}
+.pick legend{padding:0 0 6px;font-weight:700;font-size:14px;line-height:1.6}
+.pick .seg{max-width:360px}
+.pick small{display:block;margin-top:6px}
+@media not print{[data-theme=dark] .pick .seg::before{background:#4a4a4a}}
+.part>legend{float:inline-start;width:100%;padding:0;font-size:15.5px;font-weight:900;line-height:1.6}
+.part>legend+*{clear:both}
+.eng fieldset.part{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.eng .ph+.part{border-top:0;padding-top:0}
+.part>legend+.muted{margin-top:-10px}
+.eng .value{max-width:360px}
+
+/* ما يخص الفرد أو المنشأة، والتنفيذ أو الدعم. */
+.eng:has([name=party][value=person]:checked) [data-for=company],
+.eng:has([name=party][value=company]:checked) [data-for=person],
+.eng:has([name=support][value=no]:checked) [data-for=support],
+.eng:has([name=support][value=yes]:checked) [data-for=delivery]{display:none}
+
+/* المبلغ: شعار الريال يسار الرقم في اللغتين. */
+.money{position:relative;display:block;direction:ltr}
+.money b{position:absolute;left:14px;top:0;height:46px;display:flex;align-items:center;color:var(--muted);font-weight:500;pointer-events:none}
+.money .input{padding-left:38px;font-variant-numeric:tabular-nums}
+
+/* مراحل الخطة وما يُطوى من الشروط. */
+.sheaf{border-radius:13px;background:var(--soft2)}
+.sheaf summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:52px;padding:9px 14px;border-radius:inherit;cursor:pointer;font-size:14.5px}
+.sheaf summary::-webkit-details-marker{display:none}
+.sheaf summary:hover{background:var(--soft)}
+.sheaf summary>.icon{flex:none;width:18px;height:18px;color:var(--accent)}
+.sheaf summary>strong{flex:0 1 auto;min-width:0}
+.sheaf summary>.tag{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.sheaf[open]>summary>.icon{transform:rotate(180deg)}
+.sheaf>:not(summary){margin:4px 14px 16px}
+.sheaf>.lk{margin-block:0}
+.sheaf-tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:4px 32px}
+
+/* صفوف الخدمات والمخرجات والدفعات. العناوين فوق الصف الأول وحده حين يتسع العرض. */
+.er{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.er:not(:has(li)){display:none}
+.er>li{display:grid;gap:10px 12px;align-items:start}
+.er-services>li{grid-template-columns:26px minmax(0,1fr) minmax(0,2fr) 40px}
+.er-deliverables>li{grid-template-columns:26px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.9fr) 40px}
+.er-payments>li{grid-template-columns:26px minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.8fr) 40px}
+.er .field>span:first-child{color:var(--muted);font-weight:500;font-size:13.5px}
+.er-number{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:46px}
+.er .nb{margin-top:3px}
+.er-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.er-total{margin-inline-start:auto;display:flex;align-items:baseline;gap:12px;font-weight:700}
+.er-total output{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.er-total b{font-weight:500}
+@media (min-width:901px){
+  .er>li:first-child>:is(.er-number,.nb){margin-top:28px}
+  .er>li:not(:first-child) .field>span:first-child,.er-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .er .field{position:relative}
+}
+
+/* الحفظ: ثابت أسفل الشاشة طول النموذج. */
+.eng-bar{position:sticky;z-index:20;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin-inline:calc(var(--gut)*-1);padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.eng-unsaved{margin-inline-end:auto;font-size:14px;color:var(--muted)}
+/* الشريط آخر الصفحة، فلا يبقى تحته فراغ يصعد به إلى مكان التنبيه. */
+.page:has(.eng-bar){padding-bottom:0}
+body:has(.eng-bar) .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+
+@media (max-width:900px){
+  .eng .grid2.thirds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .er{gap:12px}
+  .er>li{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px 14px;border-radius:14px;background:var(--soft2)}
+  .er>li>.field{grid-column:1/-1}
+  .er>li>.nb{grid-column:2;grid-row:1;margin:0;margin-inline-end:-10px}
+  .er-number{line-height:44px}
+}
+@media (max-width:760px){
+  .eng .panel{padding:16px 16px 20px;gap:16px}
+  .eng .grid2.thirds{grid-template-columns:minmax(0,1fr)}
+  .pick .seg,.eng .value,.eng .zone{max-width:none}
+  .deals-list .item-end{max-width:none;padding-inline-start:46px;justify-content:flex-start}
+  .deals-list .item-end>.state{margin-inline-start:0;max-width:100%;white-space:normal}
+  .deals-list .item-end>p{text-align:start}
+  .wraps{flex-wrap:wrap}
+  .wraps .ph-end{flex:1 1 100%}
+  .wraps .button.primary.auto{width:100%}
+  .eng-bar{gap:8px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .eng-bar .button{flex:1 1 0;padding-inline:10px;font-size:14px}
+  .eng-unsaved:empty{display:none}
+  .eng-unsaved{flex:1 1 100%;font-size:13px;text-align:center}
+  body:has(.eng-bar) .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.eng-bar,.er-foot .pill,.er .nb{display:none}}

@@ -1,5 +1,5 @@
-{{-- في الرئيسية: العقود التي تنتظر صاحب الحساب. زر الأول بارز، وبقيتها هادئة. --}}
-@php($waiting = class_exists(App\Support\Contracts\Tasks::class) ? App\Support\Contracts\Tasks::for($user) : collect())
+{{-- في الرئيسية: عقود المشاريع وعقود الخدمات التي تنتظر صاحب الحساب. زر الأول بارز، وبقيتها هادئة. --}}
+@php($waiting = App\Support\Contracts\Tasks::for($user)->concat(App\Support\Engagements\EngagementTasks::for($user)))
 @if ($waiting->isNotEmpty())
     @push('head')
         <link rel="stylesheet" href="{{ asset('css/contract.css') }}">

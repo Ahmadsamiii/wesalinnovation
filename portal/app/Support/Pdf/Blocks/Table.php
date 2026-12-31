@@ -11,8 +11,15 @@ class Table extends Block
     /** صف أطول من هذا يُقسَّم بين صفحتين بدل ترك فراغ كبير قبله. */
     private const TALL_ROW = 90;
 
-    /** @param list<TableRow> $rows */
-    public function __construct(private ?TableRow $head, private array $rows) {}
+    /** أطول جدول يبدأ في صفحة جديدة كاملًا. ما زاد عنه يُقسَّم، وإلا بقي قبله فراغ أكثر من نصف صفحة. */
+    private const WHOLE = 125;
+
+    /**
+     * @param  list<TableRow>  $rows
+     * @param  bool  $together  جدول قصير يُعبأ باليد أو يُقرأ معًا: يبدأ مع عنوانه في صفحة جديدة إن لم تسعه الصفحة
+     * @param  bool  $whole  لا يُقسَّم ما دام لا يزيد على WHOLE
+     */
+    public function __construct(private ?TableRow $head, private array $rows, private bool $together = false, private bool $whole = false) {}
 
     public function height(): float
     {
@@ -26,6 +33,10 @@ class Table extends Block
 
     public function leadingHeight(): float
     {
+        if ($this->together || ($this->whole && $this->height() <= self::WHOLE)) {
+            return $this->height();
+        }
+
         $height = $this->headHeight() + TableRow::BORDER;
 
         foreach ($this->rows as $row) {

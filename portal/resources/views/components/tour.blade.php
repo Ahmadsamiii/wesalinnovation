@@ -1,5 +1,6 @@
 {{-- جولة تعريفية: كل خطوة تضيء عنصرها وتشير إليه. تظهر مرة لكل حساب، وتُعاد من قائمة الحساب. يعرضها tour.js. --}}
 @props(['user', 'name'])
+@if (App\Support\Tour::offered($user))
 @push('head')
     <link rel="stylesheet" href="{{ asset('css/tour.css') }}">
     <script src="{{ asset('js/tour.js') }}" defer></script>
@@ -22,3 +23,4 @@
         </div>
     @endforeach
 </dialog>
+@endif

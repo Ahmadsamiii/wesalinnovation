@@ -1,7 +1,7 @@
 @php($t = fn (string $key): string => __('contracts.ui.unsaved.'.$key))
 <dialog class="leave" aria-labelledby="leave-title" data-leave>
     <h2 id="leave-title">{{ $t('title') }}</h2>
-    <p>{{ $t('about') }}</p>
+    <p>{{ $about ?? $t('about') }}</p>
     @if ($live)
         <button type="button" class="button secondary" data-keep><x-icon name="save" /><span>{{ $t('keep') }}</span></button>
     @endif

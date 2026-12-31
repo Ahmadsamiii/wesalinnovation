@@ -1,0 +1,1133 @@
+{
+    "kind": "delivery",
+    "locale": "en",
+    "name": "{{service}} services contract",
+    "label": "Services contract",
+    "about": "For anyone who delivers one project with no operation or technical support after it, individuals or establishments.",
+    "summary": [
+        [
+            "Project",
+            "{{project}}"
+        ],
+        [
+            "Service",
+            "{{service}}"
+        ],
+        [
+            "Second Party",
+            "{{sname}}"
+        ],
+        [
+            "Contract value",
+            "{{amount}}"
+        ],
+        [
+            "Delivery period",
+            "{{days}}"
+        ],
+        [
+            "Project manager",
+            "{{pm}}"
+        ]
+    ],
+    "agreed": "Both parties confirm that they have read and agreed to this Contract and its annexes, and sign it on the date shown with each signature.",
+    "parts": [
+        {
+            "key": "parties",
+            "kind": "parties",
+            "number": null,
+            "title": "Parties",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "text",
+                    "number": null,
+                    "text": "This Contract is made on {{date}} between:"
+                },
+                {
+                    "key": "b2",
+                    "type": "text",
+                    "number": null,
+                    "text": "Wesal Innovation for Information Technology, a limited liability company, commercial registration number 7055054287, located in Abha, Kingdom of Saudi Arabia, represented in this Contract by Lamia Ali Alshahrani, Chief Executive Officer, and referred to as the \"First Party\"."
+                },
+                {
+                    "key": "b3",
+                    "type": "text",
+                    "number": null,
+                    "text": "{{party}} This party is referred to as the \"Second Party\"."
+                }
+            ]
+        },
+        {
+            "key": "a0",
+            "kind": "article",
+            "number": null,
+            "title": "Preamble",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "text",
+                    "number": null,
+                    "text": "The First Party is delivering {{project}} and needs {{service}} services for it. The Second Party has stated that it has the experience and ability to provide them. Both parties confirm that they have the legal capacity to contract, and agree to the following articles."
+                }
+            ]
+        },
+        {
+            "key": "a1",
+            "kind": "article",
+            "number": 1,
+            "title": "Contract documents",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "1.1",
+                    "text": "The preamble and the annexes are an integral part of this Contract."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "1.2",
+                    "text": "If documents conflict, the latest Change Order prevails on what it changed, then Annex (4) on personal data, then the articles of this Contract, then the other annexes."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "1.3",
+                    "text": "This Contract replaces all earlier correspondence and understandings between the parties on its subject."
+                }
+            ]
+        },
+        {
+            "key": "a2",
+            "kind": "article",
+            "number": 2,
+            "title": "Definitions",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "2.1",
+                    "text": "\"Project\": {{project}}."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "2.2",
+                    "text": "\"Client\": the entity for which the First Party delivers the Project."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "2.3",
+                    "text": "\"Services\": the work described in Annex (1)."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "2.4",
+                    "text": "\"Deliverables\": what the Second Party must deliver under Annex (2)."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "2.5",
+                    "text": "\"Acceptance\": the First Party's written approval of a Deliverable, or approval under the article on delivery and acceptance."
+                },
+                {
+                    "key": "b6",
+                    "type": "clause",
+                    "number": "2.6",
+                    "text": "\"Change Order\": a document signed by both parties that sets out a change to the Services and its effect on time and value."
+                },
+                {
+                    "key": "b7",
+                    "type": "clause",
+                    "number": "2.7",
+                    "text": "\"Working day\": Sunday to Thursday, except official holidays in the Kingdom of Saudi Arabia. It is used only to count periods and does not create any obligation to keep working hours."
+                },
+                {
+                    "key": "b8",
+                    "type": "clause",
+                    "number": "2.8",
+                    "text": "\"Confidential Information\": all information that is not public and concerns the First Party, the Client or the Project, including code, access details, beneficiary data and prices."
+                },
+                {
+                    "key": "b9",
+                    "type": "clause",
+                    "number": "2.9",
+                    "text": "\"Wesal portal\": the First Party's system for managing projects and contracts."
+                }
+            ]
+        },
+        {
+            "key": "a3",
+            "kind": "article",
+            "number": 3,
+            "title": "Subject and nature of the Contract",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "3.1",
+                    "text": "The Second Party provides the Services and delivers the Deliverables described in Annexes (1) and (2), in return for the value agreed in this Contract."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "3.2",
+                    "text": "This is a services contract for one project. Any other project needs a new contract. The Second Party works independently, is not an employee or agent of the First Party, and does not sign or make commitments on its behalf."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "3.3",
+                    "text": "The Second Party chooses when, where and how to work, in a way that meets the dates and the acceptance criteria. It is not required to attend the First Party's premises."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "3.4",
+                    "text": "The Second Party may work for others, provided this does not breach the articles on confidentiality and conflict of interest."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "3.5",
+                    "text": "Because this is not an employment contract, it does not include a salary, leave, social insurance registration, work injury cover, medical insurance or an end of service award. The First Party explained this to the Second Party before signing."
+                },
+                {
+                    "key": "b6",
+                    "type": "clause",
+                    "number": "3.6",
+                    "text": "This Contract does not remove any right that the law gives to either party."
+                }
+            ]
+        },
+        {
+            "key": "a4",
+            "kind": "article",
+            "number": 4,
+            "title": "Legal declaration",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "4.1",
+                    "text": "The Second Party declares that it may lawfully provide these Services inside the Kingdom of Saudi Arabia, and that providing them does not breach its residency, if it is a resident, or any contract it has with another party."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "4.2",
+                    "text": "Before signing, the Second Party presents its valid identity card, residence permit or commercial registration. No copy of the identity card or residence permit is taken. It provides proof that the law allows it to provide these Services. Anyone who works for another party also provides that party's written approval."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "4.3",
+                    "text": "The Second Party notifies the First Party within 3 working days of any change in its legal status that affects this Contract. Work stops from the date of the change until the status is corrected. If it is not corrected within 10 working days, the First Party may terminate the Contract by written notice."
+                }
+            ]
+        },
+        {
+            "key": "a5",
+            "kind": "article",
+            "number": 5,
+            "title": "Term",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "5.1",
+                    "text": "The delivery period is {{days}} starting on {{start}}. It includes review of the Deliverables, handling comments and launch. The Deliverables and their dates are in Annex (2)."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "5.2",
+                    "text": "The Contract ends when the delivery period ends and the Deliverables are accepted. It does not include operation or technical support after that."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "5.3",
+                    "text": "The Contract does not renew automatically. It is renewed or extended by a written agreement signed by both parties."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "5.4",
+                    "text": "If the First Party or the Client is late in providing what the work needs or in reviewing Deliverables, the dates are extended by the length of the delay after a written notice from the Second Party."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "5.5",
+                    "text": "If the term ends while a Deliverable is still under review or correction, the Contract stays in effect for that Deliverable only until it is accepted."
+                }
+            ]
+        },
+        {
+            "key": "a6",
+            "kind": "article",
+            "number": 6,
+            "title": "Second Party obligations",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "6.1",
+                    "text": "Provide the Services with the care of a qualified professional, to the agreed acceptance criteria and dates."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "6.2",
+                    "text": "Test each Deliverable before delivery for performance, security and compatibility with devices and browsers."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "6.3",
+                    "text": "Keep the code and documents in the project repository named by the First Party as work proceeds, with a clear record of each change."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "6.4",
+                    "text": "Give early warning of anything that may affect dates, quality or security."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "6.5",
+                    "text": "Do the work in person, or through the Second Party's own staff whom the First Party approves in writing and who remain under the Second Party's management and supervision only. Work is given to others only under the article on use of others."
+                }
+            ]
+        },
+        {
+            "key": "a7",
+            "kind": "article",
+            "number": 7,
+            "title": "First Party obligations",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "7.1",
+                    "text": "Provide the requirements, designs, information and access that the work needs, on time."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "7.2",
+                    "text": "Review Deliverables and reply within the set period."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "7.3",
+                    "text": "Pay what is due on time."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "7.4",
+                    "text": "Obtain the Client's written approval before the Second Party accesses actual personal data under Annex (4)."
+                }
+            ]
+        },
+        {
+            "key": "a8",
+            "kind": "article",
+            "number": 8,
+            "title": "Follow up with the project manager",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "8.1",
+                    "text": "{{pm}} is the project manager and acts for the First Party in following the dates and in checking and accepting Deliverables. The project manager explains the requirements and sets their priority, but does not sign Change Orders or amend the Contract. The First Party notifies the Second Party in writing if the project manager changes."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "8.2",
+                    "text": "One follow up meeting is held each week at a time both parties agree. A second meeting may be held when needed. Before it, the Second Party provides a written statement of what is done, what remains and what is blocking the work. At the meeting, it demonstrates the completed work."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "8.3",
+                    "text": "Follow up covers the Deliverables and their dates. The Second Party is not asked for a record of hours or attendance."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "8.4",
+                    "text": "The value, the Services and the term do not change at the request of the project manager alone. A Change Order signed by both parties is required."
+                }
+            ]
+        },
+        {
+            "key": "a9",
+            "kind": "article",
+            "number": 9,
+            "title": "Delivery and acceptance",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "9.1",
+                    "text": "The Second Party delivers each Deliverable in writing through the Wesal portal or the email address stated in the article on notices. The First Party reviews it within {{review}} of delivery, then accepts it or sends specific written comments based on the acceptance criteria in Annex (2)."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "9.2",
+                    "text": "The Second Party resolves comments that fall within the Services within {{fix}} at no extra cost, then delivers again, and a new review period starts. After that, a Deliverable is not returned for a reason that was visible in the first review and was not mentioned."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "9.3",
+                    "text": "If the period ends without a reply, the Second Party sends a written reminder. If 2 working days then pass without comments, the Deliverable is considered accepted."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "9.4",
+                    "text": "If a Deliverable needs the Client's approval, the First Party notifies the Second Party in writing within the review period. The period is then extended until the Client replies, and ends no later than 15 working days after the Deliverable was delivered. Clause 9.3 then applies. The Second Party resolves the Client's comments that fall within the Services at no extra cost, even if the First Party did not mention them in the first review."
+                }
+            ]
+        },
+        {
+            "key": "a10",
+            "kind": "article",
+            "number": 10,
+            "title": "Changes to the Services",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "10.1",
+                    "text": "No work outside Annex (1) is done without a Change Order signed by both parties."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "10.2",
+                    "text": "The Second Party states the effect of a requested change on time and value within 3 working days of the request."
+                }
+            ]
+        },
+        {
+            "key": "a11",
+            "kind": "article",
+            "number": 11,
+            "title": "Contract value and payment",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "11.1",
+                    "text": "The contract value is a fixed total of {{amount}} ({{amountw}}). It is not calculated by the hour, day or month."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "11.2",
+                    "text": "Payments fall due at the times set out in Annex (3), after acceptance of the related Deliverable. They are paid within {{pay}} of receiving the Second Party's invoice, by transfer to a bank account in its name stated in the invoice."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "11.3",
+                    "text": "The value includes everything the Second Party needs to provide the Services, including tools, expenses, taxes and fees, except what Annex (1) says the First Party provides."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "11.4",
+                    "text": "If a payment is late, the Second Party may suspend work after a written notice and {{cure}} without payment, and the term is extended by the length of the suspension. The parties do not set a fixed sum for late payment, and the Second Party keeps the right to claim what the law allows."
+                }
+            ]
+        },
+        {
+            "key": "a12",
+            "kind": "article",
+            "number": 12,
+            "title": "Tools and system access",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "12.1",
+                    "text": "The Second Party uses its own devices and tools, and keeps them updated and protected."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "12.2",
+                    "text": "The First Party gives the Second Party a personal account limited to this Project and to what the work needs. Two-factor verification is enabled on it, and no one else uses it."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "12.3",
+                    "text": "System access is logged only to protect information, and is not used to measure attendance."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "12.4",
+                    "text": "The Second Party notifies the First Party immediately if a device is lost or unauthorized access is suspected."
+                }
+            ]
+        },
+        {
+            "key": "a13",
+            "kind": "article",
+            "number": 13,
+            "title": "Intellectual property",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "13.1",
+                    "text": "The Second Party assigns to the First Party all economic rights in the Deliverables listed in Annex (2) and in all code, designs, documents and databases it prepares to provide the Services in Annex (1), including fixes. This includes use, copying, modification, translation, publication, distribution, rental, making available to the public and licensing to others, in all countries, for the full period of legal protection."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "13.2",
+                    "text": "The right in each piece of work passes to the First Party when it is delivered or saved in the project repository, whichever comes first. Its price is included in the contract value and is paid under Annex (3). The First Party may transfer the right to the Client or others. The Second Party keeps its right to claim any part of the value that is due."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "13.3",
+                    "text": "The assignment does not cover any other work of the Second Party outside this Project. The Second Party keeps its moral rights under the law, and is named in the contributors record supplied with the code."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "13.4",
+                    "text": "The Second Party signs what is needed to prove or register this assignment. It does not show the Deliverables among its works without the First Party's written approval."
+                }
+            ]
+        },
+        {
+            "key": "a14",
+            "kind": "article",
+            "number": 14,
+            "title": "Existing components and open source software",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "14.1",
+                    "text": "The Second Party lists in Annex (5) every component it prepared before this Contract, or that others own, or that is under an open source license, and updates the list with each delivery. It also lists the artificial intelligence tools used in preparing the Deliverables."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "14.2",
+                    "text": "Without the First Party's written approval, the Second Party does not add a component whose license requires publishing the Project code or restricts its use."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "14.3",
+                    "text": "An existing component remains the property of the Second Party. The First Party and the Client have a permanent, free license to use and modify the parts of it built into the Project."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "14.4",
+                    "text": "The Second Party guarantees that the Deliverables are its own work, except what it lists in Annex (5), and that it took due care to avoid infringing the rights of others. If a claim arises because of its work, it modifies or replaces the disputed part at no extra cost."
+                }
+            ]
+        },
+        {
+            "key": "a15",
+            "kind": "article",
+            "number": 15,
+            "title": "Confidentiality",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "15.1",
+                    "text": "The Second Party protects Confidential Information, uses it only to perform this Contract, and does not disclose it to anyone without the First Party's written approval."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "15.2",
+                    "text": "The Second Party does not enter Confidential Information or Project code into artificial intelligence tools or public services that the First Party has not approved in writing."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "15.3",
+                    "text": "The First Party keeps the Second Party's personal and bank details confidential and uses them only to perform this Contract."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "15.4",
+                    "text": "This obligation lasts {{conf}} after this Contract or the Project ends, whichever is later, and continues for personal data for as long as the law protects it. It does not cover what is public or what the law requires to be disclosed."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "15.5",
+                    "text": "This article does not prevent either party from making a report or complaint to a competent authority, claiming its rights under the law, or consulting a lawyer."
+                }
+            ]
+        },
+        {
+            "key": "a16",
+            "kind": "article",
+            "number": 16,
+            "title": "Personal data protection",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "16.1",
+                    "text": "The Second Party works with test data that does not concern real people. It accesses actual personal data only when the work requires it and after the Client's prior written approval."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "16.2",
+                    "text": "If the Second Party accesses personal data, it follows the Personal Data Protection Law and its regulations, the First Party's instructions and Annex (4). It does not copy the data, move it outside the Project environment, or assign it to others except under Annex (4)."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "16.3",
+                    "text": "The Second Party notifies the First Party of any leak or unauthorized access as soon as it becomes aware of it, and within 12 hours at most."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "16.4",
+                    "text": "When the Contract ends or the need ends, the Second Party deletes any personal data it holds and confirms this in writing."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "16.5",
+                    "text": "The First Party collects the Second Party's data stated in this Contract and its system access log to conclude and perform the Contract, pay what is due and protect information. It keeps the data for 10 years after the Contract ends for financial records, and keeps the access log for 90 days. The Second Party may ask to see and correct its data."
+                }
+            ]
+        },
+        {
+            "key": "a17",
+            "kind": "article",
+            "number": 17,
+            "title": "Delay and compensation",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "17.1",
+                    "text": "If the Second Party is late in delivering a Deliverable for a reason attributable to it, the First Party is entitled to compensation of {{rate}} of the related payment for each working day, up to {{cap}} of that payment. Review time and waiting for a reply do not count as delay."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "17.2",
+                    "text": "Compensation is not due for a delay caused by the First Party, the Client, force majeure or a Change Order, or if the Second Party proves that the First Party suffered no harm. Compensation counts toward the liability limit."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "17.3",
+                    "text": "The First Party may deduct compensation that is due from the related payment, after a written notice that shows how it was calculated."
+                }
+            ]
+        },
+        {
+            "key": "a18",
+            "kind": "article",
+            "number": 18,
+            "title": "Liability",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "18.1",
+                    "text": "Each party bears the direct damage that results from its breach of its obligations, and the total it bears does not exceed the contract value."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "18.2",
+                    "text": "This limit does not apply to fraud or gross negligence, to a deliberate breach of confidentiality, personal data protection or intellectual property, or to anything the law does not allow to be limited. The limit does not include payment of the contract value."
+                }
+            ]
+        },
+        {
+            "key": "a19",
+            "kind": "article",
+            "number": 19,
+            "title": "Conflict of interest",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "19.1",
+                    "text": "The Second Party discloses in writing any interest it knows of, whether its own or that of a spouse or first-degree relative, with the Client or with a competitor in the same Project."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "19.2",
+                    "text": "The Second Party does not accept money or benefits related to the Project from the Client or any supplier, and complies with anti-bribery laws."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "19.3",
+                    "text": "The Second Party does not contract directly with the Client for this Project or its extension during the Contract and for 12 months after it, except with the First Party's written approval. This does not prevent it from taking a job with the Client or providing it with another service after the Contract ends."
+                }
+            ]
+        },
+        {
+            "key": "a20",
+            "kind": "article",
+            "number": 20,
+            "title": "Use of others",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "20.1",
+                    "text": "The Second Party does not assign the Contract or give any part of the Services to others without the First Party's written approval."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "20.2",
+                    "text": "The Second Party remains responsible for the work of anyone it uses. It makes sure that their work is legally permitted, and binds them in writing to confidentiality, data protection and transfer of rights as in this Contract."
+                }
+            ]
+        },
+        {
+            "key": "a21",
+            "kind": "article",
+            "number": 21,
+            "title": "Force majeure",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "21.1",
+                    "text": "A party is not in breach if it cannot perform because of an event beyond its control that could not be foreseen or prevented, provided it notifies the other party in writing within 5 working days of becoming aware of it."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "21.2",
+                    "text": "The term is extended by the length of the event. If the event lasts more than 30 days, either party may end the Contract by written notice, and the value of completed work is settled."
+                }
+            ]
+        },
+        {
+            "key": "a22",
+            "kind": "article",
+            "number": 22,
+            "title": "Ending the Contract",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "22.1",
+                    "text": "The Contract may be ended by written agreement of both parties."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "22.2",
+                    "text": "If a party breaches a material obligation and does not correct it within {{cure}} of a written notice, the parties agree that the other party may terminate the Contract by written notice, and keeps its right to compensation."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "22.3",
+                    "text": "The First Party may end the Contract without a breach by written notice of {{notice}}. During the notice period the Second Party delivers what it has completed and explains what is needed to finish the work to the person named by the First Party. The Second Party may not end the Contract before the Services are complete, except under the other clauses of this article or the article on force majeure."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "22.4",
+                    "text": "If the Project stops or the First Party's contract with the Client ends, the First Party may end this Contract by a written notice that takes effect on the working day after it is sent."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "22.5",
+                    "text": "The parties expressly agree that the First Party is exempt from giving prior warning and may terminate the Contract immediately by written notice in these cases: deliberate disclosure of Confidential Information or personal data, unauthorized access to systems, forgery, and an incorrect legal declaration. The notice states the event and its evidence, and the Second Party may object in writing within 3 working days. The objection does not suspend the termination. The Second Party's system access is suspended from the date of the notice."
+                },
+                {
+                    "key": "b6",
+                    "type": "clause",
+                    "number": "22.6",
+                    "text": "In all cases the First Party pays the value of accepted Deliverables, and the value of other completed work in proportion to its completion. Each party keeps its right to compensation for damage caused by the other's breach."
+                },
+                {
+                    "key": "b7",
+                    "type": "clause",
+                    "number": "22.7",
+                    "text": "The Contract ends if the Second Party dies or becomes unable to complete the work for a reason beyond its control. The value of completed work is paid to it or its heirs as provided by the Civil Transactions Law."
+                }
+            ]
+        },
+        {
+            "key": "a23",
+            "kind": "article",
+            "number": 23,
+            "title": "Handover when the Contract ends",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "23.1",
+                    "text": "Within 5 working days of the end of the Contract, the Second Party hands over all code, documents and access details it holds for the Project. It then deletes its copies and confirms this in writing. It keeps a copy of its contract, invoices, acceptance records and notices."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "23.2",
+                    "text": "On the end date the First Party closes the Second Party's access to live systems and data. Limited access remains to complete the handover until its period ends."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "23.3",
+                    "text": "On request, the First Party gives the Second Party a completion certificate stating the Project name, the type of service and its duration."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "23.4",
+                    "text": "The following articles remain in effect after the Contract ends: intellectual property, existing components and open source software, confidentiality, personal data protection, liability, conflict of interest, notices, and governing law and amicable settlement."
+                }
+            ]
+        },
+        {
+            "key": "a24",
+            "kind": "article",
+            "number": 24,
+            "title": "Notices",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "24.1",
+                    "text": "Notices are sent in writing to the First Party at info@wesalinnovation.sa and to the Second Party at {{smail}}, or through the Wesal portal."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "24.2",
+                    "text": "A notice is considered received on the working day after it is sent, unless a delivery failure is reported. After the Second Party's account in the Wesal portal is closed, notices are sent only to its email. Each party notifies the other of any change of address."
+                }
+            ]
+        },
+        {
+            "key": "a25",
+            "kind": "article",
+            "number": 25,
+            "title": "Electronic signature and effect",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "25.1",
+                    "text": "The Second Party was given enough time to read this Contract and its annexes and to ask for changes before signing."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "25.2",
+                    "text": "The parties agree to conclude this Contract and to exchange and sign its documents electronically through the Wesal portal or a licensed certification service provider."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "25.3",
+                    "text": "The signer's identity is verified before signing by a code sent to the registered email address or mobile number. Those registered for the Second Party are: email {{smail}}, mobile {{sphone}}. A record of the signer's identity, the time of signing and the file fingerprint is kept with the Contract."
+                },
+                {
+                    "key": "b4",
+                    "type": "clause",
+                    "number": "25.4",
+                    "text": "The parties agree that the Wesal portal, their email addresses stated in the article on notices and verification codes sent to the registered email or mobile number are approved digital means between them. Signatures, approvals and notices issued through them are binding evidence under the Law of Evidence and the Electronic Transactions Law."
+                },
+                {
+                    "key": "b5",
+                    "type": "clause",
+                    "number": "25.5",
+                    "text": "The Contract takes effect on the date the last party signs."
+                }
+            ]
+        },
+        {
+            "key": "a26",
+            "kind": "article",
+            "number": 26,
+            "title": "Governing law and amicable settlement",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "26.1",
+                    "text": "This Contract is governed by and interpreted under the laws of the Kingdom of Saudi Arabia."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "26.2",
+                    "text": "Any dispute is settled amicably between the parties within {{amicable}} of one party notifying the other."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "26.3",
+                    "text": "While a dispute is being considered, the parties continue to perform the obligations that are not part of it."
+                }
+            ]
+        },
+        {
+            "key": "a27",
+            "kind": "article",
+            "number": 27,
+            "title": "General provisions",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "27.1",
+                    "text": "This Contract is amended only by an annex or a Change Order signed by both parties. Updating Annex (5) is not an amendment."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "27.2",
+                    "text": "If a clause is invalid, the other clauses are not affected. A party that does not claim a right does not waive it."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "27.3",
+                    "text": "This Contract is made in two copies, one for each party, and each party receives an electronic copy when it is signed electronically. If it is translated into another language, the Arabic text prevails."
+                }
+            ]
+        },
+        {
+            "key": "x1",
+            "kind": "annex",
+            "number": 1,
+            "title": "Services",
+            "blocks": [
+                {
+                    "type": "slot",
+                    "slot": "services"
+                },
+                {
+                    "key": "b1",
+                    "type": "heading",
+                    "number": null,
+                    "text": "What the First Party provides"
+                },
+                {
+                    "type": "slot",
+                    "slot": "given"
+                },
+                {
+                    "key": "b2",
+                    "type": "heading",
+                    "number": null,
+                    "text": "Outside the Services"
+                },
+                {
+                    "type": "slot",
+                    "slot": "excluded"
+                }
+            ]
+        },
+        {
+            "key": "x2",
+            "kind": "annex",
+            "number": 2,
+            "title": "Deliverables, dates and acceptance criteria",
+            "blocks": [
+                {
+                    "type": "slot",
+                    "slot": "deliverables"
+                },
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "1",
+                    "text": "Days in the table are working days counted from the start of the delivery period."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "2",
+                    "text": "If what is needed from the Client for integration or publishing is not complete, the Deliverable is accepted on the test environment, and integration or publishing is completed if the requirements become available before the Contract ends."
+                }
+            ]
+        },
+        {
+            "key": "x3",
+            "kind": "annex",
+            "number": 3,
+            "title": "Payments",
+            "blocks": [
+                {
+                    "type": "slot",
+                    "slot": "payments"
+                },
+                {
+                    "key": "b1",
+                    "type": "clause",
+                    "number": "1",
+                    "text": "The total of the payments is the contract value stated in the article on contract value and payment."
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "2",
+                    "text": "If the Contract ends early, each payment is calculated by the share of its related Deliverables that was completed."
+                }
+            ]
+        },
+        {
+            "key": "x4",
+            "kind": "annex",
+            "number": 4,
+            "title": "Personal data processing",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "table",
+                    "head": [
+                        "Item",
+                        "Details"
+                    ],
+                    "rows": [
+                        [
+                            "Purpose of access",
+                            "Performing, testing and publishing the Project services"
+                        ],
+                        [
+                            "Categories of data",
+                            "{{datakinds}}"
+                        ],
+                        [
+                            "Data subjects",
+                            "{{datasubjects}}"
+                        ],
+                        [
+                            "Duration of access",
+                            "Only while a request or fault is being handled, then access is closed"
+                        ],
+                        [
+                            "Storage location",
+                            "The approved Project environment only, with no copy on a personal device"
+                        ],
+                        [
+                            "Place of access",
+                            "Inside the Kingdom only. The Second Party notifies the First Party if it is subject to the law of another country that affects its obligations"
+                        ],
+                        [
+                            "Sub-processors",
+                            "The Second Party does not assign processing to others without the prior written approval of the First Party and the Client"
+                        ],
+                        [
+                            "Disclosure required by law",
+                            "No prior approval is needed, and the Second Party notifies the First Party of it"
+                        ],
+                        [
+                            "Client approval",
+                            "Attached in writing before first access"
+                        ],
+                        [
+                            "Breach notice period",
+                            "As soon as it is known, and within 12 hours at most"
+                        ],
+                        [
+                            "Data when the Contract ends",
+                            "Deleted within 5 working days of the end of the Contract, with written confirmation"
+                        ]
+                    ],
+                    "widths": [
+                        52,
+                        122
+                    ],
+                    "locked": false
+                }
+            ]
+        },
+        {
+            "key": "x5",
+            "kind": "annex",
+            "number": 5,
+            "title": "Existing components and open source software",
+            "blocks": [
+                {
+                    "key": "b1",
+                    "type": "table",
+                    "head": [
+                        "Component and version",
+                        "License and owner",
+                        "Where it is used"
+                    ],
+                    "rows": [
+                        [
+                            "....................",
+                            "....................",
+                            "...................."
+                        ],
+                        [
+                            "....................",
+                            "....................",
+                            "...................."
+                        ],
+                        [
+                            "....................",
+                            "....................",
+                            "...................."
+                        ]
+                    ],
+                    "widths": [
+                        58,
+                        58,
+                        58
+                    ],
+                    "locked": false
+                },
+                {
+                    "key": "b2",
+                    "type": "clause",
+                    "number": "1",
+                    "text": "The Second Party fills in the list before the first delivery and updates it with each delivery. If there is no existing component, \"None\" is written."
+                },
+                {
+                    "key": "b3",
+                    "type": "clause",
+                    "number": "2",
+                    "text": "Artificial intelligence tools the First Party approves for use in the Project: {{aitools}}"
+                }
+            ]
+        }
+    ]
+}

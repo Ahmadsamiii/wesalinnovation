@@ -17,8 +17,8 @@ class Access
      */
     public static function rolesFor(User $user): array
     {
-        // العميل ليس موظفًا: لا نظام له من أنظمة وصال.
-        if ($user->isClient()) {
+        // الحساب الخارجي ليس لموظف: لا نظام له من أنظمة وصال.
+        if (! $user->isStaff()) {
             return [];
         }
 
@@ -60,7 +60,7 @@ class Access
     /** الدور ممنوح له باسمه، لا بصلاحية مدير النظام. به وحده يُوقَّع العقد. */
     public static function holds(User $user, PortalSystem $system, string $role): bool
     {
-        return ! $user->isClient() && $user->isActive()
+        return $user->isStaff() && $user->isActive()
             && RoleAssignment::where(['user_id' => $user->id, 'system' => $system, 'role' => $role])->exists();
     }
 }

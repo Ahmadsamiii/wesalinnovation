@@ -20,8 +20,8 @@ class MoveMember extends Command
         $code = $this->argument('code');
         $department = $code === null ? null : Department::where('code', $code)->first();
 
-        if ($user === null || ($department === null && ! $this->option('none')) || ($code !== null && $this->option('none'))) {
-            $this->error('Give an existing account and either a department code or --none.');
+        if (! $user?->isStaff() || ($department === null && ! $this->option('none')) || ($code !== null && $this->option('none'))) {
+            $this->error('Give an existing staff account and either a department code or --none.');
 
             return self::FAILURE;
         }

@@ -3,12 +3,14 @@
 namespace App\Support;
 
 use App\Enums\PortalSystem;
+use App\Models\Engagement;
 use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
 use App\Support\Meetings\Hosts;
 use App\Support\Roles\RoleHolders;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Route;
 
 /**
  * القائمة الجانبية: لكل صفحة مجموعاتها، ولكل بند أيقونته ورابطه.
@@ -20,12 +22,15 @@ class SideNav
 {
     private const PROJECT_ICONS = [
         'show' => 'overview', 'contract' => 'contract', 'roadmap' => 'route', 'deliverables' => 'box',
-        'approvals' => 'approve', 'needs' => 'list', 'files' => 'folder', 'people' => 'people',
+        'approvals' => 'approve', 'needs' => 'list', 'files' => 'folder', 'people' => 'people', 'team' => 'user',
     ];
+
+    /** ما يقرؤه مقدم الخدمة من المشروع. لا عقد ولا اعتمادات ولا وثائق ولا حسابات. */
+    private const TEAM_TABS = ['show', 'roadmap', 'deliverables', 'needs'];
 
     private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'log' => 'history', 'invite' => 'invite'];
 
-    private const LEGAL_ICONS = ['requests' => 'inbox', 'all' => 'contract', 'templates' => 'template'];
+    private const LEGAL_ICONS = ['requests' => 'inbox', 'all' => 'contract', 'engagements' => 'user', 'templates' => 'template'];
 
     private const SYSTEM_ICONS = ['admin' => 'people', 'hr' => 'invite', 'legal' => 'contract'];
 
@@ -35,14 +40,32 @@ class SideNav
     /** @return list<Group> */
     public static function project(Project $project, ?string $role, string $tab): array
     {
-        $names = ['show', ...($project->contract === null ? [] : ['contract']), 'roadmap', 'deliverables', 'approvals', 'needs', 'files', ...($role === 'viewer' ? [] : ['people'])];
-
         $items = array_map(fn (string $name): array => ['key' => $name] + self::item(
             route($name === 'contract' ? 'contract.show' : 'projects.'.$name, $project),
-            __($name === 'contract' ? 'contracts.ui.tab' : 'projects.tabs.'.$name),
-            self::PROJECT_ICONS[$name], $name === $tab), $names);
+            self::projectTab($name, $role),
+            self::PROJECT_ICONS[$name], $name === $tab), $role === 'team' ? self::TEAM_TABS : self::projectTabs($project, $role));
 
         return [['title' => $project->displayName(), 'items' => $items]];
+    }
+
+    /** @return list<string> */
+    private static function projectTabs(Project $project, ?string $role): array
+    {
+        return [
+            'show', ...($project->contract === null ? [] : ['contract']), 'roadmap', 'deliverables', 'approvals', 'needs', 'files',
+            ...($role === 'viewer' ? [] : ['people']),
+            // عقود مقدمي الخدمات لمدير المشروع وحده، ولا يعرف بها العميل.
+            ...($role === 'manager' && Route::has('projects.team') ? ['team'] : []),
+        ];
+    }
+
+    private static function projectTab(string $name, ?string $role): string
+    {
+        return match (true) {
+            $name === 'contract' => __('contracts.ui.tab'),
+            $name === 'needs' && $role === 'team' => __('projects.tabs.client_needs'),
+            default => __('projects.tabs.'.$name),
+        };
     }
 
     /** @return list<Group> */
@@ -59,20 +82,21 @@ class SideNav
     {
         $urls = [
             'requests' => route('contracts.index', ['tab' => 'requests']), 'all' => route('contracts.index', ['tab' => 'all']),
-            'templates' => route('contracts.templates'),
+            'engagements' => route('engagements.index'), 'templates' => route('contracts.templates'),
         ];
         $items = [];
 
         foreach ($urls as $name => $url) {
-            $items[] = self::item($url, __('contracts.ui.nav_'.$name), self::LEGAL_ICONS[$name], $name === $tab);
+            $items[] = self::item($url, __($name === 'engagements' ? 'engagements.show.nav' : 'contracts.ui.nav_'.$name), self::LEGAL_ICONS[$name], $name === $tab);
         }
 
         return [['title' => __('contracts.ui.system'), 'items' => $items]];
     }
 
     /**
-     * الصفحة الرئيسية والإشعارات والمواعيد: المشاريع، وما فُتح من الأنظمة.
+     * الصفحة الرئيسية والإشعارات والمواعيد: المشاريع، وما فُتح من الأنظمة. ولمقدم الخدمة عقوده.
      *
+     * @param  string  $tab  البند الحالي، ولعقد مقدم الخدمة «engagement-» ثم رقمه
      * @return list<Group>
      */
     public static function home(User $user, string $tab = 'home'): array
@@ -96,9 +120,23 @@ class SideNav
 
         return array_values(array_filter([
             ['title' => __('portal.brand'), 'items' => $main],
+            ['title' => __('engagements.show.mine'), 'items' => self::engagements($user, $tab)],
             ['title' => __('projects.mine'), 'items' => $projects],
             ['title' => __('portal.home.systems'), 'items' => $systems],
         ], fn (array $group): bool => $group['items'] !== []));
+    }
+
+    /**
+     * عقود مقدم الخدمة، باسم مشروع كل منها. ولا بند منها لغيره.
+     *
+     * @return list<Item>
+     */
+    private static function engagements(User $user, string $tab): array
+    {
+        return ! $user->isProvider() ? [] : Engagement::where('user_id', $user->id)->with('project')->latest('id')->limit(self::PROJECTS)->get()
+            ->map(fn (Engagement $engagement): array => self::item(
+                route('engagements.show', $engagement->id), $engagement->project->displayName(), 'contract', $tab === 'engagement-'.$engagement->id,
+            ))->all();
     }
 
     /** صاحب المشروع الواحد من العملاء يبدأ من مشروعه، فلا صفحة رئيسية له. */

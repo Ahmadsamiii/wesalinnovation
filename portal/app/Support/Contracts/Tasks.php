@@ -18,8 +18,8 @@ class Tasks
         $roster = new Roster;
 
         return Contract::where('step', '!=', 'done')->orderBy('step_since')
-            // العميل لا تُفحص له إلا مشاريعه.
-            ->when($user->isClient(), fn ($query) => $query->whereHas('project.members', fn ($members) => $members
+            // الحساب الخارجي لا تُفحص له إلا المشاريع التي يمثّل عميلها.
+            ->when(! $user->isStaff(), fn ($query) => $query->whereHas('project.members', fn ($members) => $members->ofClient()
                 ->where('user_id', $user->id)->whereNull('stopped_at')))
             ->with(ContractAccess::PEOPLE)->get()->filter(fn (Contract $contract): bool => self::awaits($contract, $user, $roster))->map(fn (Contract $contract): array => [
                 'contract_id' => $contract->id,

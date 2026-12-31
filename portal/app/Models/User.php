@@ -56,9 +56,22 @@ class User extends Authenticatable
         return $this->hasMany(BackupCode::class);
     }
 
+    /** من موظفي وصال. الأدوار والإدارة لهم وحدهم، ومقدم الخدمة ليس منهم. */
+    public function isStaff(): bool
+    {
+        return $this->kind === AccountKind::Staff;
+    }
+
+    /** ممثل العميل. للحساب الخارجي أيًا كان نوعه يُسأل عن isStaff. */
     public function isClient(): bool
     {
         return $this->kind === AccountKind::Client;
+    }
+
+    /** مقدم خدمة تعاقدت معه وصال: حساب خارجي يفتح عقده، والمشروع في مدة العقد. */
+    public function isProvider(): bool
+    {
+        return $this->kind === AccountKind::Provider;
     }
 
     /**
@@ -89,10 +102,10 @@ class User extends Authenticatable
         return $this->status === UserStatus::Active;
     }
 
-    /** العميل يتحقق برمز البريد وحده، فلا إعداد له. */
+    /** الحساب الخارجي يتحقق برمز البريد وحده، فلا إعداد له. */
     public function needsSetup(): bool
     {
-        return ! $this->isClient() && $this->two_factor_setup_at === null;
+        return $this->isStaff() && $this->two_factor_setup_at === null;
     }
 
     /** النسخة الإنجليزية تخلو من العربية، فيُستعمل البريد إن غاب الاسم اللاتيني. */
@@ -108,8 +121,8 @@ class User extends Authenticatable
     /** ما يُكتب في النسخة الإنجليزية، ولو لم يُدخل اسم إنجليزي. */
     public function englishName(): string
     {
-        // بريد العميل قد يكون لمنصب لا لشخص، فلا يُصاغ منه اسم، ويظهر كما هو.
-        return $this->name_en ?: ($this->isClient() ? $this->email : Str::headline(Str::before($this->email, '@')));
+        // البريد الخارجي قد يكون لمنصب لا لشخص، فلا يُصاغ منه اسم، ويظهر كما هو.
+        return $this->name_en ?: ($this->isStaff() ? Str::headline(Str::before($this->email, '@')) : $this->email);
     }
 
     public function displayTitle(): ?string

@@ -137,6 +137,14 @@ class Project extends Model
         return $this->text('name');
     }
 
+    /** حالة المشروع لمن يقرؤها. ما قبل الانطلاق عقد بين الشركة والعميل، فلا تُذكر خطوته لمقدم الخدمة. */
+    public function statusFor(?string $role): string
+    {
+        $contracting = in_array($this->status, ['awaiting_contract', 'contract_signed'], true);
+
+        return __('projects.status.'.($role === 'team' && $contracting ? 'before_kickoff' : $this->status));
+    }
+
     /** اسم المشروع في الرسائل: ما ليس له اسم إنجليزي يُذكر في الإنجليزية بلا اسم. */
     public function mailName(): string
     {

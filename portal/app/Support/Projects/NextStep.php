@@ -27,6 +27,11 @@ class NextStep
     /** @return Step|null */
     public static function of(Project $project, User $user, string $role): ?array
     {
+        // الخطوات كلها بين الشركة والعميل، ومنها العقد والاعتماد. لا شيء منها عند مقدم الخدمة.
+        if ($role === 'team') {
+            return null;
+        }
+
         $step = match ($project->status) {
             'awaiting_contract' => self::contract($project, $user, $role),
             'contract_signed' => $role === 'manager'

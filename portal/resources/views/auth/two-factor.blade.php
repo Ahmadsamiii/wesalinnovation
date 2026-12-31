@@ -20,7 +20,7 @@
             <button class="button primary wide"><span>{{ __('portal.confirm') }}</span><x-icon name="next" /></button>
         </form>
         <div class="row between">
-            @if ($user->needsSetup() || $user->isClient())
+            @if ($user->needsSetup() || ! $user->isStaff())
                 <a class="link" href="{{ route('login') }}"><x-icon name="previous" /><span>{{ __('portal.back') }}</span></a>
             @else
                 <a class="link" href="{{ route('two-factor.options') }}"><x-icon name="app" /><span>{{ __('portal.two_factor.other') }}</span></a>
