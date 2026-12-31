@@ -4,6 +4,7 @@ namespace Tests\Feature\Templates;
 
 use App\Mail\PortalMail;
 use App\Models\Notice;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 
@@ -18,6 +19,10 @@ class MailSnapshotTest extends TemplateTestCase
 
     public function test_without_any_edit_every_mail_and_notice_is_what_it_was(): void
     {
+        // الروابط فيها أرقام سجلات. sqlite يبدأها من 1 في كل اختبار، وMariaDB يواصل العدّ، فتتغير البصمة بلا تغيير في النص.
+        // على MariaDB يُشغَّل هذا الاختبار وحده على قاعدة جديدة.
+        DB::connection()->getDriverName() === 'sqlite' || getenv('MAIL_SNAPSHOT_FRESH_DB') || $this->markTestSkipped('The snapshot is taken on sqlite. On another database run it alone on a fresh one with MAIL_SNAPSHOT_FRESH_DB=1.');
+
         $taken = [];
 
         foreach (['ceo_approval', 'done'] as $step) {
