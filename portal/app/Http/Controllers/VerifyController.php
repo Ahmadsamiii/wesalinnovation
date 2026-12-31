@@ -18,7 +18,7 @@ class VerifyController extends Controller
         $subject = $record?->subject();
 
         if ($subject === null) {
-            return response()->view('verify.missing', status: 404);
+            return response()->view('verify.missing', ['code' => $code], 404);
         }
 
         in_array($request->query('l'), ['ar', 'en'], true) && app()->setLocale($request->query('l'));
@@ -54,7 +54,7 @@ class VerifyController extends Controller
             'state' => $state,
             'about' => $draftFile && $signed ? 'copy' : ($outside && $state === 'signed' ? 'outside' : $state),
             'signedNumber' => $signed ? $subject->number : null,
-            'number' => $state === 'draft' ? Mark::reference($record->code) : $subject->number,
+            'number' => $state === 'draft' ? null : $subject->number,
             'date' => $signed && $state !== 'draft' && $subject->effective_at !== null ? Mark::date($subject->effective_at, app()->getLocale()) : null,
             'dateLabel' => $outside ? 'registered' : 'date',
             'fingerprint' => $signed && $state !== 'draft' ? $subject->signed_hash : null,

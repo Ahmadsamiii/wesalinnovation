@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\Contracts;
 
+use App\Http\Middleware\SecurityHeaders;
+use ReflectionClassConstant;
+
 /** معاينة العقد بصيغة PDF: الملف في إطار فيه أزرار المعاينة والحفظ والطباعة. */
 class ViewerTest extends ContractTestCase
 {
@@ -57,5 +60,23 @@ class ViewerTest extends ContractTestCase
 
         $file = $this->on($this->owner)->get($this->to('file'))->assertOk();
         $this->assertStringContainsString('inline', (string) $file->headers->get('Content-Disposition'));
+    }
+
+    /** الخادم يكتب الترويسات نفسها بعد البوابة، فلولا الاستثناء نفسه لمُنع الإطار بعد النشر. */
+    public function test_the_server_file_frees_the_contract_file_for_the_frame_and_nothing_else(): void
+    {
+        $file = file_get_contents(public_path('.htaccess'));
+        $policy = (new ReflectionClassConstant(SecurityHeaders::class, 'FILE'))->getValue();
+
+        $this->assertStringContainsString('Content-Security-Policy "'.$policy.'" env=PORTAL_FILE', $file);
+        $this->assertStringContainsString('X-Frame-Options "SAMEORIGIN" env=PORTAL_FILE', $file);
+        $this->assertSame(1, preg_match('/THE_REQUEST} (\S+)\s+RewriteRule \^ - \[E=PORTAL_FILE:1]/', $file, $rule));
+        $line = fn (string $path): string => 'GET '.$path.' HTTP/1.1';
+
+        $this->assertMatchesRegularExpression('#'.$rule[1].'#', $line(parse_url(route('contract.file', 12), PHP_URL_PATH)));
+        $this->assertMatchesRegularExpression('#'.$rule[1].'#', $line('/projects/12/contract/file?x=1'));
+        $this->assertDoesNotMatchRegularExpression('#'.$rule[1].'#', $line('/projects/12/contract/pdf'));
+        $this->assertDoesNotMatchRegularExpression('#'.$rule[1].'#', $line('/projects/12/contract/read'));
+        $this->assertDoesNotMatchRegularExpression('#'.$rule[1].'#', 'GET /login?/projects/12/contract/file HTTP/1.1');
     }
 }

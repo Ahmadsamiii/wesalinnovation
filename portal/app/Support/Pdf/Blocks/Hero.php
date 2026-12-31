@@ -4,7 +4,9 @@ namespace App\Support\Pdf\Blocks;
 
 use App\Support\Pdf\Canvas;
 use App\Support\Pdf\Column;
+use App\Support\Pdf\Fit;
 use App\Support\Pdf\Layout;
+use App\Support\Pdf\Line;
 use App\Support\Pdf\TextStyle;
 use App\Support\Pdf\Theme;
 use App\Support\QrCode;
@@ -62,8 +64,10 @@ class Hero extends Block
 
     private array $label;
 
+    /** @var list<Line> */
     private array $number = [];
 
+    /** @var list<Line> */
     private array $date = [];
 
     /** عرض النص بعد أن يترك للرمز مكانه. */
@@ -89,8 +93,11 @@ class Hero extends Block
         $this->project = $layout->type->text($project, $this->projectStyle)->lines($this->textWidth - $this->label[0]->width - self::LABEL_GAP);
 
         if ($this->mark !== null) {
-            $this->number = $layout->type->text($this->mark['number'], $this->numberStyle)->lines(PHP_INT_MAX);
-            $this->date = $layout->type->text($this->mark['date'], $this->dateStyle)->lines(PHP_INT_MAX);
+            // الرقم والتاريخ بعرض الرمز بالضبط: تتحاذى حافتاهما مع حافتيه، ويتغير حجم الخط ولا يتغير النص.
+            ['line' => $number, 'style' => $this->numberStyle] = Fit::line($layout->type, $this->mark['number'], $this->numberStyle, self::QR_BOX);
+            ['line' => $date, 'style' => $this->dateStyle] = Fit::line($layout->type, $this->mark['date'], $this->dateStyle, self::QR_BOX);
+            $this->number = [$number];
+            $this->date = [$date];
         }
     }
 
@@ -165,7 +172,7 @@ class Hero extends Block
     private function drawMark(Canvas $canvas, Column $inner, float $top): void
     {
         $height = $this->height();
-        $rule = $height / 2;
+        $rule = $height / 4;
 
         $canvas->isolated(function (Canvas $canvas) use ($inner, $top, $height, $rule) {
             $canvas->opacity(0.28);

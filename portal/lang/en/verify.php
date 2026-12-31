@@ -22,5 +22,9 @@ return [
         'code' => 'Verification code',
         'fingerprint' => 'Signed file fingerprint',
     ],
+    'form' => ['label' => 'Verification code', 'placeholder' => 'ABCDE-12345', 'button' => 'Verify', 'hint' => 'The code is printed under the QR code on the document.'],
+    'another' => 'Verify another document',
+    'lookup_about' => 'Enter the code printed under the QR code, or scan the code with your phone camera.',
+    'privacy' => 'This page does not show the names of the parties or the content of the document.',
     'fingerprint_about' => 'Compare this fingerprint with the one for your file to confirm it has not changed.',
 ];

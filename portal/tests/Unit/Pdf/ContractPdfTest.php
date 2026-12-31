@@ -34,7 +34,7 @@ class ContractPdfTest extends TestCase
     {
         $text = implode("\n", PdfReader::pages(ContractPdf::make(ContractFixture::document('ar'))));
 
-        foreach (['عقد تطوير منصة رقمية', 'بيانات العقد', 'المادة', 'أُبرم', 'ويُسلَّم', 'التاريخ', 'توقيع الطرفين'] as $phrase) {
+        foreach (['عقد تطوير منصة رقمية', 'بيانات العقد', 'المادة', 'أُبرم', 'ويُسلَّم', 'تاريخ إصدار العقد', 'توقيع الطرفين'] as $phrase) {
             $this->assertStringContainsString(PdfReader::reversed($phrase), $text, $phrase);
         }
 

@@ -45,7 +45,6 @@
     @case('next')<path d="M4 12h16M14 6l6 6-6 6"/>@break
     @case('previous')<path d="M20 12H4M10 6l-6 6 6 6"/>@break
     @case('print')<path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="9" rx="2.500"/><path d="M7 14h10v6H7z"/>@break
-    @case('expand')<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>@break
     @case('copy')<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 5.500v-.500A1.500 1.500 0 0 0 14 3.500H5A1.500 1.500 0 0 0 3.500 5v9A1.500 1.500 0 0 0 5 15.500h.500"/>@break
     @case('refresh')<path d="M20 5v5h-5"/><path d="M19.500 10A8 8 0 1 0 20 13.500"/>@break
     @case('undo')<path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-4"/>@break

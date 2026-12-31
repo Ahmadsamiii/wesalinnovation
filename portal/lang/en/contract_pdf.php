@@ -2,7 +2,7 @@
 
 return [
     'number' => 'Contract no.',
-    'date' => 'Date',
+    'date' => 'Contract issue date',
     'auto' => 'filled in automatically at signing',
     'project' => 'Project:',
     'summary' => 'Contract details',

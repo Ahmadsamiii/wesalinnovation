@@ -97,11 +97,14 @@
 .doc-head .signs{flex:none;display:flex;gap:9px;margin-top:.45em}
 .doc-head .pj{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:4px 0 0;font-size:17px;font-weight:700}
 .doc-head .dh-mark{position:relative;flex:none;width:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-inline-start:26px;line-height:1.5;text-align:center}
-.doc-head .dh-mark::before{content:"";position:absolute;inset-inline-start:0;top:25%;bottom:25%;width:1px;background:rgba(255,255,255,.28)}
+.doc-head .dh-mark::before{content:"";position:absolute;inset-inline-start:0;top:37.5%;bottom:37.5%;width:1px;background:rgba(255,255,255,.28)}
 .doc-head .qr{display:block;box-sizing:border-box;width:96px;height:96px;padding:6px;margin-bottom:4px;border-radius:7px;overflow:hidden;background:#fff}
 .doc-head .qr svg{display:block;width:100%;height:100%}
-.doc-head .dh-mark b{font-size:12px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
-.doc-head .dh-mark span{font-size:12px;font-weight:500;color:#d9d0f3}
+.doc-head .mk-line{display:block;width:96px;height:19px;overflow:visible}
+.doc-head .mk-line text{font-family:inherit}
+.doc-head .mk-no text{direction:ltr}
+.doc-head .mk-no text{fill:#fff;font-weight:700}
+.doc-head .mk-date text{fill:#d9d0f3;font-weight:500}
 .doc-head small{font-size:13px;font-weight:500;color:#cfc4ee}
 .sl{flex:none;width:5px;height:26px;background:#814fc3;transform:skewX(-20deg)}
 .bx{flex:none;min-width:34px;height:26px;border-radius:3px;background:linear-gradient(100deg,#814fc3,#5039a8);transform:skewX(-20deg);display:grid;place-items:center;padding:0 13px;margin-inline-end:5px}

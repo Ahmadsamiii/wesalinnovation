@@ -74,6 +74,14 @@ class DocumentBlocks
         };
     }
 
+    /** اسم الشركة بلا اختصار الشكل القانوني، فهو يُكتب كاملًا في سطر تحته. */
+    private function plainEntity(string $entity): string
+    {
+        $abbreviation = (string) config("company.{$this->locale}.abbreviation");
+
+        return $abbreviation === '' ? $entity : trim(str_replace($abbreviation, '', $entity));
+    }
+
     /** @return list<Block> */
     private function signatures(string $agreed, array $options): array
     {
@@ -89,7 +97,8 @@ class DocumentBlocks
             $agreed === '' ? null : new Text($agreed, null, $this->layout, leadsNext: true),
             new Signatures(trans('contract_pdf.signature', [], $this->locale), [
                 [...$company, 'party' => $this->label('first_party'),
-                    'entity' => $company['entity'] ?? config("company.{$this->locale}.name"),
+                    'entity' => $this->plainEntity($company['entity'] ?? config("company.{$this->locale}.name")),
+                    'form' => config("company.{$this->locale}.form"),
                     'name' => $company['name'] ?? $ceo['name'], 'title' => $company['title'] ?? $ceo['title'],
                     'seal' => $signed ? $this->seal($options['seal'] ?? null) : null],
                 [...$client, 'party' => $this->label('second_party'), 'seal' => $signed ? $this->seal($options['client_seal'] ?? null) : null],

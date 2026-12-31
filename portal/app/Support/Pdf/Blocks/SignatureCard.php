@@ -15,8 +15,8 @@ use App\Support\Pdf\Theme;
 /** بطاقة طرف: اسم الجهة، ثم بيانات الموقّع، ثم خانة للتوقيع وخانة للختم. بطاقة الفرد اسمه وتاريخ توقيعه وتوقيعه، بلا صفة ولا ختم. */
 class SignatureCard
 {
-    /** مساحة الخانتين مع الفراغ فوقهما وتحتهما. */
-    public const SIGNING_HEIGHT = 5 + self::BOX_HEIGHT + self::PADDING;
+    /** الفراغ فوق الخانات وتحتها. */
+    private const SIGNING_TOP = 5;
 
     private const RADIUS = 3;
 
@@ -41,14 +41,15 @@ class SignatureCard
     /** خانة لم تُعبأ في بطاقة الفرد. */
     private const DOTS = '....................';
 
-    private const BOX_HEIGHT = 41;
+    /** ارتفاع كل خانة. الخانتان تحت بعضهما بعرض البطاقة كله: التوقيع أولًا ثم الختم. */
+    private const BOX_HEIGHT = 30;
 
-    private const BOX_GAP = 3;
+    /** خط التوقيع والختم: واضح على الورق. */
+    private const LINE = 0.4;
 
-    private const BOX_RADIUS = 2;
+    private const LINE_COLOR = '#7d6bb5';
 
-    /** شريط اسم الخانة في أعلاها. */
-    private const BOX_LABEL = 7;
+    private const BOX_GAP = 9;
 
     /** الفراغ بين حد الخانة وما يُرسم فيها. */
     private const BOX_MARGIN = 1.6;
@@ -57,6 +58,9 @@ class SignatureCard
 
     /** @var list<Line> */
     private array $entity;
+
+    /** @var list<Line> الشكل القانوني للجهة في سطر ثانٍ بخط أصغر، أو لا شيء */
+    private array $form = [];
 
     /** @var list<array{list<Line>, list<Line>}> */
     private array $rows;
@@ -89,6 +93,7 @@ class SignatureCard
         $blank = $this->isIndividual ? self::DOTS : $labels['blank'];
         $this->party = $type->text($party['party'], self::partyStyle());
         $this->entity = $type->text(filled($party['entity'] ?? null) ? $party['entity'] : $blank, self::entityStyle())->balanced($width);
+        filled($party['form'] ?? null) && $this->form = $type->text($party['form'], self::formStyle())->lines($width);
         $this->captions = array_map(fn (string $key) => $type->text($labels[$key], self::captionStyle()), ['signature' => 'signature', 'seal' => 'seal']);
         $this->strokes = $party['strokes'] ?? null;
         $this->ink = isset($this->strokes['image'])
@@ -109,7 +114,7 @@ class SignatureCard
     public function headerHeight(): float
     {
         return self::BORDER + self::TOP_BAR + array_sum(self::HEADER_PADDING) + self::partyStyle()->lineHeight()
-            + count($this->entity) * self::entityStyle()->lineHeight();
+            + count($this->entity) * self::entityStyle()->lineHeight() + count($this->form) * self::formStyle()->lineHeight();
     }
 
     public function detailsHeight(): float
@@ -117,11 +122,19 @@ class SignatureCard
         return self::DETAILS_TOP + array_sum(array_map(self::rowHeight(...), $this->rows));
     }
 
-    /** @param array{float, float} $heights ارتفاع الترويسة والبيانات، موحد بين البطاقتين. */
+    /** مساحة الخانات مع الفراغ فوقها وتحتها: خانة للفرد، وخانتان للجهة. */
+    public function signingHeight(): float
+    {
+        $boxes = $this->isIndividual ? 1 : 2;
+
+        return self::SIGNING_TOP + $boxes * self::BOX_HEIGHT + ($boxes - 1) * self::BOX_GAP + self::PADDING;
+    }
+
+    /** @param array{float, float, float} $heights ارتفاع الترويسة والبيانات والتوقيع، موحد بين البطاقتين. */
     public function draw(Canvas $canvas, Column $column, float $top, array $heights): void
     {
-        [$header, $details] = $heights;
-        $box = [$column->left + self::BORDER / 2, $top + self::BORDER / 2, $column->width - self::BORDER, $header + $details + self::SIGNING_HEIGHT - self::BORDER];
+        [$header, $details, $signing] = $heights;
+        $box = [$column->left + self::BORDER / 2, $top + self::BORDER / 2, $column->width - self::BORDER, $header + $details + $signing - self::BORDER];
 
         $canvas->isolated(function (Canvas $canvas) use ($box, $header) {
             $canvas->clipRounded($box, self::RADIUS);
@@ -135,7 +148,9 @@ class SignatureCard
         $inner = $column->inner(self::PADDING, $column->width - 2 * self::PADDING);
         $y = $top + self::BORDER + self::TOP_BAR + self::HEADER_PADDING[0];
         $inner->write($canvas, $this->party->lines($inner->width), self::partyStyle(), $y);
-        $inner->write($canvas, $this->entity, self::entityStyle(), $y + self::partyStyle()->lineHeight());
+        $y += self::partyStyle()->lineHeight();
+        $inner->write($canvas, $this->entity, self::entityStyle(), $y);
+        $inner->write($canvas, $this->form, self::formStyle(), $y + count($this->entity) * self::entityStyle()->lineHeight());
         $this->drawDetails($canvas, $inner, $top + $header + self::DETAILS_TOP);
         $this->drawSigning($canvas, $inner, $top + $header + $details);
     }
@@ -153,8 +168,7 @@ class SignatureCard
 
     private function drawSigning(Canvas $canvas, Column $inner, float $top): void
     {
-        $width = $this->isIndividual ? $inner->width : ($inner->width - self::BOX_GAP) / 2;
-        $signature = $this->drawBox($canvas, $inner->inner(0, $width), $top + 5, 'signature');
+        $signature = $this->drawBox($canvas, $inner, $top + self::SIGNING_TOP, 'signature');
 
         if ($this->ink !== null) {
             $canvas->image($this->inkName, $this->ink['image'], self::fitted($signature, $this->ink['ratio']));
@@ -166,7 +180,7 @@ class SignatureCard
             return;
         }
 
-        $seal = $this->drawBox($canvas, $inner->inner($width + self::BOX_GAP, $width), $top + 5, 'seal');
+        $seal = $this->drawBox($canvas, $inner, $top + self::SIGNING_TOP + self::BOX_HEIGHT + self::BOX_GAP, 'seal');
 
         if ($this->seal !== null) {
             $canvas->image($this->sealName, $this->seal['image'], self::fitted($seal, $this->seal['ratio']));
@@ -174,24 +188,19 @@ class SignatureCard
     }
 
     /**
-     * خانة بإطارها واسمها، فارغة أو مملوءة.
+     * خانة حرة بلا إطار: اسمها في أولها، وخط خفيف في أسفلها يدل على موضع التوقيع أو الختم.
      *
-     * @return array{float, float, float, float} المساحة المتاحة داخلها
+     * @return array{float, float, float, float} المساحة المتاحة فيها
      */
     private function drawBox(Canvas $canvas, Column $column, float $top, string $key): array
     {
-        $box = [$column->left, $top, $column->width, self::BOX_HEIGHT];
-        $canvas->isolated(function (Canvas $canvas) use ($box) {
-            $canvas->clipRounded($box, self::BOX_RADIUS);
-            $canvas->fill([$box[0], $box[1], $box[2], self::BOX_LABEL], Theme::TINT);
-            $canvas->fill([$box[0], $box[1] + self::BOX_LABEL, $box[2], 0.2], Theme::RULE);
-        });
-        $canvas->strokeRounded($box, self::BOX_RADIUS, self::BORDER_COLOR, 0.25);
         $style = self::captionStyle();
-        $column->writeCentered($canvas, $this->captions[$key]->lines($column->width), $style, $top + (self::BOX_LABEL - $style->lineHeight()) / 2);
+        $column->write($canvas, $this->captions[$key]->lines($column->width), $style, $top);
+        $canvas->fill([$column->left, $top + self::BOX_HEIGHT - self::LINE, $column->width, self::LINE], self::LINE_COLOR);
         $margin = self::BOX_MARGIN;
+        $start = $style->lineHeight() + $margin;
 
-        return [$box[0] + $margin, $top + self::BOX_LABEL + $margin, $box[2] - 2 * $margin, self::BOX_HEIGHT - self::BOX_LABEL - 2 * $margin];
+        return [$column->left + $margin, $top + $start, $column->width - 2 * $margin, self::BOX_HEIGHT - $start - $margin];
     }
 
     /** أكبر مقاس يسع الخانة بنسبة الصورة نفسها، في وسطها. */
@@ -260,6 +269,11 @@ class SignatureCard
     private static function entityStyle(): TextStyle
     {
         return new TextStyle(700, 11.4, 1.55);
+    }
+
+    private static function formStyle(): TextStyle
+    {
+        return new TextStyle(500, 8.8, 1.5, Theme::MUTED);
     }
 
     private static function captionStyle(): TextStyle

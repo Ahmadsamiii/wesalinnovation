@@ -20,12 +20,14 @@ use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TwoFactorController;
 use App\Http\Controllers\VerifyController;
+use App\Http\Controllers\VerifyLookupController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/language/{locale}', LanguageController::class)->name('language');
 Route::get('/theme/{theme}', ThemeController::class)->name('theme');
 
 // التحقق من وثيقة صدرت من البوابة: يفتحه رمز QR فيها، بلا حساب.
+Route::get('/verify', VerifyLookupController::class)->middleware('throttle:forms')->name('verify.lookup');
 Route::get('/verify/{code}', VerifyController::class)->where('code', '[A-Za-z0-9-]{8,16}')->middleware('throttle:forms')->name('verify');
 
 // تحديد موعد الاجتماع: رابط موقّع لكل عرض، يفتحه من عنده الرابط بلا حساب.

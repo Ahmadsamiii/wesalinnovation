@@ -107,3 +107,35 @@ html:has(.open-page){scroll-padding-top:16px}
   .mt-days a,.mt-times a,.mt-strip a,.mt-slot{transition:background-color var(--t1),border-color var(--t1),color var(--t1)}
 }
 .mt-facts code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:12.5px}
+
+/* التحقق من وثيقة. */
+.vf{width:min(100% - 32px,640px);margin:28px auto 40px;display:flex;flex-direction:column;gap:18px}
+.vf-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.vf-banner{display:flex;align-items:center;gap:16px;padding:22px 24px}
+.vf-banner h1{margin:0;font-size:22px;font-weight:900;line-height:1.5}
+.vf-banner p{margin:2px 0 0;font-size:15px;line-height:1.8}
+.vf-banner.good{background:var(--okbg);color:var(--ok)}
+.vf-banner.warn{background:var(--warnbg);color:var(--warn)}
+.vf-banner.bad{background:var(--errbg);color:var(--err)}
+.vf-banner.info{background:var(--infobg);color:var(--info)}
+.vf-badge{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card)}
+.vf-badge .icon{width:26px;height:26px}
+.vf-rows{margin:0;padding:6px 24px}
+.vf-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0}
+.vf-row+.vf-row{border-top:1px solid var(--line)}
+.vf-row>.icon{flex:none;margin-top:3px;color:var(--muted)}
+.vf-row dt{font-size:13.5px;color:var(--muted)}
+.vf-row dd{margin:2px 0 0;font-size:17px;font-weight:700}
+.vf-print{display:flex;flex-direction:column;gap:8px;padding:18px 24px 22px;background:var(--soft2);border-top:1px solid var(--line)}
+.vf-print-head{display:flex;align-items:center;gap:8px;margin:0;font-weight:700}
+.vf-print-head .icon{width:20px;height:20px;color:var(--muted)}
+.vf-print code{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;overflow-wrap:anywhere;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;line-height:1.7}
+.vf-body{padding:22px 24px}
+.vf-again{display:flex;flex-direction:column;gap:10px}
+.vf-again h2{margin:0;font-size:17px}
+.vf-search{display:flex;gap:10px;align-items:stretch}
+.vf-search .input{flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.06em}
+.vf-search .button{flex:none;min-height:48px;gap:8px}
+[dir=rtl] .vf-search .input{text-align:right}
+.vf-note{margin:0;text-align:center;font-size:13.5px;line-height:1.8}
+@media(max-width:520px){.vf-banner{flex-direction:column;align-items:flex-start;padding:20px 18px}.vf-rows,.vf-body,.vf-print{padding-inline:18px}.vf-search{flex-direction:column}.vf-search .button{width:100%}}

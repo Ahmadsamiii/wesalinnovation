@@ -5,12 +5,18 @@ namespace App\Support\Verification;
 use App\Models\Contract;
 use App\Models\DocumentVerification;
 use App\Models\Engagement;
+use App\Support\Pdf\Fit;
+use App\Support\Pdf\TextStyle;
+use App\Support\Pdf\Typesetter;
 use Carbon\CarbonInterface;
 
-/** ما يحمله رأس كل وثيقة: رمز QR يفتح صفحة التحقق، ورقم الوثيقة، وتاريخها بالميلادي. */
+/**
+ * ما يحمله رأس كل وثيقة: رمز QR يفتح صفحة التحقق، وتحته رقم التحقق وتاريخ الوثيقة بالميلادي.
+ * رقم التحقق منفصل عن رقم العقد: هذا يدخل به القارئ إلى صفحة التحقق، وذاك رقم العقد نفسه ويُعطى عند التوقيع.
+ */
 class Mark
 {
-    /** رقم الوثيقة الموقّعة وحدها. قبل التوقيع تحمل رقم المسودة. */
+    /** رقم العقد: للموقّع وحده. وهو غير رقم التحقق الذي تحمله الوثيقة تحت الرمز. */
     public static function numberOf(Contract|Engagement $subject): ?string
     {
         return $subject->isDone() ? $subject->number : null;
@@ -26,13 +32,22 @@ class Mark
         $link = ['code' => $code, 'l' => $locale] + ($number === null ? ['d' => 1] : []);
         $at = $number !== null && $subject->effective_at !== null ? $subject->effective_at : now();
 
-        return ['url' => route('verify', $link), 'number' => $number ?: self::reference($code), 'date' => self::date($at, $locale)];
+        return ['url' => route('verify', $link), 'number' => $code, 'date' => self::date($at, $locale)];
     }
 
-    /** رقم المسودة: يُشتق من رمز التحقق. أما رقم العقد فلا يُعطى إلا عند التوقيع، فلا تضيع أرقام لمسودات لم تُوقَّع. */
-    public static function reference(string $code): string
+    /**
+     * حجم خط الرقم والتاريخ بالبكسل في الصفحة، ليكون كل منهما بعرض الرمز بالضبط (96 بكسل).
+     * النص لا يتغير، وحجم الخط وحده هو الذي يتغير. وهذه نفس القاعدة في ملف PDF.
+     *
+     * @param  array{number: string, date: string}  $mark
+     * @return array{number: float, date: float}
+     */
+    public static function sizes(array $mark, string $locale): array
     {
-        return 'WI-D-'.$code;
+        $type = new Typesetter($locale === 'ar');
+        $px = fn (string $text, int $weight): float => round(Fit::line($type, $text, new TextStyle($weight, 9, 1.5), 25.4)['style']->points * 96 / 72, 2);
+
+        return ['number' => $px($mark['number'], 700), 'date' => $px($mark['date'], 500)];
     }
 
     /** «27 ديسمبر، 2026م» و«27 December, 2026». */

@@ -20,6 +20,8 @@ class Signatures extends Block
 
     private float $detailsHeight;
 
+    private float $signingHeight;
+
     /**
      * @param  array<string, string>  $labels
      * @param  list<array{party: string, entity: ?string, name: ?string, title: ?string, date: ?string, strokes: ?array, seal: array{image: callable, ratio: float}|null, individual?: bool}>  $parties
@@ -30,11 +32,12 @@ class Signatures extends Block
         $this->cards = array_map(fn (array $party) => new SignatureCard($labels, $party, new Layout($layout->type, $width)), $parties);
         $this->headerHeight = max(array_map(fn (SignatureCard $card) => $card->headerHeight(), $this->cards));
         $this->detailsHeight = max(array_map(fn (SignatureCard $card) => $card->detailsHeight(), $this->cards));
+        $this->signingHeight = max(array_map(fn (SignatureCard $card) => $card->signingHeight(), $this->cards));
     }
 
     public function height(): float
     {
-        return $this->headerHeight + $this->detailsHeight + SignatureCard::SIGNING_HEIGHT;
+        return $this->headerHeight + $this->detailsHeight + $this->signingHeight;
     }
 
     public function marginTop(): float
@@ -47,7 +50,7 @@ class Signatures extends Block
         $width = self::cardWidth($column->width);
 
         foreach ($this->cards as $i => $card) {
-            $card->draw($canvas, $column->inner($i * ($width + self::GAP), $width), $top, [$this->headerHeight, $this->detailsHeight]);
+            $card->draw($canvas, $column->inner($i * ($width + self::GAP), $width), $top, [$this->headerHeight, $this->detailsHeight, $this->signingHeight]);
         }
     }
 

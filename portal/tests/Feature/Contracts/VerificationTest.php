@@ -34,7 +34,7 @@ class VerificationTest extends ContractTestCase
         $code = DocumentVerification::codeFor($contract);
 
         $page = $this->get(route('verify', $code))->assertOk()->assertSee(__('verify.state.draft'))->assertSee(__('verify.about.draft'))->assertSee($code);
-        $page->assertDontSee($this->project->name)->assertSee('WI-D-'.$code);
+        $page->assertDontSee($this->project->name)->assertDontSee(__('verify.fact.number'));
         $page->assertDontSee('WI-C-');
     }
 
@@ -91,7 +91,7 @@ class VerificationTest extends ContractTestCase
         $this->draft($this->lawyer);
         $contract = Contract::where('project_id', $this->project->id)->firstOrFail();
 
-        $page = $this->on($this->lawyer)->get($this->to('read'))->assertOk()->assertSee('dh-mark', false)->assertSee('WI-D-'.DocumentVerification::codeFor($contract));
+        $page = $this->on($this->lawyer)->get($this->to('read'))->assertOk()->assertSee('dh-mark', false)->assertSee(DocumentVerification::codeFor($contract));
         $page->assertSee(route('verify', DocumentVerification::codeFor($contract)), false)->assertSee(Mark::date(now(), 'ar'));
     }
 
@@ -102,7 +102,7 @@ class VerificationTest extends ContractTestCase
         $code = DocumentVerification::codeFor($contract);
 
         $this->get(route('verify', ['code' => $code, 'd' => 1]))->assertOk()
-            ->assertSee(__('verify.state.draft'))->assertSee('WI-D-'.$code)
+            ->assertSee(__('verify.state.draft'))->assertSee($code)
             ->assertSee(__('verify.about.copy', ['number' => $contract->number]));
     }
 
@@ -124,7 +124,7 @@ class VerificationTest extends ContractTestCase
         $mark = Mark::of($contract->fresh(), 'ar', $contract->number);
 
         $this->assertSame($signed, $mark['date']);
-        $this->assertSame($contract->number, $mark['number']);
+        $this->assertSame(DocumentVerification::codeFor($contract), $mark['number']);
         $this->assertStringContainsString('l=ar', $mark['url']);
         $this->assertStringNotContainsString('d=1', $mark['url']);
     }
@@ -136,5 +136,31 @@ class VerificationTest extends ContractTestCase
         $contract = Contract::where('project_id', $this->project->id)->firstOrFail();
 
         $this->assertStringContainsString('d=1', Mark::of($contract, 'en')['url']);
+    }
+
+    public function test_the_lookup_page_sends_a_typed_or_pasted_code_to_its_document(): void
+    {
+        $this->reach('drafting');
+        $this->draft($this->lawyer);
+        $code = DocumentVerification::codeFor(Contract::where('project_id', $this->project->id)->firstOrFail());
+
+        $this->get(route('verify.lookup'))->assertOk()->assertSee('name="code"', false);
+        $this->get(route('verify.lookup', ['code' => strtolower(str_replace('-', ' ', $code))]))->assertRedirect(route('verify', ['code' => str_replace('-', '', $code)]));
+        $this->get(route('verify.lookup', ['code' => 'https://portal.wesalinnovation.sa/verify/'.$code.'?l=en']))->assertRedirect(route('verify', ['code' => str_replace('-', '', $code)]));
+        $this->get(route('verify', ['code' => str_replace('-', '', $code)]))->assertOk()->assertSee($code);
+    }
+
+    public function test_the_lookup_keeps_the_language_and_the_draft_mark_and_survives_odd_input(): void
+    {
+        $this->get('/verify?code[]=a')->assertOk();
+        $this->get(route('verify.lookup', ['code' => 'WI-D-ABCDE-12345', 'l' => 'en']))->assertRedirect(route('verify', ['code' => 'ABCDE12345', 'l' => 'en']));
+        $this->get(route('verify.lookup', ['code' => 'ABCDE12345', 'l' => ['x']]))->assertRedirect(route('verify', ['code' => 'ABCDE12345']));
+        $this->get(route('verify.lookup', ['code' => 'https://x.test/verify/ABCDE-12345?l=en&d=1']))->assertRedirect(route('verify', ['code' => 'ABCDE12345', 'd' => 1]));
+    }
+
+    public function test_a_wrong_code_shows_the_missing_page_with_the_form_and_the_entered_text(): void
+    {
+        $this->get(route('verify.lookup', ['code' => 'xx']))->assertNotFound()->assertSee('value="xx"', false);
+        $this->get(route('verify', ['code' => 'AAAAA-AAAAA']))->assertNotFound()->assertSee('value="AAAAA-AAAAA"', false)->assertSee('name="code"', false);
     }
 }

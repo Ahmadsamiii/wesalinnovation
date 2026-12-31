@@ -9,6 +9,9 @@
     # معاينة قالب البريد وحدها داخل إطار من البوابة نفسها، بلا سكربت (مطابقة لـ SecurityHeaders::PREVIEW).
     Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox allow-same-origin" env=PORTAL_PREVIEW
     Header always set X-Frame-Options "SAMEORIGIN" env=PORTAL_PREVIEW
+    # ملف العقد وحده داخل إطار صفحة القراءة من البوابة نفسها (مطابقة لـ SecurityHeaders::FILE).
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" env=PORTAL_FILE
+    Header always set X-Frame-Options "SAMEORIGIN" env=PORTAL_FILE
 </IfModule>
 
 # أسماء الأنماط والسكربت ثابتة بين الإصدارات، فيسأل المتصفح عنها كل مرة.
@@ -37,6 +40,9 @@
     # يُقرأ العنوان كما طُلب، فلا يضيع بعد التحويل إلى index.php.
     RewriteCond %{THE_REQUEST} \s[^\s?]*/admin/templates/mail/edit/[a-z0-9_.]+/(ar|en)-[mf]/preview[\s?]
     RewriteRule ^ - [E=PORTAL_PREVIEW:1]
+
+    RewriteCond %{THE_REQUEST} \s[^\s?]*/projects/[0-9]+/contract/file[\s?]
+    RewriteRule ^ - [E=PORTAL_FILE:1]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

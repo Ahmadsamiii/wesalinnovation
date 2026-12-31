@@ -19,8 +19,9 @@
         @if ($mark !== null)
             <div class="dh-mark" role="group" aria-label="{{ __('verify.title', [], $lang) }}">
                 <a class="qr" href="{{ $mark['url'] }}" aria-label="{{ __('verify.title', [], $lang) }}">{!! App\Support\QrCode::svg($mark['url']) !!}</a>
-                <b dir="ltr">{{ $mark['number'] }}</b>
-                <span>{{ $mark['date'] }}</span>
+                @php($size = App\Support\Verification\Mark::sizes($mark, $lang))
+                <svg class="mk-line mk-no" width="96" height="19" viewBox="0 0 96 19" role="img" aria-label="{{ $mark['number'] }}"><text x="48" y="14" text-anchor="middle" font-size="{{ $size['number'] }}" textLength="96" lengthAdjust="spacingAndGlyphs">{{ $mark['number'] }}</text></svg>
+                <svg class="mk-line mk-date" width="96" height="19" viewBox="0 0 96 19" role="img" aria-label="{{ $mark['date'] }}"><text x="48" y="14" text-anchor="middle" font-size="{{ $size['date'] }}" textLength="96" lengthAdjust="spacingAndGlyphs">{{ $mark['date'] }}</text></svg>
             </div>
         @endif
     </div>
