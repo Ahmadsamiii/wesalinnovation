@@ -21,6 +21,11 @@ return [
         'back' => 'Back',
         'cancel' => 'Cancel',
         'pdf' => 'Download PDF',
+        'pdf_open' => 'Preview',
+        'pdf_save' => 'Save',
+        'pdf_print' => 'Print',
+        'pdf_frame' => 'Contract preview as a PDF file',
+        'pdf_fallback' => 'This browser cannot show PDF files here. This is a reading copy. You can save or print the file.',
         'reason' => 'Reason for skipping the CEO approval',
         'reason_about' => 'No one holds the CEO role and there is no backup, so a written reason is needed for the contract to move on.',
 

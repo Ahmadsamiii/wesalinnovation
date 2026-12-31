@@ -24,7 +24,7 @@ class GuardsTest extends ContractTestCase
         $outsiders = [$this->client('stranger@example.sa'), $this->staff('other@wesalinnovation.sa'), $this->staff('pm2@wesalinnovation.sa', PortalSystem::Projects, 'project_manager')];
 
         foreach ($outsiders as $user) {
-            foreach (['show', 'read', 'pdf', 'authorization', 'template', 'draft', 'sign', 'code'] as $page) {
+            foreach (['show', 'read', 'pdf', 'file', 'authorization', 'template', 'draft', 'sign', 'code'] as $page) {
                 $this->on($user)->get($this->to($page))->assertNotFound();
             }
 
@@ -42,6 +42,7 @@ class GuardsTest extends ContractTestCase
         $this->on($viewer)->get($this->to('show'))->assertOk()->assertViewIs('contracts.status')->assertViewHas('details', null);
         $this->get($this->to('read'))->assertForbidden();
         $this->get($this->to('pdf'))->assertForbidden();
+        $this->get($this->to('file'))->assertForbidden();
         $this->get($this->to('authorization'))->assertForbidden();
         $this->approve($viewer)->assertForbidden();
         $this->reach('done');

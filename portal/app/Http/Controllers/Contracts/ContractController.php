@@ -66,20 +66,32 @@ class ContractController extends ContractBaseController
 
     public function pdf(Request $request, Project $project): StreamedResponse
     {
+        return $this->deliver($request, $project, 'attachment');
+    }
+
+    /** الملف نفسه بلا تنزيل، ليُعرض داخل إطار المعاينة في صفحة العقد. */
+    public function file(Request $request, Project $project): StreamedResponse
+    {
+        return $this->deliver($request, $project, 'inline');
+    }
+
+    private function deliver(Request $request, Project $project, string $disposition): StreamedResponse
+    {
         $contract = $this->contract($request, $project);
         $version = $this->version($contract, $request->user());
+        $headers = ['Content-Type' => 'application/pdf'];
 
         if ($contract->isDone()) {
             abort_unless(Storage::disk('local')->exists((string) $contract->signed_path), 404);
 
-            return Storage::disk('local')->download($contract->signed_path, ContractFiles::signedName($contract), ['Content-Type' => 'application/pdf']);
+            return Storage::disk('local')->response($contract->signed_path, ContractFiles::signedName($contract), $headers, $disposition);
         }
 
         $pdf = app(ContractFiles::class)->draft($version);
 
         return response()->streamDownload(function () use ($pdf): void {
             echo $pdf;
-        }, ContractFiles::draftName($version), ['Content-Type' => 'application/pdf']);
+        }, ContractFiles::draftName($version), $headers, $disposition);
     }
 
     public function request(Request $request, Project $project): RedirectResponse

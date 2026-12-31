@@ -24,6 +24,7 @@ Route::prefix('/projects/{project}/contract')->name('contract.')->group(function
     Route::get('/', [ContractController::class, 'show'])->name('show');
     Route::get('/read', [ContractController::class, 'read'])->name('read');
     Route::get('/pdf', [ContractController::class, 'pdf'])->name('pdf');
+    Route::get('/file', [ContractController::class, 'file'])->name('file');
     Route::get('/authorization', [DetailsController::class, 'authorization'])->name('authorization');
     Route::get('/draft/new', [DraftController::class, 'template'])->name('template');
     Route::get('/draft', [DraftController::class, 'edit'])->name('draft');

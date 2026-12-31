@@ -35,7 +35,7 @@ class TeamAccessTest extends ContractTestCase
         '409 409 404 404 403 403 403' => ['projects.payments.paid'],
         '302 403 404 404 403 403 403' => ['projects.contract.undo'],
         '302 302 404 404 403 403 403' => ['projects.people.owner', 'projects.people.restore', 'projects.gates.open', 'projects.advance', 'projects.kickoff', 'projects.tasks.update', 'projects.deliverables.upload', 'projects.documents.upload'],
-        '200 200 200 200 200 200 404' => ['contract.show', 'contract.read', 'contract.pdf'],
+        '200 200 200 200 200 200 404' => ['contract.show', 'contract.read', 'contract.pdf', 'contract.file'],
         '200 200 200 200 200 403 404' => ['contract.authorization'],
         '302 302 302 302 302 302 404' => ['contract.template', 'contract.draft', 'contract.sign', 'contract.code', 'contract.review', 'contract.sign.store', 'contract.code.confirm', 'contract.code.resend', 'contract.notes.store'],
         '403 403 403 403 302 403 404' => ['contract.details', 'contract.details.change', 'contract.seal', 'contract.seal.remove'],

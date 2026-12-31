@@ -313,3 +313,13 @@ mark.tmp{background:#ffe08a}
 .date-line{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft2);line-height:1.9}
 .gap::after{content:attr(data-say)}
 .auto-date{font-weight:700;color:var(--link)}
+
+/* معاينة العقد بصيغة PDF: الملف في إطار، وفوقه أزرار المعاينة والحفظ والطباعة. */
+.viewer{display:block;width:100%;height:min(82vh,1100px);min-height:520px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viewer[hidden]{display:none}
+.viewer-tools{display:flex;align-items:center;gap:8px}
+.viewer-tools .tool{border:1px solid var(--line);background:var(--card);color:var(--link)}
+.viewer-tools .tool:hover{background:var(--soft)}
+.viewer-fallback{display:flex;flex-direction:column;gap:14px}
+.viewer-fallback[hidden]{display:none}
+@media print{.viewer-tools{display:none}.viewer{height:auto;min-height:0;border:0}}
