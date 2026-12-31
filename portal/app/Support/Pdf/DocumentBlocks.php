@@ -28,7 +28,7 @@ class DocumentBlocks
         $articles = array_filter($parts, fn (array $part) => $part['kind'] !== 'annex');
 
         return [
-            new Hero($document['name'] ?? '', $this->label('project'), $document['project'] ?? '', $this->layout),
+            new Hero(['title' => $document['name'] ?? '', 'label' => $this->label('project'), 'project' => $document['project'] ?? ''], $this->layout, $options['mark'] ?? null),
             ...$this->summary($document['summary'] ?? []),
             ...array_merge([], ...array_map(fn (array $part) => $this->part($part, HeadingLevel::Article), $articles)),
             ...$this->signatures($document['agreed'] ?? '', $options),

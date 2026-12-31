@@ -187,7 +187,7 @@ return [
         'review' => [
             'text' => 'Contract text',
             'data' => 'Contract details',
-            'project' => 'Project',
+            'project' => 'Project:',
             'article' => 'Article :number',
             'annex' => 'Annex :number',
             'clause' => ':place, clause :number',

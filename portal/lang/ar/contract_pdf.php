@@ -4,7 +4,7 @@ return [
     'number' => 'رقم العقد',
     'date' => 'التاريخ',
     'auto' => 'يُعبأ تلقائيًا عند التوقيع',
-    'project' => 'المشروع',
+    'project' => 'المشروع:',
     'summary' => 'بيانات العقد',
     'article' => 'المادة :number',
     'annex' => 'الملحق :number',

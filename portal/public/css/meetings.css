@@ -106,3 +106,4 @@ html:has(.open-page){scroll-padding-top:16px}
 @media (prefers-reduced-motion:no-preference){
   .mt-days a,.mt-times a,.mt-strip a,.mt-slot{transition:background-color var(--t1),border-color var(--t1),color var(--t1)}
 }
+.mt-facts code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:12.5px}

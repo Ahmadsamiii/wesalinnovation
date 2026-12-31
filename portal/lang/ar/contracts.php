@@ -187,7 +187,7 @@ return [
         'review' => [
             'text' => 'نص العقد',
             'data' => 'بيانات العقد',
-            'project' => 'المشروع',
+            'project' => 'المشروع:',
             'article' => 'المادة :number',
             'annex' => 'الملحق :number',
             'clause' => ':place، البند :number',

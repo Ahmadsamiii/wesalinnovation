@@ -7,7 +7,7 @@ class ContractPdf
 {
     /**
      * @param  array<string, mixed>  $document  بيانات الوثيقة كما تُحفظ في نسخة العقد.
-     * @param  array{watermark?: ?string, number?: ?string, date?: ?string, signatures?: array<string, ?array>, seal?: ?string}  $options
+     * @param  array{watermark?: ?string, number?: ?string, date?: ?string, signatures?: array<string, ?array>, seal?: ?string, mark?: array{url: string, number: string, date: string}}  $options
      */
     public static function make(array $document, array $options = []): string
     {

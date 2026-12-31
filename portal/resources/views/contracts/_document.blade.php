@@ -6,13 +6,23 @@
     $lang = $document['locale'];
     $say = fn (string $key, array $with = []): string => __('contracts.ui.review.'.$key, $with, $lang);
     $annotate ??= false;
+    $subject = $contract ?? $engagement ?? null;
+    $mark = $subject === null ? null : App\Support\Verification\Mark::of($subject, $lang, App\Support\Verification\Mark::numberOf($subject));
     $gaps = fn (string $text, string $unit = '') => App\Support\Contracts\Blanks::html($text, $lang, $unit);
 @endphp
 <article class="doc" id="doc" lang="{{ $lang }}" dir="{{ $lang === 'ar' ? 'rtl' : 'ltr' }}" aria-label="{{ __('contracts.ui.review.text') }}" data-say="{{ __('contracts.server.text.blank', [], $lang) }}">
     <div class="doc-head">
-        <div class="signs" aria-hidden="true"><i class="sl"></i><i class="bx"></i></div>
-        <h2>{{ $document['name'] }}</h2>
-        <p class="pj"><small>{{ $say('project') }}</small><span>{{ $gaps($document['project']) }}</span></p>
+        <div class="dh-text">
+            <h2><span class="signs" aria-hidden="true"><i class="sl"></i><i class="bx"></i></span><span>{{ $document['name'] }}</span></h2>
+            <p class="pj"><small>{{ $say('project') }}</small><span>{{ $gaps($document['project']) }}</span></p>
+        </div>
+        @if ($mark !== null)
+            <div class="dh-mark" role="group" aria-label="{{ __('verify.title', [], $lang) }}">
+                <a class="qr" href="{{ $mark['url'] }}" aria-label="{{ __('verify.title', [], $lang) }}">{!! App\Support\QrCode::svg($mark['url']) !!}</a>
+                <b dir="ltr">{{ $mark['number'] }}</b>
+                <span>{{ $mark['date'] }}</span>
+            </div>
+        @endif
     </div>
     <h3><i class="sl" aria-hidden="true"></i><i class="bx" aria-hidden="true"></i><span class="ti">{{ $say('data') }}</span></h3>
     <div class="tw"><table><tbody>

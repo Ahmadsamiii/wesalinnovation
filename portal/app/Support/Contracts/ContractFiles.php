@@ -7,6 +7,7 @@ use App\Models\ContractSignature;
 use App\Models\ContractVersion;
 use App\Support\Pdf\ContractPdf;
 use App\Support\Pdf\UnsupportedText;
+use App\Support\Verification\Mark;
 use Illuminate\Support\Facades\Log;
 
 /** ملفات PDF للعقد: مسودة بعلامة مائية، ونسخة موقّعة برقمها وتوقيعيها. */
@@ -18,6 +19,7 @@ class ContractFiles
 
         return $this->render($document, [
             'watermark' => __('contracts.server.text.draft', [], $document['locale']),
+            'mark' => Mark::of($version->contract, $document['locale']),
             'signatures' => ['client' => self::client($version)],
         ]);
     }
@@ -39,6 +41,7 @@ class ContractFiles
 
         return $this->render($document, [
             'number' => $document['number'], 'date' => $document['date'], 'signatures' => $signatures,
+            'mark' => Mark::of($contract, $document['locale'], $document['number']),
             'seal' => $sealed ? $seal : null, 'client_seal' => ClientSeal::file($contract),
         ]);
     }

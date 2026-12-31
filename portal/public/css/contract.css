@@ -91,10 +91,17 @@
 /* نص العقد على الشاشة. */
 .doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;font-size:16px;line-height:1.95;overflow-wrap:anywhere;min-width:0}
 .doc ::selection{background:#ffe08a;color:var(--navy)}
-.doc-head{border-radius:14px;background:linear-gradient(115deg,var(--navy) 0%,#282692 58%,#5039a8 100%);color:#fff;padding:24px 28px;margin:0 0 18px}
-.doc-head h2{margin:0;font-size:29px;font-weight:900;line-height:1.4}
-.doc-head .signs{display:flex;gap:9px;margin-bottom:12px}
-.doc-head .pj{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:17px;font-weight:700}
+.doc-head{display:flex;align-items:stretch;gap:26px;border-radius:14px;background:linear-gradient(115deg,var(--navy) 0%,#282692 58%,#5039a8 100%);color:#fff;padding:24px 28px;margin:0 0 18px}
+.doc-head .dh-text{flex:1;min-width:0;align-self:center}
+.doc-head h2{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:27px;font-weight:900;line-height:1.4}
+.doc-head .signs{flex:none;display:flex;gap:9px;margin-top:.45em}
+.doc-head .pj{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:4px 0 0;font-size:17px;font-weight:700}
+.doc-head .dh-mark{position:relative;flex:none;width:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-inline-start:26px;line-height:1.5;text-align:center}
+.doc-head .dh-mark::before{content:"";position:absolute;inset-inline-start:0;top:25%;bottom:25%;width:1px;background:rgba(255,255,255,.28)}
+.doc-head .qr{display:block;box-sizing:border-box;width:96px;height:96px;padding:6px;margin-bottom:4px;border-radius:7px;overflow:hidden;background:#fff}
+.doc-head .qr svg{display:block;width:100%;height:100%}
+.doc-head .dh-mark b{font-size:12px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.doc-head .dh-mark span{font-size:12px;font-weight:500;color:#d9d0f3}
 .doc-head small{font-size:13px;font-weight:500;color:#cfc4ee}
 .sl{flex:none;width:5px;height:26px;background:#814fc3;transform:skewX(-20deg)}
 .bx{flex:none;min-width:34px;height:26px;border-radius:3px;background:linear-gradient(100deg,#814fc3,#5039a8);transform:skewX(-20deg);display:grid;place-items:center;padding:0 13px;margin-inline-end:5px}
@@ -198,8 +205,10 @@ mark.tmp{background:#ffe08a}
   .stick .panel{max-height:none}
   .stick .parts{max-height:min(52vh,420px);overscroll-behavior:contain}
   .doc{padding:16px}
-  .doc-head{padding:18px}
+  .doc-head{flex-direction:column;gap:16px;padding:18px}
   .doc-head h2{font-size:23px}
+  .doc-head .dh-mark{width:auto;padding:16px 0 0}
+  .doc-head .dh-mark::before{inset-inline:25%;top:0;bottom:auto;width:auto;height:1px}
   .doc h3{font-size:18px;scroll-margin-top:0}
   .doc .annex h3{font-size:20px}
   .sidecol{position:static;max-height:none;overflow:visible}

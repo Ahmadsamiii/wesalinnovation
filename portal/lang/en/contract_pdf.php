@@ -4,7 +4,7 @@ return [
     'number' => 'Contract no.',
     'date' => 'Date',
     'auto' => 'filled in automatically at signing',
-    'project' => 'Project',
+    'project' => 'Project:',
     'summary' => 'Contract details',
     'article' => 'Article :number',
     'annex' => 'Annex :number',

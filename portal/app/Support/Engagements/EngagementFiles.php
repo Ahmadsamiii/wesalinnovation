@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\Contracts\Values;
 use App\Support\Pdf\ContractPdf;
 use App\Support\Pdf\UnsupportedText;
+use App\Support\Verification\Mark;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 
@@ -89,6 +90,7 @@ class EngagementFiles
 
         return $this->render($document, [
             'number' => $document['number'], 'date' => $document['date'], 'seal' => $sealed ? $seal : null,
+            'mark' => Mark::of($engagement, $document['locale'], $document['number']),
             'signatures' => ['company' => $signatures['company'], 'client' => $signatures['person'] + self::card($engagement)],
         ]);
     }
@@ -102,6 +104,7 @@ class EngagementFiles
     {
         return $this->render(EngagementDocument::draft($document), [
             'watermark' => __('contracts.server.text.draft', [], $document['locale']),
+            'mark' => Mark::of($engagement, $document['locale']),
             'signatures' => ['client' => EngagementSigning::person($engagement) + self::card($engagement)],
         ]);
     }
