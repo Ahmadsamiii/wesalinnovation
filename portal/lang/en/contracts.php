@@ -140,6 +140,8 @@ return [
             'show_notes' => 'Show all notes in the contract',
             'add' => 'Add a clause',
             'add_text' => 'Text of the new clause. It is added at the end of the article once saved.',
+            'add_text_list' => 'Text of the new clause in “:list”. It is added after its last clause once saved.',
+            'drop' => 'Delete this whole article on save',
             'remove' => 'Delete clause :number on save',
             'save' => 'Save the article',
             'previous' => 'Previous',

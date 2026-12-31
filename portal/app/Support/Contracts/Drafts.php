@@ -3,6 +3,7 @@
 namespace App\Support\Contracts;
 
 use App\Models\Contract;
+use App\Models\ContractNote;
 use App\Models\ContractVersion;
 use App\Models\User;
 
@@ -78,13 +79,30 @@ class Drafts
             Flow::mustAct($by, $locked);
             $version = self::working($locked);
             $before = $version->document;
+            self::keepNotes($version, $data);
             PartMoved::unlessSame(Document::part($before, $data['part']), $data['loaded'], route('contract.draft', [$locked->project_id, 'part' => $data['part']]));
             $version->update(['document' => PartEditor::apply($before, $data)]);
             Notes::anchor($version, $before);
-            $loaded = Document::fingerprint(Document::part($version->document, $data['part']));
+            $left = Document::part($version->document, $data['part']);
+            $loaded = $left === null ? '' : Document::fingerprint($left);
         });
 
         return $loaded;
+    }
+
+    /** مادة عليها ملاحظات لم تُعالج لا تُحذف، فتبقى الملاحظة بلا مكان تُرى فيه. */
+    private static function keepNotes(ContractVersion $version, array $data): void
+    {
+        if (! ($data['drop'] ?? false)) {
+            return;
+        }
+
+        $open = ContractNote::where('contract_version_id', $version->id)->whereNull('resolved_at')->get()
+            ->contains(fn (ContractNote $note): bool => collect($note->segments)->contains(fn (array $segment): bool => str_starts_with($segment['u'], $data['part'].'.')));
+
+        if ($open) {
+            throw new ContractRefused('part_notes');
+        }
     }
 
     /**

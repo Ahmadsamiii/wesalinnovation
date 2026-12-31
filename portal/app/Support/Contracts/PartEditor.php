@@ -24,11 +24,18 @@ class PartEditor
         }
 
         $part = $document['parts'][$index];
+
+        if (($data['drop'] ?? false) && $part['kind'] === 'article' && $part['number'] !== null) {
+            return self::dropArticle($document, $index);
+        }
+
         $part['title'] = self::text($data['title'] ?? null) ?? $part['title'];
         $part['blocks'] = array_map(fn (array $block): array => self::block($block, $data), $part['blocks']);
 
         if ($part['kind'] === 'article') {
             $part['blocks'] = self::clauses($part, $data);
+        } elseif ($part['kind'] === 'annex') {
+            $part['blocks'] = self::annexClauses($part, $data);
         }
 
         $document['parts'][$index] = Document::renumber($part);
@@ -84,6 +91,78 @@ class PartEditor
         }
 
         return $kept === [] ? throw new ContractRefused('empty_article') : $kept;
+    }
+
+    /** هل في الجزء قائمة بنود مفتوحة، مثل «خارج نطاق العمل» في الملحق 1. */
+    public static function hasOpenList(array $part): bool
+    {
+        return in_array(true, array_column($part['blocks'], 'open'), true);
+    }
+
+    /**
+     * في الملحق يُحذف أي بند. والإضافة تكون في القائمة المفتوحة وحدها، بعد آخر بند فيها. ولا تبقى القائمة المفتوحة بلا بند.
+     *
+     * @param  array<string, mixed>  $part
+     * @param  array<string, mixed>  $data
+     * @return list<array<string, mixed>>
+     */
+    private static function annexClauses(array $part, array $data): array
+    {
+        $blocks = $part['blocks'];
+        $last = max([0, ...array_map(fn (array $block): int => (int) substr($block['key'] ?? 'b0', 1), $blocks)]);
+        $removed = array_filter((array) ($data['remove'] ?? []), 'is_string');
+        $gone = fn (array $block): bool => $block['type'] === 'clause' && in_array($block['key'] ?? null, $removed, true);
+        $kept = array_values(array_filter($blocks, fn (array $block): bool => ! $gone($block)));
+        $added = self::hasOpenList($part) ? self::text($data['add'] ?? null) : null;
+
+        if ($added !== null) {
+            $new = ['key' => 'b'.($last + 1), 'type' => 'clause', 'number' => null, 'open' => true, 'text' => $added];
+            array_splice($kept, self::afterOpenList($blocks, $kept, $gone), 0, [$new]);
+        }
+
+        return ! self::hasOpenList($part) || in_array(true, array_column($kept, 'open'), true) ? $kept : throw new ContractRefused('empty_list');
+    }
+
+    /**
+     * موضع البند الجديد: بعد آخر بند مفتوح باقٍ، وإن حُذفت كلها فمكان أولها.
+     *
+     * @param  list<array<string, mixed>>  $blocks
+     * @param  list<array<string, mixed>>  $kept
+     */
+    private static function afterOpenList(array $blocks, array $kept, callable $gone): int
+    {
+        $left = array_keys(array_filter($kept, fn (array $block): bool => $block['open'] ?? false));
+
+        if ($left !== []) {
+            return end($left) + 1;
+        }
+
+        $first = array_key_first(array_filter($blocks, fn (array $block): bool => $block['open'] ?? false));
+
+        return count(array_filter(array_slice($blocks, 0, (int) $first), fn (array $block): bool => ! $gone($block)));
+    }
+
+    /**
+     * حذف مادة كاملة. المواد التي بعدها تُرقَّم من جديد وبنودها معها. ولا يخلو العقد من المواد.
+     *
+     * @param  array<string, mixed>  $document
+     * @return array<string, mixed>
+     */
+    private static function dropArticle(array $document, int $index): array
+    {
+        $parts = $document['parts'];
+        unset($parts[$index]);
+        $number = 0;
+
+        foreach ($parts as $at => $part) {
+            if ($part['kind'] === 'article' && $part['number'] !== null) {
+                $parts[$at] = Document::renumber(['number' => ++$number] + $part);
+            }
+        }
+
+        $document['parts'] = array_values($parts);
+
+        return $number === 0 ? throw new ContractRefused('last_article') : $document;
     }
 
     /**
