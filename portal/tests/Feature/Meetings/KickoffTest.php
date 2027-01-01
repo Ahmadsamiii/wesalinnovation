@@ -4,6 +4,7 @@ namespace Tests\Feature\Meetings;
 
 use App\Mail\MeetingMail;
 use App\Models\Client;
+use App\Models\Contract;
 use App\Models\Meeting;
 use App\Models\Project;
 use App\Models\User;
@@ -367,5 +368,21 @@ class KickoffTest extends MeetingTestCase
         $this->signedIn($this->manager)->get(route('projects.show', $this->project))->assertOk()->assertSee('اجتماع الانطلاق القادم')->assertSee('10:00ص');
         $this->signedIn($owner)->get(route('home'))->assertSee('اجتماع الانطلاق القادم');
         $this->signedIn($owner)->get(route('projects.show', $this->project))->assertOk()->assertSee('اجتماع الانطلاق القادم')->assertSee('/kickoff/TESTOFFR', false);
+    }
+
+    public function test_the_signatory_is_not_asked_for_a_name_or_email_the_account_already_has(): void
+    {
+        $signatory = User::factory()->create(['name' => 'موقّع تجريبي', 'email' => 'Signer@Example.org']);
+        $this->project->members()->create(['user_id' => $signatory->id, 'role' => 'owner', 'invited_by' => null, 'invited_name' => 'موقّع']);
+        Contract::create(['project_id' => $this->project->id, 'signatory_id' => $signatory->id, 'step' => 'done']);
+        Mail::fake();
+
+        $this->get($this->url(['day' => self::MONDAY, 'time' => 10]))->assertOk()->assertSee('يُؤكَّد الموعد باسم موقّع تجريبي')->assertDontSee('name="email"', false)->assertDontSee('name="phone"', false);
+        $this->post($this->url(), ['day' => self::MONDAY, 'time' => 10])->assertSessionHasNoErrors();
+        $this->flushMail();
+
+        $meeting = Meeting::current('TESTOFFR', 'kickoff');
+        $this->assertSame(['موقّع تجريبي', 'signer@example.org'], [$meeting->contact_name, $meeting->contact_email]);
+        Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->hasTo('signer@example.org') && $mail->event === 'booked');
     }
 }

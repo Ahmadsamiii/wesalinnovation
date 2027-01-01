@@ -149,3 +149,6 @@ html:has(.open-page){scroll-padding-top:16px}
 [dir=rtl] .vf-search .input{text-align:right}
 .vf-note{margin:0;text-align:center;font-size:13.5px;line-height:1.8}
 @media(max-width:520px){.vf-banner{flex-direction:column;align-items:flex-start;padding:20px 18px}.vf-rows,.vf-body,.vf-print{padding-inline:18px}.vf-search{flex-direction:column}.vf-search .button{width:100%}}
+.mt-who{grid-column:1/-1;margin:0;font-weight:700}
+.mt-submit{width:100%}
+.mt-optional{font-size:12px;font-weight:400;color:var(--muted,#6b6b80);margin-inline-start:6px}

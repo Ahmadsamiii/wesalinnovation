@@ -4,6 +4,7 @@ namespace App\Support\Meetings;
 
 use App\Models\Project;
 use App\Models\User;
+use App\Support\Greeting;
 use App\Support\Intake\IntakeRefused;
 use App\Support\Intake\OfferTemplate;
 use App\Support\Roles\ProjectHandover;
@@ -16,7 +17,7 @@ class MeetingOffer
     /**
      * @param  array{organisation: string, organisation_en: ?string, project: string, project_en: ?string}  $names
      */
-    private function __construct(public readonly string $code, public readonly User $host, public readonly array $names, public readonly string $kind = 'meeting') {}
+    private function __construct(public readonly string $code, public readonly User $host, public readonly array $names, public readonly string $kind = 'meeting', public readonly ?User $signatory = null) {}
 
     /** لا شيء إن لم يُعرف العرض، أو لم يكن لمديره حساب مفعّل. */
     public static function find(string $code): ?self
@@ -53,7 +54,25 @@ class MeetingOffer
         return new self($code, $host, [
             'organisation' => $project->client?->name ?? $project->name, 'organisation_en' => $project->client?->name_en,
             'project' => $project->name, 'project_en' => $project->name_en,
-        ], 'kickoff');
+        ], 'kickoff', self::signatory($project));
+    }
+
+    /** المفوّض بالتوقيع إن كان من أعضاء المشروع: حسابه يعرف اسمه وبريده، فلا يُسأل عنهما. */
+    private static function signatory(Project $project): ?User
+    {
+        $id = $project->contract?->signatory_id;
+
+        return $id === null ? null : $project->members()->with('user')->whereNull('stopped_at')->where('user_id', $id)->first()?->user;
+    }
+
+    /**
+     * من يُحجز الموعد باسمه: المفوّض بالتوقيع بحسابه، وإلا كتب من يحجز بياناته.
+     *
+     * @return ?array{name: string, email: string, titled: string}
+     */
+    public function contact(): ?array
+    {
+        return $this->signatory === null ? null : ['name' => $this->signatory->displayName(), 'email' => mb_strtolower($this->signatory->email), 'titled' => Greeting::titled($this->signatory)];
     }
 
     public function isKickoff(): bool

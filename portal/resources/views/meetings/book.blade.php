@@ -52,7 +52,7 @@
         </section>
         @if ($start !== null)
             <section class="panel" id="confirm" aria-labelledby="confirm-title">
-                @include('meetings._step', ['number' => 3, 'done' => false, 'id' => 'confirm-title', 'title' => __('meetings.step_confirm'), 'about' => __('meetings.step_confirm_about')])
+                @include('meetings._step', ['number' => 3, 'done' => false, 'id' => 'confirm-title', 'title' => __('meetings.step_confirm'), 'about' => $offer->contact() ? __('meetings.step_confirm_known') : __('meetings.step_confirm_about')])
                 <div class="mt-when">
                     <small>{{ __('meetings.chosen') }}</small>
                     <strong>{{ MeetingTime::day($start) }}</strong>
@@ -63,7 +63,11 @@
                 <form class="mt-form" id="booking-form" method="post" action="{{ $to([]) }}" novalidate>
                     <input type="hidden" name="day" value="{{ $day }}">
                     <input type="hidden" name="time" value="{{ $start->hour }}">
-                    @foreach (['name' => ['text', 'name'], 'email' => ['email', 'email'], 'phone' => ['tel', 'tel']] as $field => [$type, $auto])
+                    @php($contact = $offer->contact())
+                    @if ($contact)
+                        <p class="mt-who">{{ __('meetings.kickoff.for', ['name' => $contact['name']]) }}</p>
+                    @endif
+                    @foreach ($contact ? [] : ['name' => ['text', 'name'], 'email' => ['email', 'email'], 'phone' => ['tel', 'tel']] as $field => [$type, $auto])
                         <div class="field">
                             <label for="{{ $field }}">{{ __('meetings.'.$field) }}</label>
                             <input class="input" id="{{ $field }}" name="{{ $field }}" type="{{ $type }}" autocomplete="{{ $auto }}" maxlength="{{ $field === 'email' ? 255 : 100 }}" value="{{ old($field) }}"
@@ -71,12 +75,13 @@
                             <x-error :field="$field" :id="$field.'-error'" />
                         </div>
                     @endforeach
-                    <button class="button primary"><span>{{ __('meetings.confirm') }}</span><x-icon name="next" /></button>
                 </form>
             </section>
             @if ($offer->isKickoff())
                 @include('meetings.guest')
             @endif
+            {{-- آخر ما في الصفحة، ويرسل النموذج كله: بياناته ومن يدعوه. --}}
+            <button class="button primary mt-submit" form="booking-form"><span>{{ __('meetings.confirm') }}</span><x-icon name="next" /></button>
         @endif
     @endif
 </x-open-page>

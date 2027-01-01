@@ -58,9 +58,10 @@ class MeetController extends Controller
         }
 
         [$day, $hour] = [$this->text($request, 'day'), (int) $this->text($request, 'time')];
-        $typed = ['name' => $this->text($request, 'name'), 'email' => $this->text($request, 'email'), 'phone' => $this->text($request, 'phone')];
+        $known = $link->contact();
+        $typed = $known !== null ? ['name' => $known['name'], 'email' => $known['email'], 'phone' => ''] : ['name' => $this->text($request, 'name'), 'email' => $this->text($request, 'email'), 'phone' => $this->text($request, 'phone')];
         $guests = $link->isKickoff() ? $this->guests($request) : [];
-        $validator = $this->validator($typed, $guests);
+        $validator = $this->validator($typed, $guests, $known !== null);
 
         if ($validator->fails()) {
             return redirect()->to($this->page($request, ['day' => $day, 'time' => $hour, 'change' => 1]).'#confirm')->withErrors($validator)->withInput($typed + ['guests' => $guests]);
@@ -84,7 +85,7 @@ class MeetController extends Controller
             return redirect()->to($this->page($request, []))->withErrors($validator)->withInput($typed + ['invite' => 1]);
         }
 
-        $done = Booking::invite($meeting, $meeting->contact_name, $typed['name'], $typed['email']);
+        $done = Booking::invite($meeting, $link->contact()['titled'] ?? $meeting->contact_name, $typed['name'], $typed['email']);
 
         return redirect()->to($this->page($request, []))->with($done === 'sent' ? 'notice' : 'error', __('meetings.invite.'.$done));
     }
@@ -184,17 +185,21 @@ class MeetController extends Controller
      * @param  array{name: string, email: string, phone: string}  $typed
      * @param  array<int, array{name: string, email: string}>  $guests
      */
-    private function validator(array $typed, array $guests): ValidatorContract
+    private function validator(array $typed, array $guests, bool $known = false): ValidatorContract
     {
         $phone = strtr($typed['phone'], array_combine(preg_split('//u', '٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY), range(0, 9)));
 
         $email = Guests::EMAIL;
         $name = ['string', 'max:100', ...Guests::NAME];
 
-        return Validator::make(['phone' => preg_replace('/[\s\-]+/', '', $phone) ?: null, 'guests' => $guests] + $typed, [
+        // بيانات المفوّض من حسابه، فلا تُراجع كما يُراجع ما يكتبه الزائر.
+        $own = $known ? ['name' => ['required'], 'email' => ['required'], 'phone' => ['nullable']] : [
             'name' => ['required', ...$name],
             'email' => ['required', 'string', 'max:255', $email],
             'phone' => ['nullable', 'string', 'regex:/\A\+?[0-9]{8,15}\z/'],
+        ];
+
+        return Validator::make(['phone' => preg_replace('/[\s\-]+/', '', $phone) ?: null, 'guests' => $guests] + $typed, $own + [
             'guests.*.name' => ['required', ...$name, 'max:60'],
             'guests.*.email' => ['required', 'string', 'max:255', $email, 'distinct', Rule::notIn([mb_strtolower($typed['email'])])],
         ], [

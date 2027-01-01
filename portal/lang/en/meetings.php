@@ -17,6 +17,7 @@ return [
     'step_time' => 'Choose a time',
     'step_time_about' => 'Available times on :day, Riyadh time.',
     'step_confirm' => 'Confirm the meeting',
+    'step_confirm_known' => 'Check the time, then confirm it.',
     'step_confirm_about' => 'The confirmation goes to the email entered here.',
     'morning' => 'Morning',
     'evening' => 'Afternoon and evening',
@@ -73,6 +74,7 @@ return [
 
     'google' => 'Save the meeting',
     'kickoff' => [
+        'for' => 'The meeting is confirmed in the name of :name, and the message goes to the email of the account.',
         'pick' => 'Book the kickoff meeting',
         'pick_about' => 'The project kickoff meeting with the project manager, :manager. It lasts one hour.',
         'hours' => 'Choose a time within official working hours, Sunday to Thursday, 9:00 AM to 5:00 PM Riyadh time.',
@@ -85,10 +87,8 @@ return [
         'sent' => 'The invitation was sent.', 'known' => 'This person is already invited.', 'full' => 'The invitation limit is reached.',
     ],
     'guests' => [
-        'title' => 'Who is joining you (optional)',
+        'title' => 'Invite people from your team to the meeting', 'optional' => 'Optional',
         'add' => 'Invite someone',
-        'about' => 'You can invite one person to join the meeting. They get an invitation with the time and a calendar file, then two reminders.',
-        'after' => 'The invitation is sent when you press the confirm button above.',
         'name' => 'Name', 'email' => 'Email', 'invited' => 'People invited: :count',
         'incomplete' => 'Enter both the name and the email, or leave both empty.',
         'same' => 'This is your own email, so there is no need to invite you.',

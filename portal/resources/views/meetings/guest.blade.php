@@ -1,8 +1,7 @@
 {{-- من يحضر مع صاحب الحجز: شخص واحد، في بطاقة مستقلة تحت التأكيد، مغلقة حتى يضغط «دعوة شخص». حقولها تتبع نموذج التأكيد بسمة form فتُرسل معه. --}}
 @php($opened = filled(old('guests.0.name')) || filled(old('guests.0.email')) || $errors->has('guests.0.name') || $errors->has('guests.0.email'))
 <section class="panel mt-guests" aria-labelledby="guests-title">
-    <h2 id="guests-title">{{ __('meetings.guests.title') }}</h2>
-    <p class="muted">{{ __('meetings.guests.about') }}</p>
+    <h2 id="guests-title">{{ __('meetings.guests.title') }} <small class="mt-optional">{{ __('meetings.guests.optional') }}</small></h2>
     <details class="mt-guest-add" @if ($opened) open @endif>
         <summary class="button secondary"><x-icon name="plus" /><span>{{ __('meetings.guests.add') }}</span></summary>
         <div class="mt-guest">
@@ -16,6 +15,5 @@
                 </div>
             @endforeach
         </div>
-        <p class="muted">{{ __('meetings.guests.after') }}</p>
     </details>
 </section>
