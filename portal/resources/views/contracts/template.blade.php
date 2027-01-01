@@ -67,7 +67,7 @@
             </table>
             <div class="act">
                 <button class="button primary"><x-icon name="doc" /><span>{{ $t('create') }}</span></button>
-                <a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="eye" /><span>{{ __('contracts.ui.log_link') }}</span></a>
+                @if (in_array('pm', App\Support\Contracts\ContractAccess::capacities($user, $contract), true))<a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="eye" /><span>{{ __('contracts.ui.log_link') }}</span></a>@endif
             </div>
         </section>
     </form>

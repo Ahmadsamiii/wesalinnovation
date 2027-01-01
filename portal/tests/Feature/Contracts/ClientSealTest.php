@@ -55,7 +55,7 @@ class ClientSealTest extends ContractTestCase
         Storage::disk('local')->assertMissing($second);
         $this->assertNull($this->path());
         $this->assertSame(['contract_seal_added', 'contract_seal_replaced', 'contract_seal_removed'], array_values(array_filter($this->logged(), fn (string $type): bool => str_contains($type, 'seal'))));
-        $this->get($this->to('show'))->assertSee(__('contracts.server.log.seal_replaced'));
+        $this->on($this->pm)->get($this->to('show'))->assertSee(__('contracts.server.log.seal_replaced'));
 
         $this->reach('done');
         $this->on($this->owner)->post($this->to('seal'), ['seal' => $this->seal()])->assertSessionHas('error', __('contracts.server.stale'));

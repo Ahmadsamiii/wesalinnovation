@@ -22,6 +22,7 @@ return [
     'morning' => 'Morning',
     'evening' => 'Afternoon and evening',
     'chosen' => 'Chosen time',
+    'when' => ['day' => 'Day', 'date' => 'Date', 'time' => 'Time'],
     'choose_day' => 'Available times appear once a day is chosen.',
     'earlier' => 'Earlier days',
     'later' => 'Later days',
@@ -74,7 +75,6 @@ return [
 
     'google' => 'Save the meeting',
     'kickoff' => [
-        'for' => 'The meeting is confirmed in the name of :name, and the message goes to the email of the account.',
         'pick' => 'Book the kickoff meeting',
         'pick_about' => 'The project kickoff meeting with the project manager, :manager. It lasts one hour.',
         'hours' => 'Choose a time within official working hours, Sunday to Thursday, 9:00 AM to 5:00 PM Riyadh time.',
@@ -88,7 +88,7 @@ return [
     ],
     'guests' => [
         'title' => 'Invite people from your team to the meeting', 'optional' => 'Optional',
-        'add' => 'Invite someone',
+        'add' => 'Invite someone', 'more' => 'Invite someone else', 'confirm' => 'Add', 'remove' => 'Remove :name from the invitation',
         'name' => 'Name', 'email' => 'Email', 'invited' => 'People invited: :count',
         'incomplete' => 'Enter both the name and the email, or leave both empty.',
         'same' => 'This is your own email, so there is no need to invite you.',

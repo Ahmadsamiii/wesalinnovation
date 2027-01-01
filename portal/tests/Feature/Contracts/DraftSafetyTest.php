@@ -159,8 +159,9 @@ class DraftSafetyTest extends ContractTestCase
         foreach ($internal as $type) {
             $title = __('contracts.server.log.'.$type, ['version' => $type === 'draft_replaced' ? 2 : 1]);
             $this->assertContains($title, array_column($log, 'title'));
-            $this->assertNotContains($title, array_column($client, 'title'));
         }
+
+        $this->assertNull($client);
 
         $this->assertSame(3, ContractVersion::count());
     }

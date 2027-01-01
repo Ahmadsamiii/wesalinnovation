@@ -77,7 +77,7 @@
                 @if (count($notes) > 0)
                     <a class="lk mid" href="{{ route('contract.show', $project) }}"><x-icon name="note" /><span>{{ $t('show_notes') }}</span></a>
                 @endif
-                <a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="doc" /><span>{{ __('contracts.ui.log_link') }}</span></a>
+                @if (in_array('pm', App\Support\Contracts\ContractAccess::capacities($user, $contract), true))<a class="lk mid" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="doc" /><span>{{ __('contracts.ui.log_link') }}</span></a>@endif
             </section>
         </div>
     </div>

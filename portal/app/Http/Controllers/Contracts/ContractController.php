@@ -168,7 +168,8 @@ class ContractController extends ContractBaseController
         $manages = array_intersect(['pm', 'admin'], ContractAccess::capacities($user, $contract)) !== [];
 
         return $this->page('status', 'status', $contract, [
-            'log' => ContractLog::of($contract, $internal), 'next' => NextStep::of($contract, $user, $internal),
+            // سجل العقد لمدير المشروع وحده، لا يراه غيره ولا مدير النظام.
+            'log' => in_array('pm', ContractAccess::capacities($user, $contract), true) ? ContractLog::of($contract, $internal) : null, 'next' => NextStep::of($contract, $user, $internal),
             'download' => $contract->isDone() && ! $contract->isOutside(), 'outside' => $contract->isOutside(),
             'details' => $internal && $contract->details?->isSent() ? $contract->details : null,
             'changeNote' => $internal && $asked ? $contract->details->note : null,

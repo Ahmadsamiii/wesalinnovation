@@ -25,7 +25,7 @@ class ManualRecordTest extends ContractTestCase
         $this->assertSame(['awaiting_contract', 'drafting', null], [$this->project->fresh()->status, $this->contract()->step, $this->contract()->effective_at]);
         $this->get(route('projects.show', $this->project))->assertDontSee(__('projects.event.contract_signed'))->assertDontSee(__('projects.manage.outside.undo'));
         // السجل الداخلي يُبقي الحدثين، والعميل لا يراهما.
-        $this->get($this->to('show', ['view' => 'status']))->assertSee(__('contracts.server.log.manual_undone'));
+        $this->on($this->pm)->get($this->to('show', ['view' => 'status']))->assertSee(__('contracts.server.log.manual_undone'));
         $this->on($this->owner)->get($this->to('show', ['view' => 'status']))->assertDontSee(__('contracts.server.log.manual_undone'));
     }
 

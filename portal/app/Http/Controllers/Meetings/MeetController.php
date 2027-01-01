@@ -26,7 +26,7 @@ class MeetController extends Controller
     private const DAYS = 10;
 
     /** من يُدعى مع من حجز من الصفحة: شخص واحد، ويُدعى غيره بعد الحجز. */
-    public const GUESTS = 1;
+    public const GUESTS = Booking::GUESTS;
 
     public function show(Request $request, string $offer): Response
     {

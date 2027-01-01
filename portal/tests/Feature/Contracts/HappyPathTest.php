@@ -47,7 +47,7 @@ class HappyPathTest extends ContractTestCase
         $this->get($this->to('read'))->assertOk()->assertSee('WI-C-2027-0001');
         $this->get($this->to('show'))->assertOk()->assertViewIs('contracts.status')->assertViewHas('download', true)
             ->assertViewHas('track', fn (array $track): bool => array_column($track['steps'], 'state') === ['done', 'done', 'done', 'done', 'done', 'now'])
-            ->assertViewHas('log', fn (array $log): bool => count($log) === 5 && $log[1]['person'] === null);
+            ->assertViewHas('log', null);
         $this->on($this->pm)->get($this->to('show'))->assertViewHas('log', fn (array $log): bool => count($log) === 10)
             ->assertViewHas('track', fn (array $track): bool => array_column($track['steps'], 'state') === array_fill(0, 9, 'done'));
     }

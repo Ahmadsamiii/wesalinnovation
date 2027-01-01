@@ -10,6 +10,7 @@
     @if (! $canAct)<span data-signed="{{ $contract->id }}" hidden></span>@endif
     @include('contracts._track')
     <div class="two flip">
+        @if ($log !== null)
         <section class="panel" aria-labelledby="log-title">
             <x-panel-head icon="history" id="log-title" :title="$t('log')" />
             <ul class="list">
@@ -28,6 +29,7 @@
                 @endforelse
             </ul>
         </section>
+        @endif
         <div class="col">
             @if ($next)
                 <section class="panel" aria-labelledby="next-title">

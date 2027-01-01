@@ -53,20 +53,12 @@
         @if ($start !== null)
             <section class="panel" id="confirm" aria-labelledby="confirm-title">
                 @include('meetings._step', ['number' => 3, 'done' => false, 'id' => 'confirm-title', 'title' => __('meetings.step_confirm'), 'about' => $offer->contact() ? __('meetings.step_confirm_known') : __('meetings.step_confirm_about')])
-                <div class="mt-when">
-                    <small>{{ __('meetings.chosen') }}</small>
-                    <strong>{{ MeetingTime::day($start) }}</strong>
-                    <span>{{ MeetingTime::range($start) }}</span>
-                    <small>{{ __('meetings.length') }}{{ __('meetings.comma') }}{{ __('meetings.zone') }}</small>
-                </div>
+                @include('meetings._when', ['moment' => $start])
                 {{-- من يفتح الرابط لتغيير الموعد لا يرى بيانات من حجزه. --}}
                 <form class="mt-form" id="booking-form" method="post" action="{{ $to([]) }}" novalidate>
                     <input type="hidden" name="day" value="{{ $day }}">
                     <input type="hidden" name="time" value="{{ $start->hour }}">
                     @php($contact = $offer->contact())
-                    @if ($contact)
-                        <p class="mt-who">{{ __('meetings.kickoff.for', ['name' => $contact['name']]) }}</p>
-                    @endif
                     @foreach ($contact ? [] : ['name' => ['text', 'name'], 'email' => ['email', 'email'], 'phone' => ['tel', 'tel']] as $field => [$type, $auto])
                         <div class="field">
                             <label for="{{ $field }}">{{ __('meetings.'.$field) }}</label>

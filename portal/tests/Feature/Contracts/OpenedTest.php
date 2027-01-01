@@ -26,7 +26,8 @@ class OpenedTest extends ContractTestCase
         $this->assertSame(1, $this->opens());
         $this->assertSame($this->owner->id, $this->project->events()->where('type', 'contract_client_opened')->value('user_id'));
 
-        $this->on($this->ceo)->get($this->to('show', ['view' => 'status']))->assertOk()
+        $this->on($this->ceo)->get($this->to('show', ['view' => 'status']))->assertOk()->assertDontSee(__('contracts.server.log.client_opened', ['version' => 1]));
+        $this->on($this->pm)->get($this->to('show', ['view' => 'status']))->assertOk()
             ->assertSee(__('contracts.server.log.client_opened', ['version' => 1]));
     }
 

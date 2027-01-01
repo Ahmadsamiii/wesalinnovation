@@ -133,7 +133,7 @@ class KickoffTest extends MeetingTestCase
 
     public function test_invited_people_get_the_invitation_and_the_calendar_not_the_change_link(): void
     {
-        $this->bookKickoff(['guests' => [['name' => 'خالد المدعو', 'email' => 'Guest.One@Example.org'], 3 => ['name' => 'x', 'email' => 'y']]]);
+        $this->bookKickoff(['guests' => [['name' => 'خالد المدعو', 'email' => 'Guest.One@Example.org'], 9 => ['name' => 'x', 'email' => 'y']]]);
 
         $meeting = Meeting::current('TESTOFFR', 'kickoff');
         $this->assertSame([['name' => 'خالد المدعو', 'email' => 'guest.one@example.org']], $meeting->guests);
@@ -152,9 +152,17 @@ class KickoffTest extends MeetingTestCase
         $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'not-an-email']]])->assertSessionHasErrors('guests.0.email');
         $this->assertSame(0, Meeting::count());
 
-        // الحجز يقبل مدعوًا واحدًا، وما زاد يُهمل.
-        $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'a@example.org'], ['name' => 'ب', 'email' => 'b@example.org']]])->assertSessionHasNoErrors();
-        $this->assertSame(['a@example.org'], array_column(Meeting::current('TESTOFFR', 'kickoff')->guests, 'email'));
+        // الحجز يقبل عدة مدعوين، بلا فراغ بين صفوفهم.
+        $this->bookKickoff(['guests' => [['name' => 'أ', 'email' => 'a@example.org'], 4 => ['name' => 'ب', 'email' => 'b@example.org']]])->assertSessionHasNoErrors();
+        $this->assertSame(['a@example.org', 'b@example.org'], array_column(Meeting::current('TESTOFFR', 'kickoff')->guests, 'email'));
+    }
+
+    public function test_the_invitees_typed_before_a_failed_booking_come_back_on_the_page(): void
+    {
+        $this->bookKickoff(['guests' => [['name' => 'خالد المدعو', 'email' => 'guest.one@example.org'], ['name' => 'نورة', 'email' => 'broken']]])->assertSessionHasErrors('guests.1.email');
+
+        $this->get($this->url(['day' => self::MONDAY, 'time' => 10]))->assertOk()->assertSee('خالد المدعو')->assertSee('name="guests[0][email]"', false)
+            ->assertSee('value="broken"', false)->assertSee('name="guests[2][name]"', false);
     }
 
     public function test_the_offer_meeting_has_no_invitees(): void
@@ -377,7 +385,7 @@ class KickoffTest extends MeetingTestCase
         Contract::create(['project_id' => $this->project->id, 'signatory_id' => $signatory->id, 'step' => 'done']);
         Mail::fake();
 
-        $this->get($this->url(['day' => self::MONDAY, 'time' => 10]))->assertOk()->assertSee('يُؤكَّد الموعد باسم موقّع تجريبي')->assertDontSee('name="email"', false)->assertDontSee('name="phone"', false);
+        $this->get($this->url(['day' => self::MONDAY, 'time' => 10]))->assertOk()->assertDontSee('يُؤكَّد الموعد باسم')->assertDontSee('name="email"', false)->assertDontSee('name="phone"', false);
         $this->post($this->url(), ['day' => self::MONDAY, 'time' => 10])->assertSessionHasNoErrors();
         $this->flushMail();
 

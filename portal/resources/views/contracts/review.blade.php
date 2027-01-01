@@ -55,7 +55,7 @@
             </section>
             <div class="row between">
                 <a class="lk" href="{{ route('contract.pdf', $project) }}"><x-icon name="down" /><span>{{ __('contracts.ui.pdf') }}</span></a>
-                @if ($mode !== 'client')
+                @if (in_array('pm', App\Support\Contracts\ContractAccess::capacities($user, $contract), true))
                     <a class="lk" href="{{ route('contract.show', [$project, 'view' => 'status']) }}"><x-icon name="eye" /><span>{{ __('contracts.ui.log_link') }}</span></a>
                 @endif
             </div>
