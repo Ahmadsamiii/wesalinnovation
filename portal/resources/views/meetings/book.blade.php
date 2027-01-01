@@ -43,7 +43,7 @@
                         <h3 id="part-{{ $part }}">{{ __('meetings.'.$part) }}</h3>
                         <ul class="mt-times">
                             @foreach ($list as $hour)
-                                <li><a href="{{ $to(['day' => $day, 'time' => $hour]) }}#confirm" @if ($start?->hour === $hour) aria-current="true" @endif>{{ MeetingTime::hour(MeetingTime::at($day, $hour)) }}</a></li>
+                                <li><a href="{{ $to(['day' => $day, 'time' => $hour]) }}#confirm" @if ($start?->hour === $hour) aria-current="true" @endif>{{ MeetingTime::range(MeetingTime::at($day, $hour)) }}</a></li>
                             @endforeach
                         </ul>
                     </div>

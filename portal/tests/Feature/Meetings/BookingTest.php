@@ -42,7 +42,7 @@ class BookingTest extends MeetingTestCase
         $this->assertArrayNotHasKey('2027-01-09', $open);
         $this->assertCount(20, $open);
 
-        $page = $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('9:00ص')->assertSee('8:00م')->assertDontSee('9:00م');
+        $page = $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('>9:00ص - 10:00ص</a>', false)->assertSee('>8:00م - 9:00م</a>', false)->assertDontSee('>9:00م - 10:00م</a>', false);
         $page->assertSee('الاثنين')->assertDontSee('الجمعة')->assertDontSee('السبت');
         $this->get($this->link(['page' => 1]))->assertOk()->assertSee('الأيام السابقة')->assertDontSee('الأيام التالية');
     }
@@ -144,7 +144,7 @@ class BookingTest extends MeetingTestCase
     {
         $this->booked();
         $this->offer(code: 'SECONDOF');
-        $this->get($this->link(['day' => self::MONDAY], 'SECONDOF'))->assertDontSee('10:00ص');
+        $this->get($this->link(['day' => self::MONDAY], 'SECONDOF'))->assertDontSee('>10:00ص - 11:00ص</a>', false);
         $this->book(offer: 'SECONDOF')->assertSessionHas('error', __('meetings.taken'));
         $this->assertSame(1, Meeting::count());
 

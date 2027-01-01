@@ -41,10 +41,10 @@ class KickoffTest extends MeetingTestCase
 
     public function test_the_page_offers_working_hours_only(): void
     {
-        $page = $this->get($this->url(['day' => self::MONDAY]))->assertOk()->assertSee('تحديد موعد اجتماع الانطلاق')->assertSee('>9:00ص</a>', false)->assertSee('>4:00م</a>', false);
+        $page = $this->get($this->url(['day' => self::MONDAY]))->assertOk()->assertSee('تحديد موعد اجتماع الانطلاق')->assertSee('>9:00ص - 10:00ص</a>', false)->assertSee('>4:00م - 5:00م</a>', false);
 
-        $page->assertDontSee('>5:00م</a>', false)->assertDontSee('>8:00م</a>', false);
-        $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('>8:00م</a>', false);
+        $page->assertDontSee('>5:00م - 6:00م</a>', false)->assertDontSee('>8:00م - 9:00م</a>', false);
+        $this->get($this->link(['day' => self::MONDAY]))->assertOk()->assertSee('>8:00م - 9:00م</a>', false);
     }
 
     public function test_the_chosen_time_becomes_the_kickoff_date(): void

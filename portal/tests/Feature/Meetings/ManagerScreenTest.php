@@ -51,7 +51,7 @@ class ManagerScreenTest extends MeetingTestCase
         $this->hours(['hours' => [9, 10, 20]])->assertSessionHas('notice');
         $this->assertSame([9, 10, 20], $this->open()[self::MONDAY]);
         $this->assertSame(range(9, 20), $this->open()['2027-01-05']);
-        $this->get($this->link(['day' => self::MONDAY]))->assertSee('10:00ص')->assertDontSee('11:00ص');
+        $this->get($this->link(['day' => self::MONDAY]))->assertSee('>10:00ص - 11:00ص</a>', false)->assertDontSee('>11:00ص - 12:00م</a>', false);
 
         // أوقات كل الأيام لا تغيّر اليوم الذي له أوقات خاصة.
         $this->hours(['day' => MeetingHours::USUAL, 'hours' => [13, 14]]);
