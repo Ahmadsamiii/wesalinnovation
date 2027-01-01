@@ -26,6 +26,7 @@ class TeamAccessTest extends ContractTestCase
 
     private const EXPECTED = [
         '200 200 404 404 200 200 200' => ['projects.show', 'projects.roadmap', 'projects.deliverables', 'projects.needs', 'projects.download deliverable', 'projects.download need'],
+        '302 302 404 404 302 302 403' => ['projects.meeting'],
         '200 200 404 404 200 200 403' => ['projects.approvals', 'projects.files', 'projects.download contract', 'projects.download offer', 'projects.download invoice', 'projects.download report', 'projects.download minutes'],
         '200 200 404 404 200 403 403' => ['projects.people'],
         '302 302 404 404 302 403 403' => ['projects.needs.done', 'projects.needs.upload', 'projects.comments.store'],

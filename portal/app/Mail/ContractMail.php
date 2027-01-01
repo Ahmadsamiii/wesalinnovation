@@ -6,11 +6,11 @@ use App\Models\Contract;
 use App\Models\Project;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\ContractFiles;
-use App\Support\Meetings\MeetingOffer;
 use App\Support\Roles\RoleTitles;
 use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
@@ -36,9 +36,9 @@ class ContractMail extends PortalMail
 
     public static function page(Contract $contract, string $key, bool $absolute = true): string
     {
-        // رابط اختيار موعد الانطلاق موقّع، ويفتحه المفوّض من البريد بلا دخول. وفي الإشعار يفتح صفحة العقد.
+        // رابط اجتماع الانطلاق في البريد يطلب الدخول أولًا، ثم يفتح صفحة الموعد. وفي الإشعار يفتح صفحة العقد.
         if ($key === 'kickoff' && $absolute) {
-            return MeetingOffer::url($contract->project->offer_code, 'kickoff');
+            return route('projects.meeting', $contract->project_id);
         }
 
         return route(in_array($key, self::SIGN, true) ? 'contract.sign' : 'contract.show', $contract->project_id, $absolute);
@@ -130,6 +130,7 @@ class ContractMail extends PortalMail
             'title' => $lines[0],
             'lines' => array_slice($lines, 1),
             'facts' => ContractFacts::of($this->contract, $this->key, $this->recipient),
+            'points' => Lang::has('contract_mail.points.'.$this->key) ? __('contract_mail.points.'.$this->key) : null,
             'actionUrl' => $this->activation ?? $this->url,
             'actionLabel' => __($this->activation === null ? 'contract_mail.action.'.$this->key : 'contract_mail.action.activate'),
             'note' => $this->activation === null ? null : __('projects.mail.link_life', ['hours' => config('portal.invite_hours')]),

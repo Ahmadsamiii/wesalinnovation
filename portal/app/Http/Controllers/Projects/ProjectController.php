@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Projects;
 
 use App\Models\Project;
+use App\Support\Meetings\MeetingOffer;
 use App\Support\Projects\Gates;
 use App\Support\Projects\Overview;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
@@ -20,6 +22,15 @@ class ProjectController extends ProjectBaseController
     public function show(Request $request, Project $project): View
     {
         return $this->page('overview', $request, $project, Overview::of($project, $this->role($request, $project)));
+    }
+
+    /** رابط اجتماع الانطلاق من البريد: يسجّل الدخول أولًا، ثم تُفتح صفحة الموعد. */
+    public function meeting(Request $request, Project $project): RedirectResponse
+    {
+        $this->role($request, $project, 'owner', 'viewer', 'manager');
+
+        return redirect()->to($project->offer_code !== null && MeetingOffer::kickoff($project->offer_code) !== null
+            ? MeetingOffer::url($project->offer_code, 'kickoff') : route('projects.show', $project));
     }
 
     public function roadmap(Request $request, Project $project): View

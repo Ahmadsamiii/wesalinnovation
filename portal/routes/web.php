@@ -110,6 +110,7 @@ Route::middleware('auth')->group(function () {
 
         Route::controller(ProjectController::class)->prefix('/projects/{project}')->name('projects.')->group(function () {
             Route::get('/', 'show')->name('show');
+            Route::get('/meeting', 'meeting')->name('meeting');
             Route::get('/roadmap', 'roadmap')->name('roadmap');
             Route::get('/deliverables', 'deliverables')->name('deliverables');
             Route::get('/approvals', 'approvals')->name('approvals');

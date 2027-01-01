@@ -62,7 +62,12 @@ class HappyPathTest extends ContractTestCase
         ];
         $sent = Mail::sent(ContractMail::class)->map(fn (ContractMail $mail): string => $mail->key.' '.$mail->recipient->email);
         $this->assertSame(array_map(fn (array $pair): string => $pair[0].' '.$pair[1]->email, $expected), $sent->values()->all());
-        $this->assertStringContainsString('/kickoff/TESTOFFR?', Mail::sent(ContractMail::class)->first(fn (ContractMail $mail): bool => $mail->key === 'kickoff')->url);
+        $kickoff = Mail::sent(ContractMail::class)->first(fn (ContractMail $mail): bool => $mail->key === 'kickoff')->url;
+        $this->assertSame(route('projects.meeting', $this->project), $kickoff);
+        auth()->logout();
+        $this->get($kickoff)->assertRedirect(route('login'));
+        $this->signedIn($signer)->get($kickoff)->assertRedirectContains('/kickoff/TESTOFFR?');
+        $this->signedIn($this->lawyer)->get($kickoff)->assertNotFound();
     }
 
     public function test_the_draft_and_the_signed_contract_travel_with_their_mails(): void

@@ -15,6 +15,13 @@
 {!! __('projects.window.rule') !!}
 {!! __('projects.window.mail_sent', ['date' => $window->date(null, \App\Support\Projects\WorkingDays::today())]) !!}
 @endif
+@if ($points)
+
+{!! $points['title'] !!}
+@foreach ($points['items'] as $number => $item)
+{{ $number + 1 }}. {!! $item !!}
+@endforeach
+@endif
 @if ($facts)
 
 @foreach ($facts as [$label, $value])

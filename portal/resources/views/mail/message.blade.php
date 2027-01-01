@@ -107,6 +107,18 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 <p class="ink" style="margin:0 0 12px;{{ $text }}">{{ \App\Support\MailText::html($line) }}</p>
 @endforeach
 @includeWhen($window !== null, 'mail._window')
+@if ($points)
+<table role="presentation" class="panel" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="margin:6px 0 16px;background:#f7f5fd;border-radius:12px">
+<tr><td colspan="2" class="ink" style="padding:14px 16px 6px;{{ $sans }};font-size:15px;font-weight:700;line-height:1.8;color:#20134f;text-align:{{ $side }}">{{ $points['title'] }}</td></tr>
+@foreach ($points['items'] as $number => $item)
+<tr>
+<td width="44" valign="top" align="center" style="padding:5px 0 5px 16px;width:44px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td class="count" align="center" width="26" height="26" style="width:26px;height:26px;border-radius:13px;background:#5039a8;{{ $sans }};font-size:13px;font-weight:700;line-height:26px;color:#ffffff;text-align:center">{{ $number + 1 }}</td></tr></table></td>
+<td class="ink" valign="top" align="{{ $side }}" style="padding:5px 16px 5px 0;{{ $sans }};font-size:14px;line-height:1.9;color:#20134f;text-align:{{ $side }}">{{ $item }}</td>
+</tr>
+@endforeach
+<tr><td colspan="2" height="8" style="height:8px;font-size:8px;line-height:8px">&nbsp;</td></tr>
+</table>
+@endif
 @if ($facts)
 <table role="presentation" class="panel" width="100%" cellpadding="0" cellspacing="0" dir="{{ $dir }}" style="margin:6px 0 16px;background:#f7f5fd;border-radius:12px">
 <tr><td colspan="2" height="8" style="height:8px;font-size:8px;line-height:8px">&nbsp;</td></tr>
