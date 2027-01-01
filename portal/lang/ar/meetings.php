@@ -4,7 +4,7 @@ return [
     'title' => 'المواعيد',
     'open' => 'فتح المواعيد',
     'portal' => 'فتح البوابة',
-    'range' => 'من :from إلى :to',
+    'range' => ':from - :to',
     'comma' => '، ',
     'length' => 'ساعة واحدة',
     'zone' => 'بتوقيت الرياض',

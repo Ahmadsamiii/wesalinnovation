@@ -50,7 +50,7 @@ class BookingTest extends MeetingTestCase
     public function test_the_chosen_time_is_shown_before_it_is_confirmed(): void
     {
         $this->get($this->link(['day' => self::MONDAY, 'time' => 10]))->assertOk()
-            ->assertSee('الاثنين، 4 يناير 2027م')->assertSee('من 10:00ص إلى 11:00ص')->assertSee('ساعة واحدة')->assertSee('تأكيد الموعد');
+            ->assertSee('الاثنين، 4 يناير 2027م')->assertSee('10:00ص - 11:00ص')->assertSee('ساعة واحدة')->assertSee('تأكيد الموعد');
         // وقت خارج الدوام لا يُختار من العنوان.
         $this->get($this->link(['day' => self::MONDAY, 'time' => 21]))->assertOk()->assertDontSee('الموعد المختار');
     }
@@ -68,7 +68,7 @@ class BookingTest extends MeetingTestCase
             $html = $mail->render();
 
             return $mail->hasTo('owner@example.org') && $mail->hasSubject('تأكيد موعد الاجتماع: جهة تجريبية')
-                && str_contains($html, 'الاثنين، 4 يناير 2027م') && str_contains($html, 'من 10:00ص إلى 11:00ص')
+                && str_contains($html, 'الاثنين، 4 يناير 2027م') && str_contains($html, '10:00ص - 11:00ص')
                 && str_contains($html, 'ساعة واحدة') && str_contains($html, 'سلمى التجريبية') && str_contains($html, '/meet/TESTOFFR')
                 && count($mail->attachments()) === 1;
         });
@@ -77,7 +77,7 @@ class BookingTest extends MeetingTestCase
 
         $notice = Notice::sole();
         $this->assertSame([$this->manager->id, 'meeting', '/meetings?manager='.$this->manager->id], [$notice->user_id, $notice->kind, $notice->path]);
-        $this->get($this->link())->assertOk()->assertSee('تم تأكيد موعد الاجتماع')->assertSee('من 10:00ص إلى 11:00ص')->assertDontSee('owner@example.org');
+        $this->get($this->link())->assertOk()->assertSee('تم تأكيد موعد الاجتماع')->assertSee('10:00ص - 11:00ص')->assertDontSee('owner@example.org');
     }
 
     public function test_a_second_choice_moves_the_same_meeting(): void
@@ -182,7 +182,7 @@ class BookingTest extends MeetingTestCase
         }
 
         $this->book(changes: ['name' => 'Salma Sample'])->assertRedirect();
-        $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', $clean($this->get($this->link())->assertSee('10:00 AM to 11:00 AM')->getContent()));
+        $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', $clean($this->get($this->link())->assertSee('10:00 AM - 11:00 AM')->getContent()));
         app()->setLocale('en');
         $mail = Mail::sent(MeetingMail::class, fn (MeetingMail $mail): bool => ! $mail->forManager)->first();
         $this->assertDoesNotMatchRegularExpression('/\p{Arabic}/u', $clean($mail->render()));

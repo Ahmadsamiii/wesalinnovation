@@ -15,12 +15,12 @@
         <p class="alert alert-info"><x-icon name="cal" /><span>{{ __('meetings.none', ['email' => config('intake.reply_to')]) }}</span></p>
     @else
         <section class="panel" id="days" aria-labelledby="days-title">
-            @include('meetings._step', ['number' => 1, 'done' => $day !== null, 'id' => 'days-title', 'title' => __('meetings.step_day'), 'about' => __('meetings.step_day_about')])
+            @include('meetings._step', ['number' => 1, 'done' => false, 'id' => 'days-title', 'title' => __('meetings.step_day'), 'about' => __('meetings.step_day_about')])
             <ul class="mt-days">
                 @foreach ($days as $date)
                     @php($at = MeetingTime::at($date, 0))
                     <li><a href="{{ $to(['day' => $date]) }}#times" @if ($date === $day) aria-current="true" @endif>
-                        <span>{{ MeetingTime::format($at, 'dddd') }}</span><strong>{{ MeetingTime::format($at, 'D') }}</strong><span>{{ MeetingTime::format($at, 'MMMM') }}</span>
+                        <span>{{ MeetingTime::format($at, 'dddd') }}</span><strong>{{ MeetingTime::format($at, 'D') }}</strong><span>{{ MeetingTime::format($at, \App\Support\DayFormat::month()) }}</span>
                     </a></li>
                 @endforeach
             </ul>
@@ -32,8 +32,8 @@
             @endif
         </section>
         <section class="panel" id="times" aria-labelledby="times-title">
-            @include('meetings._step', ['number' => 2, 'done' => $start !== null, 'id' => 'times-title', 'title' => __('meetings.step_time'),
-                'about' => $day === null ? __('meetings.choose_day') : __('meetings.step_time_about', ['day' => MeetingTime::format(MeetingTime::at($day, 0), \App\Support\DayFormat::short())])])
+            @include('meetings._step', ['number' => 2, 'done' => false, 'id' => 'times-title', 'title' => __('meetings.step_time'),
+                'about' => $day === null ? __('meetings.choose_day') : __('meetings.step_time_about', ['day' => MeetingTime::format(MeetingTime::at($day, 0), \App\Support\DayFormat::full())])])
             @if (session('error'))
                 <p class="alert alert-error" role="alert"><x-icon name="warn" /><span>{{ session('error') }}</span></p>
             @endif

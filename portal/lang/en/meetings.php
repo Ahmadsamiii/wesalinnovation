@@ -4,7 +4,7 @@ return [
     'title' => 'Meetings',
     'portal' => 'Open the portal',
     'open' => 'Open meetings',
-    'range' => ':from to :to',
+    'range' => ':from - :to',
     'comma' => ', ',
     'length' => 'One hour',
     'zone' => 'Riyadh time',

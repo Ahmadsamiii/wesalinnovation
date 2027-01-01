@@ -10,6 +10,12 @@ final class DayFormat
         return self::arabic() ? 'dddd، D MMMM YYYY[م]' : 'dddd, D MMMM YYYY';
     }
 
+    /** «يناير 2027م» لبطاقات الأيام. */
+    public static function month(): string
+    {
+        return self::arabic() ? 'MMMM YYYY[م]' : 'MMMM YYYY';
+    }
+
     public static function short(): string
     {
         return self::arabic() ? 'dddd، D MMMM' : 'dddd, D MMMM';
