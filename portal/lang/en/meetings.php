@@ -11,7 +11,7 @@ return [
 
     // The organisation's page.
     'pick' => 'Book a meeting',
-    'pick_about' => 'A one-hour meeting with the project manager, :manager.',
+    'pick_about' => 'A one-hour meeting.',
     'step_day' => 'Choose a day',
     'step_day_about' => 'Working days are Sunday to Thursday.',
     'step_time' => 'Choose a time',
@@ -34,7 +34,7 @@ return [
     'phone_error' => 'Enter a valid number, such as 0500000000.',
     'confirm' => 'Confirm the meeting',
     'booked' => 'The meeting is confirmed',
-    'booked_about' => 'A confirmation email has been sent. The project manager will set the place or link and send it to you.',
+    'booked_about' => 'A confirmation email has been sent. The place or link of the meeting will be sent to you.',
     'change' => 'Change the time',
     'changing' => 'Current time: :day, :hours. It stays booked until a new time is confirmed.',
     'keep' => 'Keep the current time',
@@ -77,7 +77,7 @@ return [
     'contract' => 'Open the contract',
     'kickoff' => [
         'pick' => 'Book the kickoff meeting',
-        'pick_about' => 'The project kickoff meeting with the project manager, :manager. It lasts one hour.',
+        'pick_about' => 'The project kickoff meeting. It lasts one hour.',
         'hours' => 'Choose a time within official working hours, Sunday to Thursday, 9:00 AM to 5:00 PM Riyadh time.',
         'booked' => 'The kickoff meeting is confirmed',
         'calendar' => 'Kickoff meeting for :project',
@@ -105,12 +105,12 @@ return [
             'hour' => 'Meeting starts in about an hour: :organisation',
         ],
         'organisation' => [
-            'booked' => 'The meeting with the project manager takes place <b>at this time:</b>',
-            'moved' => 'This is the <b>new time</b> of the meeting with the project manager:',
+            'booked' => 'The meeting takes place <b>at this time:</b>',
+            'moved' => 'This is the <b>new time</b> of the meeting:',
             'cancelled' => '<b>Another time can be chosen</b> from the button below. These are the details of the earlier meeting:',
-            'morning' => 'The meeting with the project manager is <b>today, at this time:</b>',
-            'hour' => 'The meeting with the project manager starts <b>in about an hour:</b>',
-            'place' => 'The project manager will set the <b>place or link</b> and send it to you.',
+            'morning' => 'The meeting is <b>today, at this time:</b>',
+            'hour' => 'The meeting starts <b>in about an hour:</b>',
+            'place' => 'The <b>place or link</b> of the meeting will be sent to you.',
         ],
         'manager' => [
             'booked' => 'These are the <b>meeting details</b> and who booked it:',
