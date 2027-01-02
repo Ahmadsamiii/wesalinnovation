@@ -8,21 +8,11 @@
 .acc-ico.big .icon{width:25px;height:25px}
 
 /* بطاقة الهوية. */
-.acc-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px 22px;padding:26px 28px;border-radius:20px;color:#fff;background:var(--grad)}
 .acc-avatar{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;line-height:1;color:#fff;background:rgba(255,255,255,.16);border:3px solid rgba(255,255,255,.5)}
 .acc-avatar.small{width:40px;height:40px;font-size:17px;border:0;background:var(--grad)}
 .acc-id{min-width:0}
 .acc-id h2{font-size:26px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
 .acc-id p{margin:0}
-.acc-hero .acc-id p{color:#efeaff}
-.acc-mail{display:flex;align-items:center;gap:8px;margin-top:4px!important;font-size:14px}
-.acc-mail .icon{flex:none;width:17px;height:17px}
-.acc-stats{margin:0;display:grid;grid-auto-flow:column;gap:10px}
-.acc-stats>div{min-width:116px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.14)}
-.acc-stats dt{font-size:12.5px;color:#e6deff}
-.acc-stats dd{margin:2px 0 0;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
-.acc-stats dd .icon{width:16px;height:16px}
-.acc-stats .num{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
 
 .acc-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
 .acc-main,.acc-side{min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -121,17 +111,12 @@
 
 @media (max-width:900px){
   .acc-grid{grid-template-columns:minmax(0,1fr)}
-  .acc-hero{grid-template-columns:auto minmax(0,1fr)}
-  .acc-stats{grid-column:1/-1;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .acc-stats>div{min-width:0}
 }
 @media (max-width:700px){.acc-kinds{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
-  .acc-hero{padding:20px 18px;border-radius:16px}
   .acc-avatar{width:64px;height:64px;font-size:28px}
   .acc-avatar.small{width:36px;height:36px;font-size:15px}
   .acc-id h2{font-size:21px}
-  .acc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .acc-cta{grid-template-columns:auto minmax(0,1fr);padding:16px}
   .acc-cta .button{grid-column:1/-1}
   .acc-head{grid-template-columns:auto minmax(0,1fr);padding:16px}

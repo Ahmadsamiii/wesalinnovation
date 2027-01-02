@@ -4,12 +4,6 @@
 return [
     'title' => 'Account settings',
     'menu' => ['settings' => 'Account settings', 'support' => 'Technical support'],
-    'hero' => [
-        'last_login' => 'Last sign in',
-        'first' => 'This is your first sign in',
-        'status' => 'Account status',
-        'open' => 'Open tickets',
-    ],
     'data' => [
         'locked' => 'Read only',
         'name' => 'Name',

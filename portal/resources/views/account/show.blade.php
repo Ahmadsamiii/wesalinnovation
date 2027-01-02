@@ -24,20 +24,8 @@
     ];
 @endphp
 <x-shell :title="__('account.title')" :user="$user" :nav="App\Support\SideNav::home($user, 'account')">
+    <x-welcome :user="$user" :now="now('Asia/Riyadh')" />
     <div class="page acc">
-        <section class="acc-hero" aria-labelledby="me-title">
-            <span class="acc-avatar" aria-hidden="true">{{ mb_substr($user->displayName(), 0, 1) }}</span>
-            <div class="acc-id">
-                <h2 id="me-title"><bdi>{{ $user->displayName() }}</bdi></h2>
-                @if ($user->displayTitle())<p>{{ $user->displayTitle() }}</p>@endif
-                <p class="acc-mail"><x-icon name="mail" /><bdi dir="ltr">{{ $user->email }}</bdi></p>
-            </div>
-            <dl class="acc-stats">
-                <div><dt>{{ __('account.hero.status') }}</dt><dd><x-icon name="check" />{{ __('admin.status.'.$user->status->value) }}</dd></div>
-                <div><dt>{{ __('account.hero.last_login') }}</dt><dd>@if ($user->last_login_at) @include('admin._time', ['date' => $user->last_login_at->timezone('Asia/Riyadh')]) @else {{ __('account.hero.first') }} @endif</dd></div>
-                <div><dt>{{ __('account.hero.open') }}</dt><dd class="num">{{ $counts['open'] + $counts['answered'] }}</dd></div>
-            </dl>
-        </section>
         <div class="acc-grid">
             <div class="acc-main">
                 @foreach ($sections as $section => [$sectionIcon, $facts])
