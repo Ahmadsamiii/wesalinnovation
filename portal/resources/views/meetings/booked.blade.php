@@ -4,13 +4,13 @@
         <span class="mt-mark ok"><x-icon name="check" /></span>
         <h1>{{ $title }}</h1>
         <div class="mt-when">
-            <strong>{{ $meeting->day() }}</strong>
-            <span>{{ $meeting->hours() }}</span>
+            <strong><x-icon name="cal" /><span>{{ $meeting->day() }}</span></strong>
+            <span><x-icon name="clock" /><span>{{ $meeting->hours() }}</span></span>
             <small>{{ __('meetings.length') }}{{ __('meetings.comma') }}{{ __('meetings.zone') }}</small>
         </div>
         <dl class="mt-facts">
-            <div><dt>{{ __('meetings.fact.organisation') }}</dt><dd>{{ $meeting->text('organisation') }}</dd></div>
-            <div><dt>{{ App\Support\Roles\RoleTitles::fit(__('meetings.fact.manager'), $meeting->manager) }}</dt><dd>{{ $meeting->manager->displayName() }}</dd></div>
+            <div><dt><x-icon name="people" /><span>{{ __('meetings.fact.organisation') }}</span></dt><dd>{{ $meeting->text('organisation') }}</dd></div>
+            <div><dt><x-icon name="user" /><span>{{ App\Support\Roles\RoleTitles::fit(__('meetings.fact.manager'), $meeting->manager) }}</span></dt><dd>{{ $meeting->manager->displayName() }}</dd></div>
         </dl>
         @if ($meeting->guests)
             <p class="muted">{{ __('meetings.guests.invited', ['count' => count($meeting->guests)]) }}</p>

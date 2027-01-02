@@ -39,7 +39,9 @@ html:has(.open-page){scroll-padding-top:16px}
 /* الموعد المختار، قبل التأكيد وبعده. */
 .mt-when{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px 20px;border-radius:16px;background:var(--soft);text-align:center}
 .mt-when strong{font-size:22px;font-weight:900;line-height:1.5}
-.mt-when span{font-size:18px;font-weight:700;color:var(--link)}
+.mt-when strong,.mt-when>span{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.mt-when>span{font-size:18px;font-weight:700;color:var(--link)}
+.mt-when .icon,.mt-facts .icon{width:20px;height:20px;flex:none}
 .mt-when small{font-size:13.5px;color:var(--muted)}
 .mt-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .mt-form .field:first-of-type,.mt-form .button{grid-column:1/-1}
@@ -57,12 +59,16 @@ html:has(.open-page){scroll-padding-top:16px}
 .mt-form .mt-guest .field:first-of-type{grid-column:auto}
 .mt-end{align-items:center;text-align:center;padding:34px 24px}
 .mt-end .mt-when{width:min(100%,460px)}
+.mt-end .mt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,460px)}
+.mt-end .mt-actions .button,.mt-end .mt-guest-add>summary{justify-content:center}
+.mt-end .mt-guest-add{width:min(100%,460px)}
+.mt-end .mt-guest-add>summary{box-sizing:border-box;width:100%}
 .mt-end>.muted{max-width:480px}
 .mt-mark{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--accent)}
 .mt-mark.ok{background:var(--okbg);color:var(--ok)}
 .mt-mark .icon{width:32px;height:32px}
 .mt-facts{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px}
-.mt-facts dt{font-size:13.5px;color:var(--muted)}
+.mt-facts dt{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:var(--muted)}
 .mt-facts dd{margin:0;font-weight:700}
 
 /* شاشة المدير. */
@@ -107,7 +113,7 @@ html:has(.open-page){scroll-padding-top:16px}
   .mt-times a{font-size:15px}
   .mt-form,.mt-guest{grid-template-columns:minmax(0,1fr)}
   .mt-when strong{font-size:19px}
-  .mt-when span{font-size:16.5px}
+  .mt-when>span{font-size:16.5px}
   .mt-end{padding:26px 16px}
   .mt-slots{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
   .item>.mt-date+.item-body{flex-basis:calc(100% - 68px)}
