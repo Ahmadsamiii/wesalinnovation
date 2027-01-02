@@ -5,6 +5,7 @@ namespace App\Support\Meetings;
 use App\Mail\MeetingMail;
 use App\Models\Meeting;
 use App\Models\User;
+use App\Support\Contracts\ContractAccess;
 use App\Support\Projects\Notify;
 use App\Support\SafeMail;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -152,6 +153,13 @@ class Booking
     private static function tellManager(Meeting $meeting, string $event): void
     {
         Notify::send($meeting->manager, new MeetingMail($meeting, $event, true));
+
+        // اجتماع الانطلاق يصل تأكيد موعده المدير التنفيذي أيضًا.
+        if ($meeting->isKickoff() && in_array($event, ['booked', 'moved'], true)) {
+            foreach (ContractAccess::ceo()->reject(fn (User $ceo): bool => $ceo->is($meeting->manager)) as $ceo) {
+                Notify::send($ceo, new MeetingMail($meeting, $event, true));
+            }
+        }
     }
 
     /** من يحجز لا حساب له، فيُخاطب بالاسم الذي كتبه. */

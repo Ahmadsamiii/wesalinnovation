@@ -34,6 +34,14 @@ return [
             'Invitation to the kickoff meeting for :project.',
             'Wesal Innovation invites you to choose a suitable time for the kickoff meeting. It lasts no more than one hour.',
         ],
+        'kickoff_sent_pm' => [
+            'The entity has been invited to the kickoff meeting.',
+            'The invitation to choose the kickoff meeting time was sent to <b>the representative of :entity on the :project project</b>. You will get a confirmation as soon as the time is chosen.',
+        ],
+        'kickoff_sent_ceo' => [
+            'The entity has been invited to the kickoff meeting.',
+            'The invitation to choose the kickoff meeting time was sent to <b>the representative of :entity on the :project project</b>, after both parties signed the contract. You will get a message when the time is chosen.',
+        ],
         'r_details' => ['Reminder: the contract for :project is waiting for the entity details.', 'Preparation of the contract for <b>:project</b> starts once the <b>entity and signatory details</b> are complete.'],
         'r_activate_1' => [
             'Reminder: the account for :project is waiting to be activated.',
@@ -65,7 +73,7 @@ return [
         'data' => 'Complete the details', 'returned' => 'Update the details', 'change_requested' => 'Open the contract page', 'request' => 'Open the entity details',
         'drafting' => 'Open the contract request', 'notes' => 'Open the notes', 'pm_review' => 'Review the draft', 'ceo_approval' => 'Open the draft',
         'draft' => 'Review the contract draft', 'approved' => 'Follow the contract', 'sign' => 'Open the signing page', 'ceo_sign' => 'Open the signing page',
-        'kickoff' => 'Set the meeting time', 'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details',
+        'kickoff' => 'Set the meeting time', 'kickoff_sent_pm' => 'Open the project', 'kickoff_sent_ceo' => 'Open the contract', 'vacant' => 'Open the contract track', 'nobody' => 'Open the contract track', 'signed' => 'Open the contract', 'r_details' => 'Complete the details',
         'r_activate_1' => 'Activate the account', 'r_activate_2' => 'Activate the account', 'r_activate_3' => 'Activate the account', 'r_request' => 'Open the entity details',
         'r_drafting' => 'Open the contract request', 'r_pm_review' => 'Review the draft', 'r_ceo_approval' => 'Open the draft', 'r_client_review' => 'Review the contract draft',
         'r_client_sign' => 'Open the signing page', 'r_ceo_sign' => 'Open the signing page', 'late' => 'Open the contract track', 'activate' => 'Activate the account',
@@ -87,6 +95,14 @@ return [
         'kickoff' => [
             'title' => 'Meeting goals',
             'items' => ['Introducing the project team and the role of each party', 'Reviewing the scope of work and the timeline', 'Agreeing on communication channels and how progress is followed', 'Confirming what needs to be prepared on your side'],
+        ],
+        'kickoff_sent_pm' => [
+            'title' => 'Meeting goals',
+            'items' => ['Introducing the project team and the role of each party', 'Reviewing the scope of work and the timeline', 'Agreeing on communication channels and how progress is followed', 'Confirming what needs to be prepared by the entity'],
+        ],
+        'kickoff_sent_ceo' => [
+            'title' => 'Meeting goals',
+            'items' => ['Introducing the project team and the role of each party', 'Reviewing the scope of work and the timeline', 'Agreeing on communication channels and how progress is followed', 'Confirming what needs to be prepared by the entity'],
         ],
     ],
 

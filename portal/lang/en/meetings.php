@@ -74,6 +74,7 @@ return [
     ],
 
     'google' => 'Save the meeting',
+    'contract' => 'Open the contract',
     'kickoff' => [
         'pick' => 'Book the kickoff meeting',
         'pick_about' => 'The project kickoff meeting with the project manager, :manager. It lasts one hour.',
@@ -119,6 +120,11 @@ return [
             'hour' => 'The kickoff meeting with the organisation starts <b>in about an hour:</b>',
             'place' => 'The <b>place or link still has to be sent</b> to the organisation.',
         ],
+        'kickoff_lines' => [
+            'organisation' => ['booked' => 'The time of the <b>kickoff meeting</b> for :project is confirmed.', 'place' => 'The <b>place or link</b> of the meeting will be sent to you.'],
+            'manager' => ['booked' => 'The time of the <b>kickoff meeting</b> for :project is confirmed.', 'place' => ''],
+        ],
+        'kickoff_action' => 'Save the meeting to your calendar',
         'attached' => 'A file is attached to <b>add the meeting to a calendar</b>.',
         'removed' => 'A file is attached to <b>remove the meeting from a calendar</b>.',
         'calendar' => 'Meeting with :with',

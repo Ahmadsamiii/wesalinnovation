@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Meetings;
 
+use App\Enums\PortalSystem;
 use App\Mail\MeetingMail;
 use App\Models\Client;
 use App\Models\Contract;
@@ -64,6 +65,38 @@ class KickoffTest extends MeetingTestCase
         $this->assertNull(Meeting::current('TESTOFFR'));
     }
 
+    public function test_the_kickoff_confirmation_reaches_the_manager_and_the_ceo_without_the_contact_details(): void
+    {
+        $ceo = User::factory()->create(['email' => 'ceo@example.test', 'name' => 'مديرة تجريبية']);
+        $this->grant($ceo, PortalSystem::Management, 'ceo');
+
+        $this->post($this->url(), ['day' => self::MONDAY, 'time' => 10, 'name' => 'سلمى التجريبية', 'email' => 'owner@example.org', 'phone' => '0511111111'])->assertRedirect();
+        (new DeferredCallbackCollection)->invoke();
+
+        $line = 'تم تأكيد موعد <b>اجتماع الانطلاق</b> لمشروع منصة تجريبية.';
+        $calendar = fn (MeetingMail $mail): bool => str_starts_with($mail->content()->with['actionUrl'], 'https://calendar.google.com/')
+            && $mail->content()->with['actionLabel'] === 'حفظ الموعد في التقويم';
+
+        $mails = Mail::sent(MeetingMail::class, fn (MeetingMail $mail): bool => $mail->forManager);
+        $this->assertSame([$this->manager->email, 'ceo@example.test'], $mails->map(fn (MeetingMail $mail): string => $mail->recipient->email)->values()->all());
+
+        foreach ($mails as $mail) {
+            $body = $mail->content()->with;
+            $this->assertSame([$line], $body['lines']);
+            $this->assertTrue($calendar($mail));
+            $this->assertCount(1, $body['after']);
+        }
+
+        $facts = fn (MeetingMail $mail): array => array_column($mail->content()->with['facts'], 0);
+        $this->assertContains(__('meetings.fact.email'), $facts($mails->first()));
+        $this->assertNotContains(__('meetings.fact.email'), $facts($mails->last()));
+        $this->assertNotContains(__('meetings.fact.phone'), $facts($mails->last()));
+
+        $guest = Mail::sent(MeetingMail::class, fn (MeetingMail $mail): bool => ! $mail->forManager)->sole();
+        $this->assertSame([$line], $guest->content()->with['lines']);
+        $this->assertTrue($calendar($guest));
+    }
+
     public function test_after_working_hours_or_on_a_weekend_is_refused(): void
     {
         $this->post($this->url(), ['day' => self::MONDAY, 'time' => 17, 'name' => 'سلمى التجريبية', 'email' => 'owner@example.org'])->assertSessionHas('error');
@@ -124,11 +157,11 @@ class KickoffTest extends MeetingTestCase
         }
     }
 
-    public function test_the_mails_link_to_the_kickoff_page(): void
+    public function test_the_confirmation_button_saves_the_meeting_to_the_calendar(): void
     {
         $this->bookKickoff();
 
-        Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => ! $mail->forManager && str_contains($mail->content()->with['actionUrl'], '/kickoff/TESTOFFR?'));
+        Mail::assertSent(MeetingMail::class, fn (MeetingMail $mail): bool => ! $mail->forManager && ! $mail->invited && str_starts_with($mail->content()->with['actionUrl'], 'https://calendar.google.com/'));
     }
 
     public function test_invited_people_get_the_invitation_and_the_calendar_not_the_change_link(): void

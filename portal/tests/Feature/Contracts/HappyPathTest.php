@@ -59,6 +59,7 @@ class HappyPathTest extends ContractTestCase
         $expected = [
             ['request', $this->pm], ['drafting', $this->lawyer], ['pm_review', $this->pm], ['ceo_approval', $this->ceo], ['draft', $this->owner],
             ['sign', $signer], ['approved', $this->owner], ['ceo_sign', $this->ceo], ['signed', $this->owner], ['signed', $signer], ['signed', $this->pm], ['signed', $this->lawyer], ['kickoff', $signer],
+            ['kickoff_sent_pm', $this->pm], ['kickoff_sent_ceo', $this->ceo],
         ];
         $sent = Mail::sent(ContractMail::class)->map(fn (ContractMail $mail): string => $mail->key.' '.$mail->recipient->email);
         $this->assertSame(array_map(fn (array $pair): string => $pair[0].' '.$pair[1]->email, $expected), $sent->values()->all());

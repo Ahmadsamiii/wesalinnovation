@@ -55,6 +55,10 @@ class ContractMails
         if ($contract->project->kickoff_date === null && MeetingOffer::kickoff($contract->project->offer_code) !== null) {
             $signatory = ContractAccess::members($contract)->where('id', $contract->signatory_id);
             self::toAll($contract, 'kickoff', $signatory->isNotEmpty() ? $signatory : ContractAccess::owners($contract));
+            // مدير المشروع والمدير التنفيذي يعلمان بأن الدعوة أُرسلت.
+            $manager = ContractAccess::manager($contract);
+            self::toAll($contract, 'kickoff_sent_pm', collect([$manager])->filter());
+            self::toAll($contract, 'kickoff_sent_ceo', ContractAccess::ceo()->reject(fn (User $ceo): bool => $ceo->id === $manager?->id));
         }
     }
 

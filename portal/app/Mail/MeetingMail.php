@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Meeting;
+use App\Models\Project;
 use App\Support\Meetings\CalendarFile;
 use App\Support\Meetings\MeetingOffer;
 use App\Support\Readable;
@@ -10,6 +11,7 @@ use App\Support\Roles\RoleTitles;
 use App\Support\Templates\MessageScope;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Support\Facades\Lang;
 
 /** حجز موعد الاجتماع أو تغييره أو إلغاؤه: نسخة للجهة، ونسخة لمدير المشروع فيها بيانات التواصل. */
 class MeetingMail extends PortalMail
@@ -62,8 +64,8 @@ class MeetingMail extends PortalMail
     {
         return $this->forManager ? [
             'kind' => 'meeting', 'project' => null, 'title' => $this->title(),
-            'place' => $this->meeting->day().__('meetings.comma').$this->meeting->hours(), 'action' => $this->pageName(),
-            'path' => $this->page(false), 'once' => 'meeting:'.$this->meeting->id.':'.$this->event.':'.$this->meeting->starts_at->getTimestamp().':'.$this->meeting->updated_at->getTimestamp(),
+            'place' => $this->meeting->day().__('meetings.comma').$this->meeting->hours(), 'action' => $this->lean() ? __('meetings.contract') : $this->pageName(),
+            'path' => $this->lean() ? $this->contractPage() : $this->page(false), 'once' => 'meeting:'.$this->meeting->id.':'.$this->event.':'.$this->meeting->starts_at->getTimestamp().':'.$this->meeting->updated_at->getTimestamp(),
         ] : null;
     }
 
@@ -74,7 +76,7 @@ class MeetingMail extends PortalMail
 
         return [
             'title' => $this->title(),
-            'lines' => [$this->fit($this->invited && $this->event === 'cancelled' ? 'meetings.mail.invited_cancelled' : 'meetings.mail.'.$side.'.'.$this->event)],
+            'lines' => [$this->fit($this->invited && $this->event === 'cancelled' ? 'meetings.mail.invited_cancelled' : $this->lineKey($side, $this->event))],
             'facts' => $this->facts(),
             'after' => $this->after($side),
             'actionUrl' => $url,
@@ -114,7 +116,9 @@ class MeetingMail extends PortalMail
 
         $platform = $this->isReminder() && ! $this->forManager && ! $this->invited ? [__('meetings.mail.platform_note')] : [];
 
-        return [...$invited, $this->fit('meetings.mail.'.$side.'.place'), ...$platform, ...($this->isReminder() ? [] : [__('meetings.mail.attached')])];
+        $place = $this->fit($this->lineKey($side, 'place'));
+
+        return array_values(array_filter([...$invited, $place, ...$platform, ...($this->isReminder() ? [] : [__('meetings.mail.attached')])], fn (string $line): bool => $line !== ''));
     }
 
     /**
@@ -124,6 +128,11 @@ class MeetingMail extends PortalMail
      */
     private function action(): array
     {
+        // تأكيد موعد اجتماع الانطلاق: الزر يحفظه في التقويم لمن حجزه ولمدير المشروع وللمدير التنفيذي.
+        if ($this->meeting->isKickoff() && ! $this->invited && in_array($this->event, ['booked', 'moved'], true)) {
+            return [CalendarFile::google($this->meeting, CalendarFile::title($this->meeting)), __('meetings.mail.kickoff_action')];
+        }
+
         if ($this->forManager) {
             return [$this->page(), $this->pageName()];
         }
@@ -137,7 +146,31 @@ class MeetingMail extends PortalMail
 
     private function fit(string $key): string
     {
-        return MessageScope::isWritten($key) ? __($key) : RoleTitles::fit(__($key), $this->meeting->manager);
+        $words = ['project' => Readable::text($this->meeting->text('project'))];
+
+        return MessageScope::isWritten($key) ? __($key, $words) : RoleTitles::fit(__($key, $words), $this->meeting->manager);
+    }
+
+    /** نص اجتماع الانطلاق يذكر مشروعه، ما لم يُكتب نص آخر للقالب من الشاشة. */
+    private function lineKey(string $side, string $part): string
+    {
+        $key = 'meetings.mail.'.$side.'.'.$part;
+        $kickoff = 'meetings.mail.kickoff_lines.'.$side.'.'.$part;
+
+        return $this->meeting->isKickoff() && ! MessageScope::isWritten($key) && Lang::has($kickoff) ? $kickoff : $key;
+    }
+
+    /** نسخة من الاجتماع لمن ليس مدير المشروع (المدير التنفيذي): بلا بريد من حجز ولا جواله. */
+    private function lean(): bool
+    {
+        return $this->forManager && $this->meeting->isKickoff() && $this->recipient !== null && ! $this->recipient->is($this->meeting->manager);
+    }
+
+    private function contractPage(): string
+    {
+        $project = Project::where('offer_code', $this->meeting->offer)->value('id');
+
+        return $project === null ? route('home', absolute: false) : route('contract.show', $project, false);
     }
 
     private function title(): string
@@ -171,8 +204,10 @@ class MeetingMail extends PortalMail
         return [
             ...$facts,
             [__('meetings.fact.name'), Readable::text($meeting->contact_name), 'contact'],
-            [__('meetings.fact.email'), $meeting->contact_email, 'email'],
-            [__('meetings.fact.phone'), $meeting->contact_phone, 'phone'],
+            ...($this->lean() ? [] : [
+                [__('meetings.fact.email'), $meeting->contact_email, 'email'],
+                [__('meetings.fact.phone'), $meeting->contact_phone, 'phone'],
+            ]),
         ];
     }
 

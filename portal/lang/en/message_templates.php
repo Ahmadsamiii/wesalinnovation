@@ -32,6 +32,8 @@ return [
         'nobody' => ['Contract stopped, no recipient', 'When no client account can complete the current step.'],
         'signed' => ['Contract fully signed', 'After both parties sign.'],
         'kickoff' => ['Request to set the kickoff meeting', 'After both parties sign, to the signatory.'],
+        'kickoff_sent_pm' => ['Kickoff invitation notice to the project manager', 'Sent with the invitation to the signatory, a copy for the project manager.'],
+        'kickoff_sent_ceo' => ['Kickoff invitation notice to the chief executive', 'Sent with the invitation to the signatory, a copy for the chief executive.'],
         'r_details' => ['Reminder for client details', 'When the client details are late.'],
         'r_activate_1' => ['First reminder to activate the account', 'When the project owner has not activated the account.'],
         'r_activate_2' => ['Second reminder to activate the account', 'After the first reminder, with no activation.'],

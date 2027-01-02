@@ -41,6 +41,11 @@ class ContractMail extends PortalMail
             return route('projects.meeting', $contract->project_id);
         }
 
+        // من نسخة الدعوة يفتح مدير المشروع صفحة مشروعه.
+        if ($key === 'kickoff_sent_pm') {
+            return route('projects.show', $contract->project_id, $absolute);
+        }
+
         return route(in_array($key, self::SIGN, true) ? 'contract.sign' : 'contract.show', $contract->project_id, $absolute);
     }
 

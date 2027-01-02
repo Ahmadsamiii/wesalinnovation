@@ -121,6 +121,8 @@ return [
         'contract.nobody' => $contract('nobody', 'manager', ['step' => 'step']),
         'contract.signed' => $contract('signed', 'parties', ['number' => 'number', 'effective' => 'effective']),
         'contract.kickoff' => $contract('kickoff', 'signatory'),
+        'contract.kickoff_sent_pm' => $contract('kickoff_sent_pm', 'manager'),
+        'contract.kickoff_sent_ceo' => $contract('kickoff_sent_ceo', 'ceo'),
         'contract.r_details' => $contract('r_details', 'owner'),
         'contract.r_activate_1' => $contract('r_activate_1', 'owner', ['username' => 'username', 'manager' => 'manager'], $activation),
         'contract.r_activate_2' => $contract('r_activate_2', 'owner', [], ['facts' => $needed] + $activation),
