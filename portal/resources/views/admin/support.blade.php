@@ -11,6 +11,7 @@
             <a href="{{ route('admin.support', ['status' => $key]) }}" @if ($current === $key) aria-current="page" @endif>{{ __('admin.support.'.$key) }}@if ($total) <span class="nt-count">{{ $total }}</span>@endif</a>
         @endforeach
     </nav>
+    @include('support._track')
     <section class="panel" aria-label="{{ __('admin.tabs.support') }}">
         @forelse ($tickets as $ticket)
             @if ($loop->first)<ul class="acc-tickets wide">@endif

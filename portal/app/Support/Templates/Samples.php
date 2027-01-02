@@ -6,6 +6,8 @@ use App\Enums\AccountKind;
 use App\Enums\DutyKind;
 use App\Enums\DutyOwner;
 use App\Enums\Gender;
+use App\Enums\TicketCategory;
+use App\Enums\TicketStatus;
 use App\Mail\ContractMail;
 use App\Mail\DutyMail;
 use App\Mail\EngagementCodeMail;
@@ -20,6 +22,7 @@ use App\Mail\PortalMail;
 use App\Mail\ProjectNoticeMail;
 use App\Mail\ReminderMail;
 use App\Mail\SignCodeMail;
+use App\Mail\SupportTicketMail;
 use App\Models\Client;
 use App\Models\Contract;
 use App\Models\DutyOccurrence;
@@ -29,6 +32,7 @@ use App\Models\Meeting;
 use App\Models\OfferApproval;
 use App\Models\Project;
 use App\Models\ProjectGate;
+use App\Models\SupportTicket;
 use App\Models\User;
 use App\Support\Contracts\ContractFacts;
 use App\Support\Contracts\Values;
@@ -101,6 +105,7 @@ final class Samples
             'approval' => new ManagerNoticeMail(self::approval($reader), $key),
             'project' => new ProjectNoticeMail(self::project(), $key, self::gate(['gate_last' => 0, 'gate_reminder' => 1][$key] ?? 3)),
             'duty' => new DutyMail(self::duty($key), $key, 'd7'),
+            'support' => new SupportTicketMail(self::ticket($reader), substr($key, strpos($key, '_') + 1), strstr($key, '_', true)),
             'meeting' => new MeetingMail(self::meeting(), substr($key, strpos($key, '_') + 1), str_starts_with($key, 'manager_')),
         };
 
@@ -170,6 +175,11 @@ final class Samples
     }
 
     /** موعد التزام مخترع، قبل أيام من حلوله. فيه ما لا يخرج إلى بيانات حقيقية. */
+    private static function ticket(User $owner): SupportTicket
+    {
+        return (new SupportTicket)->forceFill(['id' => self::NOBODY, 'category' => TicketCategory::Data, 'status' => TicketStatus::Open])->setRelation('user', $owner);
+    }
+
     private static function duty(string $key): DutyOccurrence
     {
         $text = __('message_templates.samples');

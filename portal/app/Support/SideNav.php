@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Support\Contracts\ContractAccess;
 use App\Support\Duties\DutyAccess;
+use App\Support\Help\Tickets;
 use App\Support\Meetings\Hosts;
 use App\Support\Roles\RoleHolders;
 use Illuminate\Support\Collection;
@@ -72,7 +73,10 @@ class SideNav
     /** @return list<Group> */
     public static function admin(User $user, string $tab): array
     {
-        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'duties', 'support', 'log'] : ['invite'];
+        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'duties', 'support', 'log'] : [
+            ...(RoleHolders::acting(PortalSystem::Hr, 'hr_officer')->contains($user) ? ['invite'] : []),
+            ...(Tickets::handles($user) ? ['support'] : []),
+        ];
         $items = array_map(fn (string $name): array => self::item(route($name === 'templates' ? 'templates.index' : 'admin.'.$name), __('admin.tabs.'.$name), self::ADMIN_ICONS[$name], $name === $tab), $names);
 
         return [['title' => __('admin.title'), 'items' => $items]];
@@ -127,6 +131,7 @@ class SideNav
             $main[] = self::item(route('meetings.index'), __('meetings.title'), 'cal', $tab === 'meetings');
         }
 
+        Tickets::handles($user) && $main[] = self::item(route('admin.support'), __('admin.tabs.support'), 'inbox', $tab === 'queue');
         DutyAccess::allows($user) && $main[] = self::item(route('duties.index'), __('duties.title'), 'cal', $tab === 'duties');
 
         $projects = ProjectAccess::visibleTo($user)->orderByDesc('id')->limit(self::PROJECTS)->get()

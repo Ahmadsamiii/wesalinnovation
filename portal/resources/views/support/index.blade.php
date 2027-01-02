@@ -8,6 +8,7 @@
             <p class="about"><span>{{ __('support.about') }}</span></p>
             <a class="button primary" href="{{ route('support.create') }}"><x-icon name="plus" /><span>{{ __('support.new') }}</span></a>
         </div>
+        @include('support._track')
         <ul class="acc-tiles">
             @foreach (['open', 'answered', 'closed'] as $key)
                 <li class="tile-{{ $key }}"><strong class="num">{{ $counts[$key] }}</strong><span>{{ __('support.summary.'.$key) }}</span></li>

@@ -144,3 +144,11 @@
   .acc-bubble{padding:12px 14px}
   .page-form>.button.primary{align-self:stretch}
 }
+
+/* تتبع التذكرة برقمها. */
+.acc-track{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.acc-track-field{position:relative;display:block}
+.acc-track-field .icon{position:absolute;inset-block:0;inset-inline-start:14px;margin:auto;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.acc-track-field .input{width:100%;padding-inline-start:42px;letter-spacing:.04em}
+.acc-track>p{grid-column:1/-1;margin:0;font-size:13px}
+@media (max-width:600px){.acc-track{grid-template-columns:minmax(0,1fr)}}

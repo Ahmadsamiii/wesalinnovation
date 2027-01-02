@@ -100,6 +100,7 @@ Route::middleware('auth')->group(function () {
         Route::controller(SupportController::class)->prefix('/support')->name('support.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('/new', 'create')->name('create');
+            Route::get('/track', 'track')->middleware('throttle:forms')->name('track');
             Route::get('/{ticket}', 'show')->whereNumber('ticket')->name('show');
             Route::middleware('throttle:forms')->group(function () {
                 Route::post('/', 'store')->name('store');

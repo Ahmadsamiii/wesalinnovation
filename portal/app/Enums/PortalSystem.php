@@ -41,7 +41,7 @@ enum PortalSystem: string
         return match ($this) {
             self::Attendance => ['attendance_officer'],
             self::Projects => ['project_manager', 'member'],
-            self::It => ['access_officer', 'technician'],
+            self::It => ['access_officer', 'support_officer', 'technician'],
             self::Training => ['training_admin', 'trainer'],
             self::Hr => ['hr_officer', 'payroll'],
             self::Internship => ['coordinator', 'supervisor'],

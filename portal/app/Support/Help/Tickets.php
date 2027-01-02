@@ -5,21 +5,31 @@ namespace App\Support\Help;
 use App\Enums\AuditAction;
 use App\Enums\PortalSystem;
 use App\Enums\TicketStatus;
+use App\Mail\SupportTicketMail;
 use App\Models\SupportReply;
 use App\Models\SupportTicket;
 use App\Models\User;
 use App\Support\Access;
 use App\Support\Audit;
 use App\Support\Roles\RoleHolders;
+use App\Support\SafeMail;
 use Illuminate\Support\Collection;
 
-/** طلبات الدعم: يفتحها صاحب الحساب، ويردّ عليها مدير النظام، ولا يرى تذكرة غيره أحد سوى مدير النظام. */
+/** تذاكر الدعم الفني: يفتحها صاحب الحساب، ويردّ عليها مسؤول الدعم الفني ومدير النظام، ولا يراها غيرهم. */
 class Tickets
 {
-    /** من يصل إلى التذكرة: صاحبها، ومدير النظام. */
+    public const ROLE = 'support_officer';
+
+    /** من يتولى التذاكر: مسؤول الدعم الفني باسمه، ومدير النظام. */
+    public static function handles(User $user): bool
+    {
+        return Access::isAdmin($user) || Access::holds($user, PortalSystem::It, self::ROLE);
+    }
+
+    /** من يصل إلى التذكرة: صاحبها، ومن يتولى التذاكر. */
     public static function canOpen(User $user, SupportTicket $ticket): bool
     {
-        return $ticket->user_id === $user->id || Access::isAdmin($user);
+        return $ticket->user_id === $user->id || self::handles($user);
     }
 
     /**
@@ -30,8 +40,10 @@ class Tickets
         $ticket = SupportTicket::create($data + ['user_id' => $user->id, 'status' => TicketStatus::Open]);
         Audit::record(AuditAction::SupportOpened, $user, meta: ['ticket' => $ticket->id, 'category' => $data['category']]);
 
-        foreach (self::admins($user) as $admin) {
-            TicketNotices::to($admin, $ticket, 'opened', '0');
+        self::send($user, $ticket, 'opened', 'owner', '0');
+
+        foreach (self::staff($user) as $staff) {
+            self::send($staff, $ticket, 'opened', 'staff', '0');
         }
 
         return $ticket;
@@ -75,24 +87,40 @@ class Tickets
         return array_map(fn (TicketStatus $status): int => (int) ($counts[$status->value] ?? 0), array_column(TicketStatus::cases(), null, 'value'));
     }
 
-    /** من يُخبَر بما فعله $by: أصحاب مدير النظام إن كان هو صاحب التذكرة، وصاحبها إن كان غيره. */
+    /** من يُخبَر بما فعله $by: من يتولى التذاكر إن كان صاحبها، وصاحبها إن كان غيره. */
     private static function tell(SupportTicket $ticket, User $by, string $event, string $once): void
     {
         $owner = $ticket->user;
-        $targets = $by->id === $owner->id ? self::admins($by) : collect([$owner]);
 
-        foreach ($targets as $target) {
-            TicketNotices::to($target, $ticket, $event, $once);
+        if ($by->id !== $owner->id) {
+            self::send($owner, $ticket, $event, 'owner', $once);
+
+            return;
+        }
+
+        foreach (self::staff($by) as $staff) {
+            self::send($staff, $ticket, $event, 'staff', $once);
         }
     }
 
+    /** إشعار البوابة وبريد واحد لكل حدث. لا يرمي: تعذّر البريد لا يمنع الحدث. */
+    private static function send(User $to, SupportTicket $ticket, string $event, string $audience, string $once): void
+    {
+        $mail = (new SupportTicketMail($ticket, $event, $audience, $once))->greet($to);
+
+        SafeMail::send($to->inbox(), $mail, $to->locale ?: 'ar', $to->id);
+    }
+
     /**
-     * أصحاب دور مدير النظام، دون من فعل الحدث.
+     * من يتولى التذاكر الآن دون من فعل الحدث: مسؤولو الدعم الفني، فإن لم يوجد أحد فمدير النظام.
      *
      * @return Collection<int, User>
      */
-    private static function admins(User $except): Collection
+    private static function staff(User $except): Collection
     {
-        return RoleHolders::acting(PortalSystem::Admin, 'system_admin')->reject(fn (User $admin): bool => $admin->is($except))->values();
+        $officers = RoleHolders::acting(PortalSystem::It, self::ROLE);
+        $staff = $officers->isNotEmpty() ? $officers : RoleHolders::acting(PortalSystem::Admin, 'system_admin');
+
+        return $staff->reject(fn (User $user): bool => $user->is($except))->values();
     }
 }

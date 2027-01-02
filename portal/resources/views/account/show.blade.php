@@ -6,15 +6,21 @@
 @php
     $none = __('account.data.none');
     $english = app()->getLocale() === 'en';
-    $facts = [
-        ['user', 'name', $user->displayName(), false],
-        ['language', 'name_en', $user->name_en ?: $none, true],
-        ['mail', 'email', $user->email, true],
-        ['inbox', 'inbox', $user->maskedInbox(), true],
-        ['phone', 'phone', $user->phone ?: $none, true],
-        ['doc', 'job_title', $user->displayTitle() ?: $none, false],
-        ['people', 'department', $department ? ($english ? $department->name_en : $department->name) : $none, false],
-        ['app', 'kind', __('account.kind.'.$user->kind->value), false],
+    $sections = [
+        'personal' => ['user', [
+            ['user', 'name', $user->displayName(), false],
+            ['language', 'name_en', $user->name_en ?: $none, true],
+            ['mail', 'email', $user->email, true],
+            ['phone', 'phone', $user->phone ?: $none, true],
+            ['cal', 'birth_date', $user->birth_date?->locale(app()->getLocale())->translatedFormat('j F Y') ?: $none, false],
+            ['lock', 'national_id', $user->maskedNationalId() ?: $none, true],
+        ]],
+        'work' => ['doc', [
+            ['people', 'department', $department ? ($english ? $department->name_en : $department->name) : $none, false],
+            ['doc', 'job_title', $user->displayTitle() ?: $none, false],
+            ['app', 'kind', __('account.kind.'.$user->kind->value), false],
+            ['cal', 'joined', ($user->activated_at ?? $user->created_at)?->timezone('Asia/Riyadh')->locale(app()->getLocale())->translatedFormat('j F Y') ?: $none, false],
+        ]],
     ];
 @endphp
 <x-shell :title="__('account.title')" :user="$user" :nav="App\Support\SideNav::home($user, 'account')">
@@ -34,19 +40,21 @@
         </section>
         <div class="acc-grid">
             <div class="acc-main">
-                <section class="panel" aria-labelledby="data-title">
-                    <x-panel-head icon="user" id="data-title" :title="__('account.data.title')" :about="__('account.data.about')">
-                        <span class="tag"><x-icon name="lock" />{{ __('account.data.locked') }}</span>
-                    </x-panel-head>
-                    <dl class="acc-facts">
-                        @foreach ($facts as [$icon, $key, $value, $ltr])
-                            <div><span class="acc-ico"><x-icon :name="$icon" /></span><dt>{{ __('account.data.'.$key) }}</dt><dd>@if ($ltr && $value !== $none)<bdi dir="ltr">{{ $value }}</bdi>@else{{ $value }}@endif</dd></div>
-                        @endforeach
-                        @if ($roles !== [])
-                            <div class="wide"><span class="acc-ico"><x-icon name="key" /></span><dt>{{ __('account.data.roles') }}</dt><dd class="held">@foreach ($roles as $role)<span class="tag soft">{{ $role }}</span>@endforeach</dd></div>
-                        @endif
-                    </dl>
-                </section>
+                @foreach ($sections as $section => [$sectionIcon, $facts])
+                    <section class="panel" aria-labelledby="{{ $section }}-title">
+                        <x-panel-head :icon="$sectionIcon" id="{{ $section }}-title" :title="__('account.'.$section.'.title')" :about="__('account.'.$section.'.about')">
+                            <span class="tag"><x-icon name="lock" />{{ __('account.data.locked') }}</span>
+                        </x-panel-head>
+                        <dl class="acc-facts">
+                            @foreach ($facts as [$icon, $key, $value, $ltr])
+                                <div><span class="acc-ico"><x-icon :name="$icon" /></span><dt>{{ __('account.data.'.$key) }}</dt><dd>@if ($ltr && $value !== $none)<bdi dir="ltr">{{ $value }}</bdi>@else{{ $value }}@endif</dd></div>
+                            @endforeach
+                            @if ($section === 'work' && $roles !== [])
+                                <div class="wide"><span class="acc-ico"><x-icon name="key" /></span><dt>{{ __('account.data.roles') }}</dt><dd class="held">@foreach ($roles as $role)<span class="tag soft">{{ $role }}</span>@endforeach</dd></div>
+                            @endif
+                        </dl>
+                    </section>
+                @endforeach
                 <section class="acc-cta" aria-labelledby="edit-title">
                     <span class="acc-ico big"><x-icon name="pen" /></span>
                     <div>

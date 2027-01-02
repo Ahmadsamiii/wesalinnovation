@@ -11,7 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/** طلبات الدعم لصاحب الحساب. يدخل التذكرة صاحبها ومدير النظام وحدهما، وغيرهما يُجاب 404. */
+/** تذاكر الدعم الفني لصاحب الحساب. يدخل التذكرة صاحبها ومن يتولى التذاكر، وغيرهم يُجاب 404. */
 class SupportController extends Controller
 {
     public function index(Request $request): View
@@ -23,6 +23,20 @@ class SupportController extends Controller
             'counts' => Tickets::counts($user),
             'tickets' => SupportTicket::where('user_id', $user->id)->orderByDesc('updated_at')->orderByDesc('id')->simplePaginate(15),
         ]);
+    }
+
+    /** تتبع تذكرة برقمها: WS-00001 أو 1. ما ليس لصاحبه يُجاب كغير الموجود، فلا يُعرف برقم غيره. */
+    public function track(Request $request): RedirectResponse
+    {
+        $request->validate(['ref' => ['required', 'string', 'max:20']]);
+        $id = (int) preg_replace('/\D/', '', (string) $request->query('ref'));
+        $ticket = $id > 0 ? SupportTicket::find($id) : null;
+
+        if ($ticket === null || ! Tickets::canOpen($request->user(), $ticket)) {
+            return back()->withInput()->withErrors(['ref' => __('support.track.none')]);
+        }
+
+        return redirect()->route('support.show', $ticket);
     }
 
     public function create(Request $request): View

@@ -181,6 +181,7 @@ return [
         'project_manager' => ['m' => 'Project manager', 'f' => 'Project manager'],
         'member' => ['m' => 'Team member', 'f' => 'Team member'],
         'access_officer' => ['m' => 'Access officer', 'f' => 'Access officer'],
+        'support_officer' => ['m' => 'Technical support officer', 'f' => 'Technical support officer'],
         'technician' => ['m' => 'Support technician', 'f' => 'Support technician'],
         'training_admin' => ['m' => 'Administrator', 'f' => 'Administrator'],
         'trainer' => ['m' => 'Trainer', 'f' => 'Trainer'],
@@ -202,6 +203,7 @@ return [
         'consultant' => 'Your booked consultations and their times.',
         'training_admin' => 'Users, roles, courses and follow up.',
         'access_officer' => 'Tickets, access requests and access reviews.',
+        'support_officer' => 'Technical support tickets and their replies.',
     ],
 
     'session' => [

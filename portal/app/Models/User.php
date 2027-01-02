@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'name_en', 'honorific', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id', 'kind', 'phone'])]
+#[Fillable(['name', 'name_en', 'honorific', 'email', 'personal_email', 'gender', 'job_title', 'job_title_en', 'password', 'locale', 'status', 'department_id', 'kind', 'phone', 'birth_date', 'national_id'])]
 #[Hidden(['password', 'two_factor_secret'])]
 class User extends Authenticatable
 {
@@ -41,6 +41,8 @@ class User extends Authenticatable
             'two_factor_primary' => TwoFactorMethod::class,
             'two_factor_mail' => 'boolean',
             'two_factor_secret' => 'encrypted',
+            'national_id' => 'encrypted',
+            'birth_date' => 'date',
             'two_factor_setup_at' => 'datetime',
             'activated_at' => 'datetime',
             'last_login_at' => 'datetime',
@@ -81,6 +83,14 @@ class User extends Authenticatable
     public function inbox(): string
     {
         return $this->personal_email ?: $this->email;
+    }
+
+    /** رقم الهوية بآخر أربعة أرقام فقط. لا يُعرض كاملًا لأحد، ولا في هذه الصفحة. */
+    public function maskedNationalId(): ?string
+    {
+        $id = (string) $this->national_id;
+
+        return $id === '' ? null : str_repeat('•', max(0, mb_strlen($id) - 4)).mb_substr($id, -4);
     }
 
     /** يُعرض في صفحات التحقق فيعرفه صاحبه، ولا يُكشف كاملًا لمن عرف كلمة المرور وحدها. */

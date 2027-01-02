@@ -5,14 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\TicketStatus;
 use App\Http\Controllers\Controller;
 use App\Models\SupportTicket;
+use App\Support\Help\Tickets;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
-/** طابور طلبات الدعم لمدير النظام: ما ينتظر ردّه أولًا. */
+/** طابور تذاكر الدعم الفني لمن يتولاها: مسؤول الدعم الفني ومدير النظام. ما ينتظر الرد أولًا. */
 class SupportQueueController extends Controller
 {
     public function __invoke(Request $request): View
     {
+        abort_unless(Tickets::handles($request->user()), 404);
+
         $filter = TicketStatus::tryFrom((string) $request->query('status'));
         $all = $request->query('status') === 'all';
         $status = $filter ?? ($all ? null : TicketStatus::Open);

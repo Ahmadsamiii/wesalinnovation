@@ -27,6 +27,6 @@ enum TicketCategory: string
      */
     public static function topics(): array
     {
-        return ['name', 'name_en', 'email', 'phone', 'job_title', 'other'];
+        return ['name', 'name_en', 'email', 'phone', 'birth_date', 'national_id', 'job_title', 'other'];
     }
 }

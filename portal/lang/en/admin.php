@@ -9,7 +9,7 @@ return [
         'roles' => 'Roles and backups',
         'templates' => 'Message templates',
         'duties' => 'Statutory duties',
-        'support' => 'Support requests',
+        'support' => 'Technical support tickets',
         'log' => 'Change log',
         'invite' => 'Invite an employee',
     ],
@@ -131,13 +131,13 @@ return [
     ],
 
     'support' => [
-        'about' => 'Requests from account holders. What waits for a reply shows first.',
-        'filter' => 'Filter the requests',
+        'about' => 'Tickets from account holders. What waits for a reply shows first.',
+        'filter' => 'Filter the tickets',
         'open' => 'Open',
         'answered' => 'Answered',
         'closed' => 'Closed',
         'all' => 'All',
-        'empty' => 'No requests here.',
+        'empty' => 'No tickets here.',
     ],
 
     'log' => [

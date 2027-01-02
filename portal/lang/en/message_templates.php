@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'systems' => ['account' => 'Account and sign-in', 'legal' => 'Contracts and legal affairs', 'projects' => 'Projects and meetings', 'finance' => 'Statutory duties'],
+    'systems' => ['account' => 'Account and sign-in', 'legal' => 'Contracts and legal affairs', 'projects' => 'Projects and meetings', 'finance' => 'Statutory duties', 'support' => 'Technical support'],
 
     'general' => ['General template', 'Used in every email.'],
 
@@ -107,6 +107,17 @@ return [
         'invoice' => ['Invoice issued', 'When an invoice is uploaded for the client.'],
     ],
 
+    'support' => [
+        'owner_opened' => ['Ticket received, to its owner', 'When a technical support ticket is opened.'],
+        'owner_reply' => ['Ticket reply, to its owner', 'When technical support replies to the ticket.'],
+        'owner_closed' => ['Ticket closed, to its owner', 'When technical support closes the ticket.'],
+        'owner_reopened' => ['Ticket reopened, to its owner', 'When someone other than the owner reopens the ticket.'],
+        'staff_opened' => ['New ticket, to technical support', 'When a ticket is opened. With no support officer, it goes to the system administrator.'],
+        'staff_reply' => ['Owner reply, to technical support', 'When the ticket owner replies.'],
+        'staff_closed' => ['Owner closed the ticket, to technical support', 'When the ticket owner closes it.'],
+        'staff_reopened' => ['Owner reopened the ticket, to technical support', 'When the ticket owner reopens it.'],
+    ],
+
     'duty' => [
         'before' => ['Statutory duty approaching', '30 days and 7 days before the due date, for a rule a specialist has reviewed.'],
         'last' => ['Last day before a duty is due', 'One day before the due date, or on it.'],
@@ -126,6 +137,7 @@ return [
     ],
 
     'to' => [
+        'ticket_owner' => 'Ticket owner', 'support_staff' => 'Support officer',
         'holder' => 'Account holder', 'owner' => 'Project owner', 'signatory' => 'Authorized signatory', 'guest' => 'Client representative', 'signer' => 'Person signing the contract',
         'parties' => 'Contract parties', 'members' => 'New project member', 'both' => 'Project owner or manager', 'manager' => 'Project manager', 'ceo' => 'CEO',
         'admin' => 'System administrator', 'duty_owner' => 'The duty owner', 'lawyer' => 'Lawyer', 'step' => 'Person the contract waits for', 'successor' => 'New role holder',
@@ -133,6 +145,7 @@ return [
     ],
 
     'vars' => [
+        'ticket' => 'ticket number', 'person' => 'ticket owner name', 'number' => 'ticket number', 'title' => 'ticket title', 'state' => 'ticket status',
         'project' => 'project name', 'entity' => 'client name', 'as' => 'CEO capacity', 'value' => 'contract value', 'days' => 'delivery time', 'summary' => 'project summary',
         'manager' => 'project manager name', 'manager_phone' => 'project manager mobile', 'version' => 'draft number', 'note' => 'note', 'notes' => 'number of notes',
         'requested_on' => 'request date', 'pm_note' => 'project manager note', 'signatory' => 'signatory name', 'approved_version' => 'approved version number',

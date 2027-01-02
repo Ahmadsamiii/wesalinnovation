@@ -22,10 +22,21 @@ class AccountTest extends AccountTestCase
             ->assertDontSee('other@wesalinnovation.sa')->assertDontSee($other->name);
     }
 
-    public function test_the_personal_email_is_shown_masked(): void
+    public function test_there_is_one_email_the_one_the_person_signs_in_with(): void
     {
         $this->signedIn($this->person)->get(route('account'))->assertOk()
-            ->assertSee($this->person->maskedInbox())->assertDontSee($this->person->personal_email);
+            ->assertSee($this->person->email)->assertDontSee($this->person->personal_email)->assertDontSee($this->person->maskedInbox());
+    }
+
+    public function test_the_details_are_split_into_personal_and_work_information(): void
+    {
+        $this->person->update(['birth_date' => '1995-03-14', 'national_id' => '1012345678']);
+
+        $this->signedIn($this->person)->get(route('account'))->assertOk()
+            ->assertSeeInOrder(['المعلومات الشخصية', 'تاريخ الميلاد', '14 مارس 1995', 'رقم الهوية', '••••••5678', 'معلومات العمل', 'المنصب', 'محللة'])
+            ->assertDontSee('1012345678');
+        $this->assertSame('1012345678', $this->person->fresh()->national_id);
+        $this->assertNotSame('1012345678', $this->person->getRawOriginal('national_id'));
     }
 
     public function test_the_page_and_the_menu_open_in_both_languages_without_stray_text(): void

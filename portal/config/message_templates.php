@@ -76,6 +76,13 @@ $meeting = fn (string $event, bool $manager): array => [
         + ($manager ? ['contact' => 'name', 'email' => 'email', 'phone' => 'phone'] : ['manager' => 'manager'])),
 ];
 
+// تذاكر الدعم الفني: لصاحب التذكرة ولمن يتولاها. لا نص رد فيها، ورقم التذكرة ورابط فتحها.
+$support = fn (string $event, bool $staff): array => ['locked' => true] + [
+    'system' => 'support', 'to' => $staff ? 'support_staff' : 'ticket_owner', 'place' => ['title'], 'must' => ['ticket'], 'vars' => ['ticket', 'person'],
+    'subject' => 'support.notice.'.$event, 'lines' => ['support.mail.'.$event.'.'.($staff ? 'staff' : 'owner')], 'action' => 'support.notice.action',
+    'facts' => ['number' => 'support.reference', 'title' => 'support.mail.subject', 'state' => 'support.mail.status'],
+];
+
 // الالتزامات النظامية: تذكير مسؤول الالتزام قبل موعده وعند تأخره، وخبر التأخر للمدير التنفيذي. لا بيانات مالية ولا شخصية في أي منها.
 $duty = fn (string $key, string $to): array => [
     'system' => 'finance', 'to' => $to, 'place' => ['authority'], 'must' => ['duty'], 'subject' => 'duty_mail.lines.'.$key.'.0', 'lines' => ['duty_mail.lines.'.$key.'.1'],
@@ -189,6 +196,14 @@ return [
         'duty.last' => $duty('last', 'duty_owner'),
         'duty.late' => $duty('late', 'duty_owner'),
         'duty.late_ceo' => $duty('late_ceo', 'ceo'),
+        'support.owner_opened' => $support('opened', false),
+        'support.owner_reply' => $support('reply', false),
+        'support.owner_closed' => $support('closed', false),
+        'support.owner_reopened' => $support('reopened', false),
+        'support.staff_opened' => $support('opened', true),
+        'support.staff_reply' => $support('reply', true),
+        'support.staff_closed' => $support('closed', true),
+        'support.staff_reopened' => $support('reopened', true),
         'meeting.guest_booked' => $meeting('booked', false),
         'meeting.guest_moved' => $meeting('moved', false),
         'meeting.guest_cancelled' => $meeting('cancelled', false),
@@ -214,6 +229,7 @@ return [
         'signer' => ['clients', 'managers'], 'parties' => ['clients', 'managers', 'specialists'], 'members' => ['clients', 'staff'], 'both' => ['clients', 'managers'],
         'manager' => ['managers'], 'ceo' => ['managers'], 'admin' => ['managers'], 'lawyer' => ['specialists'],
         'provider' => ['providers'], 'engagement_signer' => ['providers', 'managers'],
+        'ticket_owner' => ['clients', 'staff', 'providers'], 'support_staff' => ['staff'],
         'duty_owner' => ['managers', 'specialists'], 'step' => ['clients', 'managers', 'specialists'], 'successor' => ['managers', 'specialists'],
     ],
 

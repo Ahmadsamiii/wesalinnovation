@@ -17,12 +17,14 @@ Route::prefix('/admin')->name('admin.')->group(function () {
     Route::get('/users/invite', [InvitationController::class, 'create'])->name('invite');
     Route::post('/users/invite', [InvitationController::class, 'store'])->middleware('throttle:forms')->name('invite.store');
 
+    // طابور الدعم الفني لمدير النظام ومسؤول الدعم، ويتحقق منه المتحكم.
+    Route::get('/support', SupportQueueController::class)->name('support');
+
     Route::middleware(RequireSystemAdmin::class)->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users');
         Route::get('/users/{user}', [UserController::class, 'show'])->whereNumber('user')->name('user');
         Route::get('/roles', [RoleController::class, 'index'])->name('roles');
         Route::get('/log', LogController::class)->name('log');
-        Route::get('/support', SupportQueueController::class)->name('support');
 
         // الالتزامات النظامية: بيانات الشركة وقواعد الالتزامات.
         Route::get('/duties', [DutySettingsController::class, 'index'])->name('duties');

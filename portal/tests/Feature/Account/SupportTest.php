@@ -29,7 +29,7 @@ class SupportTest extends AccountTestCase
         $notice = Notice::where('user_id', $this->admin->id)->firstOrFail();
         $this->assertSame('support', $notice->kind);
         $this->assertSame(route('support.show', $ticket, false), $notice->path);
-        $this->assertSame(0, Notice::where('user_id', $this->person->id)->count());
+        $this->assertSame(1, Notice::where('user_id', $this->person->id)->count());
         $this->assertSame(1, AuditLog::where('action', AuditAction::SupportOpened)->count());
     }
 
@@ -84,7 +84,7 @@ class SupportTest extends AccountTestCase
 
         $this->assertSame(TicketStatus::Answered, $ticket->fresh()->status);
         $this->assertSame(1, $ticket->replies()->count());
-        $this->assertSame(1, Notice::where('user_id', $this->person->id)->where('kind', 'support')->count());
+        $this->assertSame(1, Notice::where('user_id', $this->person->id)->where('once', 'like', '%-reply-%')->count());
         $this->assertNotNull($ticket->fresh()->last_reply_at);
     }
 
@@ -123,7 +123,7 @@ class SupportTest extends AccountTestCase
 
         $this->signedIn($this->admin)->post(route('support.close', $ticket))->assertRedirect();
 
-        $this->assertSame(1, Notice::where('user_id', $this->person->id)->where('kind', 'support')->count());
+        $this->assertSame(1, Notice::where('user_id', $this->person->id)->where('once', 'like', '%-closed-%')->count());
         $this->assertSame(1, AuditLog::where('action', AuditAction::SupportClosed)->count());
     }
 

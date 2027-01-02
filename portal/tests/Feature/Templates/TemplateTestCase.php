@@ -28,6 +28,7 @@ abstract class TemplateTestCase extends ContractTestCase
 {
     use DutyMailSet;
     use EngagementMailSet;
+    use SupportMailSet;
 
     private const LINK = 'https://example.sa/activate/sample';
 
@@ -63,7 +64,7 @@ abstract class TemplateTestCase extends ContractTestCase
         return [
             ...$this->accountMails($contract), ...$this->contractMails($contract),
             ...$this->projectMails(), ...$this->meetingMails(), ...$this->engagementMails(self::LINK),
-            ...$this->dutyMails(),
+            ...$this->dutyMails(), ...$this->supportMails(),
         ];
     }
 
