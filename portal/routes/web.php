@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Projects\ProjectPeopleController;
 use App\Http\Controllers\Projects\WorkController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\Support\SupportController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TwoFactorController;
@@ -92,6 +94,20 @@ Route::middleware('auth')->group(function () {
         require __DIR__.'/contracts.php';
         require __DIR__.'/engagements.php';
         require __DIR__.'/duties.php';
+
+        Route::get('/account', AccountController::class)->name('account');
+
+        Route::controller(SupportController::class)->prefix('/support')->name('support.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/new', 'create')->name('create');
+            Route::get('/{ticket}', 'show')->whereNumber('ticket')->name('show');
+            Route::middleware('throttle:forms')->group(function () {
+                Route::post('/', 'store')->name('store');
+                Route::post('/{ticket}/reply', 'reply')->whereNumber('ticket')->name('reply');
+                Route::post('/{ticket}/close', 'close')->whereNumber('ticket')->name('close');
+                Route::post('/{ticket}/reopen', 'reopen')->whereNumber('ticket')->name('reopen');
+            });
+        });
 
         Route::controller(NoticeController::class)->prefix('/notices')->name('notices.')->group(function () {
             Route::get('/', 'index')->name('index');

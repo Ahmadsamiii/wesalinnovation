@@ -1,4 +1,4 @@
-{{-- زر الحساب: الصورة والاسم والصفة، وفي قائمته اللغة والخروج. --}}
+{{-- زر الحساب: الصورة والاسم والصفة، وفي قائمته الإعدادات والدعم واللغة والخروج. --}}
 @props(['user'])
 @php($title = $user->displayTitle())
 <details class="me" data-tour="account">
@@ -16,6 +16,10 @@
             <bdi dir="ltr">{{ $user->email }}</bdi>
             @if ($title)<span class="role">{{ $title }}</span>@endif
         </div>
+        <nav class="menu-links" aria-label="{{ __('account.title') }}">
+            <a href="{{ route('account') }}" @if (request()->routeIs('account')) aria-current="page" @endif><x-icon name="user" /><span>{{ __('account.menu.settings') }}</span></a>
+            <a href="{{ route('support.index') }}" @if (request()->routeIs('support.*')) aria-current="page" @endif><x-icon name="chat" /><span>{{ __('account.menu.support') }}</span></a>
+        </nav>
         <p class="menu-title" id="menu-language"><x-icon name="language" />{{ __('portal.side.language') }}</p>
         <ul aria-labelledby="menu-language">
             @foreach (__('portal.side.languages') as $code => $name)

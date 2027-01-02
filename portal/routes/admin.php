@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DutySettingsController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SupportQueueController;
 use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\TemplatesController;
 use App\Http\Controllers\Admin\TemplateSwitchController;
@@ -21,6 +22,7 @@ Route::prefix('/admin')->name('admin.')->group(function () {
         Route::get('/users/{user}', [UserController::class, 'show'])->whereNumber('user')->name('user');
         Route::get('/roles', [RoleController::class, 'index'])->name('roles');
         Route::get('/log', LogController::class)->name('log');
+        Route::get('/support', SupportQueueController::class)->name('support');
 
         // الالتزامات النظامية: بيانات الشركة وقواعد الالتزامات.
         Route::get('/duties', [DutySettingsController::class, 'index'])->name('duties');

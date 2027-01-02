@@ -18,6 +18,6 @@ return [
     'empty_unread' => 'No unread notifications.',
     'kept' => 'Each notification is deleted after :days days.',
     'contracts' => 'View contracts',
-    'kind' => ['project' => 'Projects', 'contract' => 'Contracts', 'meeting' => 'Meetings', 'duty' => 'Duties'],
+    'kind' => ['project' => 'Projects', 'contract' => 'Contracts', 'meeting' => 'Meetings', 'duty' => 'Duties', 'support' => 'Support'],
     'period' => ['today' => 'Today', 'yesterday' => 'Yesterday', 'week' => 'This week', 'earlier' => 'Earlier'],
 ];

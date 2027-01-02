@@ -9,6 +9,7 @@ return [
         'roles' => 'Roles and backups',
         'templates' => 'Message templates',
         'duties' => 'Statutory duties',
+        'support' => 'Support requests',
         'log' => 'Change log',
         'invite' => 'Invite an employee',
     ],
@@ -127,6 +128,16 @@ return [
         'admin_only' => 'This email has an earlier invitation that is not activated yet. Only the system administrator can change or renew it.',
         'latin' => 'Use English letters only.',
         'honorific_invalid' => 'This title does not match the chosen gender.',
+    ],
+
+    'support' => [
+        'about' => 'Requests from account holders. What waits for a reply shows first.',
+        'filter' => 'Filter the requests',
+        'open' => 'Open',
+        'answered' => 'Answered',
+        'closed' => 'Closed',
+        'all' => 'All',
+        'empty' => 'No requests here.',
     ],
 
     'log' => [

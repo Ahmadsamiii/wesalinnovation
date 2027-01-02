@@ -45,4 +45,8 @@ enum AuditAction: string
     case DutyReopened = 'duty_reopened';
     case DutyEventAdded = 'duty_event_added';
     case DutyChecked = 'duty_checked';
+    case SupportOpened = 'support_opened';
+    case SupportReplied = 'support_replied';
+    case SupportClosed = 'support_closed';
+    case SupportReopened = 'support_reopened';
 }
