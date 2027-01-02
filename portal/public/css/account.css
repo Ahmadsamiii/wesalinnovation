@@ -18,8 +18,8 @@
 .acc-main,.acc-side{min-width:0;display:flex;flex-direction:column;gap:16px}
 
 /* البيانات: بطاقة صغيرة لكل بيان بأيقونتها. */
-.acc-facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.acc-facts>div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft2)}
+.acc-facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:32px}
+.acc-facts>div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line)}
 .acc-facts .acc-ico{grid-row:1/3}
 .acc-facts dt{font-size:12.5px;line-height:1.6;color:var(--muted)}
 .acc-facts dd{margin:0;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
@@ -137,3 +137,25 @@
 .acc-track-field .input{width:100%;padding-inline-start:42px;letter-spacing:.04em}
 .acc-track>p{grid-column:1/-1;margin:0;font-size:13px}
 @media (max-width:600px){.acc-track{grid-template-columns:minmax(0,1fr)}}
+.acc-photo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:center;padding:4px 2px 18px;border-bottom:1px solid var(--line)}
+.acc-photo .acc-avatar{width:96px;height:96px;font-size:40px;color:#fff;background:var(--grad);border:0;overflow:hidden}
+.acc-photo .acc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.acc-photo-main{min-width:0;display:grid;gap:6px}
+.acc-photo-main strong{font-size:16px}
+.acc-photo-main p{margin:0;color:var(--muted);line-height:1.8}
+.acc-photo-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acc-photo-form input[type=file]{max-width:100%;font-size:14px}
+.acc-rules{grid-column:1/-1;list-style:none;margin:4px 0 0;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 24px;border-radius:14px;background:var(--soft2)}
+.acc-rules li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.8}
+.acc-rules .icon{flex:none;width:16px;height:16px;margin-top:6px;color:var(--accent)}
+.acc-rules h3{grid-column:1/-1;margin:0 0 2px;font-size:14px}
+.acc-review{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.acc-review img{width:160px;height:160px;border-radius:50%;object-fit:cover;background:var(--soft)}
+.acc-review-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:14px}
+.acc-review-actions form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.acc-review-actions form+form{flex:1 1 340px}
+.acc-review .reason{flex:1 1 220px;display:grid;gap:4px}
+.acc-review .reason .input{width:100%}
+@media (max-width:600px){.acc-photo{grid-template-columns:minmax(0,1fr)}.acc-review{grid-template-columns:minmax(0,1fr)}.acc-review img{width:120px;height:120px}}
+.acc-photo-form input[type=file]::file-selector-button{margin-inline-end:10px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.acc-photo-form input[type=file]::file-selector-button:hover{background:var(--soft2)}

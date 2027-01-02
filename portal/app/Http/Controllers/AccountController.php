@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PhotoStatus;
 use App\Models\Department;
+use App\Models\ProfilePhoto;
 use App\Models\RoleAssignment;
 use App\Models\SupportTicket;
 use App\Models\User;
 use App\Support\Help\Tickets;
+use App\Support\Photos\Photos;
 use App\Support\Roles\RoleName;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -25,8 +28,23 @@ class AccountController extends Controller
             'methods' => $this->methods($user),
             'codes' => $user->backupCodes()->whereNull('used_at')->count(),
             'counts' => Tickets::counts($user),
+            ...$this->photo($user),
             'recent' => SupportTicket::where('user_id', $user->id)->orderByDesc('updated_at')->orderByDesc('id')->limit(3)->get(),
         ]);
+    }
+
+    /**
+     * حال الصورة الشخصية: المعتمدة، والمعلقة، وآخر مرفوضة لم تُعوَّض بعد، وموعد السماح بالتغيير.
+     *
+     * @return array<string, mixed>
+     */
+    private function photo(User $user): array
+    {
+        $pending = Photos::pending($user);
+        $rejected = $pending !== null ? null : ProfilePhoto::where(['user_id' => $user->id, 'status' => PhotoStatus::Rejected])
+            ->where('id', '>', (int) $user->photo?->id)->latest('id')->first();
+
+        return ['photo' => $user->photo, 'pending' => $pending, 'rejected' => $rejected, 'next' => Photos::nextChange($user)];
     }
 
     /**

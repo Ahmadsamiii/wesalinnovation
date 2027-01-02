@@ -3,7 +3,7 @@
 @php($title = $user->displayTitle())
 <details class="me" data-tour="account">
     <summary title="{{ __('portal.side.account') }}">
-        <span class="avatar" aria-hidden="true">{{ mb_substr($user->displayName(), 0, 1) }}</span>
+        <span class="avatar" aria-hidden="true">@if ($user->photo)<img src="{{ route('account.photo.show', $user->photo) }}" alt="" width="40" height="40">@else{{ mb_substr($user->displayName(), 0, 1) }}@endif</span>
         <span class="me-text">
             <strong>{{ $user->displayName() }}</strong>
             @if ($title)<span class="role">{{ $title }}</span>@endif

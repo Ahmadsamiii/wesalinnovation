@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DutySettingsController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\LogController;
+use App\Http\Controllers\Admin\PhotoReviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SupportQueueController;
 use App\Http\Controllers\Admin\TemplateController;
@@ -19,6 +20,13 @@ Route::prefix('/admin')->name('admin.')->group(function () {
 
     // طابور الدعم الفني لمدير النظام ومسؤول الدعم، ويتحقق منه المتحكم.
     Route::get('/support', SupportQueueController::class)->name('support');
+
+    // اعتماد الصور الشخصية لمسؤول الموارد البشرية ومدير النظام، ويتحقق منه المتحكم.
+    Route::get('/photos', [PhotoReviewController::class, 'index'])->name('photos');
+    Route::middleware('throttle:forms')->group(function () {
+        Route::post('/photos/{photo}/approve', [PhotoReviewController::class, 'approve'])->whereNumber('photo')->name('photos.approve');
+        Route::post('/photos/{photo}/reject', [PhotoReviewController::class, 'reject'])->whereNumber('photo')->name('photos.reject');
+    });
 
     Route::middleware(RequireSystemAdmin::class)->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users');

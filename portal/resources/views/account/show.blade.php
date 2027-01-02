@@ -33,6 +33,7 @@
                         <x-panel-head :icon="$sectionIcon" id="{{ $section }}-title" :title="__('account.'.$section.'.title')" :about="__('account.'.$section.'.about')">
                             <span class="tag"><x-icon name="lock" />{{ __('account.data.locked') }}</span>
                         </x-panel-head>
+                        @if ($section === 'personal')@include('account._photo', ['photo' => $photo, 'pending' => $pending, 'rejected' => $rejected, 'next' => $next])@endif
                         <dl class="acc-facts">
                             @foreach ($facts as [$icon, $key, $value, $ltr])
                                 <div><span class="acc-ico"><x-icon :name="$icon" /></span><dt>{{ __('account.data.'.$key) }}</dt><dd>@if ($ltr && $value !== $none)<bdi dir="ltr">{{ $value }}</bdi>@else{{ $value }}@endif</dd></div>

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
@@ -83,6 +84,16 @@ class User extends Authenticatable
     public function inbox(): string
     {
         return $this->personal_email ?: $this->email;
+    }
+
+    /**
+     * آخر صورة شخصية اعتُمدت. لا تظهر غيرها.
+     *
+     * @return HasOne<ProfilePhoto, $this>
+     */
+    public function photo(): HasOne
+    {
+        return $this->hasOne(ProfilePhoto::class)->ofMany(['id' => 'max'], fn ($query) => $query->where('status', 'approved'));
     }
 
     /** رقم الهوية بآخر أربعة أرقام فقط. لا يُعرض كاملًا لأحد، ولا في هذه الصفحة. */

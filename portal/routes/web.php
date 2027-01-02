@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountPhotoController;
 use App\Http\Controllers\ActivationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -96,6 +97,11 @@ Route::middleware('auth')->group(function () {
         require __DIR__.'/duties.php';
 
         Route::get('/account', AccountController::class)->name('account');
+        Route::controller(AccountPhotoController::class)->prefix('/account/photo')->name('account.photo')->group(function () {
+            Route::post('/', 'store')->middleware('throttle:forms')->name('.store');
+            Route::delete('/', 'destroy')->name('.withdraw');
+            Route::get('/{photo}', 'show')->whereNumber('photo')->name('.show');
+        });
 
         Route::controller(SupportController::class)->prefix('/support')->name('support.')->group(function () {
             Route::get('/', 'index')->name('index');

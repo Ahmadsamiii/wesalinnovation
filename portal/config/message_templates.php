@@ -83,6 +83,13 @@ $support = fn (string $event, bool $staff): array => ['locked' => true] + [
     'facts' => ['number' => 'support.reference', 'title' => 'support.mail.subject', 'state' => 'support.mail.status'],
 ];
 
+// الصورة الشخصية: تصل المراجع حين تُرفع، وتصل صاحبها باعتمادها أو برفضها مع السبب. لا صورة في الرسالة.
+$photo = fn (string $event, bool $staff): array => ['locked' => true] + [
+    'system' => 'account', 'to' => $staff ? 'photo_reviewer' : 'holder', 'place' => $staff ? ['person'] : [], 'must' => $staff ? ['person'] : [], 'vars' => ['person', 'reason'],
+    'subject' => 'photos.notice.'.$event, 'lines' => ['photos.mail.'.$event.'.'.($staff ? 'staff' : 'owner')], 'action' => 'photos.notice.action.'.($staff ? 'staff' : 'owner'),
+    'facts' => $staff ? ['person' => 'photos.mail.person'] : ($event === 'rejected' ? ['reason' => 'photos.mail.reason'] : []),
+];
+
 // الالتزامات النظامية: تذكير مسؤول الالتزام قبل موعده وعند تأخره، وخبر التأخر للمدير التنفيذي. لا بيانات مالية ولا شخصية في أي منها.
 $duty = fn (string $key, string $to): array => [
     'system' => 'finance', 'to' => $to, 'place' => ['authority'], 'must' => ['duty'], 'subject' => 'duty_mail.lines.'.$key.'.0', 'lines' => ['duty_mail.lines.'.$key.'.1'],
@@ -204,6 +211,9 @@ return [
         'support.staff_reply' => $support('reply', true),
         'support.staff_closed' => $support('closed', true),
         'support.staff_reopened' => $support('reopened', true),
+        'photo.staff_submitted' => $photo('submitted', true),
+        'photo.owner_approved' => $photo('approved', false),
+        'photo.owner_rejected' => $photo('rejected', false),
         'meeting.guest_booked' => $meeting('booked', false),
         'meeting.guest_moved' => $meeting('moved', false),
         'meeting.guest_cancelled' => $meeting('cancelled', false),
@@ -229,7 +239,7 @@ return [
         'signer' => ['clients', 'managers'], 'parties' => ['clients', 'managers', 'specialists'], 'members' => ['clients', 'staff'], 'both' => ['clients', 'managers'],
         'manager' => ['managers'], 'ceo' => ['managers'], 'admin' => ['managers'], 'lawyer' => ['specialists'],
         'provider' => ['providers'], 'engagement_signer' => ['providers', 'managers'],
-        'ticket_owner' => ['clients', 'staff', 'providers'], 'support_staff' => ['staff'],
+        'ticket_owner' => ['clients', 'staff', 'providers'], 'photo_reviewer' => ['staff'], 'support_staff' => ['staff'],
         'duty_owner' => ['managers', 'specialists'], 'step' => ['clients', 'managers', 'specialists'], 'successor' => ['managers', 'specialists'],
     ],
 

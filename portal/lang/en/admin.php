@@ -9,6 +9,7 @@ return [
         'roles' => 'Roles and backups',
         'templates' => 'Message templates',
         'duties' => 'Statutory duties',
+        'photos' => 'Profile photos',
         'support' => 'Technical support tickets',
         'log' => 'Change log',
         'invite' => 'Invite an employee',

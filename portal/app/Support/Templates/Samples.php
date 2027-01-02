@@ -6,6 +6,7 @@ use App\Enums\AccountKind;
 use App\Enums\DutyKind;
 use App\Enums\DutyOwner;
 use App\Enums\Gender;
+use App\Enums\PhotoStatus;
 use App\Enums\TicketCategory;
 use App\Enums\TicketStatus;
 use App\Mail\ContractMail;
@@ -19,6 +20,7 @@ use App\Mail\MeetingMail;
 use App\Mail\OwnerApprovedMail;
 use App\Mail\PasswordResetMail;
 use App\Mail\PortalMail;
+use App\Mail\ProfilePhotoMail;
 use App\Mail\ProjectNoticeMail;
 use App\Mail\ReminderMail;
 use App\Mail\SignCodeMail;
@@ -30,6 +32,7 @@ use App\Models\DutyRule;
 use App\Models\Engagement;
 use App\Models\Meeting;
 use App\Models\OfferApproval;
+use App\Models\ProfilePhoto;
 use App\Models\Project;
 use App\Models\ProjectGate;
 use App\Models\SupportTicket;
@@ -105,6 +108,7 @@ final class Samples
             'approval' => new ManagerNoticeMail(self::approval($reader), $key),
             'project' => new ProjectNoticeMail(self::project(), $key, self::gate(['gate_last' => 0, 'gate_reminder' => 1][$key] ?? 3)),
             'duty' => new DutyMail(self::duty($key), $key, 'd7'),
+            'photo' => new ProfilePhotoMail(self::photo($reader), substr($key, strpos($key, '_') + 1), strstr($key, '_', true)),
             'support' => new SupportTicketMail(self::ticket($reader), substr($key, strpos($key, '_') + 1), strstr($key, '_', true)),
             'meeting' => new MeetingMail(self::meeting(), substr($key, strpos($key, '_') + 1), str_starts_with($key, 'manager_')),
         };
@@ -175,6 +179,11 @@ final class Samples
     }
 
     /** موعد التزام مخترع، قبل أيام من حلوله. فيه ما لا يخرج إلى بيانات حقيقية. */
+    private static function photo(User $owner): ProfilePhoto
+    {
+        return (new ProfilePhoto)->forceFill(['id' => self::NOBODY, 'status' => PhotoStatus::Pending, 'reason' => __('message_templates.samples.photo_reason')])->setRelation('user', $owner);
+    }
+
     private static function ticket(User $owner): SupportTicket
     {
         return (new SupportTicket)->forceFill(['id' => self::NOBODY, 'category' => TicketCategory::Data, 'status' => TicketStatus::Open])->setRelation('user', $owner);

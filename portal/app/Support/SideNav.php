@@ -10,6 +10,7 @@ use App\Support\Contracts\ContractAccess;
 use App\Support\Duties\DutyAccess;
 use App\Support\Help\Tickets;
 use App\Support\Meetings\Hosts;
+use App\Support\Photos\Photos;
 use App\Support\Roles\RoleHolders;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
@@ -30,7 +31,7 @@ class SideNav
     /** ما يقرؤه مقدم الخدمة من المشروع. لا عقد ولا اعتمادات ولا وثائق ولا حسابات. */
     private const TEAM_TABS = ['show', 'roadmap', 'deliverables', 'needs'];
 
-    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'templates' => 'template', 'duties' => 'cal', 'support' => 'inbox', 'log' => 'history', 'invite' => 'invite'];
+    private const ADMIN_ICONS = ['users' => 'people', 'roles' => 'key', 'templates' => 'template', 'duties' => 'cal', 'support' => 'inbox', 'photos' => 'user', 'log' => 'history', 'invite' => 'invite'];
 
     private const LEGAL_ICONS = ['requests' => 'inbox', 'all' => 'contract', 'engagements' => 'user', 'templates' => 'template'];
 
@@ -73,9 +74,10 @@ class SideNav
     /** @return list<Group> */
     public static function admin(User $user, string $tab): array
     {
-        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'duties', 'support', 'log'] : [
+        $names = Access::isAdmin($user) ? ['users', 'roles', 'templates', 'duties', 'support', 'photos', 'log'] : [
             ...(RoleHolders::acting(PortalSystem::Hr, 'hr_officer')->contains($user) ? ['invite'] : []),
             ...(Tickets::handles($user) ? ['support'] : []),
+            ...(Photos::reviews($user) ? ['photos'] : []),
         ];
         $items = array_map(fn (string $name): array => self::item(route($name === 'templates' ? 'templates.index' : 'admin.'.$name), __('admin.tabs.'.$name), self::ADMIN_ICONS[$name], $name === $tab), $names);
 
@@ -132,6 +134,7 @@ class SideNav
         }
 
         Tickets::handles($user) && $main[] = self::item(route('admin.support'), __('admin.tabs.support'), 'inbox', $tab === 'queue');
+        Photos::reviews($user) && $main[] = self::item(route('admin.photos'), __('admin.tabs.photos'), 'user', $tab === 'photos');
         DutyAccess::allows($user) && $main[] = self::item(route('duties.index'), __('duties.title'), 'cal', $tab === 'duties');
 
         $projects = ProjectAccess::visibleTo($user)->orderByDesc('id')->limit(self::PROJECTS)->get()

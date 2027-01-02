@@ -118,6 +118,12 @@ return [
         'staff_reopened' => ['Owner reopened the ticket, to technical support', 'When the ticket owner reopens it.'],
     ],
 
+    'photo' => [
+        'staff_submitted' => ['Profile photo waiting for approval', 'When an employee uploads a photo. It goes to the Human Resources officer, or the system administrator if there is none.'],
+        'owner_approved' => ['Profile photo approved', 'When Human Resources approves the photo.'],
+        'owner_rejected' => ['Profile photo rejected', 'When the photo is rejected, with the reason.'],
+    ],
+
     'duty' => [
         'before' => ['Statutory duty approaching', '30 days and 7 days before the due date, for a rule a specialist has reviewed.'],
         'last' => ['Last day before a duty is due', 'One day before the due date, or on it.'],
@@ -137,7 +143,7 @@ return [
     ],
 
     'to' => [
-        'ticket_owner' => 'Ticket owner', 'support_staff' => 'Support officer',
+        'photo_reviewer' => 'Photo reviewer', 'ticket_owner' => 'Ticket owner', 'support_staff' => 'Support officer',
         'holder' => 'Account holder', 'owner' => 'Project owner', 'signatory' => 'Authorized signatory', 'guest' => 'Client representative', 'signer' => 'Person signing the contract',
         'parties' => 'Contract parties', 'members' => 'New project member', 'both' => 'Project owner or manager', 'manager' => 'Project manager', 'ceo' => 'CEO',
         'admin' => 'System administrator', 'duty_owner' => 'The duty owner', 'lawyer' => 'Lawyer', 'step' => 'Person the contract waits for', 'successor' => 'New role holder',
@@ -145,7 +151,7 @@ return [
     ],
 
     'vars' => [
-        'ticket' => 'ticket number', 'person' => 'ticket owner name', 'number' => 'ticket number', 'title' => 'ticket title', 'state' => 'ticket status',
+        'reason' => 'reason for rejection', 'ticket' => 'ticket number', 'person' => 'ticket owner name', 'number' => 'ticket number', 'title' => 'ticket title', 'state' => 'ticket status',
         'project' => 'project name', 'entity' => 'client name', 'as' => 'CEO capacity', 'value' => 'contract value', 'days' => 'delivery time', 'summary' => 'project summary',
         'manager' => 'project manager name', 'manager_phone' => 'project manager mobile', 'version' => 'draft number', 'note' => 'note', 'notes' => 'number of notes',
         'requested_on' => 'request date', 'pm_note' => 'project manager note', 'signatory' => 'signatory name', 'approved_version' => 'approved version number',
@@ -175,6 +181,7 @@ return [
     'actions' => ['publish' => 'Published', 'restore' => 'Original restored', 'revert' => 'Previous text restored', 'stop' => 'Sending stopped', 'start' => 'Sending turned on'],
 
     'samples' => [
+        'photo_reason' => 'The photo is not clear. Upload a clearer photo of your face.',
         'client' => ['m' => 'Abdullah Mazen', 'f' => 'Nouf Mazen'], 'provider' => ['m' => 'Majed Salem', 'f' => 'Hind Salem'], 'service' => 'Software development', 'staff' => ['m' => 'Salem Rashed', 'f' => 'Reem Adel'], 'manager' => 'Badr Saleh',
         'project' => 'Initiatives Platform', 'entity' => 'Initiatives Association', 'item' => 'Project plan', 'note' => 'A valid authorization letter needs to be attached.',
         'summary' => 'Digital platform development. Phases: analysis, design and development.', 'signatory' => 'Abdullah Mazen, General Manager', 'step' => 'Contract signature',
